@@ -6,6 +6,7 @@ import {
   Clock,
   FileText,
   Flame,
+  Landmark,
   Scale,
   ShieldCheck,
   SunMedium,
@@ -21,6 +22,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { MetricTile } from "@/components/ui/metric-tile";
 import { SegmentedProgressBar } from "@/components/ui/shadcn-studio-chart-component-01";
 import { Slider } from "@/components/ui/slider";
+import {
+  TropicalFreshCard,
+  TropicalWaveSunWatermark,
+} from "@/components/ui/tropical-brand";
 import {
   runProvinceSimulation,
   type SimulationParams,
@@ -256,30 +261,65 @@ export function TeduhSimulator({
               </div>
             </div>
 
-            {/* Real-World Precedent Anchor: Perbup Sleman No. 45/2022 */}
-            <div className="rounded-xl bg-[#6B8F3D]/10 p-3.5 text-xs text-[#2E4217] ring-1 ring-[#6B8F3D]/25">
-              <strong>Preseden Hukum Nyata (Tuan Rumah UGM):</strong>{" "}
-              <em>Perbup Sleman No. 45 Tahun 2022</em>{" "}sudah menyubsidi iuran{" "}
-              <strong>BPJS TK BPU Rp 16.800/orang/bln</strong> (JKK + JKM) melalui APBD &amp;
-              DBHCHT bagi buruh tani, tukang parkir, dan pekerja rentan. TEDUH-ID memperluas
-              penargetannya berbasis peta risiko WBGT!
-            </div>
+            {/* Real-World Precedent Anchor: Perbup Sleman No. 45/2022 (Fresh Canopy Botanical Card) */}
+            <TropicalFreshCard tone="canopy" motif="monstera" className="p-4 sm:p-4.5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <Avatar className="size-8.5 shrink-0 rounded-xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-xl bg-white text-[#55742E]">
+                      <Landmark className="size-4" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <div className="font-display text-xs font-semibold text-[#063B4D]">
+                      Preseden Hukum Nyata · Tuan Rumah UGM
+                    </div>
+                    <div className="text-[11px] font-medium text-[#3F5821]">
+                      Perbup Sleman No. 45 Tahun 2022
+                    </div>
+                  </div>
+                </div>
+                <span className="rounded-full bg-[#6B8F3D] px-2.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-xs">
+                  Rp 16.800 / bln
+                </span>
+              </div>
+
+              <div className="rounded-xl bg-white/94 p-3 ring-1 ring-[#6B8F3D]/18 space-y-2">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="rounded-md bg-[#F3F8EC] px-2 py-0.5 text-[10px] font-semibold text-[#3F5821]">
+                    JKK + JKM BPJS TK BPU
+                  </span>
+                  <span className="rounded-md bg-[#EDF8F7] px-2 py-0.5 text-[10px] font-semibold text-[#0A8F9D]">
+                    Sumber APBD &amp; DBHCHT
+                  </span>
+                  <span className="rounded-md bg-[#FDF7EE] px-2 py-0.5 text-[10px] font-semibold text-[#8A5016]">
+                    Buruh Tani · Parkir · Rentan
+                  </span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-[#254B57]">
+                  Kabupaten Sleman sudah membuktikan subsidi iuran BPU lewat APBD dapat berjalan.{" "}
+                  <strong className="text-[#063B4D]">TEDUH-ID</strong> memperluas penargetannya ke
+                  38 provinsi berbasis peta risiko WBGT terverifikasi.
+                </p>
+              </div>
+            </TropicalFreshCard>
           </div>
 
-          {/* RIGHT: Dual-State En-ROADS Output Dashboard (shadcn-studio layered cards) */}
+          {/* RIGHT: Dual-State En-ROADS Output Dashboard (Fresh Tropical Layered Cards) */}
           <div className="flex flex-col justify-between gap-4">
             {/* Baseline vs Scenario Segmented Card */}
-            <div className="rounded-xl bg-card p-4.5 ring-1 ring-foreground/10 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#EDF8F7]/65 via-white to-white p-4.5 ring-1 ring-[#063B4D]/10 space-y-4">
+              <TropicalWaveSunWatermark className="absolute -right-8 -top-6 size-40 text-[#0A8F9D]/10" />
+              <div className="relative flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     Backtest Jam Bahaya Rekor Panas 2024
                   </span>
                   <div className="mt-1 flex items-baseline gap-2.5">
-                    <span className="font-mono text-4xl font-semibold tracking-tight tabular-nums text-primary">
+                    <span className="font-mono text-4xl font-semibold tracking-tight tabular-nums text-[#0A8F9D]">
                       -{sim.reductionPct.toFixed(1)}%
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs font-medium text-[#466873]">
                       ({sim.hoursSaved.toLocaleString("id-ID")} jam terpangkas)
                     </span>
                   </div>
@@ -293,12 +333,12 @@ export function TeduhSimulator({
               </div>
 
               {/* 24-Segment Pill BarChart echoing shadcn-studio-chart-component-01 */}
-              <div className="space-y-2">
+              <div className="relative space-y-2 rounded-xl bg-white/92 p-3 ring-1 ring-[#063B4D]/8">
                 <SegmentedProgressBar
                   percentage={sim.reductionPct}
                   ariaLabel={`Reduksi jam bahaya ${province.provinsi}: ${sim.reductionPct.toFixed(1)}%`}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
                   <span className="text-muted-foreground">
                     Baseline 08–16:{" "}
                     <strong className="font-mono text-[#B8227B] tabular-nums">
@@ -314,7 +354,7 @@ export function TeduhSimulator({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="relative grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <MetricTile
                   compact
                   icon={Activity}
@@ -341,13 +381,22 @@ export function TeduhSimulator({
               </div>
             </div>
 
-            {/* APBD BPU Fiscal Box */}
-            <div className="rounded-xl bg-[#A6E3E0]/32 p-4 ring-1 ring-[#0A8F9D]/25 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#063B4D]">
-                  Kalkulator Subsidi APBD BPJS TK BPU ({province.provinsi})
-                </span>
-                <Badge variant="safe">Rp 16.800 / bln</Badge>
+            {/* APBD BPU Fiscal Box (Fresh Seafoam Palm Card) */}
+            <TropicalFreshCard tone="seafoam" motif="palm" className="p-4 sm:p-4.5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Avatar className="size-7.5 rounded-lg after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-lg bg-white text-[#0A8F9D]">
+                      <ShieldCheck className="size-4" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="font-display text-xs sm:text-sm font-semibold text-[#063B4D]">
+                    Kalkulator Subsidi APBD BPJS TK BPU ({province.provinsi})
+                  </span>
+                </div>
+                <Badge variant="safe" className="bg-white/95">
+                  Rp 16.800 / bln
+                </Badge>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <MetricTile
@@ -372,20 +421,27 @@ export function TeduhSimulator({
                   tone="danger"
                 />
               </div>
-            </div>
+            </TropicalFreshCard>
 
-            {/* CMIP6 2050 Escalation Strip */}
-            <div className="rounded-xl bg-card p-4 ring-1 ring-[#063B4D]/10 space-y-2.5 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-[#063B4D]">
-                <Avatar className="size-6.5 rounded-md after:border-0">
-                  <AvatarFallback className="rounded-md bg-[#F6B7B4]/45 text-[#C65A4B]">
-                    <TrendingUp className="size-3.5" />
+            {/* CMIP6 2050 Escalation Strip (Fresh Blush Warm Tropical Card) */}
+            <TropicalFreshCard tone="blush" motif="wave" className="p-4 sm:p-4.5 space-y-3 text-xs">
+              <div className="flex items-center gap-2.5">
+                <Avatar className="size-7.5 rounded-lg after:border-0 shadow-xs">
+                  <AvatarFallback className="rounded-lg bg-white text-[#C65A4B]">
+                    <TrendingUp className="size-4" />
                   </AvatarFallback>
                 </Avatar>
-                <span>Radar CMIP6 2050 ({province.provinsi}): Kenapa Shift Saja Tidak Cukup</span>
+                <div>
+                  <div className="font-display text-xs sm:text-sm font-semibold text-[#063B4D]">
+                    Radar CMIP6 2050 ({province.provinsi})
+                  </div>
+                  <div className="text-[11px] text-[#7D3A30]">
+                    Mengapa geser shift saja tidak cukup tanpa naungan &amp; proteksi sosial
+                  </div>
+                </div>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 font-mono tabular-nums text-[11px]">
-                <div className="flex items-center gap-2.5 rounded-xl bg-[#ECF5F4] p-2.5 ring-1 ring-[#063B4D]/10">
+                <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 ring-1 ring-[#063B4D]/10">
                   <Avatar className="size-7.5 shrink-0 rounded-lg after:border-0">
                     <AvatarFallback className="rounded-lg bg-[#063B4D]/10 text-[#063B4D]">
                       <Calendar className="size-3.5" />
@@ -398,9 +454,9 @@ export function TeduhSimulator({
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5 rounded-xl bg-[#D98A3A]/12 p-2.5 ring-1 ring-[#D98A3A]/35">
+                <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 ring-1 ring-[#D98A3A]/35">
                   <Avatar className="size-7.5 shrink-0 rounded-lg after:border-0">
-                    <AvatarFallback className="rounded-lg bg-[#D98A3A]/20 text-[#9A5A17]">
+                    <AvatarFallback className="rounded-lg bg-[#D98A3A]/18 text-[#9A5A17]">
                       <SunMedium className="size-3.5" />
                     </AvatarFallback>
                   </Avatar>
@@ -411,9 +467,9 @@ export function TeduhSimulator({
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2.5 rounded-xl bg-[#B8227B]/10 p-2.5 ring-1 ring-[#B8227B]/30">
+                <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 ring-1 ring-[#B8227B]/30">
                   <Avatar className="size-7.5 shrink-0 rounded-lg after:border-0">
-                    <AvatarFallback className="rounded-lg bg-[#B8227B]/16 text-[#B8227B]">
+                    <AvatarFallback className="rounded-lg bg-[#B8227B]/14 text-[#B8227B]">
                       <Flame className="size-3.5" />
                     </AvatarFallback>
                   </Avatar>
@@ -425,7 +481,7 @@ export function TeduhSimulator({
                   </div>
                 </div>
               </div>
-            </div>
+            </TropicalFreshCard>
           </div>
         </div>
       </CardContent>

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { MetricTile } from "@/components/ui/metric-tile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TropicalFreshCard } from "@/components/ui/tropical-brand";
 import type { ProvinceRecord, TeduhMasterV2 } from "@/types/teduh";
 
 interface AuditModalProps {
@@ -135,37 +136,42 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
               />
             </div>
 
-            <div className="space-y-2.5 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
-              <div className="font-semibold text-foreground">
-                Empat Persamaan Utama yang Berjalan Deterministik di Browser &amp; Python:
+            <TropicalFreshCard tone="seafoam" motif="wave" className="p-4 sm:p-4.5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-display text-sm font-semibold text-[#063B4D]">
+                  Empat Persamaan Utama · Deterministik di Browser &amp; Python
+                </div>
+                <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0A8F9D] ring-1 ring-[#0A8F9D]/20">
+                  Parity &lt; 10⁻⁶ °C
+                </span>
               </div>
-              <div className="space-y-2 font-mono text-[11px] text-[#292524]">
-                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
-                  <div className="font-sans font-semibold text-primary mb-1">
+              <div className="space-y-2 font-mono text-[11px] text-[#063B4D]">
+                <div className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/8">
+                  <div className="font-sans font-semibold text-[#0A8F9D] mb-1">
                     1. Outdoor WBGT (Liljegren et al. 2008 + Stull 2011 + Kong &amp; Huber 2022)
                   </div>
                   WBGT_out = 0.7 · T_nw + 0.2 · T_g + 0.1 · T_a &nbsp;|&nbsp; WBGT_shade = 0.7 · T_w(Stull) + 0.3 · T_a
                 </div>
-                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
-                  <div className="font-sans font-semibold text-primary mb-1">
+                <div className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/8">
+                  <div className="font-sans font-semibold text-[#0A8F9D] mb-1">
                     2. Konservasi Tekanan Uap Harian (Anti-Bias Kelembapan Siang)
                   </div>
                   e_a = (RH_mean / 100) · e_s(T_mean) &nbsp;⇒&nbsp; RH_siang = clip(100 · e_a / e_s(T_max), 15, 100)
                 </div>
-                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
-                  <div className="font-sans font-semibold text-primary mb-1">
+                <div className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/8">
+                  <div className="font-sans font-semibold text-[#0A8F9D] mb-1">
                     3. Non-Stationary GEV Extreme Value MLE (1984–2025)
                   </div>
                   F(x; μ(t), σ, ξ) = exp(-[1 + ξ(x - μ₀ - μ₁t)/σ]^(-1/ξ)) &nbsp;|&nbsp; Uji LRT χ²₁
                 </div>
-                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
-                  <div className="font-sans font-semibold text-primary mb-1">
+                <div className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/8">
+                  <div className="font-sans font-semibold text-[#0A8F9D] mb-1">
                     4. Kurva Kapasitas Kerja Fisiologis (Kjellstrom 2018 / ILO)
                   </div>
                   WLF(WBGT) = 0.5 · [1 + erf((WBGT - μ_m) / (σ_m √2))] &nbsp;(300W: 33.49±3.94°C · 400W: 32.47±4.16°C)
                 </div>
               </div>
-            </div>
+            </TropicalFreshCard>
 
             <div className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
               <div className="font-semibold text-foreground mb-2">
@@ -254,49 +260,47 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
             </div>
           </TabsContent>
 
-          {/* TAB 4: Honest Limitations (Working Today vs Not Proven Yet) */}
-          <TabsContent value="limits" className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl bg-[#A6E3E0]/30 p-4 ring-1 ring-[#0A8F9D]/25 space-y-2">
-              <div className="font-bold text-[#063B4D]">
-                Bekerja &amp; Terverifikasi Hari Ini (Data)
+          {/* TAB 4: Honest Limitations (Working Today vs Not Proven Yet — Fresh Tropical Cards) */}
+          <TabsContent value="limits" className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <TropicalFreshCard tone="seafoam" motif="palm" className="p-4 sm:p-4.5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-display text-sm font-semibold text-[#063B4D]">
+                  Bekerja &amp; Terverifikasi Hari Ini
+                </div>
+                <Badge variant="safe" className="bg-white/95">Terbukti Data</Badge>
               </div>
-              <ul className="list-disc pl-4 space-y-1.5 text-[#194654]">
-                <li>
-                  Deret WBGT 42 tahun (1984–2025) + 2026 YTD untuk 38 provinsi &amp; 8 kota dengan
-                  validasi termodinamika <strong>r = 0,981, RMSE 0,50°C</strong>.
-                </li>
-                <li>
-                  Deteksi 96,8% &ldquo;Hari Termometer Menipu&rdquo;, tren Hamed–Rao MK, GEV
-                  non-stasioner, GMM 4 klaster, &amp; Quality Gate Elevasi (Papua Pegunungan = 0 hr).
-                </li>
-                <li>
-                  Backtest 2024 deterministik + kalkulator APBD BPU Rp 16.800/bln + Live Open-Meteo
-                  × Liljegren dengan fallback offline otomatis.
-                </li>
-              </ul>
-            </div>
+              <div className="space-y-2">
+                <div className="rounded-xl bg-white/94 p-2.5 text-[11px] leading-relaxed text-[#194654] ring-1 ring-[#063B4D]/8">
+                  <strong className="text-[#063B4D]">Validasi 42 Tahun:</strong> Deret WBGT 1984–2025 + 2026 YTD untuk 38 provinsi &amp; 8 kota (<span className="font-mono font-semibold text-[#0A8F9D]">r=0,981 · RMSE 0,50°C</span>).
+                </div>
+                <div className="rounded-xl bg-white/94 p-2.5 text-[11px] leading-relaxed text-[#194654] ring-1 ring-[#063B4D]/8">
+                  <strong className="text-[#063B4D]">96,8% Termometer Menipu:</strong> Tren Hamed–Rao MK, GEV non-stasioner, GMM 4 klaster, &amp; Quality Gate Elevasi (Papua Pegunungan = <span className="font-mono font-semibold">0 hr</span>).
+                </div>
+                <div className="rounded-xl bg-white/94 p-2.5 text-[11px] leading-relaxed text-[#194654] ring-1 ring-[#063B4D]/8">
+                  <strong className="text-[#063B4D]">Simulator &amp; Live WBGT:</strong> Backtest 2024 deterministik + kalkulator APBD BPU Rp 16.800/bln + Live Open-Meteo × Liljegren dengan fallback offline.
+                </div>
+              </div>
+            </TropicalFreshCard>
 
-            <div className="rounded-xl bg-[#D98A3A]/12 p-4 ring-1 ring-[#D98A3A]/30 space-y-2">
-              <div className="font-bold text-[#7A4512]">
-                Belum Terbukti di Lapangan (Target Pilot Sleman–UGM)
+            <TropicalFreshCard tone="mango" motif="monstera" className="p-4 sm:p-4.5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-display text-sm font-semibold text-[#7A4512]">
+                  Belum Terbukti di Lapangan
+                </div>
+                <Badge variant="caution" className="bg-white/95">Pilot Sleman–UGM</Badge>
               </div>
-              <ul className="list-disc pl-4 space-y-1.5 text-[#5D3610]">
-                <li>
-                  <strong>Resolusi grid satelit (~55 km)</strong>: belum menangkap efek mikro{" "}
-                  <em>Urban Heat Island</em> aspal jalan tanpa kalibrasi alat WBGT fisik portabel
-                  dan stasiun BMKG lokal (folder <em>drop-in</em> siap pakai di notebook).
-                </li>
-                <li>
-                  <strong>Estimasi erosi upah (Rp 98,2–335,9 T/thn)</strong> bersifat simulasi kurva
-                  fisiologis Kjellstrom/ILO &amp; asumsi pangsa luar ruang (30–70%), bukan audit
-                  akuntansi lapangan.
-                </li>
-                <li>
-                  <strong>Kepatuhan perilaku pekerja</strong> terhadap pergeseran shift &amp; kartu
-                  WA perlu diukur langsung pada pilot komunitas ojol/proyek di Sleman/Yogyakarta.
-                </li>
-              </ul>
-            </div>
+              <div className="space-y-2">
+                <div className="rounded-xl bg-white/94 p-2.5 text-[11px] leading-relaxed text-[#5D3610] ring-1 ring-[#D98A3A]/20">
+                  <strong className="text-[#7A4512]">Grid Satelit (~55 km):</strong> Belum menangkap efek mikro <em>Urban Heat Island</em> aspal tanpa kalibrasi alat WBGT fisik portabel &amp; stasiun BMKG lokal.
+                </div>
+                <div className="rounded-xl bg-white/94 p-2.5 text-[11px] leading-relaxed text-[#5D3610] ring-1 ring-[#D98A3A]/20">
+                  <strong className="text-[#7A4512]">Estimasi Erosi Upah (Rp 98,2–335,9 T):</strong> Simulasi kurva fisiologis Kjellstrom/ILO &amp; asumsi pangsa outdoor (30–70%), bukan audit akuntansi lapangan.
+                </div>
+                <div className="rounded-xl bg-white/94 p-2.5 text-[11px] leading-relaxed text-[#5D3610] ring-1 ring-[#D98A3A]/20">
+                  <strong className="text-[#7A4512]">Kepatuhan Perilaku Pekerja:</strong> Efektivitas shift &amp; distribusi kartu WA perlu diuji langsung pada pilot komunitas ojol/proyek di Sleman/Yogyakarta.
+                </div>
+              </div>
+            </TropicalFreshCard>
           </TabsContent>
         </Tabs>
       </DialogContent>

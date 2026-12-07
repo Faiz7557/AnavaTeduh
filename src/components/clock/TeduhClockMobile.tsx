@@ -44,6 +44,7 @@ import {
 } from "@/components/ui/shadcn-studio-chart-component-01";
 import {
   TropicalEyebrow,
+  TropicalFreshCard,
   TropicalPalmWatermark,
 } from "@/components/ui/tropical-brand";
 import {
@@ -157,19 +158,20 @@ export function TeduhClockMobile({
   );
   const shadeDrop = Math.max(0, activePoint.wbgtOut - activePoint.wbgtShade);
 
-  // Safe hours count & share for 24-segment progress visual
-  const { safeHoursCount, safeHoursPct, bestHoursText } = useMemo(() => {
+  // Safe hours count, chips & share for 24-segment progress visual
+  const { safeHoursCount, safeHoursPct, safeHourChips, bestHoursText } = useMemo(() => {
     const safePts = daytimePoints.filter(
       (p) => classifyPermenaker(inShade ? p.wbgtShade : p.wbgtOut, workloadW).tier === "safe",
     );
     const total = Math.max(1, daytimePoints.length);
     const count = safePts.length;
     const pct = (count / total) * 100;
+    const chips = safePts.map((p) => p.label.slice(0, 2));
     const labelText =
       count === 0
         ? "Gunakan naungan penuh + jeda tiap 20–30 menit"
-        : `Jam aman (${count}/12 jam): ${safePts.map((p) => p.label.slice(0, 2)).join(", ")} WIB`;
-    return { safeHoursCount: count, safeHoursPct: pct, bestHoursText: labelText };
+        : `Jam aman (${count}/12 jam): ${chips.join(", ")} WIB`;
+    return { safeHoursCount: count, safeHoursPct: pct, safeHourChips: chips, bestHoursText: labelText };
   }, [daytimePoints, inShade, workloadW]);
 
   const peakPoint = useMemo(
@@ -773,29 +775,58 @@ export function TeduhClockMobile({
                     </div>
                   </div>
 
-                  {/* Structured 3-Line Action Prescription */}
-                  <div className="rounded-2xl bg-[#F7FAF9] p-4 ring-1 ring-[#063B4D]/8 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#063B4D]">
-                      <Clock className="size-3.5 text-[#0A8F9D]" />
-                      <span>Tindakan Wajib Sekarang ({status.cycle})</span>
-                    </div>
-                    <ul className="space-y-2.5 text-xs leading-relaxed text-[#254B57]">
-                      {guidance.bullets.map((b, i) => {
-                        const BulletIcon = i === 0 ? Clock : i === 1 ? Droplets : Umbrella;
-                        return (
-                          <li key={i} className="flex items-start gap-2.5">
-                            <span
-                              className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md text-white"
-                              style={{ backgroundColor: status.color }}
+                  {/* Structured 3-Card Action Prescription */}
+                  <TropicalFreshCard tone="seafoam" motif="monstera" className="p-4 sm:p-4.5">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="flex size-6.5 items-center justify-center rounded-lg bg-white text-[#0A8F9D] shadow-xs">
+                            <Clock className="size-3.5" />
+                          </span>
+                          <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#063B4D]">
+                            Tindakan Wajib Sekarang
+                          </span>
+                        </div>
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
+                          style={{ backgroundColor: status.color }}
+                        >
+                          {status.cycle}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        {guidance.bullets.map((b, i) => {
+                          const meta =
+                            i === 0
+                              ? { icon: Clock, title: "Pola Kerja–Teduh" }
+                              : i === 1
+                                ? { icon: Droplets, title: "Target Hidrasi" }
+                                : { icon: Umbrella, title: "Strategi Lapangan" };
+                          const BulletIcon = meta.icon;
+                          return (
+                            <div
+                              key={i}
+                              className="rounded-xl bg-white/94 p-3 ring-1 ring-[#063B4D]/8 space-y-1.5"
                             >
-                              <BulletIcon className="size-3" />
-                            </span>
-                            <span>{b}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
+                              <div className="flex items-center gap-1.5">
+                                <span
+                                  className="flex size-5 shrink-0 items-center justify-center rounded-md text-white"
+                                  style={{ backgroundColor: status.color }}
+                                >
+                                  <BulletIcon className="size-3" />
+                                </span>
+                                <span className="font-display text-[11px] font-semibold text-[#063B4D]">
+                                  {meta.title}
+                                </span>
+                              </div>
+                              <p className="text-[11px] leading-relaxed text-[#254B57]">{b}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </TropicalFreshCard>
                 </div>
               </div>
             </div>
@@ -904,28 +935,26 @@ export function TeduhClockMobile({
                 </CardContent>
               </Card>
 
-              {/* Studio Sebar WhatsApp & Kartu PNG (Tropical Seafoam Accent Card) */}
-              <div className="relative overflow-hidden rounded-2xl bg-[#A6E3E0]/34 p-5 ring-1 ring-[#0A8F9D]/25 space-y-3.5">
-                <TropicalPalmWatermark className="absolute -right-8 -top-8 size-44 text-[#0A8F9D]/14" />
-
-                <div className="relative flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Avatar className="size-8 rounded-xl after:border-0">
+              {/* Studio Sebar WhatsApp & Kartu PNG (Fresh Tropical Card with Rich Formatted Preview) */}
+              <TropicalFreshCard tone="seafoam" motif="palm" className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar className="size-9.5 rounded-xl after:border-0 shadow-xs">
                       <AvatarFallback className="rounded-xl bg-white text-[#0A8F9D]">
-                        <MessageSquareText className="size-4" />
+                        <MessageSquareText className="size-4.5" />
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h3 className="font-display text-sm font-semibold text-[#063B4D]">
+                      <h3 className="font-display text-base font-semibold tracking-tight text-[#063B4D]">
                         Bagikan ke Grup WA Pekerja
                       </h3>
-                      <p className="text-[11px] text-[#254B57]">
-                        100% deterministik · 3 gaya bahasa lokal
+                      <p className="text-[11px] font-medium text-[#254B57]">
+                        Siap kirim · 3 gaya bahasa lokal deterministik
                       </p>
                     </div>
                   </div>
 
-                  <div className="inline-flex rounded-full bg-white/95 p-0.5 text-[11px] ring-1 ring-[#0A8F9D]/25">
+                  <div className="inline-flex rounded-full bg-white/95 p-0.5 text-[11px] ring-1 ring-[#0A8F9D]/25 shadow-xs">
                     {(
                       [
                         ["santai", "Indonesia"],
@@ -938,9 +967,9 @@ export function TeduhClockMobile({
                         type="button"
                         onClick={() => setWaTone(t)}
                         className={cn(
-                          "rounded-full px-2.5 py-1 font-semibold transition-colors cursor-pointer",
+                          "rounded-full px-3 py-1 font-semibold transition-all cursor-pointer",
                           waTone === t
-                            ? "bg-[#0A8F9D] text-white"
+                            ? "bg-[#0A8F9D] text-white shadow-xs"
                             : "text-[#466873] hover:text-[#063B4D]",
                         )}
                       >
@@ -950,12 +979,170 @@ export function TeduhClockMobile({
                   </div>
                 </div>
 
-                {/* Live Message Preview */}
-                <pre className="relative whitespace-pre-wrap rounded-xl bg-white/92 p-3.5 font-sans text-[11px] leading-relaxed text-[#063B4D] ring-1 ring-[#063B4D]/10">
-                  {waMessage}
-                </pre>
+                {/* Rich Formatted Visual WhatsApp Bubble (Replaces Plain Text <pre>) */}
+                <div className="rounded-2xl bg-white/96 p-4 ring-1 ring-[#063B4D]/10 shadow-[0_6px_20px_-10px_rgba(6,59,77,0.14)] space-y-3">
+                  {/* Bubble Title Header */}
+                  <div className="flex items-start justify-between gap-2 border-b border-[#063B4D]/8 pb-2.5">
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"
+                          style={{ backgroundColor: status.color }}
+                        >
+                          {status.shortLabel}
+                        </span>
+                        <span className="font-display text-xs font-semibold text-[#063B4D]">
+                          {waTone === "jawa"
+                            ? "Info Panas TEDUH-ID"
+                            : waTone === "mandor"
+                              ? "Panduan K3 Iklim Kerja"
+                              : "Peringatan Panas TEDUH-ID"}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-medium text-[#466873]">
+                        {locationTitle} ·{" "}
+                        {profession === "ojol"
+                          ? "Ojol / Kurir / PKL"
+                          : profession === "petani"
+                            ? "Petani / Kebun"
+                            : "Proyek / Konstruksi"}
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-[10px] font-medium text-[#0A8F9D]">
+                      {activePoint.label} WIB ✓✓
+                    </span>
+                  </div>
 
-                <div className="relative flex flex-wrap gap-2">
+                  {/* Tone-Specific Greeting */}
+                  <p className="text-xs leading-relaxed text-[#254B57]">
+                    {waTone === "jawa" ? (
+                      <>
+                        Kang/Mbak sedulur{" "}
+                        <strong className="text-[#063B4D]">
+                          {profession === "ojol"
+                            ? "Ojol/Kurir/PKL"
+                            : profession === "petani"
+                              ? "Petani/Kebun"
+                              : "Proyek"}
+                        </strong>
+                        , ati-ati dino iki panas lembap:
+                      </>
+                    ) : waTone === "mandor" ? (
+                      <>
+                        Rujukan <strong className="text-[#063B4D]">Permenaker RI No. 5/2018</strong>{" "}
+                        pukul <span className="font-mono font-semibold text-[#063B4D]">{activePoint.label} WIB</span>:
+                      </>
+                    ) : (
+                      <>
+                        Halo rekan{" "}
+                        <strong className="text-[#063B4D]">
+                          {profession === "ojol"
+                            ? "Ojol/Kurir/PKL"
+                            : profession === "petani"
+                              ? "Petani/Kebun"
+                              : "Proyek"}
+                        </strong>
+                        ! Hati-hati panas lembap pukul{" "}
+                        <span className="font-mono font-semibold text-[#063B4D]">{activePoint.label} WIB</span>:
+                      </>
+                    )}
+                  </p>
+
+                  {/* Inline Contrast Callout Strip */}
+                  <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#F7FAF9] p-2.5 ring-1 ring-[#063B4D]/8">
+                    <div>
+                      <div className="text-[10px] font-medium text-[#466873]">Termometer HP</div>
+                      <div className="font-mono text-sm font-bold tabular-nums text-[#063B4D]">
+                        {activePoint.ta.toFixed(1)}°C
+                      </div>
+                    </div>
+                    <div className="border-x border-[#063B4D]/10 px-2">
+                      <div className="text-[10px] font-semibold" style={{ color: status.color }}>
+                        WBGT Tubuh
+                      </div>
+                      <div
+                        className="font-mono text-sm font-bold tabular-nums"
+                        style={{ color: status.color }}
+                      >
+                        {activeWbgt.toFixed(1)}°C
+                      </div>
+                    </div>
+                    <div className="pl-1">
+                      <div className="text-[10px] font-medium text-[#8E165D]">Puncak {peakPoint.label}</div>
+                      <div className="font-mono text-sm font-bold tabular-nums text-[#B8227B]">
+                        {peakPoint.wbgtOut.toFixed(1)}°C
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Structured Action & Hydration Row */}
+                  <div className="space-y-1.5 text-xs leading-relaxed text-[#254B57]">
+                    <div className="flex items-start gap-2">
+                      <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#0A8F9D]" />
+                      <span>
+                        <strong className="text-[#063B4D]">
+                          {waTone === "jawa"
+                            ? "Ojo lali:"
+                            : waTone === "mandor"
+                              ? "Tindakan Wajib:"
+                              : "Saran:"}
+                        </strong>{" "}
+                        {status.cycle}. {status.hydration}.
+                      </span>
+                    </div>
+                    {waTone === "mandor" ? (
+                      <div className="flex items-start gap-2">
+                        <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#6B8F3D]" />
+                        <span>
+                          <strong className="text-[#063B4D]">Efek Naungan:</strong> Tenda teduh
+                          menurunkan WBGT dari{" "}
+                          <span className="font-mono font-semibold text-[#C65A4B]">
+                            {activePoint.wbgtOut.toFixed(1)}°C
+                          </span>{" "}
+                          ke{" "}
+                          <span className="font-mono font-semibold text-[#0A8F9D]">
+                            {activePoint.wbgtShade.toFixed(1)}°C
+                          </span>
+                          .
+                        </span>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  {/* Safe Window Mono Pills */}
+                  <div className="space-y-1.5 border-t border-[#063B4D]/8 pt-2.5">
+                    <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#466873]">
+                      <span>Jam Paling Aman ({safeHoursCount}/12 Jam)</span>
+                      <span className="font-mono text-[#0A8F9D]">WIB</span>
+                    </div>
+                    {safeHourChips.length > 0 ? (
+                      <div className="flex flex-wrap gap-1">
+                        {safeHourChips.map((hr) => (
+                          <span
+                            key={hr}
+                            className="rounded-md bg-[#A6E3E0]/45 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#063B4D]"
+                          >
+                            {hr}:00
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-[11px] font-medium text-[#C65A4B]">
+                        Gunakan naungan penuh + jeda teduh tiap 20–30 menit.
+                      </p>
+                    )}
+                  </div>
+
+                  <p className="text-[11px] italic text-[#466873]">
+                    {waTone === "jawa"
+                      ? "Cek jadwal aman lengkap tanpa install — TEDUH-ID"
+                      : waTone === "mandor"
+                        ? "Sumber: TEDUH-ID (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)"
+                        : "Tetap sehat, cari tempat teduh kalau mulai pusing! — TEDUH-ID"}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(waMessage)}`}
                     target="_blank"
@@ -965,7 +1152,7 @@ export function TeduhClockMobile({
                     <Share2 className="size-3.5" />
                     <span>Kirim ke WhatsApp</span>
                   </a>
-                  <Button size="sm" variant="outline" className="h-9.5" onClick={handleCopyWa}>
+                  <Button size="sm" variant="outline" className="h-9.5 bg-white" onClick={handleCopyWa}>
                     {copied ? (
                       <Check className="size-3.5 text-[#6B8F3D]" />
                     ) : (
@@ -976,49 +1163,69 @@ export function TeduhClockMobile({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-9.5"
+                    className="h-9.5 bg-white"
                     onClick={handleDownloadPngCard}
                   >
                     <Download className="size-3.5" />
                     <span>Kartu PNG</span>
                   </Button>
                 </div>
-              </div>
+              </TropicalFreshCard>
 
-              {/* Emergency 30-Second First Aid Card */}
-              <div className="rounded-2xl bg-white p-5 ring-1 ring-[#B8227B]/22 shadow-[0_4px_20px_-6px_rgba(6,59,77,0.05)] space-y-3">
-                <div className="flex items-center gap-3">
-                  <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0">
-                    <AvatarFallback className="rounded-xl bg-[#B8227B]/12 text-[#B8227B]">
-                      <AlertOctagon className="size-4.5" />
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <h3 className="font-display text-sm font-semibold text-[#8E165D]">
-                      Darurat Heatstroke · Pertolongan 30 Detik
-                    </h3>
-                    <p className="text-[11px] text-[#466873]">
-                      Gejala: pusing hebat, mual, kulit panas kering, atau linglung
-                    </p>
+              {/* Emergency 30-Second First Aid Card (Fresh Bougainvillea/Blush Tropical Shell) */}
+              <TropicalFreshCard tone="magenta" motif="wave" className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
+                      <AvatarFallback className="rounded-xl bg-white text-[#B8227B]">
+                        <AlertOctagon className="size-4.5" />
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <h3 className="font-display text-sm font-semibold text-[#8E165D]">
+                        Darurat Heatstroke · 30 Detik
+                      </h3>
+                      <p className="text-[11px] font-medium text-[#7B3059]">
+                        Tanda bahaya: pusing hebat, mual, kulit panas kering, linglung
+                      </p>
+                    </div>
                   </div>
+                  <span className="rounded-full bg-[#B8227B] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white shadow-xs">
+                    DARURAT 119 / 112
+                  </span>
                 </div>
-                <ol className="list-decimal pl-5 space-y-1.5 text-xs leading-relaxed text-[#254B57]">
-                  <li>Segera pindahkan ke tempat teduh/ber-AC dan longgarkan pakaian/helm.</li>
-                  <li>Dinginkan cepat: kompres air dingin/es di leher, ketiak, dan selangkangan.</li>
-                  <li>Jika sadar penuh, beri minum air dingin/oralit sedikit demi sedikit.</li>
-                  <li>
-                    Jika pingsan/meracau, <strong className="text-[#8E165D]">jangan dipaksa minum</strong>{" "}
-                    — segera hubungi <strong className="font-mono text-[#B8227B]">119 / 112</strong>!
-                  </li>
-                </ol>
-              </div>
 
-              {/* BPJS TK BPU Social Protection Card */}
-              <div className="rounded-2xl bg-white p-5 ring-1 ring-[#063B4D]/10 shadow-[0_4px_20px_-6px_rgba(6,59,77,0.05)] space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0">
-                      <AvatarFallback className="rounded-xl bg-[#6B8F3D]/16 text-[#55742E]">
+                <div className="grid grid-cols-1 gap-2 rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#B8227B]/15 sm:grid-cols-2">
+                  {[
+                    ["01", "Pindahkan ke Teduh", "Bawa ke area teduh/ber-AC dan longgarkan baju serta helm."],
+                    ["02", "Kompres Dingin Cepat", "Tempel air dingin/es di leher, ketiak, dan selangkangan."],
+                    ["03", "Hidrasi Bertahap", "Jika sadar penuh, beri minum air dingin atau oralit perlahan."],
+                    ["04", "Jangan Paksa Minum", "Bila pingsan/meracau, segera hubungi 119/112 atau IGD terdekat."],
+                  ].map(([num, title, desc]) => (
+                    <div
+                      key={num}
+                      className="rounded-xl bg-[#FDF2F8]/70 p-2.5 ring-1 ring-[#B8227B]/12 space-y-1"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span className="flex size-5 items-center justify-center rounded-md bg-[#B8227B] font-mono text-[10px] font-bold text-white">
+                          {num}
+                        </span>
+                        <span className="font-display text-xs font-semibold text-[#8E165D]">
+                          {title}
+                        </span>
+                      </div>
+                      <p className="text-[11px] leading-snug text-[#466873]">{desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </TropicalFreshCard>
+
+              {/* BPJS TK BPU Social Protection Card (Fresh Canopy Palm Tropical Shell) */}
+              <TropicalFreshCard tone="canopy" motif="monstera" className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
+                      <AvatarFallback className="rounded-xl bg-white text-[#55742E]">
                         <Shield className="size-4.5" />
                       </AvatarFallback>
                     </Avatar>
@@ -1026,19 +1233,46 @@ export function TeduhClockMobile({
                       <h3 className="font-display text-sm font-semibold text-[#063B4D]">
                         Proteksi BPJS TK BPU
                       </h3>
-                      <p className="text-[11px] text-[#466873]">JKK tanpa batas + JKM Rp 42 juta</p>
+                      <p className="text-[11px] font-medium text-[#3F5821]">
+                        Jaring pengaman pekerja informal luar ruang
+                      </p>
                     </div>
                   </div>
-                  <Badge variant="canopy" className="font-mono">
-                    Rp 16.800/bln
-                  </Badge>
+                  <span className="rounded-full bg-[#6B8F3D] px-3 py-0.5 font-mono text-[11px] font-bold text-white shadow-xs">
+                    Rp 16.800 / bln
+                  </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#254B57]">
-                  Setara 1 porsi makan siang untuk perlindungan kecelakaan/kelelahan kerja. Merujuk{" "}
-                  <em>Perbup Sleman No. 45/2022</em>, pekerja rentan di banyak daerah dapat menerima
-                  subsidi iuran 100% dari APBD/DBHCHT melalui Disnaker atau Dinas Sosial setempat.
-                </p>
-              </div>
+
+                <div className="rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#6B8F3D]/18 space-y-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-xl bg-[#F3F8EC] p-2.5 ring-1 ring-[#6B8F3D]/15">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#55742E]">
+                        JKK · Kecelakaan Kerja
+                      </div>
+                      <div className="mt-0.5 font-display text-sm font-semibold text-[#063B4D]">
+                        Tanpa Batas Biaya
+                      </div>
+                      <p className="text-[10px] text-[#466873]">Sesuai indikasi medis</p>
+                    </div>
+                    <div className="rounded-xl bg-[#EDF8F7] p-2.5 ring-1 ring-[#0A8F9D]/15">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#0A8F9D]">
+                        JKM · Jaminan Kematian
+                      </div>
+                      <div className="mt-0.5 font-mono text-sm font-bold text-[#063B4D]">
+                        Rp 42 Juta
+                      </div>
+                      <p className="text-[10px] text-[#466873]">Santunan ahli waris</p>
+                    </div>
+                  </div>
+
+                  <p className="border-t border-[#063B4D]/8 pt-2.5 text-[11px] leading-relaxed text-[#254B57]">
+                    <strong className="text-[#3F5821]">Preseden APBD:</strong> Merujuk{" "}
+                    <em>Perbup Sleman No. 45/2022</em>, pekerja rentan dapat memperoleh{" "}
+                    <strong className="text-[#063B4D]">subsidi iuran 100%</strong> dari APBD/DBHCHT
+                    melalui Disnaker, Dinas Sosial, atau kelompok tani setempat.
+                  </p>
+                </div>
+              </TropicalFreshCard>
             </div>
           </div>
         </div>

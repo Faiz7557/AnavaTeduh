@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MetricTile } from "@/components/ui/metric-tile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TropicalFreshCard } from "@/components/ui/tropical-brand";
 import { classifyPermenaker, gevReturnLevel } from "@/lib/wbgt-physics";
 import type { LiveForecastBundle } from "@/lib/open-meteo";
 import { cn } from "@/lib/utils";
@@ -523,34 +524,44 @@ export function TeduhDiagnostics({
               </div>
             </div>
 
-            {/* Cell Detail Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/35 px-3.5 py-2.5 text-xs ring-1 ring-foreground/10">
-              {hoveredCell && hoveredStatus ? (
-                <>
-                  <span className="flex items-center gap-2 font-medium text-foreground">
-                    <span
-                      className="size-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: hoveredStatus.color }}
-                    />
-                    <span>
-                      {MONTHS[hoveredCell.monthIdx]} · {HOURS[hoveredCell.hourIdx]}:00 LST —{" "}
-                      <span className="font-mono font-semibold" style={{ color: hoveredStatus.color }}>
-                        {hoveredCell.wbgt.toFixed(1)}°C WBGT
-                      </span>{" "}
-                      <span className="text-muted-foreground">
-                        (Termometer {hoveredCell.ta.toFixed(1)}°C)
+            {/* Cell Detail Bar (Fresh Seafoam Inspector Card) */}
+            <TropicalFreshCard tone="seafoam" motif="wave" className="p-3 sm:p-3.5">
+              <div className="rounded-xl bg-white/94 px-3.5 py-2.5 text-xs ring-1 ring-[#063B4D]/8">
+                {hoveredCell && hoveredStatus ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase text-white"
+                        style={{ backgroundColor: hoveredStatus.color }}
+                      >
+                        {hoveredStatus.shortLabel}
                       </span>
+                      <span className="font-display font-semibold text-[#063B4D]">
+                        {MONTHS[hoveredCell.monthIdx]} · {HOURS[hoveredCell.hourIdx]}:00 LST
+                      </span>
+                      <span className="font-mono font-bold" style={{ color: hoveredStatus.color }}>
+                        {hoveredCell.wbgt.toFixed(1)}°C WBGT
+                      </span>
+                      <span className="font-mono text-[11px] text-[#466873]">
+                        (HP {hoveredCell.ta.toFixed(1)}°C)
+                      </span>
+                    </div>
+                    <span className="font-medium text-[#254B57]">{hoveredStatus.cycle}</span>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[#254B57]">
+                      Arahkan kursor ke sel kalender untuk melihat status hukum{" "}
+                      <strong className="text-[#063B4D]">Permenaker 5/2018</strong> &amp; siklus
+                      kerja–istirahat.
                     </span>
-                  </span>
-                  <span className="text-muted-foreground">{hoveredStatus.cycle}</span>
-                </>
-              ) : (
-                <span className="text-muted-foreground">
-                  Arahkan kursor ke sel kalender untuk melihat status hukum Permenaker 5/2018 &amp;
-                  siklus kerja–istirahat. <strong>Pukul 10–14</strong> memuat 9 dari 10 jam kritis.
-                </span>
-              )}
-            </div>
+                    <span className="rounded-full bg-[#B8227B]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B8227B]">
+                      10–14 LST · 9/10 Jam Kritis
+                    </span>
+                  </div>
+                )}
+              </div>
+            </TropicalFreshCard>
           </div>
 
           {/* RIGHT: 3-Tab Scientific Charts */}
@@ -579,37 +590,47 @@ export function TeduhDiagnostics({
               </div>
 
               <TabsContent value="live">
-                <p className="mb-1 text-xs text-muted-foreground">
-                  Kurva 24 jam hari ini ({liveForecast?.dateLabel ?? "memuat..."}): bandingkan garis
-                  putus-putus <strong>Suhu Kering</strong> vs <strong>WBGT Terik</strong> &amp;{" "}
-                  <strong>WBGT Shelter</strong>.
-                </p>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EDF8F7] px-3 py-2 text-xs text-[#254B57] ring-1 ring-[#0A8F9D]/15">
+                  <span>
+                    Kurva 24 jam (<strong className="text-[#063B4D]">{liveForecast?.dateLabel ?? "memuat..."}</strong>):{" "}
+                    <strong className="text-[#466873]">Suhu HP</strong> vs{" "}
+                    <strong className="text-[#C65A4B]">WBGT Terik</strong> &amp;{" "}
+                    <strong className="text-[#0A8F9D]">Shelter</strong>.
+                  </span>
+                </div>
                 <EChartBox option={liveOption} height={255} />
               </TabsContent>
 
               <TabsContent value="trend">
-                <p className="mb-1 text-xs text-muted-foreground">
-                  Deret tahunan 1984–2025 (NASA POWER tervalidasi). Kemiringan Theil–Sen:{" "}
-                  <strong className="text-foreground">
-                    {province.mk_d275_decade >= 0 ? "+" : ""}
-                    {province.mk_d275_decade.toFixed(1)} hari/dekade
-                  </strong>{" "}
-                  (Hamed–Rao MK <em>p</em> = {province.mk_d275_p < 0.001 ? "< 0,001" : province.mk_d275_p.toFixed(3)}).
-                </p>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EDF8F7] px-3 py-2 text-xs text-[#254B57] ring-1 ring-[#0A8F9D]/15">
+                  <span>
+                    Deret 1984–2025 · Theil–Sen:{" "}
+                    <strong className="font-mono text-[#0A8F9D]">
+                      {province.mk_d275_decade >= 0 ? "+" : ""}
+                      {province.mk_d275_decade.toFixed(1)} hr/dekade
+                    </strong>
+                  </span>
+                  <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#063B4D] ring-1 ring-[#063B4D]/10">
+                    MK p {province.mk_d275_p < 0.001 ? "< 0,001" : `= ${province.mk_d275_p.toFixed(3)}`}
+                  </span>
+                </div>
                 <EChartBox option={trendOption} height={255} />
               </TabsContent>
 
               <TabsContent value="gev">
-                <p className="mb-1 text-xs text-muted-foreground">
-                  Non-Stationary GEV MLE (LRT ={" "}
-                  <strong className="font-mono text-foreground">{province.lrt_stat.toFixed(2)}</strong>): panas
-                  ekstrem 1-dalam-20-tahun era 1984 ({province.rl20_1984_c.toFixed(1)}°C) kini
-                  berulang tiap{" "}
-                  <strong className="font-mono text-[#B8227B]">
-                    ~{province.rp_2025_of_1984_20yr_event.toFixed(1)} tahun
-                  </strong>{" "}
-                  pada 2025!
-                </p>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FDF2F8] px-3 py-2 text-xs text-[#6B1046] ring-1 ring-[#B8227B]/18">
+                  <span>
+                    Panas ekstrem 1-dalam-20-thn era 1984 ({province.rl20_1984_c.toFixed(1)}°C) kini
+                    berulang tiap{" "}
+                    <strong className="font-mono text-[#B8227B]">
+                      ~{province.rp_2025_of_1984_20yr_event.toFixed(1)} tahun
+                    </strong>
+                    !
+                  </span>
+                  <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B8227B] ring-1 ring-[#B8227B]/20">
+                    LRT {province.lrt_stat.toFixed(2)}
+                  </span>
+                </div>
                 <EChartBox option={gevOption} height={255} />
               </TabsContent>
             </Tabs>

@@ -19,6 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { MetricTile } from "@/components/ui/metric-tile";
 import { SegmentedProgressBar } from "@/components/ui/shadcn-studio-chart-component-01";
 import { Slider } from "@/components/ui/slider";
+import { TropicalFreshCard } from "@/components/ui/tropical-brand";
 import { cn } from "@/lib/utils";
 import type {
   CityCaseStudy,
@@ -606,19 +607,26 @@ export function TeduhMap({
                 </div>
               </div>
 
-              {/* Quality Gate Mini Warning */}
+              {/* Quality Gate Mini Warning (Fresh Lagoon Botanical Card) */}
               {inspectedProv.elev_flag_high === 1 ? (
-                <div className="rounded-xl bg-[#A6E3E0]/35 p-3 text-xs text-[#063B4D] ring-1 ring-[#063B4D]/18">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#063B4D]">
-                    <Mountain className="size-3.5 text-[#0A8F9D]" />
-                    Quality Gate Elevasi Aktif
+                <TropicalFreshCard tone="seafoam" motif="wave" className="p-3.5 sm:p-3.5">
+                  <div className="space-y-2 text-xs text-[#063B4D]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-display font-semibold text-[#063B4D]">
+                        <Mountain className="size-3.5 text-[#0A8F9D]" />
+                        Quality Gate Elevasi
+                      </span>
+                      <span className="rounded-full bg-[#063B4D] px-2 py-0.5 font-mono text-[10px] font-bold text-[#A6E3E0]">
+                        {inspectedProv.provinsi === "Papua Pegunungan" ? "ABSTAIN · 0 hr" : `${inspectedProv.elev_m_approx} m`}
+                      </span>
+                    </div>
+                    <p className="rounded-xl bg-white/92 p-2.5 text-[11px] leading-relaxed text-[#254B57] ring-1 ring-[#063B4D]/8">
+                      {inspectedProv.provinsi === "Papua Pegunungan"
+                        ? "Wamena (1.650 m) terverifikasi sejuk (0 hari/thn >27,5°C). Abstain dari prioritas panas ekstrem agar APBD tepat sasaran."
+                        : `Titik referensi ibukota (${inspectedProv.ibukota}, ${inspectedProv.elev_m_approx} m) di dataran tinggi; zona pesisir provinsi ini jauh lebih panas.`}
+                    </p>
                   </div>
-                  <p className="mt-1 leading-relaxed">
-                    {inspectedProv.provinsi === "Papua Pegunungan"
-                      ? "Wamena (1.650 m) terverifikasi sejuk (0 hari/thn >27,5°C). Abstain dari prioritas panas ekstrem agar APBD tepat sasaran."
-                      : `Titik referensi ibukota (${inspectedProv.ibukota}, ${inspectedProv.elev_m_approx} m) berada di dataran tinggi; wilayah pesisir/dataran rendah di provinsi ini jauh lebih panas.`}
-                  </p>
-                </div>
+                </TropicalFreshCard>
               ) : null}
 
               {/* Key Verified Metrics (shadcn-studio MetricTile grid) */}
@@ -658,45 +666,49 @@ export function TeduhMap({
                 />
               </div>
 
-              {/* Segmented Risk Score & Contrast Card */}
-              <div className="rounded-xl bg-muted/35 p-3.5 ring-1 ring-foreground/10 space-y-3">
-                <div className="space-y-1.5">
-                  <div className="flex items-baseline justify-between text-xs">
-                    <span className="font-medium text-muted-foreground">Skor Risiko TEDUH-ID</span>
-                    <span className="font-mono text-base font-semibold tabular-nums text-primary">
-                      {inspectedProv.teduh_risk_score.toFixed(1)}
-                      <span className="text-[11px] font-normal text-muted-foreground"> / 100</span>
-                    </span>
+              {/* Segmented Risk Score & Contrast Card (Fresh Seafoam Tropical Shell) */}
+              <TropicalFreshCard tone="seafoam" motif="monstera" className="p-3.5 sm:p-4">
+                <div className="space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between text-xs">
+                      <span className="font-display font-semibold text-[#063B4D]">Skor Risiko TEDUH-ID</span>
+                      <span className="font-mono text-base font-bold tabular-nums text-[#0A8F9D]">
+                        {inspectedProv.teduh_risk_score.toFixed(1)}
+                        <span className="text-[11px] font-normal text-[#466873]"> / 100</span>
+                      </span>
+                    </div>
+                    <div className="rounded-xl bg-white/92 px-2.5 py-1.5 ring-1 ring-[#063B4D]/8">
+                      <SegmentedProgressBar
+                        percentage={inspectedProv.teduh_risk_score}
+                        totalBars={18}
+                        className="h-5"
+                        ariaLabel={`Skor Risiko TEDUH-ID ${inspectedProv.provinsi}: ${inspectedProv.teduh_risk_score.toFixed(1)} dari 100`}
+                      />
+                    </div>
                   </div>
-                  <SegmentedProgressBar
-                    percentage={inspectedProv.teduh_risk_score}
-                    totalBars={18}
-                    className="h-5"
-                    ariaLabel={`Skor Risiko TEDUH-ID ${inspectedProv.provinsi}: ${inspectedProv.teduh_risk_score.toFixed(1)} dari 100`}
-                  />
-                </div>
 
-                <div className="space-y-1.5 border-t border-foreground/8 pt-2.5 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Suhu Kering (Tmax)</span>
-                    <span className="font-mono font-medium tabular-nums">
-                      {inspectedTmaxYear.toFixed(1)}°C
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Reduksi Shift + Shelter</span>
-                    <span className="font-mono font-semibold tabular-nums text-primary">
-                      -{inspectedProv.reduksi_jam_kombinasi_pct.toFixed(1)}%
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Subsidi BPU APBD (50%)</span>
-                    <span className="font-mono font-medium tabular-nums">
-                      Rp {inspectedProv.biaya_subsidi_bpu_miliar_rp_thn.toFixed(1)} M/thn
-                    </span>
+                  <div className="space-y-1.5 rounded-xl bg-white/94 p-3 text-xs ring-1 ring-[#063B4D]/8">
+                    <div className="flex justify-between">
+                      <span className="text-[#466873]">Suhu Kering (Tmax)</span>
+                      <span className="font-mono font-semibold tabular-nums text-[#063B4D]">
+                        {inspectedTmaxYear.toFixed(1)}°C
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-[#466873]">Reduksi Shift + Shelter</span>
+                      <span className="font-mono font-semibold tabular-nums text-[#0A8F9D]">
+                        -{inspectedProv.reduksi_jam_kombinasi_pct.toFixed(1)}%
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-[#466873]">Subsidi BPU APBD (50%)</span>
+                      <span className="font-mono font-semibold tabular-nums text-[#55742E]">
+                        Rp {inspectedProv.biaya_subsidi_bpu_miliar_rp_thn.toFixed(1)} M/thn
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </TropicalFreshCard>
             </div>
 
             {/* Quick Case-Study Shortcuts */}

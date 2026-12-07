@@ -219,7 +219,22 @@ export function TeduhExecutiveOverview({
           salesPlanDisplay={`-${sim.reductionPct.toFixed(1)}%`}
           salesPlanCaption={`${shiftName} + ${simParams.shelterPct}% shelter (${simParams.workloadW}W)`}
           cohortTitle={`Backtest 2024 · ${province.provinsi}`}
-          cohortDescription={`Jam bahaya WBGT terpangkas dari ${sim.baseHoursDanger.toLocaleString("id-ID")} menjadi ${sim.simHoursDanger.toLocaleString("id-ID")} jam/thn (${sim.hoursSaved.toLocaleString("id-ID")} jam terselamatkan). Kapasitas kerja hilang (WLF ${simParams.workloadW}W) turun dari ${sim.baseWlfPct.toFixed(1)}% menjadi ${sim.simWlfPct.toFixed(1)}%.`}
+          cohortDescription={
+            <span>
+              Jam bahaya WBGT terpangkas dari{" "}
+              <strong className="font-mono text-[#B8227B] tabular-nums">
+                {sim.baseHoursDanger.toLocaleString("id-ID")}
+              </strong>{" "}
+              menjadi{" "}
+              <strong className="font-mono text-[#0A8F9D] tabular-nums">
+                {sim.simHoursDanger.toLocaleString("id-ID")} jam/thn
+              </strong>{" "}
+              (<strong className="text-[#063B4D]">{sim.hoursSaved.toLocaleString("id-ID")} jam</strong>{" "}
+              terselamatkan). Kapasitas kerja hilang (WLF {simParams.workloadW}W) turun dari{" "}
+              <span className="font-mono font-semibold text-[#466873]">{sim.baseWlfPct.toFixed(1)}%</span>{" "}
+              ke <span className="font-mono font-semibold text-[#0A8F9D]">{sim.simWlfPct.toFixed(1)}%</span>.
+            </span>
+          }
           cohortIndicators={provIndicators}
         />
       </section>
@@ -319,7 +334,16 @@ export function TeduhExecutiveOverview({
         salesPlanDisplay="-82,4%"
         salesPlanCaption="Jam bahaya 2024 terpangkas nasional (Shift + Shelter)"
         cohortTitle="Indikator Proteksi Pekerja Informal (Backtest 2024)"
-        cohortDescription="Menggeser kerja luar ruang dari terik siang (06–11 + 15–17 LST) dan memasang naungan teduh (blok 80% radiasi) memangkas 82,4% jam bahaya secara nasional — hingga 93,8% di DI Yogyakarta — sekaligus meredam kerugian produktivitas jauh melampaui anggaran subsidi BPJS TK BPU."
+        cohortDescription={
+          <span>
+            Menggeser kerja luar ruang ke{" "}
+            <strong className="font-mono text-[#063B4D]">06–11 + 15–17 LST</strong> dan memasang
+            naungan teduh (<strong className="text-[#55742E]">blok 80% radiasi</strong>) memangkas{" "}
+            <strong className="font-mono text-[#0A8F9D]">82,4%</strong> jam bahaya nasional — hingga{" "}
+            <strong className="font-mono text-[#0A8F9D]">93,8%</strong> di DI Yogyakarta — dengan
+            manfaat ekonomi jauh melampaui pagu subsidi BPJS TK BPU.
+          </span>
+        }
         cohortIndicators={nationalIndicators}
       />
     </section>

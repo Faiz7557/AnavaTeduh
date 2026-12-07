@@ -6,6 +6,7 @@ import { Bar, BarChart, Label, Pie, PieChart, ResponsiveContainer, Tooltip, YAxi
 import type { DefaultTooltipContentProps, TooltipValueType } from 'recharts'
 
 import { cn } from '@/lib/utils'
+import { TropicalPalmWatermark, TropicalWaveSunWatermark } from '@/components/ui/tropical-brand'
 
 /* -------------------------------------------------------------------------- */
 /*                                   Types                                    */
@@ -75,7 +76,7 @@ export interface SalesMetricsCardProps {
   salesPlanDisplay?: string
   salesPlanCaption?: string
   cohortTitle?: string
-  cohortDescription?: string
+  cohortDescription?: React.ReactNode
   cohortIndicators?: CohortIndicator[]
   /** Optional accent colour for the 24-segment bar chart (defaults to var(--color-primary)). */
   barColor?: string
@@ -418,74 +419,77 @@ const SalesMetricsCard = ({
             </ul>
           </div>
 
-          <Card className='ring-foreground/10 justify-between gap-4 shadow-none ring-1 lg:col-span-2 [--card-spacing:--spacing(4)]'>
-            <CardHeader className='gap-1'>
-              <CardTitle className='text-base font-semibold tracking-tight'>{revenueTitle}</CardTitle>
+          <Card className='relative justify-between gap-4 bg-gradient-to-br from-[#A6E3E0]/26 via-[#F5FBFA] to-white shadow-none ring-1 ring-[#0A8F9D]/20 lg:col-span-2 [--card-spacing:--spacing(4)]'>
+            <TropicalWaveSunWatermark className='absolute -right-6 -top-4 size-36 text-[#0A8F9D]/12' />
+            <CardHeader className='relative gap-1'>
+              <CardTitle className='font-display text-base font-semibold tracking-tight text-[#063B4D]'>{revenueTitle}</CardTitle>
             </CardHeader>
 
-            <CardContent className='space-y-4'>
-              <ChartContainer
-                config={revenueChartConfig}
-                className='h-40 w-full aspect-auto'
-                role='img'
-                aria-label={`${revenueTitle}: ${revenueSlices.map(slice => `${slice.label} ${slice.value}`).join(', ')}`}
-              >
-                <PieChart margin={{ top: 0, bottom: 0, left: 0, right: 0 }}>
-                  <Tooltip
-                    cursor={false}
-                    content={<ChartTooltipContent hideLabel valueSuffix={revenueValueSuffix} />}
-                  />
-                  <Pie
-                    data={revenueChartData}
-                    dataKey='sales'
-                    nameKey='month'
-                    startAngle={300}
-                    endAngle={660}
-                    innerRadius={56}
-                    outerRadius={74}
-                    paddingAngle={2}
-                    stroke='none'
-                    isAnimationActive={false}
-                  >
-                    <Label
-                      content={({ viewBox }) => {
-                        if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
-                          return (
-                            <text x={viewBox.cx} y={viewBox.cy} textAnchor='middle' dominantBaseline='middle'>
-                              <tspan
-                                x={viewBox.cx}
-                                y={(viewBox.cy || 0) - 9}
-                                className='fill-card-foreground font-mono text-base font-semibold tabular-nums'
-                              >
-                                {revenueTotal}
-                              </tspan>
-                              <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 14} className='fill-muted-foreground text-[11px]'>
-                                {revenueTotalLabel}
-                              </tspan>
-                            </text>
-                          )
-                        }
-                      }}
+            <CardContent className='relative space-y-4'>
+              <div className='rounded-2xl bg-white/92 p-3 ring-1 ring-[#063B4D]/8 space-y-3'>
+                <ChartContainer
+                  config={revenueChartConfig}
+                  className='h-40 w-full aspect-auto'
+                  role='img'
+                  aria-label={`${revenueTitle}: ${revenueSlices.map(slice => `${slice.label} ${slice.value}`).join(', ')}`}
+                >
+                  <PieChart margin={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+                    <Tooltip
+                      cursor={false}
+                      content={<ChartTooltipContent hideLabel valueSuffix={revenueValueSuffix} />}
                     />
-                  </Pie>
-                </PieChart>
-              </ChartContainer>
+                    <Pie
+                      data={revenueChartData}
+                      dataKey='sales'
+                      nameKey='month'
+                      startAngle={300}
+                      endAngle={660}
+                      innerRadius={56}
+                      outerRadius={74}
+                      paddingAngle={2}
+                      stroke='none'
+                      isAnimationActive={false}
+                    >
+                      <Label
+                        content={({ viewBox }) => {
+                          if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
+                            return (
+                              <text x={viewBox.cx} y={viewBox.cy} textAnchor='middle' dominantBaseline='middle'>
+                                <tspan
+                                  x={viewBox.cx}
+                                  y={(viewBox.cy || 0) - 9}
+                                  className='fill-card-foreground font-mono text-base font-semibold tabular-nums'
+                                >
+                                  {revenueTotal}
+                                </tspan>
+                                <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 14} className='fill-muted-foreground text-[11px]'>
+                                  {revenueTotalLabel}
+                                </tspan>
+                              </text>
+                            )
+                          }
+                        }}
+                      />
+                    </Pie>
+                  </PieChart>
+                </ChartContainer>
 
-              <div className='flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground'>
-                {revenueSlices.map(slice => {
-                  const color = revenueChartConfig[slice.id]?.color
-                  return (
-                    <span key={slice.id} className='inline-flex items-center gap-1.5'>
-                      <span className='size-2 rounded-full shrink-0' style={{ backgroundColor: color }} />
-                      <span className='truncate'>{slice.label}</span>
-                    </span>
-                  )
-                })}
+                <div className='flex flex-wrap gap-x-3 gap-y-1 border-t border-[#063B4D]/8 pt-2.5 text-[11px] text-muted-foreground'>
+                  {revenueSlices.map(slice => {
+                    const color = revenueChartConfig[slice.id]?.color
+                    return (
+                      <span key={slice.id} className='inline-flex items-center gap-1.5'>
+                        <span className='size-2 rounded-full shrink-0' style={{ backgroundColor: color }} />
+                        <span className='truncate'>{slice.label}</span>
+                      </span>
+                    )
+                  })}
+                </div>
               </div>
 
-              <div className='flex items-baseline justify-between gap-2 border-t border-border/70 pt-3'>
-                <span className='text-sm font-medium text-muted-foreground'>{planCompletedLabel}</span>
-                <span className='font-mono text-2xl font-semibold tabular-nums text-foreground'>
+              <div className='flex items-baseline justify-between gap-2 px-1'>
+                <span className='text-sm font-semibold text-[#254B57]'>{planCompletedLabel}</span>
+                <span className='font-mono text-2xl font-semibold tabular-nums text-[#063B4D]'>
                   {planCompletedDisplay ?? `${planCompleted}%`}
                 </span>
               </div>
@@ -495,43 +499,49 @@ const SalesMetricsCard = ({
       </CardContent>
 
       <CardContent>
-        <Card className='ring-foreground/10 shadow-none ring-1 [--card-spacing:--spacing(4)]'>
-          <CardContent className='grid gap-6 lg:grid-cols-5 items-center'>
-            <div className='flex flex-col justify-center gap-2.5 lg:border-r lg:border-border/70 lg:pr-5'>
-              <h3 className='text-sm font-semibold text-muted-foreground'>{salesPlanTitle}</h3>
-              <span className='font-mono text-5xl leading-none font-semibold tracking-tight tabular-nums text-primary'>
+        <Card className='relative bg-gradient-to-br from-[#A6E3E0]/32 via-[#F2FAF9] to-white shadow-none ring-1 ring-[#0A8F9D]/20 [--card-spacing:--spacing(4.5)]'>
+          <TropicalPalmWatermark className='absolute -right-8 -top-8 size-48 text-[#0A8F9D]/12' />
+          <CardContent className='relative grid gap-5 lg:grid-cols-5 items-center'>
+            <div className='flex flex-col justify-center gap-2 rounded-2xl bg-white/92 p-4 ring-1 ring-[#063B4D]/8'>
+              <h3 className='text-xs font-semibold uppercase tracking-wider text-[#466873]'>{salesPlanTitle}</h3>
+              <span className='font-mono text-4xl xl:text-5xl leading-none font-semibold tracking-tight tabular-nums text-[#0A8F9D]'>
                 {salesPlanDisplay ?? `${salesPlanPercentage}%`}
               </span>
-              <span className='text-muted-foreground text-xs leading-relaxed'>{salesPlanCaption}</span>
+              <span className='text-[#466873] text-xs leading-relaxed'>{salesPlanCaption}</span>
             </div>
-            <div className='flex flex-col gap-4 lg:col-span-4'>
-              <div className='space-y-1'>
-                <h3 className='text-base font-semibold tracking-tight'>{cohortTitle}</h3>
-                <p className='text-muted-foreground text-xs leading-relaxed text-wrap'>{cohortDescription}</p>
+            <div className='flex flex-col gap-3.5 lg:col-span-4'>
+              <div className='space-y-1.5'>
+                <h3 className='font-display text-base font-semibold tracking-tight text-[#063B4D]'>{cohortTitle}</h3>
+                <div className='text-[#254B57] text-xs leading-relaxed text-wrap'>{cohortDescription}</div>
               </div>
-              <ul className='grid gap-3 sm:grid-cols-2'>
+              <ul className='grid gap-2.5 sm:grid-cols-2'>
                 {cohortIndicators.map(indicator => (
-                  <li key={indicator.label} className='flex items-center gap-2.5'>
+                  <li
+                    key={indicator.label}
+                    className='flex items-center gap-2.5 rounded-xl bg-white/94 px-3 py-2.5 ring-1 ring-[#063B4D]/8'
+                  >
                     <Avatar className='size-8.5 rounded-xl after:border-0'>
                       <AvatarFallback className='bg-[#A6E3E0]/45 text-[#0A8F9D] rounded-xl'>
                         <indicator.icon className='size-4' />
                       </AvatarFallback>
                     </Avatar>
                     <div className='min-w-0'>
-                      <span className='block text-sm font-medium leading-snug text-foreground'>{indicator.label}</span>
+                      <span className='block text-xs sm:text-sm font-semibold leading-snug text-[#063B4D]'>{indicator.label}</span>
                       {indicator.sublabel ? (
-                        <span className='block text-[11px] text-muted-foreground'>{indicator.sublabel}</span>
+                        <span className='block text-[11px] text-[#466873]'>{indicator.sublabel}</span>
                       ) : null}
                     </div>
                   </li>
                 ))}
               </ul>
 
-              <SegmentedProgressBar
-                percentage={salesPlanPercentage}
-                color={barColor}
-                ariaLabel={`${salesPlanTitle}: ${salesPlanDisplay ?? `${salesPlanPercentage}%`}`}
-              />
+              <div className='rounded-xl bg-white/92 px-3 py-2 ring-1 ring-[#063B4D]/8'>
+                <SegmentedProgressBar
+                  percentage={salesPlanPercentage}
+                  color={barColor}
+                  ariaLabel={`${salesPlanTitle}: ${salesPlanDisplay ?? `${salesPlanPercentage}%`}`}
+                />
+              </div>
             </div>
           </CardContent>
         </Card>
