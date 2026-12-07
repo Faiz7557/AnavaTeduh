@@ -329,131 +329,138 @@ export default function App() {
         ) : null}
 
         {/* Main Synchronized Tropical Workspace */}
-        <main className="bg-tropical-mist">
-          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 space-y-10">
-            {!data || !geojson || !activeProvince ? (
+        {!data || !geojson || !activeProvince ? (
+          <main className="bg-tropical-mist">
+            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
               <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
                 <div className="flex items-center gap-2.5 text-sm text-[#466873]">
                   <Compass className="size-5 animate-spin text-[#0A8F9D]" />
                   <span>Memuat bundel 38 provinsi &amp; deret 42 tahun NASA POWER...</span>
                 </div>
               </div>
-            ) : lens === "clock" ? (
-              <TeduhClockMobile
-                data={data}
-                province={activeProvince}
-                activeCity={activeCity}
-                liveForecast={liveForecast}
-                gpsLabel={gpsCoords?.label ?? null}
-                onUseGps={handleUseGps}
-                gpsLoading={gpsLoading}
-                onSelectCity={handleSelectCity}
-                onSelectProvince={handleSelectProvince}
-                onSwitchToAtlas={() => setLens("atlas")}
+            </div>
+          </main>
+        ) : lens === "clock" ? (
+          <main>
+            <TeduhClockMobile
+              data={data}
+              province={activeProvince}
+              activeCity={activeCity}
+              liveForecast={liveForecast}
+              gpsLabel={gpsCoords?.label ?? null}
+              onUseGps={handleUseGps}
+              gpsLoading={gpsLoading}
+              onSelectCity={handleSelectCity}
+              onSelectProvince={handleSelectProvince}
+              onSwitchToAtlas={() => {
+                setLens("atlas");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          </main>
+        ) : (
+          <main className="bg-tropical-mist">
+            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 space-y-10">
+              {/* Editorial 3-Pillar Tropical Mission Showcase & Official Sources Bar */}
+              <TropicalPillarsSection
+                onJumpToSection={scrollToSection}
+                onEnterClock={() => {
+                  setLens("clock");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                onOpenAudit={() => setAuditOpen(true)}
               />
-            ) : (
-              <>
-                {/* Editorial 3-Pillar Tropical Mission Showcase & Official Sources Bar */}
-                <TropicalPillarsSection
-                  onJumpToSection={scrollToSection}
-                  onEnterClock={() => {
-                    setLens("clock");
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
+
+              {/* Modernized Executive Bento Showcase (shadcn-studio-chart-component-01) */}
+              <div id="section-overview" className="scroll-mt-20">
+                <TeduhExecutiveOverview
+                  data={data}
+                  province={activeProvince}
+                  activeCity={activeCity}
+                  simParams={simParams}
+                />
+              </div>
+
+              {/* Step 1: PETAKAN (38-Province Split-Toggle Atlas + 42yr Time Machine) */}
+              <div id="section-map" className="scroll-mt-20">
+                <TeduhMap
+                  data={data}
+                  geojson={geojson}
+                  selectedProv={activeProvince.provinsi}
+                  selectedCityId={selectedCityId}
+                  onSelectProvince={handleSelectProvince}
+                  onSelectCity={handleSelectCity}
+                />
+              </div>
+
+              {/* Step 2: DIAGNOSA (12x12 Permenaker Heatmap + 42yr Trend + GEV + Live 24h) */}
+              <div id="section-diagnostics" className="scroll-mt-20">
+                <TeduhDiagnostics
+                  data={data}
+                  province={activeProvince}
+                  activeCity={activeCity}
+                  liveForecast={liveForecast}
+                  onSelectProvince={handleSelectProvince}
+                  onSelectCity={handleSelectCity}
+                />
+              </div>
+
+              {/* Step 3 & 4: SIMULASI & TINDAK (En-ROADS Backtest 2024 + BPU APBD + CMIP6 2050) */}
+              <div id="section-simulator" className="scroll-mt-20">
+                <TeduhSimulator
+                  data={data}
+                  province={activeProvince}
+                  activeCity={activeCity}
+                  params={simParams}
+                  onChangeParams={setSimParams}
+                  onPrintPolicyBrief={handlePrintPolicyBrief}
                   onOpenAudit={() => setAuditOpen(true)}
                 />
+              </div>
 
-                {/* Modernized Executive Bento Showcase (shadcn-studio-chart-component-01) */}
-                <div id="section-overview" className="scroll-mt-20">
-                  <TeduhExecutiveOverview
-                    data={data}
-                    province={activeProvince}
-                    activeCity={activeCity}
-                    simParams={simParams}
-                  />
-                </div>
-
-                {/* Step 1: PETAKAN (38-Province Split-Toggle Atlas + 42yr Time Machine) */}
-                <div id="section-map" className="scroll-mt-20">
-                  <TeduhMap
-                    data={data}
-                    geojson={geojson}
-                    selectedProv={activeProvince.provinsi}
-                    selectedCityId={selectedCityId}
-                    onSelectProvince={handleSelectProvince}
-                    onSelectCity={handleSelectCity}
-                  />
-                </div>
-
-                {/* Step 2: DIAGNOSA (12x12 Permenaker Heatmap + 42yr Trend + GEV + Live 24h) */}
-                <div id="section-diagnostics" className="scroll-mt-20">
-                  <TeduhDiagnostics
-                    data={data}
-                    province={activeProvince}
-                    activeCity={activeCity}
-                    liveForecast={liveForecast}
-                    onSelectProvince={handleSelectProvince}
-                    onSelectCity={handleSelectCity}
-                  />
-                </div>
-
-                {/* Step 3 & 4: SIMULASI & TINDAK (En-ROADS Backtest 2024 + BPU APBD + CMIP6 2050) */}
-                <div id="section-simulator" className="scroll-mt-20">
-                  <TeduhSimulator
-                    data={data}
-                    province={activeProvince}
-                    activeCity={activeCity}
-                    params={simParams}
-                    onChangeParams={setSimParams}
-                    onPrintPolicyBrief={handlePrintPolicyBrief}
-                    onOpenAudit={() => setAuditOpen(true)}
-                  />
-                </div>
-
-                {/* Editorial Tropical Bottom Action Banner (Echoing Reference Accent CTA Card) */}
-                <section
-                  aria-label="Aksi Cepat Kebijakan dan Pekerja"
-                  className="relative overflow-hidden rounded-3xl bg-[#A6E3E0]/55 p-6 ring-1 ring-[#0A8F9D]/20 sm:p-8"
-                >
-                  <TropicalPalmWatermark className="absolute -right-8 -top-8 size-56 text-[#0A8F9D]/14" />
-                  <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="max-w-2xl space-y-1.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#063B4D]">
-                        Aksi Nyata · Dari Data ke Lapangan
-                      </span>
-                      <h2 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
-                        Siap Membawa Protokol TEDUH-ID ke Daerah Anda?
-                      </h2>
-                      <p className="text-xs leading-relaxed text-[#254B57] sm:text-sm">
-                        Unduh Ringkasan Kebijakan 1 halaman untuk Disnakerda/Bappeda{" "}
-                        <strong>{activeProvince.provinsi}</strong> atau buka kartu harian{" "}
-                        <strong>TEDUH-Clock</strong> untuk dibagikan langsung ke grup WhatsApp
-                        komunitas ojol, proyek, dan petani.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <Button variant="canopy" size="lg" onClick={handlePrintPolicyBrief}>
-                        <FileText className="size-4" />
-                        <span>Cetak Policy Brief PDF</span>
-                      </Button>
-                      <Button
-                        variant="default"
-                        size="lg"
-                        onClick={() => {
-                          setLens("clock");
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        }}
-                      >
-                        <span>Buka Mode Pekerja</span>
-                        <ArrowRight className="size-4" />
-                      </Button>
-                    </div>
+              {/* Editorial Tropical Bottom Action Banner (Echoing Reference Accent CTA Card) */}
+              <section
+                aria-label="Aksi Cepat Kebijakan dan Pekerja"
+                className="relative overflow-hidden rounded-3xl bg-[#A6E3E0]/55 p-6 ring-1 ring-[#0A8F9D]/20 sm:p-8"
+              >
+                <TropicalPalmWatermark className="absolute -right-8 -top-8 size-56 text-[#0A8F9D]/14" />
+                <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="max-w-2xl space-y-1.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#063B4D]">
+                      Aksi Nyata · Dari Data ke Lapangan
+                    </span>
+                    <h2 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
+                      Siap Membawa Protokol TEDUH-ID ke Daerah Anda?
+                    </h2>
+                    <p className="text-xs leading-relaxed text-[#254B57] sm:text-sm">
+                      Unduh Ringkasan Kebijakan 1 halaman untuk Disnakerda/Bappeda{" "}
+                      <strong>{activeProvince.provinsi}</strong> atau buka kartu harian{" "}
+                      <strong>TEDUH-Clock</strong> untuk dibagikan langsung ke grup WhatsApp
+                      komunitas ojol, proyek, dan petani.
+                    </p>
                   </div>
-                </section>
-              </>
-            )}
-          </div>
-        </main>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <Button variant="canopy" size="lg" onClick={handlePrintPolicyBrief}>
+                      <FileText className="size-4" />
+                      <span>Cetak Policy Brief PDF</span>
+                    </Button>
+                    <Button
+                      variant="default"
+                      size="lg"
+                      onClick={() => {
+                        setLens("clock");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                    >
+                      <span>Buka Mode Pekerja</span>
+                      <ArrowRight className="size-4" />
+                    </Button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        )}
 
         {/* Clean Multi-Column Editorial Tropical Footer */}
         <footer className="border-t border-[#063B4D]/10 bg-white">

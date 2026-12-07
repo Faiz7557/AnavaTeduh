@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
-import { Bar, BarChart, Label, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { Bar, BarChart, Label, Pie, PieChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts'
 import type { DefaultTooltipContentProps, TooltipValueType } from 'recharts'
 
 import { cn } from '@/lib/utils'
@@ -295,6 +295,7 @@ export function SegmentedProgressBar({
       aria-label={ariaLabel}
     >
       <BarChart data={chartData} margin={{ left: 0, right: 0, top: 0, bottom: 0 }} maxBarSize={16}>
+        <YAxis hide domain={[0, 315]} />
         <Bar
           dataKey='value'
           fill={color}
