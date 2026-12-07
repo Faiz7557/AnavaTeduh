@@ -13,19 +13,21 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { ArrowRight, BookOpen, Map, SunMedium } from "lucide-react";
+import { ArrowRight, BookOpen, Map as MapIcon, ShieldCheck, SunMedium, Thermometer } from "lucide-react";
 
-/* Pinned WebGL depth-map hero adapted for TEDUH-ID ("Dari Terik ke Teduh"):
-   A drone glides up one oversized Indonesian tropical aerial scene — from
-   sun-baked asphalt & terracotta rooftops past terraced rice fields into a
-   dense tropical banyan canopy and shaded Javanese pendopo — while five
-   verified TEDUH-ID data beats roll through line masks. A pixel-aligned depth
-   map drawn in WebGL lets the tree crowns slide against the street & floor. */
+/* Pinned 3D WebGL depth-map hero engineered for TEDUH-ID ("Dari Terik ke Teduh"):
+   - 1440x2560 heightfield-raymarched Indonesian tropical aerial + pixel-exact depth map
+   - 8-step WebGL parallax occlusion shader + scroll-linked thermal heat shimmer (ground-only)
+     and dynamic midday-heat -> cool-sanctuary color grading
+   - 5 editorial storytelling beats (Instrument Serif Regular + Italic accents, Plus Jakarta Sans,
+     JetBrains Mono tabular telemetry) backed 100% by CLAIMS_REGISTER_CC1.md
+   - Interactive live Thermal Contrast HUD (Termometer Kering vs WBGT Riil) & clickable Beat Stepper */
 
 const NIGHT = "#0b0d0a";
 const SERIF = '"Instrument Serif", Georgia, serif';
-const SANS = '"Albert Sans", ui-sans-serif, system-ui, sans-serif';
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const SANS = '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif';
+const MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export interface HeroSceneConfig {
   src: string;
@@ -35,13 +37,24 @@ export interface HeroSceneConfig {
   focus: { u: number; v: number };
 }
 
+export interface HeadlineSegment {
+  text: string;
+  italic?: boolean;
+  accent?: "amber" | "mint";
+}
+
 export interface ThermalBeat {
+  id: string;
   place: string;
   timeLabel: string;
+  dryTempC: number;
   wbgtC: number;
-  statusNote: string;
+  statusTag: string;
+  statusTone: "safe" | "caution" | "danger" | "stop" | "sanctuary";
   from: number;
-  lines: string[];
+  lines: HeadlineSegment[][];
+  subcopy: string;
+  proofBadge: string;
 }
 
 export interface ForestPassageHeroProps {
@@ -57,77 +70,138 @@ export interface ForestPassageHeroProps {
 const DEFAULT_SCENE: HeroSceneConfig = {
   src: "/assets/hero/teduh-aerial.webp",
   depth: "/assets/hero/teduh-aerial-depth.webp",
-  alt: "Foto udara koridor jalan tropis Indonesia dan atap genteng terik yang meluncur melewati sawah menuju kanopi beringin rindang dan pendopo teduh",
-  ratio: 1080 / 1920,
+  alt: "Foto udara 3D koridor jalan tropis Indonesia dan permukiman genteng merah terik yang meluncur melewati sawah terasering, sungai, pohon kelapa, menuju kanopi beringin rindang dan pendopo Joglo teduh",
+  ratio: 1440 / 2560,
   focus: { u: 0.49, v: 0.17 },
 };
 
-const TRAVEL = { wide: 1.6, tall: 1.9 };
+const TRAVEL = { wide: 1.65, tall: 1.95 };
 
 const CAMERA = {
-  at: [0, 0.3, 0.55, 0.8, 0.96, 1],
-  fx: [0.52, 0.48, 0.51, 0.53, 0.5, 0.5],
-  fy: [1, 0.6875, 0.427, 0.167, 0, 0],
-  zoom: [1, 1.03, 1.05, 1.08, 1.1, 1.1],
+  at: [0, 0.25, 0.5, 0.76, 0.94, 1],
+  fx: [0.52, 0.48, 0.51, 0.525, 0.495, 0.495],
+  fy: [1, 0.72, 0.45, 0.19, 0.015, 0],
+  zoom: [1, 1.035, 1.06, 1.09, 1.12, 1.12],
 };
 
+// Enhanced 3D parallax budget calibrated for our true 3D ray-marched heightfield
 const DEPTH = {
-  gain: 3.4,
-  slope: 0.5,
-  maxOffset: 0.035,
-  lead: 0.09,
-  leadMax: 0.03,
-  sway: 0.007,
-  swayPeriod: 9,
-  pointer: 24,
-  landFrom: 0.8,
-  landZoom: 0.16,
-  landBoost: 0.35,
-  landPush: 0.032,
-  landPitch: (4 * Math.PI) / 180,
-  maxPixels: 4_200_000,
+  gain: 4.3,
+  slope: 0.55,
+  maxOffset: 0.046,
+  lead: 0.115,
+  leadMax: 0.038,
+  sway: 0.0085,
+  swayPeriod: 8.5,
+  pointer: 32,
+  landFrom: 0.76,
+  landZoom: 0.24,
+  landBoost: 0.42,
+  landPush: 0.04,
+  landPitch: (6.2 * Math.PI) / 180,
+  maxPixels: 4_600_000,
 };
 
 const DEFAULT_BEATS: ThermalBeat[] = [
   {
-    place: "08:00 WIB · ILUSI 32°C",
-    timeLabel: "08:00 WIB",
+    id: "ilusi",
+    place: "08:00 WIB · ILUSI NORMAL",
+    timeLabel: "08:00",
+    dryTempC: 32.0,
     wbgtC: 26.4,
-    statusNote: "Termometer tampak wajar",
+    statusTag: "TERLIHAT WAJAR",
+    statusTone: "safe",
     from: 0,
-    lines: ["Termometer menunjuk 32°C.", "Terasa seperti hari biasa."],
+    lines: [
+      [{ text: "Termometer menunjuk 32°C." }],
+      [
+        { text: "Pagi tampak " },
+        { text: "biasa saja.", italic: true, accent: "amber" },
+      ],
+    ],
+    subcopy:
+      "Di bawah langit cerah tropis, kelembapan tinggi dan radiasi aspal diam-diam mulai mengunci panas di tubuh.",
+    proofBadge: "NASA POWER 1984–2026 · 636.120 hari · r = 0,981",
   },
   {
-    place: "10:00 WIB · 96,8% LUPUT",
-    timeLabel: "10:00 WIB",
+    id: "menipu",
+    place: "10:00 WIB · TERMOMETER MENIPU",
+    timeLabel: "10:00",
+    dryTempC: 32.4,
     wbgtC: 28.2,
-    statusNote: "Melampaui NAB 27,5°C",
-    from: 0.16,
-    lines: ["Di bawah terik lembap tropis,", "96,8% hari bahaya luput dari termometer."],
+    statusTag: "MELAMPAUI NAB +0,7°C",
+    statusTone: "caution",
+    from: 0.18,
+    lines: [
+      [{ text: "96,8% hari bahaya kerja" }],
+      [
+        { text: "luput", italic: true, accent: "amber" },
+        { text: " dari termometer biasa." },
+      ],
+    ],
+    subcopy:
+      "Saat suhu kering masih ≤ 33°C, indeks WBGT sudah menembus batas aman hukum Permenaker RI No. 5/2018 (27,5°C).",
+    proofBadge: "DI Yogyakarta 2024 · 344 dari 344 hari bahaya luput (100%)",
   },
   {
-    place: "12:00 WIB · 85 JUTA PEKERJA",
-    timeLabel: "12:00 WIB",
-    wbgtC: 29.4,
-    statusNote: "Zona bahaya Permenaker",
-    from: 0.34,
-    lines: ["57,8% pekerja bertaruh di luar ruang —", "8 dari 10 belum terlindungi BPJS BPU."],
+    id: "informal",
+    place: "12:00 WIB · DI BAWAH TERIK SIANG",
+    timeLabel: "12:00",
+    dryTempC: 32.9,
+    wbgtC: 29.6,
+    statusTag: "ZONA BAHAYA · +2,1°C",
+    statusTone: "danger",
+    from: 0.38,
+    lines: [
+      [{ text: "85 juta pekerja informal" }],
+      [
+        { text: "bertaruh di " },
+        { text: "bawah terik.", italic: true, accent: "amber" },
+      ],
+    ],
+    subcopy:
+      "Petani, buruh proyek, hingga ojol bekerja tanpa AC dan tanpa cuti—8 dari 10 belum terlindungi BPJS Ketenagakerjaan BPU.",
+    proofBadge: "BPS Sakernas 2025 · 57,8% tenaga kerja · 9 dari 10 jam kritis di 10–14",
   },
   {
-    place: "14:00 WIB · RP 201,8 T/THN",
-    timeLabel: "14:00 WIB",
-    wbgtC: 30.6,
-    statusNote: "Stop kerja berat",
-    from: 0.54,
-    lines: ["Panas 20-tahunan era 1984", "kini datang hampir setiap tahun."],
+    id: "ekstrem",
+    place: "14:00 WIB · PAJAK IKLIM REGRESIF",
+    timeLabel: "14:00",
+    dryTempC: 33.1,
+    wbgtC: 30.8,
+    statusTag: "STOP KERJA BERAT · +3,3°C",
+    statusTone: "stop",
+    from: 0.58,
+    lines: [
+      [{ text: "Panas 20-tahunan era 1984" }],
+      [
+        { text: "kini datang " },
+        { text: "hampir tiap tahun.", italic: true, accent: "amber" },
+      ],
+    ],
+    subcopy:
+      "Kenaikan +1°C menggerus hingga 20% pendapatan pekerja (FEB UGM)—total potensi kerugian Rp 201,8 triliun per tahun.",
+    proofBadge: "Non-Stationary GEV · Return Period 20 thn → 1,1 thn (p < 0,0001)",
   },
   {
-    place: "TEDUH-ID · -82,4% BAHAYA",
-    timeLabel: "Ruang Teduh",
+    id: "teduh",
+    place: "TEDUH-ID · RUANG TEDUH BERBASIS DATA",
+    timeLabel: "TEDUH",
+    dryTempC: 32.8,
     wbgtC: 26.8,
-    statusNote: "Shift pagi + shelter + BPU",
-    from: 0.74,
-    lines: ["Baca WBGT-nya. Geser jam kerja,", "teduhkan jeda, lindungi lewat BPU."],
+    statusTag: "TERLINDUNGI · -82,4% BAHAYA",
+    statusTone: "sanctuary",
+    from: 0.77,
+    lines: [
+      [{ text: "Beda jam, beda perlindungan." }],
+      [
+        { text: "Masuk ke " },
+        { text: "ruang teduh.", italic: true, accent: "mint" },
+      ],
+    ],
+    subcopy:
+      "Geser kerja sebelum pukul 11.00, teduhkan jeda siang, dan lindungi pekerja harian lewat subsidi BPU Rp 16.800/bulan.",
+    proofBadge: "Backtest Rekor Panas 2024 · Yogyakarta/UGM: -93,8% jam bahaya",
   },
 ];
 
@@ -146,18 +220,17 @@ type Cloud = {
   puffs: Puff[];
 };
 
-// Warm tropical humid haze in lower journey -> cooler shade mist near upper canopy
 const CLOUDS: Cloud[] = [
   {
     band: "mid",
     from: 0.02,
-    to: 0.36,
-    left: 46,
-    width: 58,
-    height: 60,
-    drift: [0, -5],
-    peak: 0.38,
-    tint: "248,231,208",
+    to: 0.38,
+    left: 44,
+    width: 60,
+    height: 58,
+    drift: [0, -6],
+    peak: 0.34,
+    tint: "252,226,192",
     puffs: [
       [30, 34, 42, 52, 0.9],
       [20, 24, 70, 40, 0.7],
@@ -166,14 +239,14 @@ const CLOUDS: Cloud[] = [
   },
   {
     band: "near",
-    from: 0.3,
-    to: 0.52,
-    left: -12,
-    width: 84,
-    height: 84,
+    from: 0.32,
+    to: 0.56,
+    left: -10,
+    width: 82,
+    height: 82,
     drift: [-4, 8],
-    peak: 0.32,
-    tint: "244,235,222",
+    peak: 0.28,
+    tint: "248,232,210",
     puffs: [
       [26, 30, 40, 50, 0.85],
       [18, 22, 68, 60, 0.65],
@@ -182,14 +255,14 @@ const CLOUDS: Cloud[] = [
   },
   {
     band: "mid",
-    from: 0.54,
-    to: 0.92,
-    left: 8,
+    from: 0.56,
+    to: 0.94,
+    left: 10,
     width: 64,
     height: 60,
-    drift: [4, -4],
-    peak: 0.38,
-    tint: "224,242,235",
+    drift: [5, -4],
+    peak: 0.36,
+    tint: "212,244,234",
     puffs: [
       [28, 32, 58, 48, 0.85],
       [20, 26, 28, 58, 0.65],
@@ -211,11 +284,11 @@ type FloorWisp = {
 const FLOOR_MIST: FloorWisp[] = [
   {
     u: 0.24,
-    v: 0.74,
+    v: 0.76,
     size: 0.34,
     aspect: 0.5,
-    creep: 0.03,
-    tint: "248,228,200",
+    creep: 0.032,
+    tint: "252,224,186",
     puffs: [
       [34, 30, 40, 52, 0.85],
       [22, 22, 70, 44, 0.65],
@@ -223,24 +296,24 @@ const FLOOR_MIST: FloorWisp[] = [
     ],
   },
   {
-    u: 0.68,
-    v: 0.82,
+    u: 0.7,
+    v: 0.84,
     size: 0.26,
     aspect: 0.55,
     creep: -0.025,
-    tint: "248,228,200",
+    tint: "252,224,186",
     puffs: [
       [32, 30, 46, 50, 0.8],
       [20, 22, 22, 58, 0.55],
     ],
   },
   {
-    u: 0.3,
-    v: 0.46,
-    size: 0.24,
+    u: 0.32,
+    v: 0.48,
+    size: 0.26,
     aspect: 0.55,
-    creep: 0.02,
-    tint: "234,240,234",
+    creep: 0.022,
+    tint: "226,242,236",
     puffs: [
       [26, 24, 42, 54, 0.75],
       [16, 18, 70, 42, 0.55],
@@ -248,12 +321,12 @@ const FLOOR_MIST: FloorWisp[] = [
     ],
   },
   {
-    u: 0.74,
+    u: 0.72,
     v: 0.22,
-    size: 0.28,
+    size: 0.3,
     aspect: 0.55,
     creep: -0.02,
-    tint: "220,242,235",
+    tint: "208,242,232",
     puffs: [
       [30, 32, 44, 50, 0.85],
       [20, 22, 72, 58, 0.65],
@@ -262,7 +335,7 @@ const FLOOR_MIST: FloorWisp[] = [
   },
 ];
 
-const FLOOR_ALPHA = 0.25;
+const FLOOR_ALPHA = 0.24;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -311,7 +384,7 @@ const depthView = (p: number, w: number, h: number, scene: HeroSceneConfig) => {
   let dv = pan.dv / zoom;
   let u0 = pan.u0 + fx * (pan.du - du);
   let v0 = pan.v0 + fy * (pan.dv - dv);
-  const focal = 1.4 * Math.max(w, h);
+  const focal = 1.35 * Math.max(w, h);
   const reach =
     0.5 * DEPTH.maxOffset * w * (1 + DEPTH.landBoost * land) +
     0.5 * DEPTH.landPush * land * Math.hypot(w, h) +
@@ -329,7 +402,7 @@ const depthView = (p: number, w: number, h: number, scene: HeroSceneConfig) => {
   return { view: { u0, v0, du, dv }, land, pitch, focal, fx, fy };
 };
 
-/* ---------- plain camera fallback ---------- */
+/* ---------- plain image camera fallback ---------- */
 
 function Camera({
   scene,
@@ -366,7 +439,7 @@ function Camera({
   );
 }
 
-/* ---------- WebGL 6-step parallax occlusion camera ---------- */
+/* ---------- WebGL 8-step 3D parallax occlusion + thermal shimmer shader ---------- */
 
 const VERTEX = `
 attribute vec2 aPos;
@@ -393,6 +466,7 @@ uniform vec2 uOffset;
 uniform vec3 uPush;
 uniform vec3 uPitch;
 uniform vec2 uEdge;
+uniform vec3 uThermal; // x = heatShimmer (0..1), y = coolGrade (0..1), z = clockSeconds
 
 float gap(vec2 base, vec2 off, float mean, float e) {
   float d = texture2D(uDepth, base - off * e).r;
@@ -410,7 +484,7 @@ void main() {
   vec2 off = (uOffset + (q - uPush.xy) * uPush.z) * toUv;
   float mean = texture2D(uMean, base).r;
 
-  const int STEPS = 6;
+  const int STEPS = 8;
   float tA = 0.5;
   float gA = gap(base, off, mean, 0.5);
   float tB = 0.5;
@@ -427,7 +501,7 @@ void main() {
       tA = t;
       gA = g;
     }
-    for (int k = 0; k < 2; k++) {
+    for (int k = 0; k < 3; k++) {
       float t = mix(tA, tB, gA / (gA - gB));
       float g = gap(base, off, mean, t);
       if (g >= 0.0) {
@@ -440,8 +514,31 @@ void main() {
     }
     tB = mix(tA, tB, gA / (gA - gB));
   }
-  vec2 uv = clamp(base - off * tB, uEdge, 1.0 - uEdge);
-  gl_FragColor = vec4(texture2D(uPhoto, uv).rgb, 1.0);
+
+  vec2 uv = base - off * tB;
+
+  // Subtle realistic midday asphalt heat-shimmer on low ground pixels ONLY (shaded canopy stays sharp!)
+  float depthSample = texture2D(uDepth, clamp(uv, uEdge, 1.0 - uEdge)).r;
+  float groundMask = smoothstep(0.62, 0.22, depthSample);
+  float heatAmp = uThermal.x * groundMask * 0.00095;
+  float wave = sin(vUv.y * 52.0 - uThermal.z * 3.4 + vUv.x * 16.0);
+  uv.x += wave * heatAmp;
+  uv.y += cos(vUv.x * 40.0 + uThermal.z * 2.6) * heatAmp * 0.45;
+
+  uv = clamp(uv, uEdge, 1.0 - uEdge);
+  vec3 col = texture2D(uPhoto, uv).rgb;
+
+  // Dynamic editorial color grade: warm scorching midday glow -> serene cool emerald shade
+  vec3 warmTint = vec3(1.07, 1.01, 0.91);
+  vec3 coolTint = vec3(0.93, 1.03, 1.04);
+  col *= mix(vec3(1.0), warmTint, uThermal.x * 0.65);
+  col *= mix(vec3(1.0), coolTint, uThermal.y * 0.72);
+
+  // Subtle cinematic vignette focusing eye on center path & pendopo
+  float vig = smoothstep(1.05, 0.28, length((vUv - 0.5) * vec2(1.2, 1.05)));
+  col *= mix(0.82, 1.02, vig);
+
+  gl_FragColor = vec4(col, 1.0);
 }`;
 
 const loadImage = (src: string) =>
@@ -588,6 +685,7 @@ function DepthCamera({
       push: u("uPush"),
       pitch: u("uPitch"),
       edge: u("uEdge"),
+      thermal: u("uThermal"),
     };
     gl.uniform1i(uni.photo, 0);
     gl.uniform1i(uni.depth, 1);
@@ -596,7 +694,7 @@ function DepthCamera({
 
     const textures: WebGLTexture[] = [];
     const maxSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
-    let photoSize = { w: 1080, h: 1920 };
+    let photoSize = { w: 1440, h: 2560 };
 
     const upload = (unit: number, img: HTMLImageElement | HTMLCanvasElement, mips: boolean) => {
       let w = img.width;
@@ -689,17 +787,22 @@ function DepthCamera({
       }
       prev = { cu, cv };
       const [lx, ly] = softCap(vx * DEPTH.lead, vy * DEPTH.lead, DEPTH.leadMax * w);
-      stepSpring(lead, lx, ly, 60, dt);
-      stepSpring(tilt, pointer.x, pointer.y, 28, dt);
+      stepSpring(lead, lx, ly, 58, dt);
+      stepSpring(tilt, pointer.x, pointer.y, 26, dt);
 
       const phase = (clock / DEPTH.swayPeriod) * Math.PI * 2;
       const sway = DEPTH.sway * w;
       const [ox, oy] = softCap(
         lead.x + Math.cos(phase) * sway - tilt.x * DEPTH.pointer,
-        lead.y + Math.sin(phase) * sway * 0.7 - tilt.y * DEPTH.pointer,
+        lead.y + Math.sin(phase) * sway * 0.72 - tilt.y * DEPTH.pointer,
         DEPTH.maxOffset * w,
       );
       const strength = 1 + DEPTH.landBoost * land;
+
+      // Heat shimmer peaks during midday danger beats (p=0.2..0.68), cools completely at sanctuary (p>0.78)
+      const heatShimmer =
+        clamp01((p - 0.06) / 0.25) * clamp01((0.8 - p) / 0.18);
+      const coolGrade = clamp01((p - 0.7) / 0.22);
 
       gl.uniform2f(uni.stage, w, h);
       gl.uniform4f(uni.view, view.u0, view.v0, view.du, view.dv);
@@ -707,6 +810,7 @@ function DepthCamera({
       gl.uniform3f(uni.push, fx * w, fy * h, DEPTH.landPush * land);
       gl.uniform3f(uni.pitch, Math.sin(pitch), Math.cos(pitch), focal);
       gl.uniform2f(uni.edge, 0.5 / photoSize.w, 0.5 / photoSize.h);
+      gl.uniform3f(uni.thermal, heatShimmer, coolGrade, clock);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
@@ -733,8 +837,9 @@ function DepthCamera({
     Promise.all([loadImage(scene.src), loadImage(scene.depth)]).then(([photo, depth]) => {
       if (disposed) return;
       const ps = upload(0, photo, true);
-      const ds = upload(1, shrink(depth, 270, 480), false);
-      const ms = upload(2, shrink(depth, 9, 16), false);
+      // Higher-res depth map upload (360x640) preserves palm frond & hip-roof 3D silhouettes
+      const ds = upload(1, shrink(depth, 360, 640), false);
+      const ms = upload(2, shrink(depth, 10, 18), false);
       if (!ps || !ds || !ms || gl.getError() !== gl.NO_ERROR) {
         fallBack();
         return;
@@ -744,7 +849,7 @@ function DepthCamera({
       frame(performance.now());
       cancelAnimationFrame(raf);
       animate(live, 1, {
-        duration: 0.6,
+        duration: 0.65,
         ease: "easeOut",
         onComplete: () => {
           if (!disposed) setShowImage(false);
@@ -784,7 +889,7 @@ function DepthCamera({
   );
 }
 
-/* ---------- atmospheric mist / tropical haze ---------- */
+/* ---------- atmospheric mist / tropical heat haze ---------- */
 
 const puff = (tint: string) => ([rx, ry, x, y, a]: Puff) =>
   `radial-gradient(ellipse ${rx}% ${ry}% at ${x}% ${y}%, rgba(${tint},${a}), rgba(${tint},${a * 0.5}) 35%, rgba(${tint},0) 100%)`;
@@ -797,7 +902,7 @@ function MistCloud({ cloud, progress }: { cloud: Cloud; progress: MotionValue<nu
   const start = 10000 / cloud.height;
   const y = useTransform(t, (v) => `${start - v * (start + 100)}%`);
   const x = useTransform(t, (v) => `${cloud.drift[0] + (cloud.drift[1] - cloud.drift[0]) * v}%`);
-  const scale = useTransform(t, (v) => 0.94 + v * 0.12);
+  const scale = useTransform(t, (v) => 0.94 + v * 0.14);
   const opacity = useTransform(t, (v) => cloud.peak * Math.sin(Math.PI * v));
 
   return (
@@ -866,34 +971,35 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
         }
       }}
       aria-label="TEDUH-ID, Atlas Stres Panas Kerja"
-      className="group inline-flex items-center gap-3 text-white outline-none focus-visible:ring-1 focus-visible:ring-white"
+      className="group inline-flex items-center gap-3 text-white outline-none focus-visible:ring-1 focus-visible:ring-white active:scale-[0.98] transition-transform duration-150"
     >
-      {/* Sun & Canopy Shield geometric icon on a 28 grid */}
-      <svg
-        width="30"
-        height="30"
-        viewBox="0 0 28 28"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M3.5 17.5 C5.8 8.5, 22.2 8.5, 24.5 17.5 Z" />
-        <path d="M14 17.5 V24.5" />
-        <path d="M8.5 24.5 H19.5" />
-        <circle cx="21.5" cy="6.2" r="2.3" />
-      </svg>
+      <span className="grid size-10 place-items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 28 28"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="M3.5 17.5 C5.8 8.5, 22.2 8.5, 24.5 17.5 Z" />
+          <path d="M14 17.5 V24.5" />
+          <path d="M8.5 24.5 H19.5" />
+          <circle cx="21.5" cy="6.2" r="2.3" />
+        </svg>
+      </span>
       <span className="flex flex-col leading-none">
-        <span className="text-[26px] tracking-[-0.015em]" style={{ fontFamily: SERIF }}>
+        <span className="text-[27px] tracking-[-0.015em]" style={{ fontFamily: SERIF }}>
           TEDUH-ID
         </span>
         <span
-          className="mt-[3px] text-[8.5px] font-medium uppercase tracking-[0.34em] text-white/75"
+          className="mt-[2px] text-[9px] font-semibold uppercase tracking-[0.3em] text-white/75"
           style={{ fontFamily: SANS }}
         >
-          Atlas Stres Panas
+          Atlas Stres Panas Kerja
         </span>
       </span>
     </a>
@@ -919,7 +1025,7 @@ function TrailButton({
   const filterId = `fph-goo-${useId().replace(/:/g, "")}`;
   const spring = reduce
     ? { duration: 0 }
-    : ({ type: "spring", stiffness: 240, damping: 20, mass: 0.9 } as const);
+    : ({ type: "spring", stiffness: 250, damping: 22, mass: 0.85 } as const);
   const white = reduce ? "#e8e9e4" : "#ffffff";
   const pill: Variants = {
     rest: { backgroundColor: "#ffffff" },
@@ -938,10 +1044,10 @@ function TrailButton({
       aria-hidden={isSurface || undefined}
     >
       <motion.span
-        className="flex h-12 items-center whitespace-nowrap rounded-full px-6 text-[15px] font-medium"
+        className="flex h-12 items-center whitespace-nowrap rounded-full px-6 text-[14px] font-semibold tracking-[-0.01em]"
         style={isSurface ? { color: "transparent" } : { color: INK }}
         variants={isSurface ? pill : undefined}
-        transition={{ duration: 0.3, ease: EASE_OUT }}
+        transition={{ duration: 0.25, ease: EASE_OUT }}
       >
         {label}
       </motion.span>
@@ -955,10 +1061,10 @@ function TrailButton({
           <motion.span
             className="grid place-items-center"
             style={{ color: INK }}
-            variants={{ rest: { x: 0 }, open: { x: reduce ? 0 : 2 } }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
+            variants={{ rest: { x: 0 }, open: { x: reduce ? 0 : 2.5 } }}
+            transition={{ duration: 0.38, ease: EASE_OUT }}
           >
-            <ArrowRight size={17} strokeWidth={1.8} aria-hidden />
+            <ArrowRight size={17} strokeWidth={2} aria-hidden />
           </motion.span>
         )}
       </motion.span>
@@ -978,7 +1084,7 @@ function TrailButton({
       animate="rest"
       whileHover="open"
       whileFocus="open"
-      whileTap="open"
+      whileTap={{ scale: 0.97 }}
       className="relative inline-grid rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black cursor-pointer"
       style={{ fontFamily: SANS }}
     >
@@ -1002,7 +1108,15 @@ function TrailButton({
   );
 }
 
-/* ---------- masked rolling headlines ---------- */
+/* ---------- 3-Tier Editorial Masked Headline & Story Block ---------- */
+
+const TONE_DOT: Record<ThermalBeat["statusTone"], string> = {
+  safe: "#34D399",
+  caution: "#FACC15",
+  danger: "#FB923C",
+  stop: "#F87171",
+  sanctuary: "#5EEAD4",
+};
 
 function Lines({
   beat,
@@ -1011,6 +1125,7 @@ function Lines({
   ctaLabel,
   ctaHref,
   onEnterAtlas,
+  onEnterClock,
 }: {
   beat: ThermalBeat;
   lead: number;
@@ -1018,16 +1133,33 @@ function Lines({
   ctaLabel: string;
   ctaHref: string;
   onEnterAtlas?: () => void;
+  onEnterClock?: () => void;
 }) {
   const group: Variants = {
     hidden: {},
-    show: { transition: { delayChildren: lead, staggerChildren: 0.08 } },
-    exit: { transition: { staggerChildren: 0.04 } },
+    show: { transition: { delayChildren: lead, staggerChildren: 0.065 } },
+    exit: { transition: { staggerChildren: 0.03 } },
   };
+  // Asymmetric enter/exit + subtle 2px blur bridge (emil-design-eng craft)
   const row: Variants = {
-    hidden: { y: "105%" },
-    show: { y: "0%", transition: { duration: 1, ease: EASE_OUT } },
-    exit: { y: "-105%", transition: { duration: 0.42, ease: [0.5, 0, 0.75, 0] } },
+    hidden: { y: "105%", opacity: 0.1, filter: "blur(2px)" },
+    show: {
+      y: "0%",
+      opacity: 1,
+      filter: "blur(0px)",
+      transition: { duration: 0.85, ease: EASE_OUT },
+    },
+    exit: {
+      y: "-105%",
+      opacity: 0,
+      filter: "blur(2px)",
+      transition: { duration: 0.28, ease: [0.55, 0, 0.8, 0.2] },
+    },
+  };
+  const fadeUp: Variants = {
+    hidden: { y: 12, opacity: 0 },
+    show: { y: 0, opacity: 1, transition: { duration: 0.55, ease: EASE_OUT } },
+    exit: { y: -8, opacity: 0, transition: { duration: 0.22, ease: "easeOut" } },
   };
 
   return (
@@ -1036,25 +1168,94 @@ function Lines({
       initial="hidden"
       animate="show"
       exit="exit"
-      className="col-start-1 row-start-1 self-end"
+      className="col-start-1 row-start-1 self-end max-w-[680px]"
     >
-      <p
+      {/* Tier 1: Editorial Eyebrow Tag */}
+      <motion.div variants={fadeUp} className="mb-3 flex flex-wrap items-center gap-2">
+        <span
+          className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-black/35 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white/90 backdrop-blur-md"
+          style={{ fontFamily: MONO }}
+        >
+          <span
+            className="size-2 rounded-full"
+            style={{
+              backgroundColor: TONE_DOT[beat.statusTone],
+              boxShadow: `0 0 10px ${TONE_DOT[beat.statusTone]}`,
+            }}
+          />
+          {beat.place}
+        </span>
+      </motion.div>
+
+      {/* Tier 2: Display Serif Headline with Luminous Italic Accent */}
+      <h1
         aria-hidden
-        className="text-[clamp(32px,8.5cqw,44px)] leading-[1.06] tracking-[-0.01em] text-white @3xl:text-[clamp(48px,5cqw,78px)]"
+        className="text-[clamp(34px,8.8cqw,46px)] leading-[1.03] tracking-[-0.015em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)] @3xl:text-[clamp(52px,5.1cqw,82px)]"
         style={{ fontFamily: SERIF }}
       >
-        {beat.lines.map((line) => (
-          <span key={line} className="block overflow-hidden pb-[0.08em]">
+        {beat.lines.map((segments, li) => (
+          <span key={li} className="block overflow-hidden pb-[0.07em]">
             <motion.span variants={row} className="block">
-              {line}
+              {segments.map((seg, si) =>
+                seg.italic ? (
+                  <em
+                    key={si}
+                    className="italic font-normal"
+                    style={{
+                      color:
+                        seg.accent === "mint"
+                          ? "#99F6E4"
+                          : seg.accent === "amber"
+                            ? "#FDE68A"
+                            : "#FFFFFF",
+                    }}
+                  >
+                    {seg.text}
+                  </em>
+                ) : (
+                  <span key={si}>{seg.text}</span>
+                ),
+              )}
             </motion.span>
           </span>
         ))}
-      </p>
+      </h1>
+
+      {/* Tier 3: Human Narrative Subcopy + Verified Proof Pill */}
+      <motion.p
+        variants={fadeUp}
+        className="mt-3.5 max-w-[54ch] text-[13.5px] leading-[1.6] text-white/85 @3xl:text-[15px]"
+        style={{ fontFamily: SANS }}
+      >
+        {beat.subcopy}
+      </motion.p>
+
+      <motion.div variants={fadeUp} className="mt-3 flex flex-wrap items-center gap-2">
+        <span
+          className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/40 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-md"
+          style={{ fontFamily: MONO }}
+        >
+          <ShieldCheck className="size-3.5 text-emerald-300 shrink-0" />
+          {beat.proofBadge}
+        </span>
+      </motion.div>
+
+      {/* Final Beat Dual CTA */}
       {last ? (
-        <div className="-m-1.5 mt-[18px] overflow-hidden p-1.5 @3xl:mt-[26px]">
-          <motion.div variants={row}>
+        <div className="-m-1.5 mt-5 overflow-hidden p-1.5 @3xl:mt-6">
+          <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
             <TrailButton label={ctaLabel} href={ctaHref} onClick={onEnterAtlas} />
+            {onEnterClock ? (
+              <button
+                type="button"
+                onClick={onEnterClock}
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-black/35 px-5 text-[13.5px] font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-white/18 active:scale-[0.97] cursor-pointer"
+                style={{ fontFamily: SANS }}
+              >
+                <SunMedium className="size-4 text-emerald-300" />
+                <span>Cek TEDUH-Clock Hari Ini</span>
+              </button>
+            ) : null}
           </motion.div>
         </div>
       ) : null}
@@ -1062,71 +1263,140 @@ function Lines({
   );
 }
 
-/* ---------- thermal WBGT TrailLine ---------- */
+/* ---------- Live Scroll-Interpolated Thermal Contrast HUD + Clickable TrailLine ---------- */
 
-function TrailLine({
+function ThermalTelemetryRail({
   beats,
   progress,
   index,
+  onJumpToBeat,
 }: {
   beats: ThermalBeat[];
   progress: MotionValue<number>;
   index: number;
+  onJumpToBeat: (beatIdx: number) => void;
 }) {
   const end = beats[beats.length - 1].from;
   const fill = useTransform(progress, (p) => clamp01(p / end));
-  const hint = useTransform(progress, (p) => 1 - clamp01(p / 0.05));
-  const current = beats[index];
+  const hint = useTransform(progress, (p) => 1 - clamp01(p / 0.06));
 
-  const wbgtColor =
-    index === beats.length - 1
-      ? "#5EEAD4"
-      : current.wbgtC >= 30.5
-        ? "#FCA5A5"
-        : current.wbgtC >= 29.0
-          ? "#FDBA74"
-          : current.wbgtC >= 27.5
-            ? "#FDE047"
-            : "#6EE7B7";
+  // Smooth continuous interpolation of Termometer vs WBGT as user scrolls!
+  const xs = beats.map((b) => b.from);
+  const dryYs = beats.map((b) => b.dryTempC);
+  const wbgtYs = beats.map((b) => b.wbgtC);
+
+  const liveDry = useTransform(progress, (p) =>
+    piecewise(p, xs, dryYs).toFixed(1).replace(".", ","),
+  );
+  const liveWbgt = useTransform(progress, (p) =>
+    piecewise(p, xs, wbgtYs).toFixed(1).replace(".", ","),
+  );
+
+  const current = beats[index];
+  const accentColor = TONE_DOT[current.statusTone];
 
   return (
-    <div className="w-full @5xl:w-[340px]" style={{ fontFamily: SANS }}>
-      <div className="flex items-baseline justify-between gap-4 text-[12px] text-white/75">
-        <span className="relative block h-[1.5em] flex-1 overflow-hidden">
-          <AnimatePresence initial={false}>
-            <motion.span
-              key={current.place}
-              className="absolute inset-0 font-medium uppercase tracking-[0.14em] text-white"
-              initial={{ y: "100%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              exit={{ y: "-100%", opacity: 0 }}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
+    <div className="w-full @5xl:w-[360px] space-y-3" style={{ fontFamily: SANS }}>
+      {/* Live "Termometer Menipu" Contrast Telemetry Card */}
+      <div className="rounded-2xl border border-white/16 bg-black/45 p-3.5 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+        <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-2">
+          <span
+            className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70"
+            style={{ fontFamily: MONO }}
+          >
+            <Thermometer className="size-3.5 text-amber-300" />
+            KONTRAS TERMOMETER VS WBGT
+          </span>
+          <span
+            className="rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide"
+            style={{
+              fontFamily: MONO,
+              color: accentColor,
+              backgroundColor: "rgba(255,255,255,0.08)",
+            }}
+          >
+            {current.statusTag}
+          </span>
+        </div>
+
+        <div className="mt-2.5 grid grid-cols-2 gap-3">
+          <div>
+            <div className="text-[10.5px] text-white/65">Termometer HP (Kering)</div>
+            <div
+              className="mt-0.5 text-xl font-semibold tabular-nums text-white/90"
+              style={{ fontFamily: MONO }}
             >
-              {current.place}
-            </motion.span>
-          </AnimatePresence>
-        </span>
-        <span className="tabular-nums font-mono font-semibold" style={{ color: wbgtColor }}>
-          {current.wbgtC.toFixed(1).replace(".", ",")}°C WBGT
-        </span>
+              <motion.span>{liveDry}</motion.span>°C
+            </div>
+            <div className="text-[10px] text-white/55">Tampak stabil ≤ 33°C</div>
+          </div>
+
+          <div className="border-l border-white/12 pl-3">
+            <div className="text-[10.5px] text-white/75">Panas Riil (WBGT)</div>
+            <div
+              className="mt-0.5 text-xl font-bold tabular-nums transition-colors duration-300"
+              style={{ fontFamily: MONO, color: accentColor }}
+            >
+              <motion.span>{liveWbgt}</motion.span>°C
+            </div>
+            <div className="text-[10px] text-white/60">Batas Permenaker: 27,5°C</div>
+          </div>
+        </div>
       </div>
 
-      <div className="relative mt-3 h-[3px] overflow-hidden rounded-full">
-        <span className="absolute inset-0 bg-white/25" />
-        <motion.span
-          className="absolute inset-0 origin-left"
-          style={{
-            scaleX: fill,
-            background: "linear-gradient(90deg, #34d399 0%, #fbbf24 42%, #ea580c 76%, #2dd4bf 100%)",
-          }}
-        />
-      </div>
+      {/* Clickable 5-Beat Progress Bar */}
+      <div>
+        <div className="flex items-center justify-between gap-1 text-[10.5px] text-white/70">
+          {beats.map((b, i) => {
+            const active = i === index;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => onJumpToBeat(i)}
+                className="group flex flex-col items-center gap-1 py-0.5 transition-opacity cursor-pointer active:scale-95"
+                style={{ fontFamily: MONO }}
+                aria-label={`Lompat ke babak ${b.place}`}
+              >
+                <span
+                  className="text-[10px] transition-colors"
+                  style={{
+                    color: active ? "#FFFFFF" : "rgba(255,255,255,0.52)",
+                    fontWeight: active ? 600 : 400,
+                  }}
+                >
+                  {b.timeLabel}
+                </span>
+                <span
+                  className="size-1.5 rounded-full transition-transform duration-200 group-hover:scale-125"
+                  style={{
+                    backgroundColor: active ? TONE_DOT[b.statusTone] : "rgba(255,255,255,0.3)",
+                    transform: active ? "scale(1.35)" : "scale(1)",
+                  }}
+                />
+              </button>
+            );
+          })}
+        </div>
 
-      <div className="mt-2.5 flex items-center justify-between text-[12px] text-white/65">
-        <span>{current.statusNote}</span>
-        <motion.span className="hidden @3xl:inline" style={{ opacity: hint }}>
-          Scroll untuk menelusuri ↓
-        </motion.span>
+        <div className="relative mt-2 h-[3px] overflow-hidden rounded-full">
+          <span className="absolute inset-0 bg-white/22" />
+          <motion.span
+            className="absolute inset-0 origin-left"
+            style={{
+              scaleX: fill,
+              background:
+                "linear-gradient(90deg, #34d399 0%, #facc15 34%, #fb923c 62%, #f87171 78%, #5eead4 100%)",
+            }}
+          />
+        </div>
+
+        <div className="mt-2 flex items-center justify-between text-[11px] text-white/65">
+          <span>Babak {index + 1} / {beats.length} · Klik jam untuk lompat</span>
+          <motion.span className="hidden @3xl:inline font-medium text-white/80" style={{ opacity: hint }}>
+            Scroll perlahan ↓
+          </motion.span>
+        </div>
       </div>
     </div>
   );
@@ -1147,29 +1417,34 @@ function TopBar({
     <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 @3xl:px-12 @3xl:pt-8">
       <Wordmark onClick={onEnterAtlas} />
 
-      {/* Zero-friction quick-jump pills so mobile QR scanners & busy judges never get trapped scrolling */}
       <div className="flex flex-wrap items-center gap-2" style={{ fontFamily: SANS }}>
+        <span
+          className="hidden @5xl:inline-flex items-center rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[11px] font-medium text-white/75 backdrop-blur-md"
+          style={{ fontFamily: MONO }}
+        >
+          KIS ANAVA #21 · FMIPA UGM
+        </span>
         <button
           type="button"
           onClick={onEnterAtlas}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-white/20 active:scale-[0.97] cursor-pointer"
         >
-          <Map className="size-3.5" />
+          <MapIcon className="size-3.5" />
           <span>Langsung ke Atlas</span>
         </button>
         <button
           type="button"
           onClick={onEnterClock}
-          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/40 bg-[#1F7A6E]/80 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-[#1F7A6E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#1F7A6E]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-[#1F7A6E] active:scale-[0.97] cursor-pointer"
         >
           <SunMedium className="size-3.5" />
-          <span>TEDUH-Clock Hari Ini</span>
+          <span>TEDUH-Clock</span>
         </button>
         {onOpenAudit ? (
           <button
             type="button"
             onClick={onOpenAudit}
-            className="hidden @3xl:inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/25 px-3 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md transition-colors hover:bg-white/15 hover:text-white cursor-pointer"
+            className="hidden @3xl:inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md transition-[transform,background-color,color] duration-200 hover:bg-white/15 hover:text-white active:scale-[0.97] cursor-pointer"
           >
             <BookOpen className="size-3.5" />
             <span>Buka Hitungannya</span>
@@ -1186,9 +1461,9 @@ function Shade() {
       aria-hidden
       className="pointer-events-none absolute inset-0"
       style={{
-        backgroundColor: "rgba(6,8,6,0.22)",
+        backgroundColor: "rgba(6,8,6,0.18)",
         backgroundImage:
-          "linear-gradient(to top, rgba(6,8,6,0.68) 0%, rgba(6,8,6,0.28) 32%, rgba(6,8,6,0.08) 56%, rgba(6,8,6,0.24) 100%)",
+          "linear-gradient(to top, rgba(6,10,8,0.82) 0%, rgba(6,10,8,0.44) 34%, rgba(6,10,8,0.08) 60%, rgba(6,10,8,0.34) 100%)",
       }}
     />
   );
@@ -1198,8 +1473,9 @@ function ScreenReaderBeats({ beats }: { beats: ThermalBeat[] }) {
   return (
     <ol className="sr-only">
       {beats.map((beat) => (
-        <li key={beat.place}>
-          {beat.place} ({beat.wbgtC}°C WBGT): {beat.lines.join(" ")}
+        <li key={beat.id}>
+          {beat.place} (Termometer {beat.dryTempC}°C vs WBGT {beat.wbgtC}°C):{" "}
+          {beat.lines.map((l) => l.map((s) => s.text).join("")).join(" ")} — {beat.subcopy}
         </li>
       ))}
     </ol>
@@ -1249,18 +1525,21 @@ function StillVersion({
         <div className="px-5 pb-10 pt-20 @3xl:px-12 @3xl:pb-14">
           <ol className="grid gap-6 @3xl:grid-cols-2 @3xl:gap-x-16 @3xl:gap-y-10">
             {beats.map((beat) => (
-              <li key={beat.place}>
+              <li key={beat.id}>
                 <p
-                  className="text-[12px] font-medium uppercase tracking-[0.14em] text-white/80"
-                  style={{ fontFamily: SANS }}
+                  className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/75"
+                  style={{ fontFamily: MONO }}
                 >
-                  {beat.place} · {beat.wbgtC.toFixed(1)}°C WBGT
+                  {beat.place} · WBGT {beat.wbgtC.toFixed(1)}°C
                 </p>
                 <p
-                  className="mt-2 max-w-[18em] text-balance text-[clamp(24px,7cqw,32px)] leading-[1.08] text-white @3xl:text-[clamp(30px,3cqw,44px)]"
+                  className="mt-1.5 max-w-[18em] text-balance text-[clamp(24px,7cqw,32px)] leading-[1.06] text-white @3xl:text-[clamp(30px,3cqw,44px)]"
                   style={{ fontFamily: SERIF }}
                 >
-                  {beat.lines.join(" ")}
+                  {beat.lines.map((l) => l.map((s) => s.text).join("")).join(" ")}
+                </p>
+                <p className="mt-1.5 text-xs text-white/80" style={{ fontFamily: SANS }}>
+                  {beat.subcopy}
                 </p>
               </li>
             ))}
@@ -1279,7 +1558,7 @@ function StillVersion({
 export function ForestPassageHero({
   scene = DEFAULT_SCENE,
   beats = DEFAULT_BEATS,
-  ctaLabel = "Masuk ke Atlas TEDUH-ID",
+  ctaLabel = "Jelajahi Atlas 38 Provinsi",
   ctaHref = "#teduh-workspace",
   onEnterAtlas,
   onEnterClock,
@@ -1297,9 +1576,9 @@ export function ForestPassageHero({
 
   const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, {
-    stiffness: 75,
+    stiffness: 65,
     damping: 24,
-    mass: 0.48,
+    mass: 0.55,
     restDelta: 0.0002,
   });
 
@@ -1338,9 +1617,20 @@ export function ForestPassageHero({
 
   useEffect(() => {
     if (!opened) return;
-    const t = window.setTimeout(() => setIntroDone(true), 1200);
+    const t = window.setTimeout(() => setIntroDone(true), 1100);
     return () => window.clearTimeout(t);
   }, [opened]);
+
+  const handleJumpToBeat = (beatIdx: number) => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const top = window.scrollY + rect.top;
+    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+    const targetFrac =
+      beatIdx === beats.length - 1 ? 0.94 : Math.min(0.95, beats[beatIdx].from + 0.03);
+    window.scrollTo({ top: top + scrollable * targetFrac, behavior: "smooth" });
+  };
 
   if (reduce) {
     return (
@@ -1360,7 +1650,7 @@ export function ForestPassageHero({
   const chrome = {
     initial: { opacity: 0 },
     animate: opened ? { opacity: 1 } : { opacity: 0 },
-    transition: { duration: 0.85, delay: 0.45, ease: "easeOut" as const },
+    transition: { duration: 0.75, delay: 0.35, ease: "easeOut" as const },
   };
 
   return (
@@ -1370,8 +1660,8 @@ export function ForestPassageHero({
       style={{ background: NIGHT }}
     >
       <ScreenReaderBeats beats={beats} />
-      {/* Trimmed to 390vh on desktop / 270vh on mobile for snappy competition storytelling */}
-      <div ref={wrapRef} data-track className="relative h-[270vh] md:h-[390vh] w-full">
+      {/* Balanced 450vh desktop / 300vh mobile track so each of the 5 beats breathes effortlessly */}
+      <div ref={wrapRef} data-track className="relative h-[300vh] md:h-[450vh] w-full">
         <div
           ref={stageRef}
           className="@container sticky top-0 h-[100svh] w-full overflow-hidden"
@@ -1379,11 +1669,11 @@ export function ForestPassageHero({
         >
           <motion.div
             className="absolute inset-0"
-            initial={{ opacity: 0, scale: 1.07 }}
-            animate={opened ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.07 }}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={opened ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.06 }}
             transition={{
               opacity: { duration: 0.85, ease: "easeOut" },
-              scale: { duration: 1.8, ease: EASE_OUT },
+              scale: { duration: 1.7, ease: EASE_OUT },
             }}
           >
             <DepthCamera
@@ -1416,23 +1706,29 @@ export function ForestPassageHero({
             </motion.div>
 
             <div className="flex flex-col gap-6 px-5 pb-7 @3xl:px-12 @3xl:pb-12 @5xl:flex-row @5xl:items-end @5xl:justify-between @5xl:gap-12">
-              <div className="grid min-h-[190px] @5xl:min-h-0">
-                <AnimatePresence>
+              <div className="grid min-h-[245px] @5xl:min-h-[260px]">
+                <AnimatePresence mode="sync">
                   {opened ? (
                     <Lines
-                      key={beats[index].place}
+                      key={beats[index].id}
                       beat={beats[index]}
-                      lead={introDone ? 0.28 : 0.5}
+                      lead={introDone ? 0.16 : 0.4}
                       last={index === beats.length - 1}
                       ctaLabel={ctaLabel}
                       ctaHref={ctaHref}
                       onEnterAtlas={onEnterAtlas}
+                      onEnterClock={onEnterClock}
                     />
                   ) : null}
                 </AnimatePresence>
               </div>
               <motion.div {...chrome} className="shrink-0">
-                <TrailLine beats={beats} progress={progress} index={index} />
+                <ThermalTelemetryRail
+                  beats={beats}
+                  progress={progress}
+                  index={index}
+                  onJumpToBeat={handleJumpToBeat}
+                />
               </motion.div>
             </div>
           </div>
@@ -1448,7 +1744,7 @@ export function ForestPassageHero({
       {/* Smooth dark canopy to warm editorial transition */}
       <div
         aria-hidden
-        className="h-14 w-full"
+        className="h-16 w-full"
         style={{ background: "linear-gradient(to bottom, #0b0d0a 0%, #FAF8F5 100%)" }}
       />
     </section>
