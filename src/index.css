@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #1f7a6e;
+  --primary-foreground: #ffffff;
+  --secondary: #f2ede4;
+  --secondary-foreground: #1c1917;
+  --muted: #f5f0e8;
+  --muted-foreground: #57534e;
+  --accent: #e6f3f0;
+  --accent-foreground: #11423b;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #e5dfd5;
+  --input: #dfd8cc;
+  --ring: #1f7a6e;
+  --radius: 0.75rem;
+
+  /* Semantic WBGT Thermal Scale (Permenaker 5/2018) */
+  --wbgt-safe: #1f7a6e;
+  --wbgt-caution: #ca8a04;
+  --wbgt-danger: #ea580c;
+  --wbgt-stop: #b91c1c;
+  --wbgt-gate: #1e40af;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hatch pattern utility for Quality Gate Elevation provinces */
+.bg-elevation-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(30, 64, 175, 0.08),
+    rgba(30, 64, 175, 0.08) 6px,
+    rgba(30, 64, 175, 0.18) 6px,
+    rgba(30, 64, 175, 0.18) 12px
+  );
+}
+
+/* Clean 1-Page A4 Policy Brief Print Layout */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
