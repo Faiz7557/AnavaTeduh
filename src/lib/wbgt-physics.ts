@@ -152,8 +152,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
         shortLabel: "Aman",
         cycle: "Kerja 45–60 mnt · Jeda 0–15 mnt",
         hydration: "Minum 1 gelas (250 ml) tiap 30 menit",
-        color: "#1F7A6E",
-        bgClass: "bg-[#1F7A6E]",
+        color: "#0A8F9D",
+        bgClass: "bg-[#0A8F9D]",
         thresholdUsed: 27.5,
       };
     }
@@ -164,8 +164,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
         shortLabel: "Waspada",
         cycle: "Kerja 30–45 mnt · Teduh 15–30 mnt",
         hydration: "Minum 250 ml tiap 20 menit + topi/naungan",
-        color: "#CA8A04",
-        bgClass: "bg-[#CA8A04]",
+        color: "#D98A3A",
+        bgClass: "bg-[#D98A3A]",
         thresholdUsed: 27.5,
       };
     }
@@ -176,8 +176,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
         shortLabel: "Bahaya",
         cycle: "Kerja maks 15–30 mnt · Teduh 30–45 mnt",
         hydration: "Minum 250 ml tiap 15 menit + elektrolit",
-        color: "#EA580C",
-        bgClass: "bg-[#EA580C]",
+        color: "#C65A4B",
+        bgClass: "bg-[#C65A4B]",
         thresholdUsed: 29.0,
       };
     }
@@ -187,8 +187,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
       shortLabel: "Stop Berat",
       cycle: "Hentikan kerja berat di terik (< 25% jam)",
       hydration: "Evakuasi ke tempat teduh & pendinginan aktif",
-      color: "#B91C1C",
-      bgClass: "bg-[#B91C1C]",
+      color: "#B8227B",
+      bgClass: "bg-[#B8227B]",
       thresholdUsed: 30.5,
     };
   }
@@ -201,8 +201,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
       shortLabel: "Aman",
       cycle: "Kerja 45–60 mnt · Jeda fleksibel",
       hydration: "Minum 1 gelas (250 ml) tiap 30 menit",
-      color: "#1F7A6E",
-      bgClass: "bg-[#1F7A6E]",
+      color: "#0A8F9D",
+      bgClass: "bg-[#0A8F9D]",
       thresholdUsed: 28.0,
     };
   }
@@ -213,8 +213,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
       shortLabel: "Waspada",
       cycle: "Ambil jeda 10–15 mnt tiap jam di area teduh",
       hydration: "Minum 250 ml tiap 20 menit; hindari ngetem di aspal",
-      color: "#CA8A04",
-      bgClass: "bg-[#CA8A04]",
+      color: "#D98A3A",
+      bgClass: "bg-[#D98A3A]",
       thresholdUsed: 28.0,
     };
   }
@@ -225,8 +225,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
       shortLabel: "Bahaya",
       cycle: "Berteduh 20–30 mnt tiap jam (pangkalan/minimarket)",
       hydration: "Minum 250 ml tiap 15 menit + basahi leher/wajah",
-      color: "#EA580C",
-      bgClass: "bg-[#EA580C]",
+      color: "#C65A4B",
+      bgClass: "bg-[#C65A4B]",
       thresholdUsed: 29.0,
     };
   }
@@ -236,8 +236,8 @@ export function classifyPermenaker(wbgt: number, workloadW: WorkloadWatts = 400)
     shortLabel: "Kritis",
     cycle: "Batasi narik/berjualan di terik; wajib naungan penuh",
     hydration: "Cairan elektrolit rutin & pantau gejala pusing/mual",
-    color: "#B91C1C",
-    bgClass: "bg-[#B91C1C]",
+    color: "#B8227B",
+    bgClass: "bg-[#B8227B]",
     thresholdUsed: 30.0,
   };
 }

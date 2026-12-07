@@ -1,8 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as echarts from "echarts";
-import { Activity, AlertTriangle, Mountain, Radio, Sun, Umbrella } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  Flame,
+  Mountain,
+  Radio,
+  Sun,
+  TrendingUp,
+  Umbrella,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MetricTile } from "@/components/ui/metric-tile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { classifyPermenaker, gevReturnLevel } from "@/lib/wbgt-physics";
 import type { LiveForecastBundle } from "@/lib/open-meteo";
@@ -26,6 +36,20 @@ interface TeduhDiagnosticsProps {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const HOURS = ["06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17"];
+
+const TOOLTIP_STYLE = {
+  backgroundColor: "#ffffff",
+  borderColor: "rgba(6, 59, 77, 0.14)",
+  borderWidth: 1,
+  padding: [8, 12],
+  textStyle: {
+    color: "#063b4d",
+    fontSize: 12,
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif",
+  },
+  extraCssText:
+    "border-radius: 12px; box-shadow: 0 12px 28px -8px rgba(6,59,77,0.16), 0 4px 10px -4px rgba(6,59,77,0.06);",
+};
 
 function EChartBox({
   option,
@@ -104,28 +128,30 @@ export function TeduhDiagnostics({
     );
 
     return {
-      tooltip: { trigger: "axis" },
-      legend: { bottom: 0, textStyle: { fontSize: 11, color: "#57534E" } },
-      grid: { top: 20, right: 16, bottom: 42, left: 44 },
+      tooltip: { trigger: "axis", ...TOOLTIP_STYLE },
+      legend: { bottom: 0, icon: "roundRect", itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 11, color: "#57534E" } },
+      grid: { top: 34, right: 16, bottom: 44, left: 44 },
       xAxis: {
         type: "category",
         data: years,
+        axisLine: { lineStyle: { color: "rgba(28,25,23,0.12)" } },
         axisLabel: { fontSize: 11, color: "#57534E" },
       },
       yAxis: {
         type: "value",
         name: "Hari/thn",
-        nameTextStyle: { fontSize: 11, color: "#57534E" },
+        nameGap: 12,
+        nameTextStyle: { fontSize: 11, color: "#57534E", align: "left" },
         max: 370,
         axisLabel: { fontSize: 11, color: "#57534E" },
-        splitLine: { lineStyle: { color: "#EFECE6" } },
+        splitLine: { lineStyle: { color: "rgba(28,25,23,0.06)", type: "dashed" } },
       },
       series: [
         {
           name: "Hari WBGT > 27,5°C",
           type: "bar",
           data: d275,
-          itemStyle: { color: "#EA580C", borderRadius: [2, 2, 0, 0] },
+          itemStyle: { color: "#0A8F9D", borderRadius: [5, 5, 0, 0], opacity: 0.85 },
           barMaxWidth: 10,
         },
         {
@@ -133,14 +159,16 @@ export function TeduhDiagnostics({
           type: "line",
           data: ddec,
           symbol: "none",
-          lineStyle: { width: 1.6, color: "#CA8A04", type: "dotted" },
+          itemStyle: { color: "#D98A3A" },
+          lineStyle: { width: 1.8, color: "#D98A3A", type: "dotted" },
         },
         {
           name: `Tren Theil–Sen (${province.mk_d275_decade >= 0 ? "+" : ""}${province.mk_d275_decade.toFixed(1)} hr/dek)`,
           type: "line",
           data: trendLine,
           symbol: "none",
-          lineStyle: { width: 2.4, color: "#1C1917" },
+          itemStyle: { color: "#063B4D" },
+          lineStyle: { width: 2.4, color: "#063B4D" },
         },
       ],
     };
@@ -175,25 +203,27 @@ export function TeduhDiagnostics({
     );
 
     return {
-      tooltip: { trigger: "axis" },
-      legend: { bottom: 0, textStyle: { fontSize: 11, color: "#57534E" } },
-      grid: { top: 24, right: 16, bottom: 42, left: 48 },
+      tooltip: { trigger: "axis", ...TOOLTIP_STYLE },
+      legend: { bottom: 0, icon: "roundRect", itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 11, color: "#57534E" } },
+      grid: { top: 34, right: 16, bottom: 68, left: 48 },
       xAxis: {
         type: "category",
         name: "Return Period (Thn)",
         nameLocation: "middle",
-        nameGap: 22,
+        nameGap: 24,
         nameTextStyle: { fontSize: 11, color: "#57534E" },
         data: rps.map((r) => `${r} th`),
+        axisLine: { lineStyle: { color: "rgba(28,25,23,0.12)" } },
         axisLabel: { fontSize: 11, color: "#57534E" },
       },
       yAxis: {
         type: "value",
         name: "WBGT Maks (°C)",
-        nameTextStyle: { fontSize: 11, color: "#57534E" },
+        nameGap: 12,
+        nameTextStyle: { fontSize: 11, color: "#57534E", align: "left" },
         scale: true,
         axisLabel: { fontSize: 11, color: "#57534E" },
-        splitLine: { lineStyle: { color: "#EFECE6" } },
+        splitLine: { lineStyle: { color: "rgba(28,25,23,0.06)", type: "dashed" } },
       },
       series: [
         {
@@ -201,17 +231,17 @@ export function TeduhDiagnostics({
           type: "line",
           smooth: true,
           data: c1984,
-          lineStyle: { width: 2, type: "dashed", color: "#64748B" },
-          itemStyle: { color: "#64748B" },
+          lineStyle: { width: 2, type: "dashed", color: "#466873" },
+          itemStyle: { color: "#466873" },
         },
         {
           name: "Era 2025 (Non-Stasioner GEV)",
           type: "line",
           smooth: true,
           data: c2025,
-          lineStyle: { width: 2.8, color: "#B91C1C" },
-          itemStyle: { color: "#B91C1C" },
-          areaStyle: { color: "rgba(185, 28, 28, 0.08)" },
+          lineStyle: { width: 2.8, color: "#B8227B" },
+          itemStyle: { color: "#B8227B" },
+          areaStyle: { color: "rgba(184, 34, 123, 0.1)" },
         },
       ],
     };
@@ -221,20 +251,23 @@ export function TeduhDiagnostics({
   const liveOption = useMemo(() => {
     const pts = liveForecast?.hourly24 ?? [];
     return {
-      tooltip: { trigger: "axis" },
-      legend: { bottom: 0, textStyle: { fontSize: 11, color: "#57534E" } },
-      grid: { top: 22, right: 16, bottom: 42, left: 44 },
+      tooltip: { trigger: "axis", ...TOOLTIP_STYLE },
+      legend: { bottom: 0, icon: "roundRect", itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 11, color: "#57534E" } },
+      grid: { top: 34, right: 16, bottom: 44, left: 44 },
       xAxis: {
         type: "category",
         data: pts.map((p) => p.label),
+        axisLine: { lineStyle: { color: "rgba(28,25,23,0.12)" } },
         axisLabel: { fontSize: 10, color: "#57534E", interval: 2 },
       },
       yAxis: {
         type: "value",
         name: "°C",
+        nameGap: 12,
+        nameTextStyle: { fontSize: 11, color: "#57534E", align: "left" },
         scale: true,
         axisLabel: { fontSize: 11, color: "#57534E" },
-        splitLine: { lineStyle: { color: "#EFECE6" } },
+        splitLine: { lineStyle: { color: "rgba(28,25,23,0.06)", type: "dashed" } },
       },
       series: [
         {
@@ -243,7 +276,8 @@ export function TeduhDiagnostics({
           smooth: true,
           symbol: "none",
           data: pts.map((p) => p.ta),
-          lineStyle: { width: 1.8, type: "dashed", color: "#64748B" },
+          itemStyle: { color: "#466873" },
+          lineStyle: { width: 1.8, type: "dashed", color: "#466873" },
         },
         {
           name: "WBGT Terik Langsung",
@@ -251,13 +285,20 @@ export function TeduhDiagnostics({
           smooth: true,
           symbol: "none",
           data: pts.map((p) => p.wbgtOut),
-          lineStyle: { width: 2.8, color: "#EA580C" },
-          areaStyle: { color: "rgba(234, 88, 12, 0.1)" },
+          itemStyle: { color: "#C65A4B" },
+          lineStyle: { width: 2.8, color: "#C65A4B" },
+          areaStyle: { color: "rgba(246, 183, 180, 0.28)" },
           markLine: {
             silent: true,
             symbol: "none",
-            lineStyle: { color: "#B91C1C", type: "dashed", width: 1.4 },
-            label: { formatter: "NAB Berat 27,5°C", fontSize: 10, color: "#B91C1C" },
+            lineStyle: { color: "#B8227B", type: "dashed", width: 1.4 },
+            label: {
+              position: "insideEndTop",
+              formatter: "NAB Berat 27,5°C",
+              fontSize: 10,
+              fontWeight: 600,
+              color: "#B8227B",
+            },
             data: [{ yAxis: 27.5 }],
           },
         },
@@ -267,7 +308,8 @@ export function TeduhDiagnostics({
           smooth: true,
           symbol: "none",
           data: pts.map((p) => p.wbgtShade),
-          lineStyle: { width: 2.2, color: "#1F7A6E" },
+          itemStyle: { color: "#0A8F9D" },
+          lineStyle: { width: 2.4, color: "#0A8F9D" },
         },
       ],
     };
@@ -278,8 +320,8 @@ export function TeduhDiagnostics({
     : null;
 
   return (
-    <Card className="overflow-hidden border-[var(--border)] bg-white">
-      <CardHeader className="border-b border-[var(--border)] bg-[#FDFBF8] pb-4">
+    <Card className="overflow-hidden">
+      <CardHeader className="border-b border-foreground/8 bg-card pb-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -288,8 +330,8 @@ export function TeduhDiagnostics({
               </Badge>
               <Badge variant="safe">Permenaker RI No. 5/2018 Lampiran I</Badge>
             </div>
-            <CardTitle className="mt-1.5 font-serif text-2xl sm:text-3xl font-normal tracking-tight">
-              Kalender Jam Aman 12×12 & Bukti Fisika: {locationLabel}
+            <CardTitle className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#063B4D]">
+              Kalender Jam Aman 12×12 &amp; Bukti Fisika: {locationLabel}
             </CardTitle>
             <CardDescription className="mt-0.5">
               Profil rata-rata WBGT jam-jaman (06:00–17:00 LST × 12 bulan) + tren 42 tahun,
@@ -303,7 +345,7 @@ export function TeduhDiagnostics({
               aria-label="Pilih Provinsi"
               value={province.provinsi}
               onChange={(e) => onSelectProvince(e.target.value)}
-              className="h-9 rounded-lg border border-[var(--border)] bg-white px-3 text-xs font-medium text-[#1C1917] outline-none focus:ring-2 focus:ring-[#1F7A6E]"
+              className="h-9 rounded-xl bg-card px-3 text-xs font-medium text-foreground ring-1 ring-foreground/12 outline-none focus:ring-2 focus:ring-primary"
             >
               {data.provinces_38.map((p) => (
                 <option key={p.provinsi} value={p.provinsi}>
@@ -318,7 +360,7 @@ export function TeduhDiagnostics({
                 const c = data.cities_8.find((x) => x.city_id === e.target.value);
                 if (c) onSelectCity(c);
               }}
-              className="h-9 rounded-lg border border-[#1F7A6E]/35 bg-[#E6F3F0]/60 px-3 text-xs font-medium text-[#11423B] outline-none focus:ring-2 focus:ring-[#1F7A6E]"
+              className="h-9 rounded-xl bg-primary/10 px-3 text-xs font-medium text-primary ring-1 ring-primary/25 outline-none focus:ring-2 focus:ring-primary"
             >
               <option value="">8 Kota Studi Kasus...</option>
               {data.cities_8.map((c) => (
@@ -334,10 +376,10 @@ export function TeduhDiagnostics({
       <CardContent className="p-5 space-y-5">
         {/* Quality Gate Elevation Banner */}
         {province.elev_flag_high === 1 ? (
-          <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-elevation-hatch p-3.5 text-xs text-blue-950">
-            <Mountain className="mt-0.5 size-4 shrink-0 text-blue-800" />
+          <div className="flex items-start gap-3 rounded-xl bg-elevation-hatch p-3.5 text-xs text-[#063B4D] ring-1 ring-[#063B4D]/18">
+            <Mountain className="mt-0.5 size-4 shrink-0 text-[#0A8F9D]" />
             <div>
-              <div className="font-semibold text-blue-900">
+              <div className="font-semibold text-[#063B4D]">
                 Quality Gate Elevasi ({province.ibukota}, ~{province.elev_m_approx} m dpl)
               </div>
               <p className="mt-0.5 leading-relaxed">
@@ -351,15 +393,17 @@ export function TeduhDiagnostics({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* LEFT: 12x12 Permenaker Heatmap */}
-          <div className="space-y-3">
+          <div className="flex flex-col justify-between space-y-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--secondary)] p-0.5 text-xs">
+              <div className="inline-flex rounded-xl bg-muted/90 p-1 text-xs ring-1 ring-foreground/8">
                 <button
                   type="button"
                   onClick={() => setWorkload(400)}
                   className={cn(
-                    "rounded-md px-2.5 py-1 font-medium cursor-pointer transition-colors",
-                    workload === 400 ? "bg-white text-[#1C1917] shadow-xs" : "text-[#57534E]",
+                    "rounded-lg px-2.5 py-1 font-medium cursor-pointer transition-all",
+                    workload === 400
+                      ? "bg-card text-foreground ring-1 ring-foreground/10 shadow-xs"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   400W Berat (Proyek/Tani)
@@ -368,8 +412,10 @@ export function TeduhDiagnostics({
                   type="button"
                   onClick={() => setWorkload(300)}
                   className={cn(
-                    "rounded-md px-2.5 py-1 font-medium cursor-pointer transition-colors",
-                    workload === 300 ? "bg-white text-[#1C1917] shadow-xs" : "text-[#57534E]",
+                    "rounded-lg px-2.5 py-1 font-medium cursor-pointer transition-all",
+                    workload === 300
+                      ? "bg-card text-foreground ring-1 ring-foreground/10 shadow-xs"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   300W Sedang (Ojol/PKL)
@@ -380,28 +426,28 @@ export function TeduhDiagnostics({
                 type="button"
                 onClick={() => setWithShelter((v) => !v)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
                   withShelter
-                    ? "border-[#1F7A6E] bg-[#1F7A6E] text-white"
-                    : "border-[var(--border)] bg-white text-[#1C1917] hover:bg-[var(--secondary)]",
+                    ? "bg-primary text-primary-foreground shadow-xs"
+                    : "bg-card text-foreground ring-1 ring-foreground/12 hover:bg-muted/60",
                 )}
               >
                 {withShelter ? <Umbrella className="size-3.5" /> : <Sun className="size-3.5 text-amber-600" />}
-                <span>{withShelter ? "Mode Shelter Teduh (-80% Rad)" : "Mode Terik Langsung"}</span>
+                <span>{withShelter ? "Shelter Teduh (-80% Rad)" : "Terik Langsung"}</span>
               </button>
             </div>
 
             {/* Heatmap Grid */}
-            <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[#FAF8F5] p-3">
+            <div className="overflow-x-auto rounded-xl bg-muted/40 p-3 ring-1 ring-foreground/8">
               <div className="min-w-[440px]">
-                <div className="grid grid-cols-[44px_repeat(12,minmax(0,1fr))] gap-1 text-center text-[10px] font-semibold text-[#57534E]">
+                <div className="grid grid-cols-[44px_repeat(12,minmax(0,1fr))] gap-1 text-center text-[10px] font-semibold text-muted-foreground">
                   <div className="text-left">Jam</div>
                   {MONTHS.map((m) => (
                     <div key={m}>{m}</div>
                   ))}
                 </div>
 
-                <div className="mt-1 space-y-1">
+                <div className="mt-1.5 space-y-1">
                   {displayMatrix.map((row, rIdx) => {
                     const isPeakBand = rIdx >= 4 && rIdx <= 8; // 10:00 - 14:00
                     return (
@@ -412,7 +458,7 @@ export function TeduhDiagnostics({
                         <div
                           className={cn(
                             "font-mono text-[10px] tabular-nums",
-                            isPeakBand ? "font-bold text-[#B91C1C]" : "text-[#57534E]",
+                            isPeakBand ? "font-bold text-[#B8227B]" : "text-muted-foreground",
                           )}
                         >
                           {HOURS[rIdx]}:00
@@ -442,8 +488,8 @@ export function TeduhDiagnostics({
                                 })
                               }
                               className={cn(
-                                "flex h-6 items-center justify-center rounded-xs font-mono text-[10px] font-medium text-white tabular-nums transition-transform cursor-pointer",
-                                isHov && "ring-2 ring-[#1C1917] scale-110 z-10",
+                                "flex h-6 items-center justify-center rounded-[4px] font-mono text-[10px] font-medium text-white tabular-nums transition-transform cursor-pointer",
+                                isHov && "ring-2 ring-foreground scale-110 z-10 shadow-xs",
                               )}
                               style={{ backgroundColor: st.color }}
                               title={`${MONTHS[cIdx]} ${HOURS[rIdx]}:00 — WBGT ${val}°C`}
@@ -458,38 +504,62 @@ export function TeduhDiagnostics({
                 </div>
               </div>
 
-              {/* Cell Detail Bar */}
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-xs">
-                {hoveredCell && hoveredStatus ? (
-                  <>
-                    <span className="font-medium text-[#1C1917]">
+              {/* Compact 4-Tier Permenaker Legend (Tropical Vibes Palette) */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#063B4D]/8 pt-2.5 text-[10px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-3">
+                  {[
+                    ["Aman", "#0A8F9D"],
+                    ["Waspada", "#D98A3A"],
+                    ["Bahaya", "#C65A4B"],
+                    ["Stop Berat", "#B8227B"],
+                  ].map(([lbl, col]) => (
+                    <span key={lbl} className="inline-flex items-center gap-1.5 font-medium">
+                      <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: col }} />
+                      {lbl}
+                    </span>
+                  ))}
+                </div>
+                <span className="font-mono font-semibold text-[#B8227B]">10–14 LST = Puncak Kritis</span>
+              </div>
+            </div>
+
+            {/* Cell Detail Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/35 px-3.5 py-2.5 text-xs ring-1 ring-foreground/10">
+              {hoveredCell && hoveredStatus ? (
+                <>
+                  <span className="flex items-center gap-2 font-medium text-foreground">
+                    <span
+                      className="size-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: hoveredStatus.color }}
+                    />
+                    <span>
                       {MONTHS[hoveredCell.monthIdx]} · {HOURS[hoveredCell.hourIdx]}:00 LST —{" "}
                       <span className="font-mono font-semibold" style={{ color: hoveredStatus.color }}>
                         {hoveredCell.wbgt.toFixed(1)}°C WBGT
                       </span>{" "}
-                      <span className="text-[#57534E]">
+                      <span className="text-muted-foreground">
                         (Termometer {hoveredCell.ta.toFixed(1)}°C)
                       </span>
                     </span>
-                    <span className="text-[#57534E]">{hoveredStatus.cycle}</span>
-                  </>
-                ) : (
-                  <span className="text-[#57534E]">
-                    Arahkan kursor ke sel kalender untuk melihat status hukum Permenaker 5/2018 &
-                    siklus kerja–istirahat. <strong>Pukul 10–14</strong> memuat 9 dari 10 jam kritis.
                   </span>
-                )}
-              </div>
+                  <span className="text-muted-foreground">{hoveredStatus.cycle}</span>
+                </>
+              ) : (
+                <span className="text-muted-foreground">
+                  Arahkan kursor ke sel kalender untuk melihat status hukum Permenaker 5/2018 &amp;
+                  siklus kerja–istirahat. <strong>Pukul 10–14</strong> memuat 9 dari 10 jam kritis.
+                </span>
+              )}
             </div>
           </div>
 
           {/* RIGHT: 3-Tab Scientific Charts */}
-          <div className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[#FAF8F5] p-4">
+          <div className="flex flex-col justify-between gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
             <Tabs defaultValue="live" className="w-full">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <TabsList>
                   <TabsTrigger value="live">
-                    <Radio className="mr-1.5 size-3.5 text-emerald-700" />
+                    <Radio className="mr-1.5 size-3.5 text-primary" />
                     Hari Ini
                   </TabsTrigger>
                   <TabsTrigger value="trend">
@@ -509,46 +579,70 @@ export function TeduhDiagnostics({
               </div>
 
               <TabsContent value="live">
-                <p className="mb-1 text-xs text-[#57534E]">
+                <p className="mb-1 text-xs text-muted-foreground">
                   Kurva 24 jam hari ini ({liveForecast?.dateLabel ?? "memuat..."}): bandingkan garis
-                  putus-putus <strong>Suhu Kering</strong> vs <strong>WBGT Terik</strong> &{" "}
+                  putus-putus <strong>Suhu Kering</strong> vs <strong>WBGT Terik</strong> &amp;{" "}
                   <strong>WBGT Shelter</strong>.
                 </p>
-                <EChartBox option={liveOption} height={275} />
+                <EChartBox option={liveOption} height={255} />
               </TabsContent>
 
               <TabsContent value="trend">
-                <p className="mb-1 text-xs text-[#57534E]">
+                <p className="mb-1 text-xs text-muted-foreground">
                   Deret tahunan 1984–2025 (NASA POWER tervalidasi). Kemiringan Theil–Sen:{" "}
-                  <strong>
+                  <strong className="text-foreground">
                     {province.mk_d275_decade >= 0 ? "+" : ""}
                     {province.mk_d275_decade.toFixed(1)} hari/dekade
                   </strong>{" "}
                   (Hamed–Rao MK <em>p</em> = {province.mk_d275_p < 0.001 ? "< 0,001" : province.mk_d275_p.toFixed(3)}).
                 </p>
-                <EChartBox option={trendOption} height={275} />
+                <EChartBox option={trendOption} height={255} />
               </TabsContent>
 
               <TabsContent value="gev">
-                <p className="mb-1 text-xs text-[#57534E]">
+                <p className="mb-1 text-xs text-muted-foreground">
                   Non-Stationary GEV MLE (LRT ={" "}
-                  <strong className="font-mono">{province.lrt_stat.toFixed(2)}</strong>): panas
+                  <strong className="font-mono text-foreground">{province.lrt_stat.toFixed(2)}</strong>): panas
                   ekstrem 1-dalam-20-tahun era 1984 ({province.rl20_1984_c.toFixed(1)}°C) kini
                   berulang tiap{" "}
-                  <strong className="font-mono text-[#B91C1C]">
+                  <strong className="font-mono text-[#B8227B]">
                     ~{province.rp_2025_of_1984_20yr_event.toFixed(1)} tahun
                   </strong>{" "}
                   pada 2025!
                 </p>
-                <EChartBox option={gevOption} height={275} />
+                <EChartBox option={gevOption} height={255} />
               </TabsContent>
             </Tabs>
 
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[11px] text-[#57534E]">
-              <span>Tag: [DATA RESMI NASA POWER] · [HASIL MODEL STULL–LILJEGREN &amp; GEV]</span>
-              <span className="font-mono">
-                2026 YTD: {province.anom_wbgt_2026_c >= 0 ? "+" : ""}
-                {province.anom_wbgt_2026_c.toFixed(2)}°C
+            {/* Compact 3-Metric Scientific Summary Tiles */}
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <MetricTile
+                compact
+                icon={TrendingUp}
+                label="Tren 42 Thn"
+                value={`${province.mk_d275_decade >= 0 ? "+" : ""}${province.mk_d275_decade.toFixed(1)} hr/dek`}
+                tone="primary"
+              />
+              <MetricTile
+                compact
+                icon={AlertTriangle}
+                label="Ulang GEV 2025"
+                value={`~${province.rp_2025_of_1984_20yr_event.toFixed(1)} thn`}
+                tone="stop"
+              />
+              <MetricTile
+                compact
+                icon={Flame}
+                label="Anomali 2026 YTD"
+                value={`${province.anom_wbgt_2026_c >= 0 ? "+" : ""}${province.anom_wbgt_2026_c.toFixed(2)}°C`}
+                tone="danger"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-foreground/8 pt-2.5 text-[11px] text-muted-foreground">
+              <span>[DATA RESMI NASA POWER] · [HASIL MODEL STULL–LILJEGREN &amp; GEV]</span>
+              <span className="font-mono tabular-nums">
+                LRT = {province.lrt_stat.toFixed(2)}
               </span>
             </div>
           </div>

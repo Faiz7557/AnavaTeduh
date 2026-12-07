@@ -1,4 +1,13 @@
-import { BookOpen, CheckCircle2, FlaskConical, Scale, ShieldAlert } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Database,
+  FlaskConical,
+  Scale,
+  ShieldAlert,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -7,6 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { MetricTile } from "@/components/ui/metric-tile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ProvinceRecord, TeduhMasterV2 } from "@/types/teduh";
 
@@ -58,7 +68,7 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
             </Badge>
             <Badge variant="outline">0 Data Sintetis · 100% Reproducible</Badge>
           </div>
-          <DialogTitle className="font-serif text-2xl font-normal">
+          <DialogTitle className="font-display text-2xl font-semibold text-[#063B4D]">
             Buka Hitungannya — Audit Rumus, Validasi &amp; Batasan Jujur TEDUH-ID
           </DialogTitle>
           <DialogDescription>
@@ -90,62 +100,66 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
 
           {/* TAB 1: Equations & Validation */}
           <TabsContent value="math" className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div className="rounded-xl border border-[var(--border)] bg-white p-3">
-                <div className="text-[11px] text-[#57534E]">Sampel Validasi 2024</div>
-                <div className="mt-0.5 font-mono text-base font-bold text-[#1C1917]">
-                  n = {val.n_province_days.toLocaleString("id-ID")}
-                </div>
-                <div className="text-[10px] text-[#57534E]">provinsi-hari (jam-jaman)</div>
-              </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
-                <div className="text-[11px] text-emerald-800">Korelasi Pearson (r)</div>
-                <div className="mt-0.5 font-mono text-base font-bold text-emerald-900">
-                  {val.pearson_r.toFixed(4)}
-                </div>
-                <div className="text-[10px] text-emerald-800">Harian vs jam-jaman sejati</div>
-              </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
-                <div className="text-[11px] text-emerald-800">RMSE Terkalibrasi</div>
-                <div className="mt-0.5 font-mono text-base font-bold text-emerald-900">
-                  {val.rmse_calibrated_c.toFixed(2)}°C
-                </div>
-                <div className="text-[10px] text-emerald-800">MAE = {val.mae_calibrated_c.toFixed(2)}°C</div>
-              </div>
-              <div className="rounded-xl border border-red-200 bg-red-50/70 p-3">
-                <div className="text-[11px] text-red-800">RMSE Metode Naif (RH_mean)</div>
-                <div className="mt-0.5 font-mono text-base font-bold text-red-900">
-                  {val.rmse_naive_rhmean_c.toFixed(2)}°C
-                </div>
-                <div className="text-[10px] text-red-800">Bias +1,30°C (dikoreksi ea)</div>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <MetricTile
+                compact
+                icon={Database}
+                label="Sampel Validasi 2024"
+                value={`n = ${val.n_province_days.toLocaleString("id-ID")}`}
+                caption="provinsi-hari jam-jaman"
+                tone="neutral"
+              />
+              <MetricTile
+                compact
+                icon={Activity}
+                label="Korelasi Pearson (r)"
+                value={val.pearson_r.toFixed(4)}
+                caption="Harian vs jam-jaman sejati"
+                tone="primary"
+              />
+              <MetricTile
+                compact
+                icon={CheckCircle2}
+                label="RMSE Terkalibrasi"
+                value={`${val.rmse_calibrated_c.toFixed(2)}°C`}
+                caption={`MAE = ${val.mae_calibrated_c.toFixed(2)}°C`}
+                tone="primary"
+              />
+              <MetricTile
+                compact
+                icon={AlertTriangle}
+                label="RMSE Metode Naif"
+                value={`${val.rmse_naive_rhmean_c.toFixed(2)}°C`}
+                caption="Bias +1,30°C (RH_mean)"
+                tone="stop"
+              />
             </div>
 
-            <div className="space-y-2.5 rounded-xl border border-[var(--border)] bg-white p-4">
-              <div className="font-semibold text-[#1C1917]">
+            <div className="space-y-2.5 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+              <div className="font-semibold text-foreground">
                 Empat Persamaan Utama yang Berjalan Deterministik di Browser &amp; Python:
               </div>
               <div className="space-y-2 font-mono text-[11px] text-[#292524]">
-                <div className="rounded-lg bg-[#FAF8F5] p-2.5 border border-[var(--border)]">
-                  <div className="font-sans font-semibold text-[#1F7A6E] mb-1">
+                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
+                  <div className="font-sans font-semibold text-primary mb-1">
                     1. Outdoor WBGT (Liljegren et al. 2008 + Stull 2011 + Kong &amp; Huber 2022)
                   </div>
                   WBGT_out = 0.7 · T_nw + 0.2 · T_g + 0.1 · T_a &nbsp;|&nbsp; WBGT_shade = 0.7 · T_w(Stull) + 0.3 · T_a
                 </div>
-                <div className="rounded-lg bg-[#FAF8F5] p-2.5 border border-[var(--border)]">
-                  <div className="font-sans font-semibold text-[#1F7A6E] mb-1">
+                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
+                  <div className="font-sans font-semibold text-primary mb-1">
                     2. Konservasi Tekanan Uap Harian (Anti-Bias Kelembapan Siang)
                   </div>
                   e_a = (RH_mean / 100) · e_s(T_mean) &nbsp;⇒&nbsp; RH_siang = clip(100 · e_a / e_s(T_max), 15, 100)
                 </div>
-                <div className="rounded-lg bg-[#FAF8F5] p-2.5 border border-[var(--border)]">
-                  <div className="font-sans font-semibold text-[#1F7A6E] mb-1">
+                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
+                  <div className="font-sans font-semibold text-primary mb-1">
                     3. Non-Stationary GEV Extreme Value MLE (1984–2025)
                   </div>
                   F(x; μ(t), σ, ξ) = exp(-[1 + ξ(x - μ₀ - μ₁t)/σ]^(-1/ξ)) &nbsp;|&nbsp; Uji LRT χ²₁
                 </div>
-                <div className="rounded-lg bg-[#FAF8F5] p-2.5 border border-[var(--border)]">
-                  <div className="font-sans font-semibold text-[#1F7A6E] mb-1">
+                <div className="rounded-xl bg-muted/45 p-3 ring-1 ring-foreground/8">
+                  <div className="font-sans font-semibold text-primary mb-1">
                     4. Kurva Kapasitas Kerja Fisiologis (Kjellstrom 2018 / ILO)
                   </div>
                   WLF(WBGT) = 0.5 · [1 + erf((WBGT - μ_m) / (σ_m √2))] &nbsp;(300W: 33.49±3.94°C · 400W: 32.47±4.16°C)
@@ -153,17 +167,17 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
               </div>
             </div>
 
-            <div className="rounded-xl border border-[var(--border)] bg-white p-4">
-              <div className="font-semibold text-[#1C1917] mb-2">
+            <div className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+              <div className="font-semibold text-foreground mb-2">
                 Angka Mentah Terverifikasi untuk {province.provinsi} ({province.ibukota}):
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
-                <div>mu0_1984 = {province.mu0_1984.toFixed(3)}°C</div>
-                <div>mu1_shift_42yr = +{province.mu1_shift_42yr.toFixed(3)}°C</div>
-                <div>sigma = {province.sigma.toFixed(3)} · xi = {province.xi.toFixed(3)}</div>
-                <div>UMP 2026 = Rp {province.ump_2026_rp.toLocaleString("id-ID")}</div>
-                <div>Est. Informal = {province.est_pekerja_informal_ribu.toFixed(1)} rb</div>
-                <div>Target BPU (50%×80%) = {province.target_bpu_outdoor_ribu.toFixed(1)} rb</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px] text-muted-foreground">
+                <div>mu0_1984 = <span className="text-foreground font-medium">{province.mu0_1984.toFixed(3)}°C</span></div>
+                <div>mu1_shift_42yr = <span className="text-foreground font-medium">+{province.mu1_shift_42yr.toFixed(3)}°C</span></div>
+                <div>sigma = <span className="text-foreground font-medium">{province.sigma.toFixed(3)}</span> · xi = <span className="text-foreground font-medium">{province.xi.toFixed(3)}</span></div>
+                <div>UMP 2026 = <span className="text-foreground font-medium">Rp {province.ump_2026_rp.toLocaleString("id-ID")}</span></div>
+                <div>Est. Informal = <span className="text-foreground font-medium">{province.est_pekerja_informal_ribu.toFixed(1)} rb</span></div>
+                <div>Target BPU (50%×80%) = <span className="text-foreground font-medium">{province.target_bpu_outdoor_ribu.toFixed(1)} rb</span></div>
               </div>
             </div>
           </TabsContent>
@@ -183,7 +197,7 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
                 <tbody className="divide-y divide-[var(--border)]">
                   {data.claims_register.map((row) => (
                     <tr key={row.id} className="align-top">
-                      <td className="px-3 py-2.5 font-mono font-semibold text-[#1F7A6E] whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-mono font-semibold text-[#0A8F9D] whitespace-nowrap">
                         {row.id}
                       </td>
                       <td className="px-3 py-2.5 text-[#1C1917] leading-relaxed">
@@ -242,11 +256,11 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
 
           {/* TAB 4: Honest Limitations (Working Today vs Not Proven Yet) */}
           <TabsContent value="limits" className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
-              <div className="font-bold text-emerald-900">
+            <div className="rounded-xl bg-[#A6E3E0]/30 p-4 ring-1 ring-[#0A8F9D]/25 space-y-2">
+              <div className="font-bold text-[#063B4D]">
                 Bekerja &amp; Terverifikasi Hari Ini (Data)
               </div>
-              <ul className="list-disc pl-4 space-y-1.5 text-emerald-950">
+              <ul className="list-disc pl-4 space-y-1.5 text-[#194654]">
                 <li>
                   Deret WBGT 42 tahun (1984–2025) + 2026 YTD untuk 38 provinsi &amp; 8 kota dengan
                   validasi termodinamika <strong>r = 0,981, RMSE 0,50°C</strong>.
@@ -262,11 +276,11 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
               </ul>
             </div>
 
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-2">
-              <div className="font-bold text-amber-900">
+            <div className="rounded-xl bg-[#D98A3A]/12 p-4 ring-1 ring-[#D98A3A]/30 space-y-2">
+              <div className="font-bold text-[#7A4512]">
                 Belum Terbukti di Lapangan (Target Pilot Sleman–UGM)
               </div>
-              <ul className="list-disc pl-4 space-y-1.5 text-amber-950">
+              <ul className="list-disc pl-4 space-y-1.5 text-[#5D3610]">
                 <li>
                   <strong>Resolusi grid satelit (~55 km)</strong>: belum menangkap efek mikro{" "}
                   <em>Urban Heat Island</em> aspal jalan tanpa kalibrasi alat WBGT fisik portabel

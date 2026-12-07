@@ -1,9 +1,23 @@
 import { useEffect, useMemo, useState } from "react";
 import { geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
-import { Flame, Layers, MapPin, Mountain, Pause, Play, Thermometer } from "lucide-react";
+import {
+  Flame,
+  Layers,
+  MapPin,
+  Mountain,
+  Pause,
+  Play,
+  Thermometer,
+  ThermometerSun,
+  Users,
+  Wallet,
+} from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MetricTile } from "@/components/ui/metric-tile";
+import { SegmentedProgressBar } from "@/components/ui/shadcn-studio-chart-component-01";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import type {
@@ -27,22 +41,22 @@ interface TeduhMapProps {
 
 const CLUSTER_COLORS: Record<string, { fill: string; short: string; desc: string }> = {
   "Klaster 2": {
-    fill: "#C2410C",
+    fill: "#C65A4B",
     short: "Klaster 2 · Padat Ekonomi (19 Prov)",
     desc: "81,7% kerugian nasional · median 359 hr/thn >27,5°C",
   },
   "Klaster 1": {
-    fill: "#B91C1C",
+    fill: "#B8227B",
     short: "Klaster 1 · Kritis Ganda (14 Prov)",
     desc: "Panas ekstrem + informal & kemiskinan tinggi (median 12,8%)",
   },
   "Klaster 3": {
-    fill: "#D97706",
+    fill: "#D98A3A",
     short: "Klaster 3 · Transisi Tropis (3 Prov)",
     desc: "Hazard menengah-tinggi; perhatikan beda pesisir vs pegunungan",
   },
   "Klaster 4": {
-    fill: "#1E40AF",
+    fill: "#063B4D",
     short: "Klaster 4 · Quality Gate Elevasi (2 Prov)",
     desc: "Dataran tinggi sejuk (Papua Pegunungan 0 hr/thn) — abstain!",
   },
@@ -56,21 +70,62 @@ function clusterKey(tipologi: string): string {
 }
 
 function wbgtDaysColor(days: number): string {
-  if (days <= 25) return "#DBEAFE"; // Cool elevation zone
-  if (days < 120) return "#FEF3C7";
-  if (days < 220) return "#FDE68A";
-  if (days < 300) return "#FDBA74";
-  if (days < 345) return "#EA580C";
-  return "#991B1B";
+  // Tropical Vibes Thermal Choropleth Scale
+  if (days <= 25) return "#A6E3E0"; // Cool elevation seafoam
+  if (days < 120) return "#F6B7B4"; // Blush sand
+  if (days < 220) return "#E38F7A"; // Warm terracotta peach
+  if (days < 300) return "#D98A3A"; // Sunlit mango
+  if (days < 345) return "#C65A4B"; // Burnt coral heat
+  return "#B8227B"; // Bougainvillea extreme peak
 }
 
 function tmaxColor(tmax: number): string {
-  // Deliberately gentle warm sand/peach palette reflecting why 30–33°C looks "ordinary" on standard apps
-  if (tmax < 26) return "#E2E8F0";
-  if (tmax < 29.5) return "#F5EFE6";
-  if (tmax < 31.2) return "#EFE0C9";
-  if (tmax < 32.5) return "#E8C9A0";
-  return "#DDA973";
+  // Gentle tropical sand/seafoam palette reflecting why 30–33°C looks "ordinary" on standard apps
+  if (tmax < 26) return "#D8EEED";
+  if (tmax < 29.5) return "#EEF5F4";
+  if (tmax < 31.2) return "#FAE3DF";
+  if (tmax < 32.5) return "#F6B7B4";
+  return "#E38F7A";
+}
+
+type GeoRing = [number, number][];
+
+function ringSignedArea(ring: GeoRing): number {
+  let area = 0;
+  for (let i = 0; i < ring.length - 1; i += 1) {
+    area += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+  }
+  return area / 2;
+}
+
+/**
+ * d3-geo expects spherical clockwise exterior rings (negative planar area in lon/lat)
+ * and counter-clockwise holes, opposite to RFC 7946 GeoJSON.
+ */
+function rewindGeoJsonForD3(fc: IndoGeoCollection): IndoGeoCollection {
+  const fixPolygon = (rings: GeoRing[]): GeoRing[] =>
+    rings.map((ring, idx) => {
+      const area = ringSignedArea(ring);
+      const shouldReverse = idx === 0 ? area > 0 : area < 0;
+      return shouldReverse ? [...ring].reverse() : ring;
+    });
+
+  return {
+    ...fc,
+    features: fc.features.map((feat) => ({
+      ...feat,
+      geometry:
+        feat.geometry.type === "Polygon"
+          ? {
+              ...feat.geometry,
+              coordinates: fixPolygon(feat.geometry.coordinates as GeoRing[]),
+            }
+          : {
+              ...feat.geometry,
+              coordinates: (feat.geometry.coordinates as GeoRing[][]).map(fixPolygon),
+            },
+    })),
+  };
 }
 
 export function TeduhMap({
@@ -114,15 +169,16 @@ export function TeduhMap({
     return () => window.clearInterval(id);
   }, [playing, timelineMode, years.length]);
 
-  const { projection, pathGen } = useMemo(() => {
+  const { fixedGeojson, projection, pathGen } = useMemo(() => {
+    const rewound = rewindGeoJsonForD3(geojson);
     const proj = geoMercator().fitExtent(
       [
         [18, 16],
         [902, 368],
       ],
-      geojson as unknown as GeoPermissibleObjects,
+      rewound as unknown as GeoPermissibleObjects,
     );
-    return { projection: proj, pathGen: geoPath().projection(proj) };
+    return { fixedGeojson: rewound, projection: proj, pathGen: geoPath().projection(proj) };
   }, [geojson]);
 
   const getProvinceDaysForTimeline = (p: ProvinceRecord): number => {
@@ -169,8 +225,8 @@ export function TeduhMap({
   }, [data.provinces_38, timelineMode, yearIdx]);
 
   return (
-    <Card className="overflow-hidden border-[var(--border)] bg-white">
-      <CardHeader className="border-b border-[var(--border)] bg-[#FDFBF8] pb-4">
+    <Card className="overflow-hidden">
+      <CardHeader className="border-b border-foreground/8 bg-card pb-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -179,7 +235,7 @@ export function TeduhMap({
               </Badge>
               <Badge variant="danger">Momen &ldquo;Aha! 5 Detik&rdquo;</Badge>
             </div>
-            <CardTitle className="mt-1.5 font-serif text-2xl sm:text-3xl font-normal tracking-tight">
+            <CardTitle className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#063B4D]">
               Peta Kontras: Termometer Biasa vs Realitas WBGT 38 Provinsi
             </CardTitle>
             <CardDescription className="mt-0.5 max-w-2xl">
@@ -190,28 +246,28 @@ export function TeduhMap({
           </div>
 
           {/* 3-Way Aha! 5-Second Layer Switcher */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--secondary)] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10">
             <button
               type="button"
               onClick={() => setLayer("tmax")}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                 layer === "tmax"
-                  ? "bg-white text-[#1C1917] shadow-xs"
-                  : "text-[#57534E] hover:text-[#1C1917]",
+                  ? "bg-white text-[#063B4D] ring-1 ring-[#063B4D]/12 shadow-xs"
+                  : "text-[#466873] hover:text-[#063B4D]",
               )}
             >
-              <Thermometer className="size-3.5 text-amber-600" />
+              <Thermometer className="size-3.5 text-[#D98A3A]" />
               <span>Termometer Biasa (Tmax)</span>
             </button>
             <button
               type="button"
               onClick={() => setLayer("wbgt")}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                 layer === "wbgt"
-                  ? "bg-[#B91C1C] text-white shadow-xs"
-                  : "text-[#57534E] hover:text-[#1C1917]",
+                  ? "bg-[#B8227B] text-white shadow-xs"
+                  : "text-[#466873] hover:text-[#063B4D]",
               )}
             >
               <Flame className="size-3.5" />
@@ -221,10 +277,10 @@ export function TeduhMap({
               type="button"
               onClick={() => setLayer("cluster")}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                 layer === "cluster"
-                  ? "bg-[#1F7A6E] text-white shadow-xs"
-                  : "text-[#57534E] hover:text-[#1C1917]",
+                  ? "bg-[#0A8F9D] text-white shadow-xs"
+                  : "text-[#466873] hover:text-[#063B4D]",
               )}
             >
               <Layers className="size-3.5" />
@@ -238,12 +294,12 @@ export function TeduhMap({
         {/* Contextual Layer Narrative Banner */}
         <div
           className={cn(
-            "flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-2.5 text-xs",
+            "flex flex-wrap items-center justify-between gap-2 border-b border-[#063B4D]/8 px-5 py-2.5 text-xs",
             layer === "tmax"
-              ? "bg-amber-50/70 text-amber-950"
+              ? "bg-[#D98A3A]/12 text-[#7A4512]"
               : layer === "wbgt"
-                ? "bg-red-50/80 text-red-950"
-                : "bg-teal-50/70 text-teal-950",
+                ? "bg-[#F6B7B4]/30 text-[#7A1D52]"
+                : "bg-[#A6E3E0]/30 text-[#063B4D]",
           )}
         >
           {layer === "tmax" ? (
@@ -274,8 +330,8 @@ export function TeduhMap({
         </div>
 
         {/* Map Canvas + Right Contextual Card */}
-        <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px]">
-          <div className="relative bg-[#F6F4EF] p-2 sm:p-4">
+        <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px]">
+          <div className="relative bg-[#F1F8F8] p-3 sm:p-4">
             <svg
               viewBox="0 0 920 385"
               className="h-auto w-full select-none"
@@ -290,17 +346,17 @@ export function TeduhMap({
                   patternUnits="userSpaceOnUse"
                   patternTransform="rotate(45)"
                 >
-                  <rect width="8" height="8" fill="#DBEAFE" />
-                  <line x1="0" y1="0" x2="0" y2="8" stroke="#1E40AF" strokeWidth="2.5" />
+                  <rect width="8" height="8" fill="#A6E3E0" />
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#063B4D" strokeWidth="2.5" />
                 </pattern>
               </defs>
 
-              {/* Subtle ocean grid */}
-              <rect x="0" y="0" width="920" height="385" rx="10" fill="#EFF3F1" />
+              {/* Luminous tropical lagoon ocean backdrop */}
+              <rect x="0" y="0" width="920" height="385" rx="14" fill="#E6F4F4" />
 
               {/* 38 Province Polygons */}
               <g>
-                {geojson.features.map((feat) => {
+                {fixedGeojson.features.map((feat) => {
                   const name = feat.properties.provinsi;
                   const p = provMap.get(name);
                   const isSelected = name === selectedProv;
@@ -311,7 +367,7 @@ export function TeduhMap({
                       key={name}
                       d={d}
                       fill={getFill(p)}
-                      stroke={isSelected ? "#111827" : isHovered ? "#1F7A6E" : "#FFFFFF"}
+                      stroke={isSelected ? "#063B4D" : isHovered ? "#0A8F9D" : "#FFFFFF"}
                       strokeWidth={isSelected ? 2.1 : isHovered ? 1.4 : 0.7}
                       className="cursor-pointer transition-colors duration-300"
                       onMouseEnter={() => setHoveredProv(name)}
@@ -342,21 +398,22 @@ export function TeduhMap({
                       {isCityActive || isYogya ? (
                         <circle
                           r={isCityActive ? 10 : 8}
-                          fill={isYogya ? "rgba(31, 122, 110, 0.25)" : "rgba(28, 25, 23, 0.2)"}
+                          fill={isYogya ? "rgba(76, 198, 195, 0.38)" : "rgba(6, 59, 77, 0.2)"}
                         />
                       ) : null}
                       <circle
                         r={isCityActive ? 5.2 : 4}
-                        fill={isYogya ? "#1F7A6E" : "#1C1917"}
+                        fill={isYogya ? "#0A8F9D" : "#063B4D"}
                         stroke="#FFFFFF"
                         strokeWidth={1.6}
                       />
                       <text
-                        x={7}
-                        y={-5}
+                        x={isYogya ? 0 : pt[0] > 830 ? -7 : 7}
+                        y={isYogya ? 15 : -5}
+                        textAnchor={isYogya ? "middle" : pt[0] > 830 ? "end" : "start"}
                         fontSize={isYogya || isCityActive ? 10.5 : 9}
                         fontWeight={isYogya || isCityActive ? 700 : 600}
-                        fill="#1C1917"
+                        fill="#063B4D"
                         paintOrder="stroke"
                         stroke="#FFFFFF"
                         strokeWidth={2.6}
@@ -370,20 +427,20 @@ export function TeduhMap({
             </svg>
 
             {/* Legend Row */}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#57534E]">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-[#466873]">
               {layer === "tmax" ? (
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-medium text-[#1C1917]">Tmax 2024 (°C):</span>
+                  <span className="font-semibold text-[#063B4D]">Tmax 2024 (°C):</span>
                   {[
-                    ["<26°", "#E2E8F0"],
-                    ["26–29°", "#F5EFE6"],
-                    ["29–31°", "#EFE0C9"],
-                    ["31–32,5°", "#E8C9A0"],
-                    [">32,5°", "#DDA973"],
+                    ["<26°", "#D8EEED"],
+                    ["26–29°", "#EEF5F4"],
+                    ["29–31°", "#FAE3DF"],
+                    ["31–32,5°", "#F6B7B4"],
+                    [">32,5°", "#E38F7A"],
                   ].map(([lbl, col]) => (
                     <span key={lbl} className="inline-flex items-center gap-1">
                       <span
-                        className="inline-block size-3 rounded-xs border border-black/15"
+                        className="inline-block size-3 rounded-xs border border-[#063B4D]/15"
                         style={{ background: col }}
                       />
                       {lbl}
@@ -392,17 +449,17 @@ export function TeduhMap({
                 </div>
               ) : layer === "wbgt" ? (
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-medium text-[#1C1917]">Hari WBGT &gt; 27,5°C/thn:</span>
+                  <span className="font-semibold text-[#063B4D]">Hari WBGT &gt; 27,5°C/thn:</span>
                   {[
-                    ["≤25 hr (Elevasi)", "#DBEAFE"],
-                    ["120–220", "#FDE68A"],
-                    ["220–300", "#FDBA74"],
-                    ["300–345", "#EA580C"],
-                    ["345–366 hr", "#991B1B"],
+                    ["≤25 hr (Elevasi)", "#A6E3E0"],
+                    ["120–220", "#E38F7A"],
+                    ["220–300", "#D98A3A"],
+                    ["300–345", "#C65A4B"],
+                    ["345–366 hr", "#B8227B"],
                   ].map(([lbl, col]) => (
                     <span key={lbl} className="inline-flex items-center gap-1">
                       <span
-                        className="inline-block size-3 rounded-xs border border-black/15"
+                        className="inline-block size-3 rounded-xs border border-[#063B4D]/15"
                         style={{ background: col }}
                       />
                       {lbl}
@@ -414,7 +471,7 @@ export function TeduhMap({
                   {Object.entries(CLUSTER_COLORS).map(([k, v]) => (
                     <span key={k} className="inline-flex items-center gap-1">
                       <span
-                        className="inline-block size-3 rounded-xs border border-black/15"
+                        className="inline-block size-3 rounded-xs border border-[#063B4D]/15"
                         style={{ background: v.fill }}
                       />
                       {v.short.split(" · ")[0]}
@@ -423,16 +480,16 @@ export function TeduhMap({
                 </div>
               )}
 
-              <span className="inline-flex items-center gap-1 text-[#1E40AF] font-medium">
-                <Mountain className="size-3.5" />
-                Arsir Biru = Quality Gate Elevasi
+              <span className="inline-flex items-center gap-1 text-[#063B4D] font-semibold">
+                <Mountain className="size-3.5 text-[#0A8F9D]" />
+                Arsir Laguna = Quality Gate Elevasi
               </span>
             </div>
 
             {/* Time-Machine Scrubber Bar (1984 -> 2025 -> 2026 YTD -> CMIP6 2050) */}
-            <div className="mt-3 rounded-xl border border-[var(--border)] bg-white p-3">
+            <div className="mt-3 rounded-xl bg-card p-3.5 ring-1 ring-foreground/10">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <Button
                     size="sm"
                     variant={playing ? "destructive" : "default"}
@@ -446,7 +503,7 @@ export function TeduhMap({
                     {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
                     <span>{playing ? "Jeda" : "Putar 42 Thn"}</span>
                   </Button>
-                  <span className="text-xs font-semibold tabular-nums text-[#1C1917]">
+                  <span className="text-xs font-semibold tabular-nums text-foreground">
                     {timelineMode === "historical"
                       ? `Tahun ${activeYear}`
                       : timelineMode === "ytd2026"
@@ -458,7 +515,7 @@ export function TeduhMap({
                 </div>
 
                 {/* Quick Horizon Pills */}
-                <div className="flex flex-wrap items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1 rounded-lg bg-muted/80 p-0.5 ring-1 ring-foreground/8">
                   {(
                     [
                       ["historical", "1984–2025"],
@@ -476,10 +533,10 @@ export function TeduhMap({
                         if (layer === "tmax") setLayer("wbgt");
                       }}
                       className={cn(
-                        "rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+                        "rounded-md px-2.5 py-1 text-[11px] font-medium transition-all cursor-pointer",
                         timelineMode === id
-                          ? "bg-[#1C1917] text-white"
-                          : "bg-[var(--secondary)] text-[#57534E] hover:text-[#1C1917]",
+                          ? "bg-foreground text-background shadow-xs"
+                          : "text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {label}
@@ -489,8 +546,8 @@ export function TeduhMap({
               </div>
 
               {timelineMode === "historical" ? (
-                <div className="mt-2.5 flex items-center gap-3">
-                  <span className="font-mono text-[11px] text-[#57534E]">1984</span>
+                <div className="mt-3 flex items-center gap-3">
+                  <span className="font-mono text-[11px] text-muted-foreground">1984</span>
                   <Slider
                     min={0}
                     max={years.length - 1}
@@ -502,33 +559,58 @@ export function TeduhMap({
                       if (layer === "tmax") setLayer("wbgt");
                     }}
                   />
-                  <span className="font-mono text-[11px] text-[#57534E]">2025</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">2025</span>
                 </div>
               ) : null}
             </div>
           </div>
 
-          {/* Right Live Inspector Panel */}
-          <div className="flex flex-col justify-between border-t xl:border-l xl:border-t-0 border-[var(--border)] bg-white p-5">
+          {/* Right Live Inspector Panel (shadcn-studio card style) */}
+          <div className="flex flex-col justify-between border-t xl:border-l xl:border-t-0 border-foreground/8 bg-card p-5">
             <div className="space-y-4">
-              <div>
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {hoveredProv ? "Pratinjau Kursor" : "Provinsi Terpilih"}
                   </span>
                   <Badge variant={inspectedProv.elev_flag_high ? "gate" : "outline"}>
                     {inspectedProv.ibukota} · {inspectedProv.elev_m_approx} m
                   </Badge>
                 </div>
-                <h4 className="mt-1 font-serif text-2xl text-[#1C1917]">{inspectedProv.provinsi}</h4>
-                <p className="text-xs text-[#57534E]">{inspectedProv.tipologi_gmm}</p>
+
+                <div className="flex items-center gap-3">
+                  <Avatar className="size-10 rounded-xl after:border-0">
+                    <AvatarFallback
+                      className={cn(
+                        "rounded-xl",
+                        inspectedProv.elev_flag_high
+                          ? "bg-[#A6E3E0]/55 text-[#063B4D]"
+                          : "bg-[#A6E3E0]/45 text-[#0A8F9D]",
+                      )}
+                    >
+                      {inspectedProv.elev_flag_high ? (
+                        <Mountain className="size-5" />
+                      ) : (
+                        <MapPin className="size-5" />
+                      )}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <h4 className="font-display text-2xl font-semibold leading-tight text-[#063B4D]">
+                      {inspectedProv.provinsi}
+                    </h4>
+                    <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
+                      {inspectedProv.tipologi_gmm}
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Quality Gate Mini Warning */}
               {inspectedProv.elev_flag_high === 1 ? (
-                <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-950">
-                  <div className="flex items-center gap-1.5 font-semibold text-blue-900">
-                    <Mountain className="size-3.5" />
+                <div className="rounded-xl bg-[#A6E3E0]/35 p-3 text-xs text-[#063B4D] ring-1 ring-[#063B4D]/18">
+                  <div className="flex items-center gap-1.5 font-semibold text-[#063B4D]">
+                    <Mountain className="size-3.5 text-[#0A8F9D]" />
                     Quality Gate Elevasi Aktif
                   </div>
                   <p className="mt-1 leading-relaxed">
@@ -539,67 +621,88 @@ export function TeduhMap({
                 </div>
               ) : null}
 
-              {/* Key Verified Metrics */}
+              {/* Key Verified Metrics (shadcn-studio MetricTile grid) */}
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="rounded-lg border border-[var(--border)] bg-[#FAF8F5] p-2.5">
-                  <div className="text-[11px] text-[#57534E]">Hari WBGT &gt;27,5°C</div>
-                  <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[#B91C1C]">
-                    {inspectedDays} <span className="text-xs font-normal text-[#57534E]">hr/thn</span>
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[var(--border)] bg-[#FAF8F5] p-2.5">
-                  <div className="text-[11px] text-[#57534E]">Luput Termometer</div>
-                  <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[#EA580C]">
-                    {inspectedProv.share_menipu_pct.toFixed(1)}%
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[var(--border)] bg-[#FAF8F5] p-2.5">
-                  <div className="text-[11px] text-[#57534E]">Pekerja Informal</div>
-                  <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[#1C1917]">
-                    {inspectedProv.informal_pct_2025.toFixed(1)}%
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[var(--border)] bg-[#FAF8F5] p-2.5">
-                  <div className="text-[11px] text-[#57534E]">Erosi Upah (Mid)</div>
-                  <div className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[#1C1917]">
-                    Rp {inspectedProv.kerugian_ekonomi_mid_triliun_rp.toFixed(1)} T
-                  </div>
-                </div>
+                <MetricTile
+                  compact
+                  icon={Flame}
+                  label="WBGT >27,5°C"
+                  value={
+                    <>
+                      {inspectedDays}{" "}
+                      <span className="text-[10px] font-normal text-muted-foreground">hr</span>
+                    </>
+                  }
+                  tone="stop"
+                />
+                <MetricTile
+                  compact
+                  icon={ThermometerSun}
+                  label="Luput Termo."
+                  value={`${inspectedProv.share_menipu_pct.toFixed(1)}%`}
+                  tone="danger"
+                />
+                <MetricTile
+                  compact
+                  icon={Users}
+                  label="Informal"
+                  value={`${inspectedProv.informal_pct_2025.toFixed(1)}%`}
+                  tone="neutral"
+                />
+                <MetricTile
+                  compact
+                  icon={Wallet}
+                  label="Erosi Upah"
+                  value={`Rp ${inspectedProv.kerugian_ekonomi_mid_triliun_rp.toFixed(1)} T`}
+                  tone="primary"
+                />
               </div>
 
-              {/* Quick Contrast Readout */}
-              <div className="rounded-lg border border-[var(--border)] p-3 text-xs space-y-1.5">
-                <div className="flex justify-between">
-                  <span className="text-[#57534E]">Suhu Kering Rata-rata (Tmax)</span>
-                  <span className="font-mono font-medium tabular-nums">
-                    {inspectedTmaxYear.toFixed(1)}°C
-                  </span>
+              {/* Segmented Risk Score & Contrast Card */}
+              <div className="rounded-xl bg-muted/35 p-3.5 ring-1 ring-foreground/10 space-y-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between text-xs">
+                    <span className="font-medium text-muted-foreground">Skor Risiko TEDUH-ID</span>
+                    <span className="font-mono text-base font-semibold tabular-nums text-primary">
+                      {inspectedProv.teduh_risk_score.toFixed(1)}
+                      <span className="text-[11px] font-normal text-muted-foreground"> / 100</span>
+                    </span>
+                  </div>
+                  <SegmentedProgressBar
+                    percentage={inspectedProv.teduh_risk_score}
+                    totalBars={18}
+                    className="h-5"
+                    ariaLabel={`Skor Risiko TEDUH-ID ${inspectedProv.provinsi}: ${inspectedProv.teduh_risk_score.toFixed(1)} dari 100`}
+                  />
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#57534E]">Skor Risiko TEDUH-ID</span>
-                  <span className="font-mono font-semibold tabular-nums text-[#1F7A6E]">
-                    {inspectedProv.teduh_risk_score.toFixed(1)} / 100
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#57534E]">Reduksi Shift + Shelter (2024)</span>
-                  <span className="font-mono font-semibold tabular-nums text-[#1F7A6E]">
-                    -{inspectedProv.reduksi_jam_kombinasi_pct.toFixed(1)}%
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#57534E]">Subsidi BPU APBD (50% Out)</span>
-                  <span className="font-mono font-medium tabular-nums">
-                    Rp {inspectedProv.biaya_subsidi_bpu_miliar_rp_thn.toFixed(1)} M/thn
-                  </span>
+
+                <div className="space-y-1.5 border-t border-foreground/8 pt-2.5 text-xs">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Suhu Kering (Tmax)</span>
+                    <span className="font-mono font-medium tabular-nums">
+                      {inspectedTmaxYear.toFixed(1)}°C
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Reduksi Shift + Shelter</span>
+                    <span className="font-mono font-semibold tabular-nums text-primary">
+                      -{inspectedProv.reduksi_jam_kombinasi_pct.toFixed(1)}%
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Subsidi BPU APBD (50%)</span>
+                    <span className="font-mono font-medium tabular-nums">
+                      Rp {inspectedProv.biaya_subsidi_bpu_miliar_rp_thn.toFixed(1)} M/thn
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Quick Case-Study Shortcuts */}
-            <div className="mt-4 border-t border-[var(--border)] pt-3">
-              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
-                <MapPin className="size-3.5 text-[#1F7A6E]" />
+            <div className="mt-4 border-t border-foreground/8 pt-3.5">
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <MapPin className="size-3.5 text-primary" />
                 Sorotan Cepat Juri
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -615,10 +718,10 @@ export function TeduhMap({
                     type="button"
                     onClick={() => onSelectProvince(q.prov)}
                     className={cn(
-                      "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+                      "rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer",
                       selectedProv === q.prov
-                        ? "border-[#1F7A6E] bg-[#1F7A6E] text-white"
-                        : "border-[var(--border)] bg-[#FAF8F5] text-[#1C1917] hover:bg-[var(--secondary)]",
+                        ? "bg-[#0A8F9D] text-white shadow-xs"
+                        : "bg-[#ECF5F4] text-[#063B4D] ring-1 ring-[#063B4D]/10 hover:bg-[#A6E3E0]/45",
                     )}
                   >
                     {q.label}

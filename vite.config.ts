@@ -15,6 +15,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           echarts: ["echarts"],
+          recharts: ["recharts"],
           motion: ["framer-motion"],
           d3: ["d3-geo"],
         },

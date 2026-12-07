@@ -5,8 +5,9 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
+      data-slot="card"
       className={cn(
-        "rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_1px_2px_rgba(28,25,23,0.04)]",
+        "group/card rounded-2xl bg-card text-card-foreground ring-1 ring-[#063B4D]/10 shadow-[0_4px_20px_-6px_rgba(6,59,77,0.06)]",
         className,
       )}
       {...props}
@@ -17,7 +18,12 @@ Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col space-y-1.5 p-5", className)} {...props} />
+    <div
+      ref={ref}
+      data-slot="card-header"
+      className={cn("flex flex-col space-y-1.5 p-5 sm:p-6", className)}
+      {...props}
+    />
   ),
 );
 CardHeader.displayName = "CardHeader";
@@ -26,7 +32,8 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTML
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn("font-semibold leading-snug tracking-tight text-[var(--foreground)]", className)}
+      data-slot="card-title"
+      className={cn("font-display font-semibold leading-snug tracking-tight text-[#063B4D]", className)}
       {...props}
     />
   ),
@@ -37,13 +44,18 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-xs text-[var(--muted-foreground)] leading-relaxed", className)} {...props} />
+  <p
+    ref={ref}
+    data-slot="card-description"
+    className={cn("text-xs sm:text-[13px] text-muted-foreground leading-relaxed", className)}
+    {...props}
+  />
 ));
 CardDescription.displayName = "CardDescription";
 
 const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("p-5 pt-0", className)} {...props} />
+    <div ref={ref} data-slot="card-content" className={cn("p-5 sm:p-6 pt-0", className)} {...props} />
   ),
 );
 CardContent.displayName = "CardContent";

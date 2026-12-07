@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -24,36 +25,61 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Tropical Vibes Extended Palette Tokens */
+  --color-lagoon: #063b4d;
+  --color-tropical-teal: #0a8f9d;
+  --color-turquoise: #4cc6c3;
+  --color-seafoam: #a6e3e0;
+  --color-blush-sand: #f6b7b4;
+  --color-terracotta: #e38f7a;
+  --color-coral-heat: #c65a4b;
+  --color-bougainvillea: #b8227b;
+  --color-mango: #d98a3a;
+  --color-canopy: #6b8f3d;
 }
 
 :root {
-  --background: #faf8f5;
-  --foreground: #1c1917;
+  /* Luminous Sunlit Tropical Editorial Surface System */
+  --background: #f7faf9;
+  --foreground: #063b4d;
   --card: #ffffff;
-  --card-foreground: #1c1917;
+  --card-foreground: #063b4d;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #1f7a6e;
+  --popover-foreground: #063b4d;
+  --primary: #0a8f9d;
   --primary-foreground: #ffffff;
-  --secondary: #f2ede4;
-  --secondary-foreground: #1c1917;
-  --muted: #f5f0e8;
-  --muted-foreground: #57534e;
-  --accent: #e6f3f0;
-  --accent-foreground: #11423b;
-  --destructive: #b91c1c;
+  --secondary: #ecf5f4;
+  --secondary-foreground: #063b4d;
+  --muted: #eef6f5;
+  --muted-foreground: #466873;
+  --accent: #a6e3e0;
+  --accent-foreground: #063b4d;
+  --destructive: #b8227b;
   --destructive-foreground: #ffffff;
-  --border: #e5dfd5;
-  --input: #dfd8cc;
-  --ring: #1f7a6e;
-  --radius: 0.75rem;
+  --border: #d5e6e5;
+  --input: #cfe2e1;
+  --ring: #0a8f9d;
+  --radius: 0.9rem;
 
-  /* Semantic WBGT Thermal Scale (Permenaker 5/2018) */
-  --wbgt-safe: #1f7a6e;
-  --wbgt-caution: #ca8a04;
-  --wbgt-danger: #ea580c;
-  --wbgt-stop: #b91c1c;
-  --wbgt-gate: #1e40af;
+  /* Tropical Vibes Palette Variables */
+  --tropical-lagoon: #063b4d;
+  --tropical-teal: #0a8f9d;
+  --tropical-turquoise: #4cc6c3;
+  --tropical-seafoam: #a6e3e0;
+  --tropical-blush: #f6b7b4;
+  --tropical-peach: #e38f7a;
+  --tropical-coral: #c65a4b;
+  --tropical-magenta: #b8227b;
+  --tropical-mango: #d98a3a;
+  --tropical-canopy: #6b8f3d;
+
+  /* Semantic WBGT Thermal Scale synced to Tropical Vibes Palette (Permenaker 5/2018) */
+  --wbgt-safe: #0a8f9d;
+  --wbgt-caution: #d98a3a;
+  --wbgt-danger: #c65a4b;
+  --wbgt-stop: #b8227b;
+  --wbgt-gate: #063b4d;
 }
 
 @layer base {
@@ -68,20 +94,34 @@
     background-color: var(--background);
     color: var(--foreground);
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hatch pattern utility for Quality Gate Elevation provinces */
+/* Soft Tropical Mesh Background Glow */
+.bg-tropical-mist {
+  background-image:
+    radial-gradient(60% 50% at 8% 0%, rgba(166, 227, 224, 0.28), transparent 65%),
+    radial-gradient(45% 45% at 96% 12%, rgba(246, 183, 180, 0.2), transparent 65%),
+    radial-gradient(50% 40% at 50% 100%, rgba(76, 198, 195, 0.12), transparent 70%);
+}
+
+/* Hatch pattern utility for Quality Gate Elevation provinces (Deep Lagoon over Seafoam) */
 .bg-elevation-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(30, 64, 175, 0.08),
-    rgba(30, 64, 175, 0.08) 6px,
-    rgba(30, 64, 175, 0.18) 6px,
-    rgba(30, 64, 175, 0.18) 12px
+    rgba(166, 227, 224, 0.35),
+    rgba(166, 227, 224, 0.35) 6px,
+    rgba(6, 59, 77, 0.1) 6px,
+    rgba(6, 59, 77, 0.1) 12px
   );
 }
 

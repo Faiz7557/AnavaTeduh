@@ -24,12 +24,12 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
   return (
     <div className="print-only hidden text-[#111111] font-sans text-[11px] leading-relaxed">
       {/* Official Header */}
-      <div className="flex items-start justify-between border-b-2 border-[#1F7A6E] pb-3">
+      <div className="flex items-start justify-between border-b-2 border-[#0A8F9D] pb-3">
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-widest text-[#1F7A6E]">
+          <div className="text-[10px] font-bold uppercase tracking-widest text-[#0A8F9D]">
             TEDUH-ID · RINGKASAN KEBIJAKAN ADAPTASI STRES PANAS KERJA (1 HALAMAN)
           </div>
-          <h1 className="mt-1 font-serif text-2xl font-bold text-[#111111]">
+          <h1 className="mt-1 font-display text-2xl font-bold text-[#063B4D]">
             Protokol Jam Kerja Adaptif WBGT &amp; Subsidi BPJS TK BPU — {province.provinsi}
           </h1>
           <p className="text-[10px] text-[#57534E]">
@@ -46,19 +46,19 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
 
       {/* 1. Ringkasan Bukti Risiko */}
       <div className="mt-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#1F7A6E]">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A8F9D]">
           1. Diagnosis Bukti Iklim &amp; Kerentanan Pekerja Informal [DATA RESMI + HASIL MODEL]
         </h2>
         <div className="mt-1.5 grid grid-cols-4 gap-2">
           <div className="rounded border border-stone-300 p-2">
             <div className="text-[9px] text-stone-600">Hari WBGT &gt;27,5°C (2024)</div>
-            <div className="font-mono text-sm font-bold text-[#B91C1C]">
+            <div className="font-mono text-sm font-bold text-[#B8227B]">
               {province.hari_exceed_275_2024} hr/thn
             </div>
           </div>
           <div className="rounded border border-stone-300 p-2">
             <div className="text-[9px] text-stone-600">Luput Termometer (T≤33°C)</div>
-            <div className="font-mono text-sm font-bold text-[#EA580C]">
+            <div className="font-mono text-sm font-bold text-[#C65A4B]">
               {province.share_menipu_pct.toFixed(1)}% ({province.hari_menipu_2024} hr)
             </div>
           </div>
@@ -96,7 +96,7 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
 
       {/* 2. Hasil Simulasi Intervensi */}
       <div className="mt-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#1F7A6E]">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A8F9D]">
           2. Rekomendasi Paket Intervensi &amp; Backtest 2024 [SIMULASI/ASUMSI]
         </h2>
         <table className="mt-1.5 w-full border-collapse border border-stone-300 text-[10px]">
@@ -116,7 +116,7 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
               <td className="border border-stone-300 p-1.5 font-mono">
                 {sim.baseHoursDanger.toLocaleString("id-ID")} jam/thn
               </td>
-              <td className="border border-stone-300 p-1.5 font-mono font-bold text-[#1F7A6E]">
+              <td className="border border-stone-300 p-1.5 font-mono font-bold text-[#0A8F9D]">
                 {sim.simHoursDanger.toLocaleString("id-ID")} jam/thn
               </td>
               <td className="border border-stone-300 p-1.5 font-mono font-bold">
@@ -156,7 +156,7 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
 
       {/* 3. Draf Klausul Operasional */}
       <div className="mt-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#1F7A6E]">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A8F9D]">
           3. Draf Klausul Operasional Surat Edaran Disnakerda / Bappeda
         </h2>
         <ol className="mt-1 list-decimal pl-4 space-y-1">
