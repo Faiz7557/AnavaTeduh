@@ -144,7 +144,7 @@ export function TeduhExecutiveOverview({
         icon: ShieldCheck,
         title: "Subsidi BPU APBD",
         value: `Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M`,
-        caption: `Rp 16.800/bln · rasio ${sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}`,
+        caption: `Rp ${sim.bpuMonthlyTariffRp.toLocaleString("id-ID")}/bln · rasio ${sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}`,
         badgeClassName: "bg-[#A6E3E0]/45 text-[#0A8F9D]",
         valueClassName: "text-[#0A8F9D]",
       },

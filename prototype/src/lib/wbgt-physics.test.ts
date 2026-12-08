@@ -1,7 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { classifyPermenaker, computeWbgtLiljegren, kjellstromWlf, stullTw } from "./wbgt-physics";
+import {
+  classifyPermenaker,
+  computeCollectiveBpuCost,
+  computeCrewHydrationPlan,
+  computeWbgtLiljegren,
+  evaluateSymptomTriage,
+  kjellstromWlf,
+  runProvinceSimulation,
+  stullTw,
+} from "./wbgt-physics";
 import type { TeduhMasterV2 } from "@/types/teduh";
 
 const dataPath = path.resolve(__dirname, "../../public/data/teduh_master_v2.json");
@@ -52,5 +61,58 @@ describe("Teduh Deterministic Biometeorology & Parity Tests", () => {
     expect(papuaPeg?.elev_flag_high).toBe(1);
     expect(diy?.hari_menipu_2024).toBe(344);
     expect(diy?.share_menipu_pct).toBe(100);
+  });
+
+  it("computes deterministic BPU tariff schemes (reguler Rp 16.800 vs diskon50 Rp 8.400)", () => {
+    const diy = master.provinces_38.find((p) => p.provinsi === "DI Yogyakarta")!;
+    const hm = master.heatmaps_38prov[diy.provinsi];
+    const reg = runProvinceSimulation(diy, hm, {
+      shiftPreset: "teduh",
+      shelterPct: 80,
+      workloadW: 400,
+      outdoorSharePct: 50,
+      bpuCoveragePct: 100,
+      tariffScheme: "reguler",
+    });
+    const disc = runProvinceSimulation(diy, hm, {
+      shiftPreset: "teduh",
+      shelterPct: 80,
+      workloadW: 400,
+      outdoorSharePct: 50,
+      bpuCoveragePct: 100,
+      tariffScheme: "diskon50",
+    });
+    expect(reg.bpuMonthlyTariffRp).toBe(16800);
+    expect(disc.bpuMonthlyTariffRp).toBe(8400);
+    expect(Math.abs(disc.bpuCostMiliarRpYr - reg.bpuCostMiliarRpYr / 2)).toBeLessThan(1e-9);
+  });
+
+  it("computes Role 2 crew hydration logistics & collective BPU costs accurately", () => {
+    const pts = Array.from({ length: 12 }, (_, i) => ({
+      hour: 6 + i,
+      label: `${String(6 + i).padStart(2, "0")}:00`,
+      wbgtOut: 26 + (i >= 4 && i <= 8 ? 4.2 : 1.0),
+      wbgtShade: 24.5 + (i >= 4 && i <= 8 ? 2.2 : 0.5),
+    }));
+    const planOut = computeCrewHydrationPlan(pts, 30, 400, false);
+    const planShade = computeCrewHydrationPlan(pts, 30, 400, true);
+    expect(planOut.crewSize).toBe(30);
+    expect(planOut.totalLitersDay).toBeGreaterThan(planShade.totalLitersDay);
+    expect(planOut.gallons19L).toBeGreaterThanOrEqual(1);
+    expect(planOut.wlfSavedPp).toBeGreaterThan(0);
+
+    const colReg = computeCollectiveBpuCost(50, "reguler");
+    const colDisc = computeCollectiveBpuCost(50, "diskon50");
+    expect(colReg.monthlyTotalRp).toBe(840000);
+    expect(colDisc.monthlyTotalRp).toBe(420000);
+  });
+
+  it("evaluates Role 3 30-second symptom triage severity deterministically", () => {
+    expect(evaluateSymptomTriage([]).severity).toBe("normal");
+    expect(evaluateSymptomTriage(["haus"]).severity).toBe("dehidrasi");
+    expect(evaluateSymptomTriage(["haus", "pusing"]).severity).toBe("exhaustion");
+    const emergency = evaluateSymptomTriage(["pusing", "linglung"]);
+    expect(emergency.severity).toBe("heatstroke");
+    expect(emergency.callEmergency).toBe(true);
   });
 });

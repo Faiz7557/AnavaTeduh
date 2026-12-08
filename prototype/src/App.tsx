@@ -1,40 +1,124 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import {
-  ArrowRight,
-  BookOpen,
   Compass,
   FileText,
-  Map as MapIcon,
+  FlaskConical,
+  HardHat,
+  Home,
+  Landmark,
+  LocateFixed,
   Radio,
   SunMedium,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TeduhBrandLockup, TropicalPalmWatermark } from "@/components/ui/tropical-brand";
-import { TropicalHero } from "@/components/hero/TropicalHero";
-import { TropicalPillarsSection } from "@/components/hero/TropicalPillarsSection";
-import { TeduhExecutiveOverview } from "@/components/overview/TeduhExecutiveOverview";
-import { TeduhMap } from "@/components/atlas/TeduhMap";
-import { TeduhDiagnostics } from "@/components/diagnostics/TeduhDiagnostics";
-import { TeduhSimulator } from "@/components/simulator/TeduhSimulator";
-import { TeduhClockMobile } from "@/components/clock/TeduhClockMobile";
-import { AuditModal } from "@/components/audit/AuditModal";
+import { TeduhBrandLockup } from "@/components/ui/tropical-brand";
+import { EcosystemHub } from "@/components/hub/EcosystemHub";
 import { PolicyBriefPrint } from "@/components/audit/PolicyBriefPrint";
 import { fetchLiveOrFallbackWbgt, type LiveForecastBundle } from "@/lib/open-meteo";
 import type { SimulationParams } from "@/lib/wbgt-physics";
 import { cn } from "@/lib/utils";
-import type { CityCaseStudy, IndoGeoCollection, TeduhMasterV2 } from "@/types/teduh";
+import type {
+  CityCaseStudy,
+  CoordinatorTrack,
+  IndoGeoCollection,
+  TeduhMasterV2,
+  TeduhRole,
+  WorkerProfession,
+} from "@/types/teduh";
 
-type AppLens = "atlas" | "clock";
+// Lazy-load heavy role workspaces so Role 3 (Mobile Worker) & Hub stay ultra-fast (<2s QR load)
+const PolicyWorkspace = lazy(() =>
+  import("@/components/policy/PolicyWorkspace").then((m) => ({ default: m.PolicyWorkspace })),
+);
+const CoordinatorWorkspace = lazy(() =>
+  import("@/components/coordinator/CoordinatorWorkspace").then((m) => ({
+    default: m.CoordinatorWorkspace,
+  })),
+);
+const TeduhClockMobile = lazy(() =>
+  import("@/components/clock/TeduhClockMobile").then((m) => ({ default: m.TeduhClockMobile })),
+);
+const ScienceAuditWorkspace = lazy(() =>
+  import("@/components/science/ScienceAuditWorkspace").then((m) => ({
+    default: m.ScienceAuditWorkspace,
+  })),
+);
 
-function getInitialUrlState(): { lens: AppLens; prov: string; cityId: string | null } {
+const VALID_ROLES: TeduhRole[] = ["hub", "kebijakan", "koordinator", "pekerja", "riset"];
+const VALID_JOBS: WorkerProfession[] = ["ojol", "konstruksi", "petani"];
+
+function getInitialUrlState(): {
+  role: TeduhRole;
+  prov: string;
+  cityId: string | null;
+  job: WorkerProfession;
+} {
   const sp = new URLSearchParams(window.location.search);
-  const modeParam = sp.get("mode");
+  const roleParam = sp.get("role") as TeduhRole | null;
+  const legacyMode = sp.get("mode");
   const provParam = sp.get("prov") || "DI Yogyakarta";
   const cityParam = sp.get("city") || (provParam === "DI Yogyakarta" ? "yogya" : null);
-  const lens: AppLens = modeParam === "clock" ? "clock" : "atlas";
-  return { lens, prov: provParam, cityId: cityParam };
+  const jobParam = sp.get("job") as WorkerProfession | null;
+
+  let role: TeduhRole = "hub";
+  if (roleParam && VALID_ROLES.includes(roleParam)) {
+    role = roleParam;
+  } else if (legacyMode === "clock") {
+    role = "pekerja";
+  } else if (legacyMode === "atlas") {
+    role = "kebijakan";
+  }
+
+  const job: WorkerProfession =
+    jobParam && VALID_JOBS.includes(jobParam) ? jobParam : "ojol";
+
+  return { role, prov: provParam, cityId: cityParam, job };
 }
+
+const ROLE_NAV_ITEMS: Array<{
+  id: TeduhRole;
+  label: string;
+  shortLabel: string;
+  icon: typeof Home;
+  activeClass: string;
+}> = [
+  {
+    id: "hub",
+    label: "Beranda",
+    shortLabel: "Beranda",
+    icon: Home,
+    activeClass: "bg-white text-[#063B4D] ring-1 ring-[#063B4D]/12 shadow-xs",
+  },
+  {
+    id: "kebijakan",
+    label: "Kebijakan",
+    shortLabel: "Kebijakan",
+    icon: Landmark,
+    activeClass: "bg-[#0A8F9D] text-white shadow-xs",
+  },
+  {
+    id: "koordinator",
+    label: "Koordinator",
+    shortLabel: "Korlap",
+    icon: HardHat,
+    activeClass: "bg-[#6B8F3D] text-white shadow-xs",
+  },
+  {
+    id: "pekerja",
+    label: "Pekerja",
+    shortLabel: "Pekerja",
+    icon: SunMedium,
+    activeClass: "bg-[#D98A3A] text-white shadow-xs",
+  },
+  {
+    id: "riset",
+    label: "Lab Sains",
+    shortLabel: "Sains",
+    icon: FlaskConical,
+    activeClass: "bg-[#B8227B] text-white shadow-xs",
+  },
+];
 
 export default function App() {
   const initial = useMemo(getInitialUrlState, []);
@@ -43,10 +127,13 @@ export default function App() {
   const [geojson, setGeojson] = useState<IndoGeoCollection | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [lens, setLens] = useState<AppLens>(initial.lens);
+  const [role, setRole] = useState<TeduhRole>(initial.role);
   const [selectedProvName, setSelectedProvName] = useState<string>(initial.prov);
   const [selectedCityId, setSelectedCityId] = useState<string | null>(initial.cityId);
-  const [auditOpen, setAuditOpen] = useState(false);
+  const [workerJob, setWorkerJob] = useState<WorkerProfession>(initial.job);
+  const [coordTrack, setCoordTrack] = useState<CoordinatorTrack>(
+    initial.job === "ojol" ? "ojol" : initial.job === "petani" ? "petani" : "konstruksi",
+  );
 
   const [simParams, setSimParams] = useState<SimulationParams>({
     shiftPreset: "teduh",
@@ -54,10 +141,13 @@ export default function App() {
     workloadW: 400,
     outdoorSharePct: 50,
     bpuCoveragePct: 100,
+    tariffScheme: "reguler",
   });
 
   const [liveForecast, setLiveForecast] = useState<LiveForecastBundle | null>(null);
-  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number; label: string } | null>(null);
+  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number; label: string } | null>(
+    null,
+  );
   const [gpsLoading, setGpsLoading] = useState(false);
 
   // Load static verified data bundles
@@ -86,6 +176,20 @@ export default function App() {
       alive = false;
     };
   }, []);
+
+  // Keep URL query params synced for effortless deep-linking across roles
+  useEffect(() => {
+    const sp = new URLSearchParams();
+    if (role !== "hub") sp.set("role", role);
+    if (selectedProvName) sp.set("prov", selectedProvName);
+    if (selectedCityId) sp.set("city", selectedCityId);
+    if (role === "pekerja" || role === "koordinator") {
+      sp.set("job", role === "pekerja" ? workerJob : coordTrack);
+    }
+    const qs = sp.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [role, selectedProvName, selectedCityId, workerJob, coordTrack]);
 
   const activeProvince = useMemo(() => {
     if (!data) return null;
@@ -123,12 +227,9 @@ export default function App() {
     };
   }, [data, activeProvince, activeCity, gpsCoords]);
 
-  const scrollToSection = useCallback((sectionId: string) => {
-    setLens("atlas");
-    window.requestAnimationFrame(() => {
-      const el = document.getElementById(sectionId);
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+  const navigateRole = useCallback((nextRole: TeduhRole) => {
+    setRole(nextRole);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const handleSelectProvince = useCallback(
@@ -186,23 +287,20 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F7FAF9] text-[#063B4D]">
       <div className="no-print">
-        {/* Unified Floating Tropical Header (Seamless across Hero, Atlas, and Mode Pekerja) */}
-        <header className="sticky top-0 z-40 border-b border-[#063B4D]/8 bg-[#F7FAF9]/88 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            {/* Brand Emblem & Live Status */}
-            <div className="flex items-center gap-3">
+        {/* Persistent Multi-Role Floating Tropical Header */}
+        <header className="sticky top-0 z-40 border-b border-[#063B4D]/8 bg-[#F7FAF9]/92 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
+            {/* Brand Emblem + Live Telemetry Pill */}
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => {
-                  setLens("atlas");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="flex items-center gap-2.5 text-left cursor-pointer group"
+                onClick={() => navigateRole("hub")}
+                className="flex items-center gap-2 text-left cursor-pointer group"
               >
                 <TeduhBrandLockup
                   layout="horizontal"
-                  logoClassName="size-10 transition-transform duration-300 group-hover:scale-105"
-                  wordmarkClassName="h-[23px] w-auto"
+                  logoClassName="size-9.5 transition-transform duration-300 group-hover:scale-105"
+                  wordmarkClassName="h-[22px] w-auto"
                 />
               </button>
 
@@ -217,117 +315,59 @@ export default function App() {
               ) : null}
             </div>
 
-            {/* Center Minimal Editorial Nav + Dual-Mode Lens Pill */}
-            <div className="flex flex-wrap items-center gap-4">
-              {lens === "atlas" ? (
-                <nav
-                  aria-label="Navigasi Bagian Atlas"
-                  className="hidden lg:flex items-center gap-5 text-xs font-semibold text-[#466873]"
-                >
+            {/* Center 5-Tab Persistent Role Switcher */}
+            <nav
+              aria-label="Navigasi Peran Ekosistem Teduh"
+              className="flex items-center gap-1 overflow-x-auto rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10 max-w-full"
+            >
+              {ROLE_NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = role === item.id;
+                return (
                   <button
+                    key={item.id}
                     type="button"
-                    onClick={() => scrollToSection("section-overview")}
-                    className="transition-colors hover:text-[#0A8F9D] cursor-pointer"
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => navigateRole(item.id)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer",
+                      active ? item.activeClass : "text-[#466873] hover:text-[#063B4D]",
+                    )}
                   >
-                    Ringkasan
+                    <Icon className="size-3.5" />
+                    <span className="hidden sm:inline">{item.label}</span>
+                    <span className="sm:hidden">{item.shortLabel}</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("section-map")}
-                    className="transition-colors hover:text-[#0A8F9D] cursor-pointer"
-                  >
-                    Peta 38 Prov
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("section-diagnostics")}
-                    className="transition-colors hover:text-[#0A8F9D] cursor-pointer"
-                  >
-                    Diagnosa
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection("section-simulator")}
-                    className="transition-colors hover:text-[#0A8F9D] cursor-pointer"
-                  >
-                    Simulasi
-                  </button>
-                </nav>
-              ) : null}
+                );
+              })}
+            </nav>
 
-              <div className="inline-flex items-center rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10">
-                <button
-                  type="button"
-                  onClick={() => setLens("atlas")}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-                    lens === "atlas"
-                      ? "bg-white text-[#063B4D] ring-1 ring-[#063B4D]/10 shadow-xs"
-                      : "text-[#466873] hover:text-[#063B4D]",
-                  )}
-                >
-                  <MapIcon className="size-3.5 text-[#0A8F9D]" />
-                  <span>Atlas Kebijakan</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLens("clock");
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-                    lens === "clock"
-                      ? "bg-[#0A8F9D] text-white shadow-xs"
-                      : "text-[#466873] hover:text-[#063B4D]",
-                  )}
-                >
-                  <SunMedium className="size-3.5" />
-                  <span>Mode Pekerja</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Right Utility & Bright Tropical Seafoam Pill CTA */}
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => setAuditOpen(true)}>
-                <BookOpen className="size-3.5 text-[#0A8F9D]" />
-                <span className="hidden sm:inline">Buka Hitungannya</span>
-                <span className="sm:hidden">Audit</span>
-              </Button>
-              {lens === "atlas" ? (
+            {/* Right Contextual Action */}
+            <div className="hidden md:flex items-center gap-2">
+              {role === "pekerja" ? (
                 <Button
-                  variant="seafoam"
+                  variant="canopy"
                   size="sm"
-                  onClick={handlePrintPolicyBrief}
-                  className="hidden sm:inline-flex"
+                  onClick={handleUseGps}
+                  disabled={gpsLoading}
                 >
+                  <LocateFixed className="size-3.5" />
+                  <span>{gpsLoading ? "Mencari GPS..." : "GPS Saya"}</span>
+                </Button>
+              ) : (
+                <Button variant="seafoam" size="sm" onClick={handlePrintPolicyBrief}>
                   <FileText className="size-3.5" />
                   <span>Policy Brief PDF</span>
                 </Button>
-              ) : null}
+              )}
             </div>
           </div>
         </header>
 
-        {/* Unified Tropical Split-Aerial Hero (Atlas Mode) */}
-        {lens === "atlas" ? (
-          <TropicalHero
-            provinces={data?.provinces_38 ?? []}
-            selectedProv={selectedProvName}
-            onSelectProvince={handleSelectProvince}
-            onJumpToSection={scrollToSection}
-            onEnterClock={() => {
-              setLens("clock");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          />
-        ) : null}
-
-        {/* Main Synchronized Tropical Workspace */}
+        {/* Active Role Workspace */}
         {!data || !geojson || !activeProvince ? (
           <main className="bg-tropical-mist">
-            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
               <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
                 <div className="flex items-center gap-2.5 text-sm text-[#466873]">
                   <Compass className="size-5 animate-spin text-[#0A8F9D]" />
@@ -336,142 +376,113 @@ export default function App() {
               </div>
             </div>
           </main>
-        ) : lens === "clock" ? (
+        ) : role === "hub" ? (
           <main>
-            <TeduhClockMobile
-              data={data}
-              province={activeProvince}
-              activeCity={activeCity}
-              liveForecast={liveForecast}
-              gpsLabel={gpsCoords?.label ?? null}
-              onUseGps={handleUseGps}
-              gpsLoading={gpsLoading}
-              onSelectCity={handleSelectCity}
+            <EcosystemHub
+              provinces={data.provinces_38}
+              selectedProv={activeProvince.provinsi}
               onSelectProvince={handleSelectProvince}
-              onSwitchToAtlas={() => {
-                setLens("atlas");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+              onSelectRole={(target) => navigateRole(target)}
             />
           </main>
         ) : (
-          <main className="bg-tropical-mist">
-            <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 space-y-10">
-              {/* Editorial 3-Pillar Tropical Mission Showcase & Official Sources Bar */}
-              <TropicalPillarsSection
-                onJumpToSection={scrollToSection}
-                onEnterClock={() => {
-                  setLens("clock");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                onOpenAudit={() => setAuditOpen(true)}
-              />
-
-              {/* Modernized Executive Bento Showcase (shadcn-studio-chart-component-01) */}
-              <div id="section-overview" className="scroll-mt-20">
-                <TeduhExecutiveOverview
+          <Suspense
+            fallback={
+              <main className="bg-tropical-mist">
+                <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+                  <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
+                    <div className="flex items-center gap-2.5 text-sm text-[#466873]">
+                      <Compass className="size-5 animate-spin text-[#0A8F9D]" />
+                      <span>Menyiapkan ruang kerja peran...</span>
+                    </div>
+                  </div>
+                </div>
+              </main>
+            }
+          >
+            {role === "kebijakan" ? (
+              <main>
+                <PolicyWorkspace
                   data={data}
+                  geojson={geojson}
                   province={activeProvince}
                   activeCity={activeCity}
                   simParams={simParams}
-                />
-              </div>
-
-              {/* Step 1: PETAKAN (38-Province Split-Toggle Atlas + 42yr Time Machine) */}
-              <div id="section-map" className="scroll-mt-20">
-                <TeduhMap
-                  data={data}
-                  geojson={geojson}
-                  selectedProv={activeProvince.provinsi}
-                  selectedCityId={selectedCityId}
+                  onChangeParams={setSimParams}
                   onSelectProvince={handleSelectProvince}
                   onSelectCity={handleSelectCity}
+                  onPrintPolicyBrief={handlePrintPolicyBrief}
+                  onHandoffToCoordinator={() => navigateRole("koordinator")}
+                  onOpenScienceLab={() => navigateRole("riset")}
                 />
-              </div>
-
-              {/* Step 2: DIAGNOSA (12x12 Permenaker Heatmap + 42yr Trend + GEV + Live 24h) */}
-              <div id="section-diagnostics" className="scroll-mt-20">
-                <TeduhDiagnostics
+              </main>
+            ) : role === "koordinator" ? (
+              <main>
+                <CoordinatorWorkspace
+                  data={data}
+                  province={activeProvince}
+                  activeCity={activeCity}
+                  liveForecast={liveForecast}
+                  simParams={simParams}
+                  activeTrack={coordTrack}
+                  onChangeTrack={setCoordTrack}
+                  onSelectProvince={handleSelectProvince}
+                  onSelectCity={handleSelectCity}
+                  onHandoffToWorker={(job) => {
+                    setWorkerJob(job);
+                    navigateRole("pekerja");
+                  }}
+                  onBackToPolicy={() => navigateRole("kebijakan")}
+                />
+              </main>
+            ) : role === "pekerja" ? (
+              <main>
+                <TeduhClockMobile
+                  data={data}
+                  province={activeProvince}
+                  activeCity={activeCity}
+                  liveForecast={liveForecast}
+                  profession={workerJob}
+                  onChangeProfession={setWorkerJob}
+                  gpsLabel={gpsCoords?.label ?? null}
+                  onUseGps={handleUseGps}
+                  gpsLoading={gpsLoading}
+                  onSelectCity={handleSelectCity}
+                  onSelectProvince={handleSelectProvince}
+                  onSwitchToCoordinator={() => {
+                    setCoordTrack(workerJob);
+                    navigateRole("koordinator");
+                  }}
+                />
+              </main>
+            ) : (
+              <main>
+                <ScienceAuditWorkspace
                   data={data}
                   province={activeProvince}
                   activeCity={activeCity}
                   liveForecast={liveForecast}
                   onSelectProvince={handleSelectProvince}
                   onSelectCity={handleSelectCity}
+                  onJumpToPolicy={() => navigateRole("kebijakan")}
                 />
-              </div>
-
-              {/* Step 3 & 4: SIMULASI & TINDAK (En-ROADS Backtest 2024 + BPU APBD + CMIP6 2050) */}
-              <div id="section-simulator" className="scroll-mt-20">
-                <TeduhSimulator
-                  data={data}
-                  province={activeProvince}
-                  activeCity={activeCity}
-                  params={simParams}
-                  onChangeParams={setSimParams}
-                  onPrintPolicyBrief={handlePrintPolicyBrief}
-                  onOpenAudit={() => setAuditOpen(true)}
-                />
-              </div>
-
-              {/* Editorial Tropical Bottom Action Banner (Echoing Reference Accent CTA Card) */}
-              <section
-                aria-label="Aksi Cepat Kebijakan dan Pekerja"
-                className="relative overflow-hidden rounded-3xl bg-[#A6E3E0]/55 p-6 ring-1 ring-[#0A8F9D]/20 sm:p-8"
-              >
-                <TropicalPalmWatermark className="absolute -right-8 -top-8 size-56 text-[#0A8F9D]/14" />
-                <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="max-w-2xl space-y-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#063B4D]">
-                      Aksi Nyata · Dari Data ke Lapangan
-                    </span>
-                    <h2 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
-                      Siap Membawa Protokol Teduh ke Daerah Anda?
-                    </h2>
-                    <p className="text-xs leading-relaxed text-[#254B57] sm:text-sm">
-                      Unduh Ringkasan Kebijakan 1 halaman untuk Disnakerda/Bappeda{" "}
-                      <strong>{activeProvince.provinsi}</strong> atau buka kartu harian{" "}
-                      <strong>TEDUH-Clock</strong> untuk dibagikan langsung ke grup WhatsApp
-                      komunitas ojol, proyek, dan petani.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <Button variant="canopy" size="lg" onClick={handlePrintPolicyBrief}>
-                      <FileText className="size-4" />
-                      <span>Cetak Policy Brief PDF</span>
-                    </Button>
-                    <Button
-                      variant="default"
-                      size="lg"
-                      onClick={() => {
-                        setLens("clock");
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }}
-                    >
-                      <span>Buka Mode Pekerja</span>
-                      <ArrowRight className="size-4" />
-                    </Button>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </main>
+              </main>
+            )}
+          </Suspense>
         )}
 
-        {/* Clean Multi-Column Editorial Tropical Footer */}
+        {/* Clean Multi-Role Editorial Tropical Footer */}
         <footer className="border-t border-[#063B4D]/10 bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-              <div className="space-y-3 md:col-span-5">
-                <div className="space-y-1.5">
-                  <TeduhBrandLockup
-                    layout="horizontal"
-                    logoClassName="size-10"
-                    wordmarkClassName="h-[24px] w-auto"
-                  />
-                  <div className="text-[11px] font-medium text-[#466873]">
-                    Atlas Stres Panas Kerja &amp; Proteksi Pekerja Informal Indonesia
-                  </div>
+              <div className="space-y-2.5 md:col-span-5">
+                <TeduhBrandLockup
+                  layout="horizontal"
+                  logoClassName="size-9.5"
+                  wordmarkClassName="h-[22px] w-auto"
+                />
+                <div className="text-[11px] font-medium text-[#466873]">
+                  Ekosistem 4-Peran Adaptasi Stres Panas &amp; Proteksi Pekerja Informal Indonesia
                 </div>
                 <p className="max-w-sm text-xs leading-relaxed text-[#466873]">
                   Karya Ilmiah Statistika ANAVA #21 FMIPA UGM · Subtema Perubahan Iklim (SDG 1, SDG
@@ -479,112 +490,71 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="space-y-2.5 text-xs md:col-span-2">
-                <div className="font-display font-semibold text-[#063B4D]">Jelajahi</div>
+              <div className="space-y-2 text-xs md:col-span-3">
+                <div className="font-display font-semibold text-[#063B4D]">Empat Peran Ekosistem</div>
                 <ul className="space-y-1.5 text-[#466873]">
                   <li>
                     <button
                       type="button"
-                      onClick={() => scrollToSection("section-overview")}
+                      onClick={() => navigateRole("kebijakan")}
                       className="hover:text-[#0A8F9D] cursor-pointer"
                     >
-                      Ringkasan Nasional
+                      1. Kebijakan &amp; Pemda (38 Prov)
                     </button>
                   </li>
                   <li>
                     <button
                       type="button"
-                      onClick={() => scrollToSection("section-map")}
+                      onClick={() => navigateRole("koordinator")}
                       className="hover:text-[#0A8F9D] cursor-pointer"
                     >
-                      Peta Kontras 38 Prov
+                      2. Koordinator Lapangan (SMKK · Ojol · Pos UKK)
                     </button>
                   </li>
                   <li>
                     <button
                       type="button"
-                      onClick={() => scrollToSection("section-diagnostics")}
+                      onClick={() => navigateRole("pekerja")}
                       className="hover:text-[#0A8F9D] cursor-pointer"
                     >
-                      Kalender 12×12 &amp; GEV
+                      3. Pekerja Informal (TEDUH-Clock 3 Detik)
                     </button>
                   </li>
                   <li>
                     <button
                       type="button"
-                      onClick={() => scrollToSection("section-simulator")}
+                      onClick={() => navigateRole("riset")}
                       className="hover:text-[#0A8F9D] cursor-pointer"
                     >
-                      Simulator APBD BPU
+                      4. Lab Sains, GEV &amp; Audit Reproducibility
                     </button>
                   </li>
                 </ul>
               </div>
 
-              <div className="space-y-2.5 text-xs md:col-span-2">
-                <div className="font-display font-semibold text-[#063B4D]">Transparansi</div>
-                <ul className="space-y-1.5 text-[#466873]">
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => setAuditOpen(true)}
-                      className="hover:text-[#0A8F9D] cursor-pointer"
-                    >
-                      Buka Hitungannya
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={handlePrintPolicyBrief}
-                      className="hover:text-[#0A8F9D] cursor-pointer"
-                    >
-                      Policy Brief (PDF 1 Hlm)
-                    </button>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLens("clock");
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }}
-                      className="hover:text-[#0A8F9D] cursor-pointer"
-                    >
-                      Mode Pekerja (Clock)
-                    </button>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2.5 text-xs md:col-span-3">
-                <div className="font-display font-semibold text-[#063B4D]">Sumber Data Resmi</div>
+              <div className="space-y-2 text-xs md:col-span-4">
+                <div className="font-display font-semibold text-[#063B4D]">
+                  Sumber Data &amp; Dasar Hukum Resmi
+                </div>
                 <p className="text-[11px] leading-relaxed text-[#466873]">
-                  NASA POWER (1981–2026), BPS 38 Prov (2024–2026), World Bank CCKP CMIP6,
-                  Permenaker RI No. 5/2018, BMKG, BPJS TK BPU, &amp; FEB UGM.
+                  NASA POWER (1984–2026), BPS 38 Prov (2024–2026), World Bank CCKP CMIP6, BMKG,
+                  Permenaker RI No. 5/2018, UU 23/2014, Permen PUPR 10/2021 (SMKK), Permenkes
+                  100/2015 (Pos UKK), BPJS TK BPU, &amp; FEB UGM.
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#063B4D]/8 pt-5 text-[11px] text-[#466873]">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-[#063B4D]/8 pt-4 text-[11px] text-[#466873]">
               <span>&copy; 2026 Teduh · KIS ANAVA #21 FMIPA UGM</span>
-              <span>Validasi 2024: n = 13.908 · r = 0,981 · RMSE = 0,50°C</span>
+              <span>Validasi 2024: n = 13.908 · r = 0,981 · RMSE = 0,50°C · 0 Data Sintetis</span>
             </div>
           </div>
         </footer>
       </div>
 
-      {/* Audit Modal ("Buka Hitungannya") & Print Layout */}
+      {/* Print-Only 1-Page Policy Brief Layout */}
       {data && activeProvince ? (
-        <>
-          <AuditModal
-            open={auditOpen}
-            onOpenChange={setAuditOpen}
-            data={data}
-            province={activeProvince}
-          />
-          <PolicyBriefPrint data={data} province={activeProvince} params={simParams} />
-        </>
+        <PolicyBriefPrint data={data} province={activeProvince} params={simParams} />
       ) : null}
     </div>
   );

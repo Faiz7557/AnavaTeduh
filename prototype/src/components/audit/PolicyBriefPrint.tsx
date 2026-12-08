@@ -147,8 +147,8 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
             </tr>
             <tr>
               <td className="border border-stone-300 p-1.5">
-                Subsidi APBD BPJS TK BPU (Rp 16.800/bln · {params.bpuCoveragePct}% sasaran · pangsa
-                outdoor {params.outdoorSharePct}%)
+                Subsidi BPJS TK BPU (Rp {sim.bpuMonthlyTariffRp.toLocaleString("id-ID")}/bln ·{" "}
+                {params.bpuCoveragePct}% sasaran · pangsa outdoor {params.outdoorSharePct}%)
               </td>
               <td className="border border-stone-300 p-1.5">Cakupan eksisting ~16–24%</td>
               <td className="border border-stone-300 p-1.5 font-mono font-bold">
@@ -162,28 +162,28 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
         </table>
       </div>
 
-      {/* 3. Draf Klausul Operasional */}
+      {/* 3. Draf Klausul Operasional Berbasis Pembagian Kewenangan UU 23/2014 */}
       <div className="mt-3">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A8F9D]">
-          3. Draf Klausul Operasional Surat Edaran Disnakerda / Bappeda
+          3. Draf Klausul Operasional (Mandat Provinsi vs Kab/Kota &amp; PPK SMKK)
         </h2>
         <ol className="mt-1 list-decimal pl-4 space-y-1">
           <li>
-            <strong>Proyek Konstruksi &amp; Pekerjaan Umum (Beban Berat 400W):</strong> Mewajibkan
-            klausul jadwal adaptif panas (menggeser pekerjaan berat luar ruang dari pukul 11.00–15.00
-            ke pagi 06.00–11.00 dan sore 15.00–17.00) serta penyediaan tenda teduh &amp; air minum
-            dingin pada dokumen pengadaan daerah merujuk Lampiran I Permenaker No. 5/2018.
+            <strong>Disnakertrans Provinsi / UPT Pengawasan K3 (UU 23/2014 &amp; Permenaker 5/2018):</strong>{" "}
+            Menerbitkan edaran kepatuhan NAB ISBB/WBGT &amp; mengawasi proyek konstruksi/perkebunan
+            besar agar menerapkan jadwal adaptif panas (06.00–11.00 + 15.00–17.00) serta jeda teduh.
           </li>
           <li>
-            <strong>Pengemudi Ojol, Kurir, &amp; PKL (Beban Sedang 300W):</strong> Tidak menerapkan
-            larangan kerja sepihak pada jam ramai siang; mengoptimalkan pos teduh &amp; titik
-            hidrasi gratis di simpul transportasi/pasar serta distribusi kartu peringatan harian
-            TEDUH-Clock melalui grup WhatsApp komunitas.
+            <strong>PPK Konstruksi &amp; Pemda Kab/Kota (Permen PUPR 10/2021 SMKK &amp; Pos UKK):</strong>{" "}
+            Mewajibkan komponen tenda teduh &amp; air minum dingin dalam Biaya Penerapan SMKK RAB
+            tender, menyediakan pos teduh di koridor ojol/pasar (tanpa melarang narik siang), serta
+            mengaktifkan edukasi P3K panas melalui Pos UKK Puskesmas (Permenkes 100/2015).
           </li>
           <li>
-            <strong>Jaring Pengaman Sosial (APBD/DBHCHT/CSR):</strong> Memprioritaskan perluasan
-            subsidi iuran BPJS Ketenagakerjaan BPU (Rp 16.800/orang/bln untuk JKK &amp; JKM) bagi
-            pekerja informal luar ruang terdaftar P3KE/DTKS.
+            <strong>Jaring Pengaman Sosial BPU (APBD / DBHCHT / Dana Desa / SERTAKAN CSR):</strong>{" "}
+            Memprioritaskan perluasan subsidi iuran BPJS TK BPU (Rp{" "}
+            {sim.bpuMonthlyTariffRp.toLocaleString("id-ID")}/orang/bln untuk JKK &amp; JKM) bagi
+            pekerja informal luar ruang terdaftar P3KE/DTKS (preseden Perbup Sleman No. 45/2022).
           </li>
         </ol>
       </div>

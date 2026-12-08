@@ -1,7 +1,8 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   Activity,
   ArrowDownRight,
+  ArrowRight,
   Calendar,
   Clock,
   FileText,
@@ -32,7 +33,13 @@ import {
   type SimulationResult,
 } from "@/lib/wbgt-physics";
 import { cn } from "@/lib/utils";
-import type { CityCaseStudy, ProvinceRecord, TeduhMasterV2 } from "@/types/teduh";
+import type {
+  BpuTariffScheme,
+  CityCaseStudy,
+  FundingMixPreset,
+  ProvinceRecord,
+  TeduhMasterV2,
+} from "@/types/teduh";
 
 interface TeduhSimulatorProps {
   data: TeduhMasterV2;
@@ -41,8 +48,43 @@ interface TeduhSimulatorProps {
   params: SimulationParams;
   onChangeParams: (next: SimulationParams) => void;
   onPrintPolicyBrief: () => void;
-  onOpenAudit: () => void;
+  onOpenScienceLab: () => void;
+  onHandoffToCoordinator: () => void;
 }
+
+const FUNDING_MIXES: Record<
+  FundingMixPreset,
+  {
+    label: string;
+    desc: string;
+    shares: Array<{ key: string; label: string; pct: number; color: string }>;
+  }
+> = {
+  apbd_only: {
+    label: "100% APBD",
+    desc: "Skema tunggal APBD Kab/Kota & Provinsi",
+    shares: [{ key: "apbd", label: "APBD Daerah", pct: 100, color: "#0A8F9D" }],
+  },
+  sleman_blend: {
+    label: "Model Sleman",
+    desc: "Preseden Perbup 45/2022: APBD + DBHCHT + Dana Desa",
+    shares: [
+      { key: "apbd", label: "APBD", pct: 50, color: "#0A8F9D" },
+      { key: "dbhcht", label: "DBHCHT", pct: 30, color: "#6B8F3D" },
+      { key: "danadesa", label: "Dana Desa", pct: 20, color: "#D98A3A" },
+    ],
+  },
+  gotong_royong: {
+    label: "Bauran 4 Pintu",
+    desc: "APBD + DBHCHT + Dana Desa + CSR SERTAKAN",
+    shares: [
+      { key: "apbd", label: "APBD", pct: 35, color: "#0A8F9D" },
+      { key: "dbhcht", label: "DBHCHT", pct: 25, color: "#6B8F3D" },
+      { key: "danadesa", label: "Dana Desa", pct: 20, color: "#D98A3A" },
+      { key: "csr", label: "CSR SERTAKAN", pct: 20, color: "#B8227B" },
+    ],
+  },
+};
 
 export function TeduhSimulator({
   data,
@@ -51,8 +93,11 @@ export function TeduhSimulator({
   params,
   onChangeParams,
   onPrintPolicyBrief,
-  onOpenAudit,
+  onOpenScienceLab,
+  onHandoffToCoordinator,
 }: TeduhSimulatorProps) {
+  const [fundingMix, setFundingMix] = useState<FundingMixPreset>("sleman_blend");
+  const tariffScheme: BpuTariffScheme = params.tariffScheme ?? "reguler";
   const heatmap = activeCity?.heatmap_12x12 ?? data.heatmaps_38prov[province.provinsi];
 
   const sim: SimulationResult = useMemo(
@@ -87,12 +132,16 @@ export function TeduhSimulator({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" onClick={onOpenAudit}>
-              Buka Hitungannya
+            <Button variant="outline" size="sm" onClick={onOpenScienceLab}>
+              Audit di Lab Sains
+            </Button>
+            <Button variant="canopy" size="sm" onClick={onHandoffToCoordinator}>
+              <span>Teruskan ke Koordinator</span>
+              <ArrowRight className="size-3.5" />
             </Button>
             <Button size="sm" onClick={onPrintPolicyBrief}>
               <FileText className="size-3.5" />
-              <span>Cetak Policy Brief (PDF 1 Hlm)</span>
+              <span>Cetak Policy Brief PDF</span>
             </Button>
           </div>
         </div>
@@ -258,6 +307,33 @@ export function TeduhSimulator({
                     ))}
                   </div>
                 </div>
+
+                {/* BPU Tariff Scheme Toggle (Reguler Rp 16.800 vs Diskon 50% Ojol/Informal Rp 8.400) */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                  <span className="text-muted-foreground">Skema tarif JKK+JKM BPU:</span>
+                  <div className="inline-flex rounded-lg bg-card p-0.5 text-[11px] ring-1 ring-foreground/10">
+                    {(
+                      [
+                        ["reguler", "Reguler Rp 16.800"],
+                        ["diskon50", "Diskon 50% · Rp 8.400"],
+                      ] as const
+                    ).map(([id, lbl]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => onChangeParams({ ...params, tariffScheme: id })}
+                        className={cn(
+                          "rounded-md px-2 py-0.5 font-medium transition-colors cursor-pointer",
+                          tariffScheme === id
+                            ? "bg-[#6B8F3D] text-white"
+                            : "text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -381,7 +457,7 @@ export function TeduhSimulator({
               </div>
             </div>
 
-            {/* APBD BPU Fiscal Box (Fresh Seafoam Palm Card) */}
+            {/* APBD BPU Fiscal Box + 4-Channel Funding Mix (Fresh Seafoam Palm Card) */}
             <TropicalFreshCard tone="seafoam" motif="palm" className="p-4 sm:p-4.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -391,11 +467,11 @@ export function TeduhSimulator({
                     </AvatarFallback>
                   </Avatar>
                   <span className="font-display text-xs sm:text-sm font-semibold text-[#063B4D]">
-                    Kalkulator Subsidi APBD BPJS TK BPU ({province.provinsi})
+                    Kalkulator Subsidi BPJS TK BPU ({province.provinsi})
                   </span>
                 </div>
-                <Badge variant="safe" className="bg-white/95">
-                  Rp 16.800 / bln
+                <Badge variant="safe" className="bg-white/95 font-mono">
+                  Rp {sim.bpuMonthlyTariffRp.toLocaleString("id-ID")} / bln
                 </Badge>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -409,7 +485,7 @@ export function TeduhSimulator({
                 <MetricTile
                   compact
                   icon={ShieldCheck}
-                  label="APBD / Thn"
+                  label="Total Pagu / Thn"
                   value={`Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M`}
                   tone="primary"
                 />
@@ -420,6 +496,61 @@ export function TeduhSimulator({
                   value={sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}
                   tone="danger"
                 />
+              </div>
+
+              {/* 4-Channel Indonesian Public & CSR Funding Mix */}
+              <div className="rounded-xl bg-white/94 p-3 ring-1 ring-[#063B4D]/8 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-[#063B4D]">
+                    Bauran Kanal Pembiayaan (Inpres 2/2021 · SERTAKAN)
+                  </span>
+                  <div className="inline-flex rounded-lg bg-[#ECF5F4] p-0.5 text-[10px]">
+                    {(Object.keys(FUNDING_MIXES) as FundingMixPreset[]).map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setFundingMix(k)}
+                        className={cn(
+                          "rounded-md px-2 py-0.5 font-semibold transition-colors cursor-pointer",
+                          fundingMix === k
+                            ? "bg-[#063B4D] text-white"
+                            : "text-[#466873] hover:text-[#063B4D]",
+                        )}
+                      >
+                        {FUNDING_MIXES[k].label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Stacked Bar */}
+                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#ECF5F4]">
+                  {FUNDING_MIXES[fundingMix].shares.map((s) => (
+                    <div
+                      key={s.key}
+                      style={{ width: `${s.pct}%`, backgroundColor: s.color }}
+                      title={`${s.label}: ${s.pct}%`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                  {FUNDING_MIXES[fundingMix].shares.map((s) => {
+                    const shareMiliar = (sim.bpuCostMiliarRpYr * s.pct) / 100;
+                    return (
+                      <span key={s.key} className="inline-flex items-center gap-1.5 text-[#254B57]">
+                        <span
+                          className="size-2 rounded-full"
+                          style={{ backgroundColor: s.color }}
+                        />
+                        <span className="font-semibold text-[#063B4D]">{s.label}</span>
+                        <span className="font-mono tabular-nums">
+                          {s.pct}% (Rp {shareMiliar.toFixed(1)} M)
+                        </span>
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             </TropicalFreshCard>
 

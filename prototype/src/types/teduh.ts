@@ -227,7 +227,12 @@ export interface IndoGeoCollection {
   features: IndoGeoFeature[];
 }
 
+export type TeduhRole = "hub" | "kebijakan" | "koordinator" | "pekerja" | "riset";
 export type WorkerProfession = "ojol" | "konstruksi" | "petani";
+export type CoordinatorTrack = "konstruksi" | "ojol" | "petani";
+export type BpuTariffScheme = "reguler" | "diskon50";
+export type FundingMixPreset = "apbd_only" | "sleman_blend" | "gotong_royong";
+export type SymptomSeverity = "normal" | "dehidrasi" | "exhaustion" | "heatstroke";
 export type WorkloadWatts = 300 | 400;
 export type PermenakerTier = "safe" | "caution" | "danger" | "stop";
 

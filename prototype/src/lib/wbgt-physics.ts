@@ -1,7 +1,9 @@
 import type {
+  BpuTariffScheme,
   HeatmapMatrix12x12,
   PermenakerStatus,
   ProvinceRecord,
+  SymptomSeverity,
   WorkerProfession,
   WorkloadWatts,
 } from "@/types/teduh";
@@ -307,12 +309,18 @@ export function gevReturnLevel(
   return mu - (sigma / xi) * (1.0 - Math.pow(yp, -xi));
 }
 
+export const BPU_TARIFF_RP: Record<BpuTariffScheme, number> = {
+  reguler: 16800,
+  diskon50: 8400,
+};
+
 export interface SimulationParams {
   shiftPreset: "baseline" | "teduh" | "fajar";
   shelterPct: number; // 0..80 (% solar radiation blocked)
   workloadW: WorkloadWatts;
   outdoorSharePct: 30 | 50 | 70; // Sensitivity Low / Mid / High
   bpuCoveragePct: number; // 10..100 (% of uncovered outdoor informal workers subsidized)
+  tariffScheme?: BpuTariffScheme; // default "reguler" (Rp 16.800/bln); "diskon50" = Rp 8.400/bln
 }
 
 export interface SimulationResult {
@@ -324,6 +332,7 @@ export interface SimulationResult {
   simWlfPct: number;
   wlfSavedPp: number;
   bpuWorkersCoveredRibu: number;
+  bpuMonthlyTariffRp: number;
   bpuCostMiliarRpYr: number;
   econLossBaseTriliunRp: number;
   econSavedTriliunRp: number;
@@ -415,12 +424,13 @@ export function runProvinceSimulation(
   const reductionPct = baseHoursDanger > 0 ? (hoursSaved / baseHoursDanger) * 100 : 0;
   const wlfSavedPp = Math.max(0, baseWlfPct - simWlfPct);
 
-  // BPU APBD calculator: Rp 16.800 / worker / month; 80% uncovered outdoor informal
-  const IURAN_BPU = 16800;
+  // BPU APBD calculator: Rp 16.800 (reguler) or Rp 8.400 (diskon 50% informal/ojol); 80% uncovered outdoor informal
+  const tariffScheme: BpuTariffScheme = params.tariffScheme ?? "reguler";
+  const bpuMonthlyTariffRp = BPU_TARIFF_RP[tariffScheme];
   const outdoorWorkersRibu = prov.est_pekerja_informal_ribu * (params.outdoorSharePct / 100);
   const uncoveredOutdoorRibu = outdoorWorkersRibu * 0.8;
   const bpuWorkersCoveredRibu = uncoveredOutdoorRibu * (params.bpuCoveragePct / 100);
-  const bpuCostMiliarRpYr = (bpuWorkersCoveredRibu * 1000 * IURAN_BPU * 12) / 1e9;
+  const bpuCostMiliarRpYr = (bpuWorkersCoveredRibu * 1000 * bpuMonthlyTariffRp * 12) / 1e9;
 
   // Economic loss anchored to verified Low (30%), Mid (50%), High (70%)
   const econLossBaseTriliunRp =
@@ -448,10 +458,237 @@ export function runProvinceSimulation(
     simWlfPct,
     wlfSavedPp,
     bpuWorkersCoveredRibu,
+    bpuMonthlyTariffRp,
     bpuCostMiliarRpYr,
     econLossBaseTriliunRp,
     econSavedTriliunRp,
     benefitCostRatio,
+  };
+}
+
+export interface CrewHydrationPlan {
+  crewSize: number;
+  safeHoursCount: number;
+  cautionHoursCount: number;
+  dangerHoursCount: number;
+  stopHoursCount: number;
+  litersPerWorkerDay: number;
+  totalLitersDay: number;
+  gallons19L: number;
+  electrolyteSachets: number;
+  avgWlfOutPct: number;
+  avgWlfShadePct: number;
+  wlfSavedPp: number;
+  meanShadeDropC: number;
+  peakHourLabel: string;
+  peakWbgtOut: number;
+  recommendedShiftLabel: string;
+}
+
+/**
+ * Deterministic Crew Operations & Hydration Logistics Calculator for Role 2 (Coordinator).
+ * Grounded on Permenaker 5/2018 hydration intervals (250 ml per 15-30 min) and Kjellstrom/ILO WLF.
+ */
+export function computeCrewHydrationPlan(
+  daytimePoints: Array<{ hour: number; label: string; wbgtOut: number; wbgtShade: number }>,
+  crewSize: number,
+  workloadW: WorkloadWatts,
+  withShade: boolean,
+): CrewHydrationPlan {
+  const safeCrew = Math.max(1, Math.round(crewSize));
+  const pts = daytimePoints.length
+    ? daytimePoints
+    : [{ hour: 12, label: "12:00", wbgtOut: 29.2, wbgtShade: 26.8 }];
+
+  let safeHoursCount = 0;
+  let cautionHoursCount = 0;
+  let dangerHoursCount = 0;
+  let stopHoursCount = 0;
+  let litersPerWorker = 0;
+  let oralitPerWorker = 0;
+  let wlfOutSum = 0;
+  let wlfShadeSum = 0;
+  let shadeDropSum = 0;
+  let peak = pts[0];
+
+  // Evaluate standard 8-hour daytime operation window (08-15) or full available 06-17 slice
+  for (const pt of pts) {
+    if (pt.wbgtOut > peak.wbgtOut) peak = pt;
+    const effWbgt = withShade ? pt.wbgtShade : pt.wbgtOut;
+    const st = classifyPermenaker(effWbgt, workloadW);
+    if (st.tier === "safe") safeHoursCount += 1;
+    else if (st.tier === "caution") cautionHoursCount += 1;
+    else if (st.tier === "danger") dangerHoursCount += 1;
+    else stopHoursCount += 1;
+
+    // Only count active shift hours (8-hour operational budget: 06-10 + 15-17 or 08-15) for daily water need
+    if (pt.hour >= 8 && pt.hour <= 15) {
+      // Permenaker / NIOSH hydration rate: safe 0.5 L/hr, caution 0.75 L/hr, danger/stop 1.0 L/hr
+      if (st.tier === "safe") {
+        litersPerWorker += 0.5;
+      } else if (st.tier === "caution") {
+        litersPerWorker += 0.75;
+      } else {
+        litersPerWorker += 1.0;
+        oralitPerWorker += 0.5; // ~1 sachet per 2 danger/stop hours
+      }
+      wlfOutSum += kjellstromWlf(pt.wbgtOut, workloadW) * 100;
+      wlfShadeSum += kjellstromWlf(pt.wbgtShade, workloadW) * 100;
+      shadeDropSum += Math.max(0, pt.wbgtOut - pt.wbgtShade);
+    }
+  }
+
+  const activeHrs = pts.filter((p) => p.hour >= 8 && p.hour <= 15).length || 1;
+  const litersPerWorkerDay = Number(Math.max(2.0, Math.min(8.0, litersPerWorker)).toFixed(1));
+  const totalLitersDay = Math.ceil(litersPerWorkerDay * safeCrew);
+  const gallons19L = Math.max(1, Math.ceil(totalLitersDay / 19));
+  const electrolyteSachets = Math.ceil(Math.max(1, oralitPerWorker) * safeCrew);
+  const avgWlfOutPct = Number((wlfOutSum / activeHrs).toFixed(1));
+  const avgWlfShadePct = Number((wlfShadeSum / activeHrs).toFixed(1));
+  const wlfSavedPp = Number(Math.max(0, avgWlfOutPct - avgWlfShadePct).toFixed(1));
+  const meanShadeDropC = Number((shadeDropSum / activeHrs).toFixed(1));
+
+  const recommendedShiftLabel =
+    dangerHoursCount + stopHoursCount >= 3
+      ? "Wajib Shift TEDUH (06:00–11:00 + 15:00–17:00) & jeda puncak siang"
+      : cautionHoursCount >= 3
+        ? "Kerja normal dengan rotasi teduh 15 mnt/jam di pukul 10:00–14:00"
+        : "Kondisi terkendali · pertahankan hidrasi tiap 30 menit";
+
+  return {
+    crewSize: safeCrew,
+    safeHoursCount,
+    cautionHoursCount,
+    dangerHoursCount,
+    stopHoursCount,
+    litersPerWorkerDay,
+    totalLitersDay,
+    gallons19L,
+    electrolyteSachets,
+    avgWlfOutPct,
+    avgWlfShadePct,
+    wlfSavedPp,
+    meanShadeDropC,
+    peakHourLabel: peak.label,
+    peakWbgtOut: Number(peak.wbgtOut.toFixed(1)),
+    recommendedShiftLabel,
+  };
+}
+
+export interface CollectiveBpuEstimate {
+  crewSize: number;
+  monthlyPerWorkerRp: number;
+  monthlyTotalRp: number;
+  annualTotalRp: number;
+  dailyPerWorkerRp: number;
+}
+
+/** Deterministic collective BPJS TK BPU / SERTAKAN CSR cost calculator. */
+export function computeCollectiveBpuCost(
+  crewSize: number,
+  scheme: BpuTariffScheme,
+): CollectiveBpuEstimate {
+  const n = Math.max(1, Math.round(crewSize));
+  const monthlyPerWorkerRp = BPU_TARIFF_RP[scheme];
+  const monthlyTotalRp = n * monthlyPerWorkerRp;
+  const annualTotalRp = monthlyTotalRp * 12;
+  const dailyPerWorkerRp = Math.round(monthlyPerWorkerRp / 30);
+  return {
+    crewSize: n,
+    monthlyPerWorkerRp,
+    monthlyTotalRp,
+    annualTotalRp,
+    dailyPerWorkerRp,
+  };
+}
+
+export interface SymptomOption {
+  id: string;
+  label: string;
+  severity: Exclude<SymptomSeverity, "normal">;
+}
+
+export const HEAT_SYMPTOM_OPTIONS: SymptomOption[] = [
+  { id: "haus", label: "Haus berat & mulut kering", severity: "dehidrasi" },
+  { id: "kram", label: "Kram otot kaki/lengan & keringat deras", severity: "dehidrasi" },
+  { id: "pusing", label: "Pusing berputar, lemas, atau mual", severity: "exhaustion" },
+  { id: "jantung", label: "Jantung berdebar cepat & napas pendek", severity: "exhaustion" },
+  { id: "kering", label: "Kulit sangat panas/merah & berhenti berkeringat", severity: "heatstroke" },
+  { id: "linglung", label: "Linglung, bicara melantur, atau hampir pingsan", severity: "heatstroke" },
+];
+
+export interface SymptomTriageResult {
+  severity: SymptomSeverity;
+  title: string;
+  color: string;
+  actionSummary: string;
+  steps: string[];
+  callEmergency: boolean;
+}
+
+/**
+ * Deterministic non-medical 30-second heat-stress first-aid triage for Role 3 (Worker).
+ * Explicitly NOT a clinical diagnosis; escalates immediately to 119/112 on red-flag signs.
+ */
+export function evaluateSymptomTriage(selectedIds: string[]): SymptomTriageResult {
+  const picked = HEAT_SYMPTOM_OPTIONS.filter((o) => selectedIds.includes(o.id));
+  if (picked.some((p) => p.severity === "heatstroke")) {
+    return {
+      severity: "heatstroke",
+      title: "DARURAT HEATSTROKE — PANGGIL 119 / 112 SEKARANG!",
+      color: "#B8227B",
+      actionSummary: "Kondisi mengancam nyawa. Hentikan kerja total dan dinginkan tubuh secepat mungkin sambil menunggu bantuan medis.",
+      steps: [
+        "Pindahkan segera ke tempat teduh/ber-AC, baringkan, dan lepas helm, jaket, atau baju ketat.",
+        "Kompres es/air dingin agresif di leher, ketiak, dan selangkangan; basahi seluruh pakaian dan kipasi.",
+        "JANGAN memaksa minum jika korban mulai linglung, muntah, atau penurunan kesadaran.",
+        "Hubungi 119 / 112 atau bawa langsung ke IGD / Puskesmas terdekat.",
+      ],
+      callEmergency: true,
+    };
+  }
+  if (picked.some((p) => p.severity === "exhaustion")) {
+    return {
+      severity: "exhaustion",
+      title: "KELELAHAN PANAS (HEAT EXHAUSTION) — WAJIB BERHENTI KERJA",
+      color: "#C65A4B",
+      actionSummary: "Tubuh Anda mulai gagal membuang panas. Berhenti bekerja minimal 30 menit dan jangan lanjutkan di terik.",
+      steps: [
+        "Segera berteduh di lokasi berangin/ber-AC dan duduk/berbaring dengan kaki sedikit diangkat.",
+        "Longgarkan pakaian/jaket, lalu basahi wajah, leher, dan lengan dengan air dingin.",
+        "Minum air dingin atau larutan oralit/elektrolit sedikit demi sedikit (250–500 ml dalam 20 menit).",
+        "Jika gejala tidak membaik dalam 30 menit atau mulai muntah, segera ke Puskesmas/Pos UKK terdekat.",
+      ],
+      callEmergency: false,
+    };
+  }
+  if (picked.some((p) => p.severity === "dehidrasi")) {
+    return {
+      severity: "dehidrasi",
+      title: "DEHIDRASI & KRAM PANAS AWAL — JEDA TEDUH 15 MENIT",
+      color: "#D98A3A",
+      actionSummary: "Tanda awal tubuh kekurangan cairan dan garam mineral. Ambil jeda sebelum berkembang menjadi kelelahan panas.",
+      steps: [
+        "Menepi ke bawah naungan/pohon selama 10–15 menit.",
+        "Minum 1–2 gelas air dingin (250–500 ml) + tambahkan elektrolit/oralit bila berkeringat sangat deras.",
+        "Regangkan perlahan otot yang kram; jangan memijat terlalu keras.",
+        "Atur ulang jam kerja berat ke pagi/sore atau perbanyak rotasi teduh.",
+      ],
+      callEmergency: false,
+    };
+  }
+  return {
+    severity: "normal",
+    title: "TIDAK ADA GEJALA — TETAP JAGA HIDRASI",
+    color: "#0A8F9D",
+    actionSummary: "Centang gejala di atas jika Anda atau rekan kerja mulai merasa tidak nyaman di bawah panas.",
+    steps: [
+      "Minum 1 gelas air (250 ml) tiap 20–30 menit tanpa menunggu haus.",
+      "Manfaatkan naungan saat jeda; hindari menunggu/istirahat di atas aspal terbuka.",
+      "Saling awasi rekan kerja (*buddy check*) saat puncak panas pukul 10:00–14:00 WIB.",
+      "Simpan nomor darurat 119 / 112 dan lokasi Puskesmas / Pos UKK terdekat.",
+    ],
+    callEmergency: false,
   };
 }
 

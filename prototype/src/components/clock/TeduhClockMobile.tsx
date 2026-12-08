@@ -1,27 +1,18 @@
 import { useMemo, useState } from "react";
 import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ReferenceLine,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
   AlertOctagon,
-  ArrowLeft,
+  ArrowRight,
   Bike,
   Check,
+  CheckCircle2,
   Clock,
-  Copy,
-  Download,
   Droplets,
   Flame,
   HardHat,
+  HeartPulse,
   LocateFixed,
   MapPin,
-  MessageSquareText,
+  PhoneCall,
   Radio,
   Share2,
   Shield,
@@ -36,12 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MetricTile } from "@/components/ui/metric-tile";
-import {
-  ChartContainer,
-  ChartTooltipContent,
-  SegmentedProgressBar,
-  type ChartConfig,
-} from "@/components/ui/shadcn-studio-chart-component-01";
+import { SegmentedProgressBar } from "@/components/ui/shadcn-studio-chart-component-01";
 import {
   TropicalEyebrow,
   TropicalFreshCard,
@@ -49,7 +35,9 @@ import {
 } from "@/components/ui/tropical-brand";
 import {
   classifyPermenaker,
+  evaluateSymptomTriage,
   getProfessionGuidance,
+  HEAT_SYMPTOM_OPTIONS,
 } from "@/lib/wbgt-physics";
 import type { LiveForecastBundle } from "@/lib/open-meteo";
 import { cn } from "@/lib/utils";
@@ -65,42 +53,36 @@ interface TeduhClockMobileProps {
   province: ProvinceRecord;
   activeCity: CityCaseStudy | null;
   liveForecast: LiveForecastBundle | null;
+  profession: WorkerProfession;
+  onChangeProfession: (job: WorkerProfession) => void;
   gpsLabel: string | null;
   onUseGps: () => void;
   gpsLoading: boolean;
   onSelectCity: (city: CityCaseStudy) => void;
   onSelectProvince: (prov: string) => void;
-  onSwitchToAtlas: () => void;
+  onSwitchToCoordinator: () => void;
 }
-
-type WaTone = "santai" | "jawa" | "mandor";
-
-const CLOCK_CHART_CONFIG: ChartConfig = {
-  ta: { label: "Termometer HP (°C)", color: "#466873" },
-  wbgtOut: { label: "WBGT Terik (°C)", color: "#C65A4B" },
-  wbgtShade: { label: "WBGT Teduh (°C)", color: "#0A8F9D" },
-};
 
 export function TeduhClockMobile({
   data,
   province,
   activeCity,
   liveForecast,
+  profession,
+  onChangeProfession,
   gpsLabel,
   onUseGps,
   gpsLoading,
   onSelectCity,
   onSelectProvince,
-  onSwitchToAtlas,
+  onSwitchToCoordinator,
 }: TeduhClockMobileProps) {
-  const [profession, setProfession] = useState<WorkerProfession>("ojol");
   const [inShade, setInShade] = useState(false);
   const [selectedHour, setSelectedHour] = useState<number>(() => {
     const h = new Date().getHours();
-    return h >= 6 && h <= 17 ? h : 12; // Default 12:00 WIB if opened at night so danger demo is clear
+    return h >= 6 && h <= 17 ? h : 12;
   });
-  const [waTone, setWaTone] = useState<WaTone>("santai");
-  const [copied, setCopied] = useState(false);
+  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
 
   const locationTitle = gpsLabel
     ? gpsLabel
@@ -112,7 +94,6 @@ export function TeduhClockMobile({
     if (liveForecast?.hourly24?.length) {
       return liveForecast.hourly24.filter((p) => p.hour >= 6 && p.hour <= 17);
     }
-    // Instant first-paint fallback from verified 2024 NASA POWER matrix before Open-Meteo responds
     const monthIdx = new Date().getMonth();
     const hm = activeCity?.heatmap_12x12 ?? data.heatmaps_38prov[province.provinsi];
     if (hm) {
@@ -158,8 +139,7 @@ export function TeduhClockMobile({
   );
   const shadeDrop = Math.max(0, activePoint.wbgtOut - activePoint.wbgtShade);
 
-  // Safe hours count, chips & share for 24-segment progress visual
-  const { safeHoursCount, safeHoursPct, safeHourChips, bestHoursText } = useMemo(() => {
+  const { safeHoursCount, safeHoursPct, bestHoursText } = useMemo(() => {
     const safePts = daytimePoints.filter(
       (p) => classifyPermenaker(inShade ? p.wbgtShade : p.wbgtOut, workloadW).tier === "safe",
     );
@@ -169,9 +149,9 @@ export function TeduhClockMobile({
     const chips = safePts.map((p) => p.label.slice(0, 2));
     const labelText =
       count === 0
-        ? "Gunakan naungan penuh + jeda tiap 20–30 menit"
-        : `Jam aman (${count}/12 jam): ${chips.join(", ")} WIB`;
-    return { safeHoursCount: count, safeHoursPct: pct, safeHourChips: chips, bestHoursText: labelText };
+        ? "Gunakan naungan penuh + jeda teduh tiap 20–30 menit"
+        : `Jam paling aman (${count}/12 jam): ${chips.join(", ")} WIB`;
+    return { safeHoursCount: count, safeHoursPct: pct, bestHoursText: labelText };
   }, [daytimePoints, inShade, workloadW]);
 
   const peakPoint = useMemo(
@@ -183,1096 +163,582 @@ export function TeduhClockMobile({
     [daytimePoints, activePoint],
   );
 
-  const chartData = useMemo(
-    () =>
-      daytimePoints.map((pt) => ({
-        time: pt.label.slice(0, 2),
-        ta: Number(pt.ta.toFixed(1)),
-        wbgtOut: Number(pt.wbgtOut.toFixed(1)),
-        wbgtShade: Number(pt.wbgtShade.toFixed(1)),
-      })),
-    [daytimePoints],
-  );
+  const triage = useMemo(() => evaluateSymptomTriage(selectedSymptoms), [selectedSymptoms]);
 
-  // 100% Deterministic WhatsApp Broadcast Composer (3 Indonesian local tones, zero LLM)
-  const waMessage = useMemo(() => {
-    const jobName =
-      profession === "ojol"
-        ? "Ojol/Kurir/PKL"
-        : profession === "petani"
-          ? "Petani/Kebun"
-          : "Pekerja Proyek/Konstruksi";
-    const tierIcon =
-      status.tier === "safe"
-        ? "🟢"
-        : status.tier === "caution"
-          ? "🟡"
-          : status.tier === "danger"
-            ? "🟠"
-            : "🔴";
+  const toggleSymptom = (id: string) => {
+    setSelectedSymptoms((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
 
-    if (waTone === "jawa") {
-      return [
-        `${tierIcon} *INFO PANAS TEDUH — ${locationTitle}*`,
-        `Kang/Mbak sedulur ${jobName}, ati-ati dino iki panas lembap:`,
-        `• Jam ${activePoint.label} WIB: HP nulis *${activePoint.ta}°C*, tapi panas nang awak (WBGT) wis *${activeWbgt.toFixed(1)}°C* (${status.shortLabel.toUpperCase()})!`,
-        `• Puncak paling panas jam *${peakPoint.label} WIB* (${peakPoint.wbgtOut}°C WBGT).`,
-        `• Ojo lali ngombe banyu ben 15–20 menit lan ngiyup sedhela (${status.cycle}).`,
-        `• ${bestHoursText}`,
-        `Cek jadwal aman lengkap (tanpa install): Teduh`,
-      ].join("\n");
-    }
-
-    if (waTone === "mandor") {
-      return [
-        `${tierIcon} *PANDUAN K3 IKLIM KERJA (PERMENAKER 5/2018)*`,
-        `Lokasi: *${locationTitle}* | Sektor: *${jobName}*`,
-        `Pukul ${activePoint.label} WIB: Suhu Udara ${activePoint.ta}°C | *WBGT ${activeWbgt.toFixed(1)}°C* (${status.label})`,
-        `Puncak Siang: ${peakPoint.label} WIB (${peakPoint.wbgtOut}°C WBGT)`,
-        `Tindakan Wajib: ${status.cycle}. ${status.hydration}.`,
-        `Catatan Naungan: Bekerja di bawah tenda menurunkan WBGT dari ${activePoint.wbgtOut}°C ke ${activePoint.wbgtShade}°C.`,
-        `Sumber: Teduh (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)`,
-      ].join("\n");
-    }
-
+  // Short personal quick-share WhatsApp text (for peers/family, NOT full admin broadcast studio)
+  const quickShareText = useMemo(() => {
     return [
-      `${tierIcon} *Peringatan Panas Teduh — ${locationTitle}*`,
-      `Halo rekan ${jobName}! Hati-hati jam ${activePoint.label} WIB:`,
-      `• Di termometer HP cuma *${activePoint.ta}°C*, tapi panas riil di tubuh (WBGT) tembus *${activeWbgt.toFixed(1)}°C* (*${status.shortLabel.toUpperCase()}*).`,
-      `• Puncak terik hari ini pukul *${peakPoint.label} WIB* (${peakPoint.wbgtOut}°C WBGT).`,
-      `• Saran: ${status.cycle}. ${status.hydration}.`,
-      `• ${bestHoursText}`,
-      `Tetap sehat, cari tempat teduh kalau mulai pusing! — Teduh`,
+      `Info panas Teduh (${locationTitle}, pukul ${activePoint.label} WIB):`,
+      `Termometer HP ${activePoint.ta.toFixed(1)}°C, tapi panas riil di tubuh (WBGT) ${activeWbgt.toFixed(1)}°C — status ${status.shortLabel.toUpperCase()}.`,
+      `Saran: ${status.cycle}. ${status.hydration}.`,
+      `${bestHoursText}. Tetap jaga kesehatan!`,
     ].join("\n");
-  }, [activePoint, activeWbgt, bestHoursText, locationTitle, peakPoint, profession, status, waTone]);
+  }, [activePoint, activeWbgt, bestHoursText, locationTitle, status]);
 
-  const handleCopyWa = async () => {
-    try {
-      await navigator.clipboard.writeText(waMessage);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* ignore clipboard error */
-    }
-  };
-
-  // Render crisp 1080x1350 shareable WhatsApp PNG card on offscreen HTML5 Canvas
-  const handleDownloadPngCard = () => {
-    const W = 1080;
-    const H = 1350;
-    const c = document.createElement("canvas");
-    c.width = W;
-    c.height = H;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-
-    ctx.fillStyle = "#F7FAF9";
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.fillStyle = status.color;
-    ctx.fillRect(0, 0, W, 380);
-
-    ctx.fillStyle = "rgba(255,255,255,0.86)";
-    ctx.font = "600 28px system-ui, sans-serif";
-    ctx.fillText("TEDUH · KARTU JAM AMAN KERJA (PERMENAKER 5/2018)", 64, 86);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "700 58px system-ui, sans-serif";
-    ctx.fillText(locationTitle.slice(0, 32), 64, 175);
-
-    ctx.font = "700 44px system-ui, sans-serif";
-    ctx.fillText(status.label.slice(0, 38), 64, 255);
-
-    ctx.font = "500 28px system-ui, sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.fillText(
-      `Pukul ${activePoint.label} WIB · ${inShade ? "Di Bawah Naungan/Tenda" : "Di Bawah Terik Langsung"} · ${workloadW}W`,
-      64,
-      325,
-    );
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(64, 425, W - 128, 220);
-    ctx.strokeStyle = "#D5E6E5";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(64, 425, W - 128, 220);
-
-    ctx.fillStyle = "#466873";
-    ctx.font = "600 26px system-ui, sans-serif";
-    ctx.fillText("TERMOMETER HP (SUHU KERING)", 104, 488);
-    ctx.fillStyle = "#063B4D";
-    ctx.font = "700 76px monospace";
-    ctx.fillText(`${activePoint.ta.toFixed(1)}°C`, 104, 588);
-
-    ctx.fillStyle = status.color;
-    ctx.font = "600 26px system-ui, sans-serif";
-    ctx.fillText("PANAS RIIL TUBUH (WBGT)", 565, 488);
-    ctx.font = "700 76px monospace";
-    ctx.fillText(`${activeWbgt.toFixed(1)}°C`, 565, 588);
-
-    ctx.fillStyle = "#063B4D";
-    ctx.font = "700 34px system-ui, sans-serif";
-    ctx.fillText("AKSI CEPAT DI LAPANGAN:", 64, 725);
-
-    ctx.font = "500 28px system-ui, sans-serif";
-    ctx.fillStyle = "#254B57";
-    const lines = [
-      `• Siklus: ${status.cycle}`,
-      `• Hidrasi: ${status.hydration}`,
-      `• Naungan: Tenda/teduh menurunkan WBGT ke ${activePoint.wbgtShade.toFixed(1)}°C`,
-      `• ${bestHoursText}`,
-    ];
-    lines.forEach((ln, i) => {
-      ctx.fillText(ln.slice(0, 66), 64, 790 + i * 58);
-    });
-
-    ctx.fillStyle = "#063B4D";
-    ctx.font = "700 30px system-ui, sans-serif";
-    ctx.fillText("JADWAL WARNA HARI INI (06:00 – 17:00 WIB)", 64, 1065);
-
-    const cellW = (W - 128 - 11 * 8) / 12;
-    daytimePoints.forEach((pt, idx) => {
-      const wVal = inShade ? pt.wbgtShade : pt.wbgtOut;
-      const st = classifyPermenaker(wVal, workloadW);
-      const x = 64 + idx * (cellW + 8);
-      ctx.fillStyle = st.color;
-      ctx.fillRect(x, 1095, cellW, 92);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 22px monospace";
-      ctx.fillText(pt.label.slice(0, 2), x + 16, 1134);
-      ctx.font = "600 20px monospace";
-      ctx.fillText(`${wVal.toFixed(0)}°`, x + 16, 1170);
-    });
-
-    ctx.fillStyle = "#466873";
-    ctx.font = "500 24px system-ui, sans-serif";
-    ctx.fillText(
-      `Sumber: Teduh (${liveForecast?.source === "live-open-meteo" ? "Live Open-Meteo × Liljegren" : "NASA POWER 2024"}) · Permenaker RI No. 5/2018`,
-      64,
-      1285,
-    );
-
-    const a = document.createElement("a");
-    a.download = `TEDUH-Clock-${locationTitle.replace(/[^a-zA-Z0-9]+/g, "-")}.png`;
-    a.href = c.toDataURL("image/png");
-    a.click();
-  };
+  const monthlyWageErosionRp = Math.round(province.erosi_upah_pekerja_mid_rp_bln);
 
   return (
-    <div>
-      {/* Synchronized Tropical Editorial Worker Hero */}
+    <div className="bg-tropical-mist">
+      {/* Ultra-Clean Mobile-First Worker Hero (Zero Cognitive Overload) */}
       <section
-        aria-label="Beranda Mode Pekerja TEDUH-Clock"
+        aria-label="Beranda Mode Pekerja 3-Detik"
         className="relative overflow-hidden border-b border-[#063B4D]/8 bg-[#F7FAF9]"
       >
         <div className="pointer-events-none absolute inset-0">
           <img
             src="/assets/tropical/pillar-shelter.webp"
-            alt="Sinar pagi tropis menembus kanopi palem di atas sawah teduh Indonesia"
-            className="h-full w-full object-cover object-right opacity-90"
+            alt="Kanopi teduh tropis melindungi pekerja luar ruang Indonesia"
+            className="h-full w-full object-cover object-right opacity-85"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(96deg, #F7FAF9 0%, #F7FAF9 36%, rgba(247,250,249,0.92) 52%, rgba(247,250,249,0.52) 68%, rgba(6,59,77,0.22) 100%)",
-            }}
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-24"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(247,250,249,0) 0%, rgba(247,250,249,0.9) 80%, #F7FAF9 100%)",
+                "linear-gradient(96deg, #F7FAF9 0%, #F7FAF9 42%, rgba(247,250,249,0.94) 58%, rgba(247,250,249,0.55) 75%, rgba(6,59,77,0.2) 100%)",
             }}
           />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-7 sm:px-6 sm:pb-10 sm:pt-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* LEFT: Headline + Inline Location/GPS Pill */}
-            <div className="space-y-5 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2">
-                <TropicalEyebrow>TEDUH-CLOCK · PANDUAN 3 DETIK LAPANGAN</TropicalEyebrow>
-                <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
-                  {liveForecast?.source === "live-open-meteo" ? (
-                    <Radio className="size-3 text-[#0A8F9D]" />
-                  ) : (
-                    <WifiOff className="size-3" />
-                  )}
-                  {liveForecast?.sourceLabel ?? "Memuat prakiraan..."}
-                </Badge>
-              </div>
+        <div className="relative mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <TropicalEyebrow>ROLE 3 · PEKERJA INFORMAL (CEK 3 DETIK)</TropicalEyebrow>
+              <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
+                {liveForecast?.source === "live-open-meteo" ? (
+                  <Radio className="size-3 text-[#0A8F9D]" />
+                ) : (
+                  <WifiOff className="size-3" />
+                )}
+                {liveForecast?.source === "live-open-meteo" ? "Live Hari Ini" : "Mode Offline 2024"}
+              </Badge>
+            </div>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(quickShareText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#6B8F3D] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#55742E] transition-colors"
+            >
+              <Share2 className="size-3.5" />
+              <span>Kirim Status ke WA</span>
+            </a>
+          </div>
 
-              <h1 className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#063B4D] sm:text-5xl">
-                Cek Jam <span className="text-[#0A8F9D]">Aman</span>,
-                <br />
-                Kerja <span className="text-[#6B8F3D]">Lebih Teduh.</span>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="space-y-1.5">
+              <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#063B4D] sm:text-4xl">
+                Cek Jam <span className="text-[#0A8F9D]">Aman</span>, Kerja{" "}
+                <span className="text-[#6B8F3D]">Lebih Teduh.</span>
               </h1>
-
-              <p className="max-w-xl text-sm leading-relaxed text-[#365964]">
-                Pilih titik lokasi, profesi luar ruang, dan kondisi naungan — dapatkan ambang hukum{" "}
-                <strong className="text-[#063B4D]">Permenaker RI No. 5/2018</strong>, pengingat
-                hidrasi, serta kartu peringatan WhatsApp siap bagikan.
+              <p className="max-w-xl text-xs leading-relaxed text-[#365964] sm:text-sm">
+                Tampilan ringkas khusus lapangan: tanpa grafik rumit. Cukup pilih lokasi, pekerjaan,
+                dan posisi Anda untuk tahu kapan harus berteduh dan minum.
               </p>
-
-              {/* Inline Location + GPS Pill Bar (Mirrors TropicalHero) */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-lg">
-                  <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
-                  <select
-                    aria-label="Pilih Lokasi Lapangan"
-                    value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val.startsWith("city:")) {
-                        const c = data.cities_8.find((x) => x.city_id === val.slice(5));
-                        if (c) onSelectCity(c);
-                      } else {
-                        onSelectProvince(val.slice(5));
-                      }
-                    }}
-                    className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
-                  >
-                    <optgroup label="8 Kota Studi Kasus (Profil 24 Jam)">
-                      {data.cities_8.map((c) => (
-                        <option key={c.city_id} value={`city:${c.city_id}`}>
-                          ★ {c.kota}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="38 Provinsi Indonesia">
-                      {data.provinces_38.map((p) => (
-                        <option key={p.provinsi} value={`prov:${p.provinsi}`}>
-                          {p.ibukota} ({p.provinsi})
-                        </option>
-                      ))}
-                    </optgroup>
-                  </select>
-                  <Button
-                    size="sm"
-                    variant="canopy"
-                    className="h-9 px-4"
-                    onClick={onUseGps}
-                    disabled={gpsLoading}
-                  >
-                    <LocateFixed className="size-3.5" />
-                    <span>{gpsLoading ? "Mencari..." : "GPS Saya"}</span>
-                  </Button>
-                </div>
-
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="h-12 bg-white/92 backdrop-blur-xs"
-                  onClick={onSwitchToAtlas}
-                >
-                  <ArrowLeft className="size-4 text-[#0A8F9D]" />
-                  <span>Atlas 38 Prov</span>
-                </Button>
-              </div>
             </div>
 
-            {/* RIGHT: Floating Live Tropical Telemetry Glass Card */}
-            <div className="lg:col-span-5 lg:flex lg:justify-end">
-              <div className="w-full max-w-md rounded-3xl bg-white/92 p-5 backdrop-blur-md ring-1 ring-white/90 shadow-[0_18px_40px_-16px_rgba(6,59,77,0.34)] space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="size-2.5 rounded-full"
-                      style={{ backgroundColor: status.color }}
-                    />
-                    <span className="text-xs font-semibold text-[#063B4D]">
-                      {locationTitle} · {activePoint.label} WIB
-                    </span>
-                  </div>
-                  <span
-                    className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
-                    style={{ backgroundColor: status.color }}
-                  >
-                    {status.shortLabel}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-[#F7FAF9] p-3 ring-1 ring-[#063B4D]/8">
-                    <div className="text-[11px] font-medium text-[#466873]">Termometer HP</div>
-                    <div className="mt-1 font-display text-2xl font-semibold tabular-nums text-[#063B4D]">
-                      {activePoint.ta.toFixed(1)}°C
-                    </div>
-                    <div className="text-[11px] text-[#466873]">RH {activePoint.rh}%</div>
-                  </div>
-                  <div
-                    className="rounded-2xl p-3 ring-1"
-                    style={{
-                      backgroundColor: `${status.color}12`,
-                      ["--tw-ring-color" as string]: `${status.color}38`,
-                    }}
-                  >
-                    <div className="text-[11px] font-semibold" style={{ color: status.color }}>
-                      WBGT Riil Tubuh
-                    </div>
-                    <div
-                      className="mt-1 font-display text-2xl font-semibold tabular-nums"
-                      style={{ color: status.color }}
-                    >
-                      {activeWbgt.toFixed(1)}°C
-                    </div>
-                    <div className="text-[11px] text-[#466873]">
-                      Teduh: -{shadeDrop.toFixed(1)}°C
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-[#063B4D]/8 pt-3 text-xs text-[#466873]">
-                  <span>Puncak terik hari ini:</span>
-                  <span className="font-mono font-semibold text-[#B8227B] tabular-nums">
-                    {peakPoint.label} WIB ({peakPoint.wbgtOut.toFixed(1)}°C WBGT)
-                  </span>
-                </div>
-              </div>
+            {/* One-Tap GPS + Location Pill */}
+            <div className="flex items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-3.5 ring-1 ring-[#063B4D]/12 shadow-xs w-full md:w-auto md:min-w-[340px]">
+              <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
+              <select
+                aria-label="Pilih Lokasi Kerja Saya"
+                value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val.startsWith("city:")) {
+                    const c = data.cities_8.find((x) => x.city_id === val.slice(5));
+                    if (c) onSelectCity(c);
+                  } else {
+                    onSelectProvince(val.slice(5));
+                  }
+                }}
+                className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer"
+              >
+                <optgroup label="8 Kota Studi Kasus">
+                  {data.cities_8.map((c) => (
+                    <option key={c.city_id} value={`city:${c.city_id}`}>
+                      ★ {c.kota}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="38 Provinsi Indonesia">
+                  {data.provinces_38.map((p) => (
+                    <option key={p.provinsi} value={`prov:${p.provinsi}`}>
+                      {p.ibukota} ({p.provinsi})
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+              <Button
+                size="sm"
+                variant="canopy"
+                className="h-9 px-3.5"
+                onClick={onUseGps}
+                disabled={gpsLoading}
+              >
+                <LocateFixed className="size-3.5" />
+                <span>{gpsLoading ? "Mencari..." : "GPS Saya"}</span>
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main 2-Column Responsive Tropical Bento Workspace */}
-      <div className="bg-tropical-mist">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-            {/* LEFT (7 cols): Controls + High-Contrast Status Card + 12h Interactive Strip */}
-            <div className="space-y-6 lg:col-span-7">
-              {/* Step 1 & 2 Controls: Profession + Sun/Shade Toggle */}
-              <Card>
-                <CardContent className="p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#466873]">
-                        Profil Pekerjaan &amp; Paparan Lapangan
-                      </span>
-                      <h2 className="font-display text-lg font-semibold text-[#063B4D]">
-                        Sesuaikan Beban Metabolik &amp; Naungan
-                      </h2>
+      {/* Focused Single-Stack + Clean 2-Col Mobile-First Workspace */}
+      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-6 space-y-6">
+        {/* STEP 1: Profession + Sun/Shade Big Toggle */}
+        <Card>
+          <CardContent className="p-4.5 sm:p-5 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[#063B4D]">
+                1. Pilih Pekerjaan &amp; Kondisi Anda Saat Ini:
+              </span>
+              <Badge variant="safe" className="font-mono text-[10px]">
+                Batas Aman Permenaker: {nabMain.toFixed(1)}°C ({workloadW}W)
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              {(
+                [
+                  ["ojol", "Ojol · Kurir · PKL", "Beban Sedang · 300W", Bike],
+                  ["konstruksi", "Tukang · Proyek", "Beban Berat · 400W", HardHat],
+                  ["petani", "Petani · Kebun", "Beban Berat · 400W", Sprout],
+                ] as const
+              ).map(([id, label, sub, Icon]) => {
+                const active = profession === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => onChangeProfession(id)}
+                    className={cn(
+                      "flex items-center gap-3 rounded-2xl p-3 text-left transition-all cursor-pointer",
+                      active
+                        ? "bg-[#063B4D] text-white shadow-sm ring-1 ring-[#063B4D]"
+                        : "bg-[#F7FAF9] text-[#063B4D] ring-1 ring-[#063B4D]/10 hover:bg-[#ECF5F4]",
+                    )}
+                  >
+                    <Avatar className="size-10 shrink-0 rounded-xl after:border-0">
+                      <AvatarFallback
+                        className={cn(
+                          "rounded-xl",
+                          active
+                            ? "bg-[#4CC6C3]/25 text-[#A6E3E0]"
+                            : "bg-[#A6E3E0]/45 text-[#0A8F9D]",
+                        )}
+                      >
+                        <Icon className="size-4.5" />
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold sm:text-sm">{label}</div>
+                      <div
+                        className={cn(
+                          "text-[10px]",
+                          active ? "text-[#A6E3E0]" : "text-[#466873]",
+                        )}
+                      >
+                        {sub}
+                      </div>
                     </div>
-                    <Badge variant="safe" className="font-mono">
-                      NAB {nabMain.toFixed(1)}°C ({workloadW}W)
-                    </Badge>
-                  </div>
+                  </button>
+                );
+              })}
+            </div>
 
-                  {/* 3 Profession Cards */}
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                    {(
-                      [
-                        ["ojol", "Ojol · Kurir · PKL", "300W Sedang", "NAB 28,0°C", Bike],
-                        ["konstruksi", "Proyek · Konstruksi", "400W Berat", "NAB 27,5°C", HardHat],
-                        ["petani", "Petani · Kebun", "400W Berat", "NAB 27,5°C", Sprout],
-                      ] as const
-                    ).map(([id, label, watts, nab, Icon]) => {
-                      const active = profession === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => setProfession(id)}
-                          className={cn(
-                            "flex items-center gap-3 rounded-2xl p-3 text-left transition-all cursor-pointer",
-                            active
-                              ? "bg-[#063B4D] text-white shadow-sm ring-1 ring-[#063B4D]"
-                              : "bg-[#F7FAF9] text-[#063B4D] ring-1 ring-[#063B4D]/10 hover:bg-[#ECF5F4]",
-                          )}
-                        >
-                          <Avatar className="size-10 shrink-0 rounded-xl after:border-0">
-                            <AvatarFallback
-                              className={cn(
-                                "rounded-xl",
-                                active
-                                  ? "bg-[#4CC6C3]/25 text-[#A6E3E0]"
-                                  : "bg-[#A6E3E0]/45 text-[#0A8F9D]",
-                              )}
-                            >
-                              <Icon className="size-4.5" />
-                            </AvatarFallback>
-                          </Avatar>
-                          <div className="min-w-0">
-                            <div className="truncate text-xs font-semibold">{label}</div>
-                            <div
-                              className={cn(
-                                "mt-0.5 font-mono text-[10px]",
-                                active ? "text-[#A6E3E0]" : "text-[#466873]",
-                              )}
-                            >
-                              {watts} · {nab}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Direct Sun vs Shade Shelter Pill Toggle */}
-                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10">
-                    <button
-                      type="button"
-                      onClick={() => setInShade(false)}
-                      className={cn(
-                        "inline-flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all cursor-pointer",
-                        !inShade
-                          ? "bg-[#C65A4B] text-white shadow-xs"
-                          : "text-[#466873] hover:text-[#063B4D]",
-                      )}
-                    >
-                      <Sun className="size-4" />
-                      <span>Terik Langsung ({activePoint.wbgtOut.toFixed(1)}°C)</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setInShade(true)}
-                      className={cn(
-                        "inline-flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all cursor-pointer",
-                        inShade
-                          ? "bg-[#0A8F9D] text-white shadow-xs"
-                          : "text-[#466873] hover:text-[#063B4D]",
-                      )}
-                    >
-                      <Umbrella className="size-4" />
-                      <span>Di Bawah Teduh ({activePoint.wbgtShade.toFixed(1)}°C)</span>
-                    </button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Main High-Contrast 3-Second Permenaker Status Card */}
-              <div
-                className="overflow-hidden rounded-3xl bg-white shadow-[0_16px_38px_-16px_rgba(6,59,77,0.2)] ring-2 transition-colors duration-300"
-                style={{ ["--tw-ring-color" as string]: status.color }}
+            <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10">
+              <button
+                type="button"
+                onClick={() => setInShade(false)}
+                className={cn(
+                  "inline-flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all cursor-pointer",
+                  !inShade
+                    ? "bg-[#C65A4B] text-white shadow-xs"
+                    : "text-[#466873] hover:text-[#063B4D]",
+                )}
               >
-                {/* Verdict Banner with Subtle Tropical Watermark */}
-                <div
-                  className="relative overflow-hidden p-5 sm:p-6 text-white"
-                  style={{ backgroundColor: status.color }}
-                >
-                  <TropicalPalmWatermark className="absolute -right-10 -top-10 size-48 text-white/12" />
-                  <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs font-medium opacity-95">
-                    <span>
-                      {locationTitle} · Pukul {activePoint.label} WIB ·{" "}
-                      {inShade ? "Di Bawah Naungan" : "Terik Langsung"}
-                    </span>
-                    <span className="rounded-full bg-black/18 px-3 py-0.5 font-mono text-[11px] font-semibold">
-                      NAB {status.thresholdUsed.toFixed(1)}°C
-                    </span>
-                  </div>
-                  <h3 className="relative mt-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-                    {status.label}
-                  </h3>
-                  <p className="relative mt-1 text-xs opacity-90 sm:text-sm">{guidance.title}</p>
+                <Sun className="size-4" />
+                <span>Di Terik Langsung ({activePoint.wbgtOut.toFixed(1)}°C)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setInShade(true)}
+                className={cn(
+                  "inline-flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all cursor-pointer",
+                  inShade
+                    ? "bg-[#0A8F9D] text-white shadow-xs"
+                    : "text-[#466873] hover:text-[#063B4D]",
+                )}
+              >
+                <Umbrella className="size-4" />
+                <span>Di Bawah Teduh ({activePoint.wbgtShade.toFixed(1)}°C)</span>
+              </button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* STEP 2: HIGH-CONTRAST 3-SECOND STATUS CARD */}
+        <div
+          className="overflow-hidden rounded-3xl bg-white shadow-[0_16px_38px_-16px_rgba(6,59,77,0.22)] ring-2 transition-colors duration-300"
+          style={{ ["--tw-ring-color" as string]: status.color }}
+        >
+          <div
+            className="relative overflow-hidden p-5 sm:p-6 text-white"
+            style={{ backgroundColor: status.color }}
+          >
+            <TropicalPalmWatermark className="absolute -right-10 -top-10 size-48 text-white/12" />
+            <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs font-medium opacity-95">
+              <span>
+                {locationTitle} · Pukul {activePoint.label} WIB ·{" "}
+                {inShade ? "Di Bawah Naungan" : "Di Terik Langsung"}
+              </span>
+              <span className="rounded-full bg-black/20 px-3 py-0.5 font-mono text-[11px] font-semibold">
+                Puncak {peakPoint.label} WIB ({peakPoint.wbgtOut.toFixed(1)}°C)
+              </span>
+            </div>
+            <h2 className="relative mt-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+              {status.label}
+            </h2>
+            <p className="relative mt-1 text-xs opacity-92 sm:text-sm">{guidance.title}</p>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-5">
+            {/* 3 Simple High-Contrast Numbers */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <MetricTile
+                icon={Thermometer}
+                label="Termometer HP"
+                value={`${activePoint.ta.toFixed(1)}°C`}
+                caption={`Lembap ${activePoint.rh}% · Tampak biasa?`}
+                tone="neutral"
+              />
+              <MetricTile
+                icon={Flame}
+                label="Panas di Badan (WBGT)"
+                value={`${activeWbgt.toFixed(1)}°C`}
+                caption={`Status: ${status.shortLabel} (NAB ${status.thresholdUsed.toFixed(1)}°C)`}
+                tone={
+                  status.tier === "safe"
+                    ? "primary"
+                    : status.tier === "caution"
+                      ? "caution"
+                      : status.tier === "danger"
+                        ? "danger"
+                        : "stop"
+                }
+              />
+              <MetricTile
+                icon={Umbrella}
+                label="Efek Berteduh"
+                value={`-${shadeDrop.toFixed(1)}°C`}
+                caption={`Jadi ${activePoint.wbgtShade.toFixed(1)}°C di bawah naungan`}
+                tone="canopy"
+              />
+            </div>
+
+            {/* Safe Window Progress + Interactive 12h Strip */}
+            <div className="rounded-2xl bg-[#F7FAF9] p-4 ring-1 ring-[#063B4D]/8 space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <span className="text-xs font-semibold text-[#063B4D]">
+                    Jam Kerja Paling Aman Hari Ini (Ketuk Jam untuk Cek):
+                  </span>
+                  <p className="text-[11px] text-[#466873]">{bestHoursText}</p>
                 </div>
+                <span className="font-mono text-base font-semibold tabular-nums text-[#0A8F9D]">
+                  {safeHoursCount}/12 jam aman
+                </span>
+              </div>
 
-                <div className="p-5 sm:p-6 space-y-5">
-                  {/* 3 Tropical Icon-Badged Telemetry Tiles */}
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <MetricTile
-                      icon={Thermometer}
-                      label="Termometer HP"
-                      value={`${activePoint.ta.toFixed(1)}°C`}
-                      caption={`RH ${activePoint.rh}% · Tampak biasa?`}
-                      tone="neutral"
-                    />
-                    <MetricTile
-                      icon={Flame}
-                      label="WBGT Riil Tubuh"
-                      value={`${activeWbgt.toFixed(1)}°C`}
-                      caption={`Ambang ${status.shortLabel} (${status.thresholdUsed.toFixed(1)}°C)`}
-                      tone={
-                        status.tier === "safe"
-                          ? "primary"
-                          : status.tier === "caution"
-                            ? "caution"
-                            : status.tier === "danger"
-                              ? "danger"
-                              : "stop"
-                      }
-                    />
-                    <MetricTile
-                      icon={Umbrella}
-                      label="Efek Berteduh"
-                      value={`-${shadeDrop.toFixed(1)}°C`}
-                      caption={`Teduh: ${activePoint.wbgtShade.toFixed(1)}°C WBGT`}
-                      tone="canopy"
-                    />
-                  </div>
+              <SegmentedProgressBar
+                percentage={safeHoursPct}
+                className="h-5"
+                ariaLabel={`Jendela aman hari ini: ${safeHoursCount} dari 12 jam`}
+              />
 
-                  {/* 24-Segment Safe Hours Window (shadcn-studio continuity) */}
-                  <div className="rounded-2xl bg-[#F7FAF9] p-4 ring-1 ring-[#063B4D]/8 space-y-2.5">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div>
-                        <span className="text-xs font-semibold text-[#063B4D]">
-                          Jendela Kerja Aman Hari Ini (06:00–17:00 WIB)
-                        </span>
-                        <p className="text-[11px] text-[#466873]">{bestHoursText}</p>
-                      </div>
-                      <span className="font-mono text-lg font-semibold tabular-nums text-[#0A8F9D]">
-                        {safeHoursCount}
-                        <span className="text-xs font-normal text-[#466873]"> / 12 jam</span>
+              <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12 pt-1">
+                {daytimePoints.map((pt) => {
+                  const wVal = inShade ? pt.wbgtShade : pt.wbgtOut;
+                  const st = classifyPermenaker(wVal, workloadW);
+                  const isActive = pt.hour === selectedHour;
+                  return (
+                    <button
+                      key={pt.hour}
+                      type="button"
+                      onClick={() => setSelectedHour(pt.hour)}
+                      className={cn(
+                        "flex flex-col items-center rounded-xl py-2 text-white transition-all cursor-pointer",
+                        isActive
+                          ? "ring-2 ring-[#063B4D] ring-offset-2 scale-105 shadow-sm"
+                          : "opacity-88 hover:opacity-100",
+                      )}
+                      style={{ backgroundColor: st.color }}
+                    >
+                      <span className="font-mono text-[10px] font-bold">{pt.label.slice(0, 2)}</span>
+                      <span className="font-mono text-[11px] font-semibold tabular-nums">
+                        {wVal.toFixed(0)}°
                       </span>
-                    </div>
-                    <SegmentedProgressBar
-                      percentage={safeHoursPct}
-                      className="h-6"
-                      ariaLabel={`Jendela aman hari ini: ${safeHoursCount} dari 12 jam`}
-                    />
-                  </div>
-
-                  {/* Interactive 12-Hour Color Schedule Strip */}
-                  <div className="space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#063B4D]">
-                        Ketuk Jam untuk Simulasi Lapangan:
-                      </span>
-                      <div className="flex items-center gap-2.5 text-[10px] font-medium text-[#466873]">
-                        {[
-                          ["Aman", "#0A8F9D"],
-                          ["Waspada", "#D98A3A"],
-                          ["Bahaya", "#C65A4B"],
-                          ["Kritis", "#B8227B"],
-                        ].map(([lbl, col]) => (
-                          <span key={lbl} className="inline-flex items-center gap-1">
-                            <span
-                              className="size-2 rounded-full"
-                              style={{ backgroundColor: col }}
-                            />
-                            {lbl}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">
-                      {daytimePoints.map((pt) => {
-                        const wVal = inShade ? pt.wbgtShade : pt.wbgtOut;
-                        const st = classifyPermenaker(wVal, workloadW);
-                        const isActive = pt.hour === selectedHour;
-                        return (
-                          <button
-                            key={pt.hour}
-                            type="button"
-                            onClick={() => setSelectedHour(pt.hour)}
-                            className={cn(
-                              "flex flex-col items-center rounded-xl py-2 text-white transition-all cursor-pointer",
-                              isActive
-                                ? "ring-2 ring-[#063B4D] ring-offset-2 scale-105 shadow-sm"
-                                : "opacity-88 hover:opacity-100 hover:-translate-y-0.5",
-                            )}
-                            style={{ backgroundColor: st.color }}
-                          >
-                            <span className="font-mono text-[10px] font-bold">
-                              {pt.label.slice(0, 2)}
-                            </span>
-                            <span className="font-mono text-[11px] font-semibold tabular-nums">
-                              {wVal.toFixed(0)}°
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Structured 3-Card Action Prescription */}
-                  <TropicalFreshCard tone="seafoam" motif="monstera" className="p-4 sm:p-4.5">
-                    <div className="space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="flex size-6.5 items-center justify-center rounded-lg bg-white text-[#0A8F9D] shadow-xs">
-                            <Clock className="size-3.5" />
-                          </span>
-                          <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#063B4D]">
-                            Tindakan Wajib Sekarang
-                          </span>
-                        </div>
-                        <span
-                          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
-                          style={{ backgroundColor: status.color }}
-                        >
-                          {status.cycle}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                        {guidance.bullets.map((b, i) => {
-                          const meta =
-                            i === 0
-                              ? { icon: Clock, title: "Pola Kerja–Teduh" }
-                              : i === 1
-                                ? { icon: Droplets, title: "Target Hidrasi" }
-                                : { icon: Umbrella, title: "Strategi Lapangan" };
-                          const BulletIcon = meta.icon;
-                          return (
-                            <div
-                              key={i}
-                              className="rounded-xl bg-white/94 p-3 ring-1 ring-[#063B4D]/8 space-y-1.5"
-                            >
-                              <div className="flex items-center gap-1.5">
-                                <span
-                                  className="flex size-5 shrink-0 items-center justify-center rounded-md text-white"
-                                  style={{ backgroundColor: status.color }}
-                                >
-                                  <BulletIcon className="size-3" />
-                                </span>
-                                <span className="font-display text-[11px] font-semibold text-[#063B4D]">
-                                  {meta.title}
-                                </span>
-                              </div>
-                              <p className="text-[11px] leading-relaxed text-[#254B57]">{b}</p>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </TropicalFreshCard>
-                </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* RIGHT (5 cols): Live 24h Curve + WhatsApp Broadcast Studio + Emergency & BPJS BPU */}
-            <div className="space-y-6 lg:col-span-5">
-              {/* Live 06-17 Curve (Recharts) */}
-              <Card>
-                <CardContent className="p-5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#466873]">
-                        Kurva Panas Hari Ini
-                      </span>
-                      <h3 className="font-display text-base font-semibold text-[#063B4D]">
-                        Termometer HP vs WBGT Terik &amp; Teduh
-                      </h3>
-                    </div>
-                    <Badge variant="outline" className="font-mono text-[10px]">
-                      NAB {nabMain.toFixed(1)}°C
-                    </Badge>
-                  </div>
-
-                  <ChartContainer
-                    config={CLOCK_CHART_CONFIG}
-                    className="h-52 w-full aspect-auto"
-                    role="img"
-                    aria-label="Kurva perbandingan Termometer HP, WBGT Terik, dan WBGT Teduh pukul 06 hingga 17 WIB"
-                  >
-                    <AreaChart data={chartData} margin={{ top: 10, right: 8, left: -18, bottom: 0 }}>
-                      <defs>
-                        <linearGradient id="clockWbgtOutFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#C65A4B" stopOpacity={0.28} />
-                          <stop offset="95%" stopColor="#C65A4B" stopOpacity={0.02} />
-                        </linearGradient>
-                        <linearGradient id="clockWbgtShadeFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0A8F9D" stopOpacity={0.2} />
-                          <stop offset="95%" stopColor="#0A8F9D" stopOpacity={0.02} />
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(6,59,77,0.08)" />
-                      <XAxis
-                        dataKey="time"
-                        tick={{ fontSize: 10, fill: "#466873" }}
-                        axisLine={{ stroke: "rgba(6,59,77,0.12)" }}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        domain={["dataMin - 1", "dataMax + 1"]}
-                        tick={{ fontSize: 10, fill: "#466873" }}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <Tooltip content={<ChartTooltipContent valueSuffix="°C" />} />
-                      <ReferenceLine
-                        y={nabMain}
-                        stroke="#B8227B"
-                        strokeDasharray="4 4"
-                        strokeWidth={1.5}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="wbgtOut"
-                        stroke="#C65A4B"
-                        strokeWidth={2.4}
-                        fill="url(#clockWbgtOutFill)"
-                        isAnimationActive={false}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="ta"
-                        stroke="#466873"
-                        strokeWidth={1.6}
-                        strokeDasharray="4 3"
-                        fill="none"
-                        isAnimationActive={false}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="wbgtShade"
-                        stroke="#0A8F9D"
-                        strokeWidth={2.2}
-                        fill="url(#clockWbgtShadeFill)"
-                        isAnimationActive={false}
-                      />
-                    </AreaChart>
-                  </ChartContainer>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#063B4D]/8 pt-2.5 text-[11px] text-[#466873]">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#C65A4B]" />
-                        WBGT Terik
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#0A8F9D]" />
-                        WBGT Teduh
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#466873]" />
-                        Suhu HP
-                      </span>
-                    </div>
-                    <span className="font-mono text-[#B8227B]">-- NAB {nabMain.toFixed(1)}°C</span>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Studio Sebar WhatsApp & Kartu PNG (Fresh Tropical Card with Rich Formatted Preview) */}
-              <TropicalFreshCard tone="seafoam" motif="palm" className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <Avatar className="size-9.5 rounded-xl after:border-0 shadow-xs">
-                      <AvatarFallback className="rounded-xl bg-white text-[#0A8F9D]">
-                        <MessageSquareText className="size-4.5" />
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <h3 className="font-display text-base font-semibold tracking-tight text-[#063B4D]">
-                        Bagikan ke Grup WA Pekerja
-                      </h3>
-                      <p className="text-[11px] font-medium text-[#254B57]">
-                        Siap kirim · 3 gaya bahasa lokal deterministik
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="inline-flex rounded-full bg-white/95 p-0.5 text-[11px] ring-1 ring-[#0A8F9D]/25 shadow-xs">
-                    {(
-                      [
-                        ["santai", "Indonesia"],
-                        ["jawa", "Basa Jawa"],
-                        ["mandor", "Formal K3"],
-                      ] as const
-                    ).map(([t, lbl]) => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setWaTone(t)}
-                        className={cn(
-                          "rounded-full px-3 py-1 font-semibold transition-all cursor-pointer",
-                          waTone === t
-                            ? "bg-[#0A8F9D] text-white shadow-xs"
-                            : "text-[#466873] hover:text-[#063B4D]",
-                        )}
-                      >
-                        {lbl}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Rich Formatted Visual WhatsApp Bubble (Replaces Plain Text <pre>) */}
-                <div className="rounded-2xl bg-white/96 p-4 ring-1 ring-[#063B4D]/10 shadow-[0_6px_20px_-10px_rgba(6,59,77,0.14)] space-y-3">
-                  {/* Bubble Title Header */}
-                  <div className="flex items-start justify-between gap-2 border-b border-[#063B4D]/8 pb-2.5">
-                    <div className="space-y-0.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white"
-                          style={{ backgroundColor: status.color }}
-                        >
-                          {status.shortLabel}
-                        </span>
-                        <span className="font-display text-xs font-semibold text-[#063B4D]">
-                          {waTone === "jawa"
-                            ? "Info Panas Teduh"
-                            : waTone === "mandor"
-                              ? "Panduan K3 Iklim Kerja"
-                              : "Peringatan Panas Teduh"}
-                        </span>
-                      </div>
-                      <p className="text-[11px] font-medium text-[#466873]">
-                        {locationTitle} ·{" "}
-                        {profession === "ojol"
-                          ? "Ojol / Kurir / PKL"
-                          : profession === "petani"
-                            ? "Petani / Kebun"
-                            : "Proyek / Konstruksi"}
-                      </p>
-                    </div>
-                    <span className="shrink-0 font-mono text-[10px] font-medium text-[#0A8F9D]">
-                      {activePoint.label} WIB ✓✓
+            {/* 3 Anti-Penalty Action Cards */}
+            <TropicalFreshCard tone="seafoam" motif="monstera" className="p-4">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Clock className="size-4 text-[#0A8F9D]" />
+                    <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#063B4D]">
+                      Yang Perlu Anda Lakukan Sekarang
                     </span>
                   </div>
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white"
+                    style={{ backgroundColor: status.color }}
+                  >
+                    {status.cycle}
+                  </span>
+                </div>
 
-                  {/* Tone-Specific Greeting */}
-                  <p className="text-xs leading-relaxed text-[#254B57]">
-                    {waTone === "jawa" ? (
-                      <>
-                        Kang/Mbak sedulur{" "}
-                        <strong className="text-[#063B4D]">
-                          {profession === "ojol"
-                            ? "Ojol/Kurir/PKL"
-                            : profession === "petani"
-                              ? "Petani/Kebun"
-                              : "Proyek"}
-                        </strong>
-                        , ati-ati dino iki panas lembap:
-                      </>
-                    ) : waTone === "mandor" ? (
-                      <>
-                        Rujukan <strong className="text-[#063B4D]">Permenaker RI No. 5/2018</strong>{" "}
-                        pukul <span className="font-mono font-semibold text-[#063B4D]">{activePoint.label} WIB</span>:
-                      </>
-                    ) : (
-                      <>
-                        Halo rekan{" "}
-                        <strong className="text-[#063B4D]">
-                          {profession === "ojol"
-                            ? "Ojol/Kurir/PKL"
-                            : profession === "petani"
-                              ? "Petani/Kebun"
-                              : "Proyek"}
-                        </strong>
-                        ! Hati-hati panas lembap pukul{" "}
-                        <span className="font-mono font-semibold text-[#063B4D]">{activePoint.label} WIB</span>:
-                      </>
-                    )}
-                  </p>
-
-                  {/* Inline Contrast Callout Strip */}
-                  <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#F7FAF9] p-2.5 ring-1 ring-[#063B4D]/8">
-                    <div>
-                      <div className="text-[10px] font-medium text-[#466873]">Termometer HP</div>
-                      <div className="font-mono text-sm font-bold tabular-nums text-[#063B4D]">
-                        {activePoint.ta.toFixed(1)}°C
-                      </div>
-                    </div>
-                    <div className="border-x border-[#063B4D]/10 px-2">
-                      <div className="text-[10px] font-semibold" style={{ color: status.color }}>
-                        WBGT Tubuh
-                      </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {guidance.bullets.map((b, i) => {
+                    const meta =
+                      i === 0
+                        ? { icon: Clock, title: "Pola Kerja–Teduh" }
+                        : i === 1
+                          ? { icon: Droplets, title: "Aturan Minum" }
+                          : { icon: Umbrella, title: "Tips Lapangan" };
+                    const BulletIcon = meta.icon;
+                    return (
                       <div
-                        className="font-mono text-sm font-bold tabular-nums"
-                        style={{ color: status.color }}
+                        key={i}
+                        className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/8 space-y-1.5"
                       >
-                        {activeWbgt.toFixed(1)}°C
-                      </div>
-                    </div>
-                    <div className="pl-1">
-                      <div className="text-[10px] font-medium text-[#8E165D]">Puncak {peakPoint.label}</div>
-                      <div className="font-mono text-sm font-bold tabular-nums text-[#B8227B]">
-                        {peakPoint.wbgtOut.toFixed(1)}°C
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Structured Action & Hydration Row */}
-                  <div className="space-y-1.5 text-xs leading-relaxed text-[#254B57]">
-                    <div className="flex items-start gap-2">
-                      <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#0A8F9D]" />
-                      <span>
-                        <strong className="text-[#063B4D]">
-                          {waTone === "jawa"
-                            ? "Ojo lali:"
-                            : waTone === "mandor"
-                              ? "Tindakan Wajib:"
-                              : "Saran:"}
-                        </strong>{" "}
-                        {status.cycle}. {status.hydration}.
-                      </span>
-                    </div>
-                    {waTone === "mandor" ? (
-                      <div className="flex items-start gap-2">
-                        <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#6B8F3D]" />
-                        <span>
-                          <strong className="text-[#063B4D]">Efek Naungan:</strong> Tenda teduh
-                          menurunkan WBGT dari{" "}
-                          <span className="font-mono font-semibold text-[#C65A4B]">
-                            {activePoint.wbgtOut.toFixed(1)}°C
-                          </span>{" "}
-                          ke{" "}
-                          <span className="font-mono font-semibold text-[#0A8F9D]">
-                            {activePoint.wbgtShade.toFixed(1)}°C
-                          </span>
-                          .
-                        </span>
-                      </div>
-                    ) : null}
-                  </div>
-
-                  {/* Safe Window Mono Pills */}
-                  <div className="space-y-1.5 border-t border-[#063B4D]/8 pt-2.5">
-                    <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#466873]">
-                      <span>Jam Paling Aman ({safeHoursCount}/12 Jam)</span>
-                      <span className="font-mono text-[#0A8F9D]">WIB</span>
-                    </div>
-                    {safeHourChips.length > 0 ? (
-                      <div className="flex flex-wrap gap-1">
-                        {safeHourChips.map((hr) => (
+                        <div className="flex items-center gap-1.5">
                           <span
-                            key={hr}
-                            className="rounded-md bg-[#A6E3E0]/45 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#063B4D]"
+                            className="flex size-5 shrink-0 items-center justify-center rounded-md text-white"
+                            style={{ backgroundColor: status.color }}
                           >
-                            {hr}:00
+                            <BulletIcon className="size-3" />
                           </span>
-                        ))}
+                          <span className="font-display text-[11px] font-semibold text-[#063B4D]">
+                            {meta.title}
+                          </span>
+                        </div>
+                        <p className="text-[11px] leading-relaxed text-[#254B57]">{b}</p>
                       </div>
-                    ) : (
-                      <p className="text-[11px] font-medium text-[#C65A4B]">
-                        Gunakan naungan penuh + jeda teduh tiap 20–30 menit.
-                      </p>
-                    )}
-                  </div>
-
-                  <p className="text-[11px] italic text-[#466873]">
-                    {waTone === "jawa"
-                      ? "Cek jadwal aman lengkap tanpa install — Teduh"
-                      : waTone === "mandor"
-                        ? "Sumber: Teduh (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)"
-                        : "Tetap sehat, cari tempat teduh kalau mulai pusing! — Teduh"}
-                  </p>
+                    );
+                  })}
                 </div>
+              </div>
+            </TropicalFreshCard>
+          </div>
+        </div>
 
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(waMessage)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#6B8F3D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#55742E] transition-colors shadow-xs"
-                  >
-                    <Share2 className="size-3.5" />
-                    <span>Kirim ke WhatsApp</span>
-                  </a>
-                  <Button size="sm" variant="outline" className="h-9.5 bg-white" onClick={handleCopyWa}>
-                    {copied ? (
-                      <Check className="size-3.5 text-[#6B8F3D]" />
-                    ) : (
-                      <Copy className="size-3.5" />
-                    )}
-                    <span>{copied ? "Tersalin" : "Salin"}</span>
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="h-9.5 bg-white"
-                    onClick={handleDownloadPngCard}
-                  >
-                    <Download className="size-3.5" />
-                    <span>Kartu PNG</span>
-                  </Button>
-                </div>
-              </TropicalFreshCard>
-
-              {/* Emergency 30-Second First Aid Card (Fresh Bougainvillea/Blush Tropical Shell) */}
-              <TropicalFreshCard tone="magenta" motif="wave" className="space-y-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
-                      <AvatarFallback className="rounded-xl bg-white text-[#B8227B]">
-                        <AlertOctagon className="size-4.5" />
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <h3 className="font-display text-sm font-semibold text-[#8E165D]">
-                        Darurat Heatstroke · 30 Detik
-                      </h3>
-                      <p className="text-[11px] font-medium text-[#7B3059]">
-                        Tanda bahaya: pusing hebat, mual, kulit panas kering, linglung
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#B8227B] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white shadow-xs">
-                    DARURAT 119 / 112
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 gap-2 rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#B8227B]/15 sm:grid-cols-2">
-                  {[
-                    ["01", "Pindahkan ke Teduh", "Bawa ke area teduh/ber-AC dan longgarkan baju serta helm."],
-                    ["02", "Kompres Dingin Cepat", "Tempel air dingin/es di leher, ketiak, dan selangkangan."],
-                    ["03", "Hidrasi Bertahap", "Jika sadar penuh, beri minum air dingin atau oralit perlahan."],
-                    ["04", "Jangan Paksa Minum", "Bila pingsan/meracau, segera hubungi 119/112 atau IGD terdekat."],
-                  ].map(([num, title, desc]) => (
-                    <div
-                      key={num}
-                      className="rounded-xl bg-[#FDF2F8]/70 p-2.5 ring-1 ring-[#B8227B]/12 space-y-1"
+        {/* STEP 3 & 4: INTERACTIVE 30-SEC SYMPTOM TRIAGE + PERSONAL BPU PROTECTION CARD */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+          {/* Interactive 30-Second Symptom Self-Check & 119/112 First Aid */}
+          <div className="lg:col-span-7">
+            <TropicalFreshCard
+              tone={triage.severity === "heatstroke" ? "magenta" : triage.severity === "exhaustion" ? "blush" : triage.severity === "dehidrasi" ? "mango" : "seafoam"}
+              motif="wave"
+              className="space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
+                    <AvatarFallback
+                      className="rounded-xl bg-white"
+                      style={{ color: triage.color }}
                     >
-                      <div className="flex items-center gap-1.5">
-                        <span className="flex size-5 items-center justify-center rounded-md bg-[#B8227B] font-mono text-[10px] font-bold text-white">
-                          {num}
-                        </span>
-                        <span className="font-display text-xs font-semibold text-[#8E165D]">
-                          {title}
-                        </span>
-                      </div>
-                      <p className="text-[11px] leading-snug text-[#466873]">{desc}</p>
-                    </div>
-                  ))}
+                      {triage.callEmergency ? (
+                        <AlertOctagon className="size-5" />
+                      ) : (
+                        <HeartPulse className="size-5" />
+                      )}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-[#063B4D]">
+                      Cek Kondisi Tubuh 30 Detik (P3K Panas)
+                    </h3>
+                    <p className="text-[11px] text-[#466873]">
+                      Ketuk gejala yang Anda atau rekan rasakan sekarang:
+                    </p>
+                  </div>
                 </div>
-              </TropicalFreshCard>
+                <a
+                  href="tel:119"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#B8227B] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-xs hover:bg-[#931861]"
+                >
+                  <PhoneCall className="size-3" />
+                  <span>DARURAT 119 / 112</span>
+                </a>
+              </div>
 
-              {/* BPJS TK BPU Social Protection Card (Fresh Canopy Palm Tropical Shell) */}
-              <TropicalFreshCard tone="canopy" motif="monstera" className="space-y-3.5">
+              {/* Selectable Symptom Chips */}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {HEAT_SYMPTOM_OPTIONS.map((opt) => {
+                  const picked = selectedSymptoms.includes(opt.id);
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => toggleSymptom(opt.id)}
+                      className={cn(
+                        "flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-medium transition-all cursor-pointer ring-1",
+                        picked
+                          ? opt.severity === "heatstroke"
+                            ? "bg-[#B8227B] text-white ring-[#B8227B]"
+                            : opt.severity === "exhaustion"
+                              ? "bg-[#C65A4B] text-white ring-[#C65A4B]"
+                              : "bg-[#D98A3A] text-white ring-[#D98A3A]"
+                          : "bg-white/95 text-[#063B4D] ring-[#063B4D]/10 hover:bg-white",
+                      )}
+                    >
+                      {picked ? (
+                        <Check className="size-3.5 shrink-0" />
+                      ) : (
+                        <CheckCircle2 className="size-3.5 shrink-0 opacity-35" />
+                      )}
+                      <span className="leading-snug">{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Dynamic Triage Verdict & 4 Steps */}
+              <div
+                className="rounded-2xl bg-white/96 p-4 ring-2 space-y-2.5"
+                style={{ ["--tw-ring-color" as string]: triage.color }}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
-                      <AvatarFallback className="rounded-xl bg-white text-[#55742E]">
-                        <Shield className="size-4.5" />
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <h3 className="font-display text-sm font-semibold text-[#063B4D]">
-                        Proteksi BPJS TK BPU
-                      </h3>
-                      <p className="text-[11px] font-medium text-[#3F5821]">
-                        Jaring pengaman pekerja informal luar ruang
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#6B8F3D] px-3 py-0.5 font-mono text-[11px] font-bold text-white shadow-xs">
-                    Rp 16.800 / bln
+                  <span
+                    className="font-display text-xs font-bold uppercase tracking-wide"
+                    style={{ color: triage.color }}
+                  >
+                    {triage.title}
                   </span>
+                  {selectedSymptoms.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSymptoms([])}
+                      className="text-[11px] font-semibold text-[#466873] underline cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  ) : null}
                 </div>
+                <p className="text-xs leading-relaxed text-[#254B57]">{triage.actionSummary}</p>
+                <ol className="space-y-1.5 pt-1 text-[11px] text-[#063B4D]">
+                  {triage.steps.map((step, i) => (
+                    <li key={step} className="flex items-start gap-2">
+                      <span
+                        className="mt-0.5 flex size-4.5 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white"
+                        style={{ backgroundColor: triage.color }}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="leading-snug">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="border-t border-[#063B4D]/8 pt-2 text-[10px] text-[#466873]">
+                  <strong>Catatan Jujur:</strong> Ini panduan pertolongan pertama non-medis, bukan
+                  diagnosis dokter. Segera hubungi 119/112 atau Puskesmas/Pos UKK terdekat bila
+                  gejala memberat.
+                </p>
+              </div>
+            </TropicalFreshCard>
+          </div>
 
-                <div className="rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#6B8F3D]/18 space-y-3">
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="rounded-xl bg-[#F3F8EC] p-2.5 ring-1 ring-[#6B8F3D]/15">
-                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#55742E]">
-                        JKK · Kecelakaan Kerja
-                      </div>
-                      <div className="mt-0.5 font-display text-sm font-semibold text-[#063B4D]">
-                        Tanpa Batas Biaya
-                      </div>
-                      <p className="text-[10px] text-[#466873]">Sesuai indikasi medis</p>
-                    </div>
-                    <div className="rounded-xl bg-[#EDF8F7] p-2.5 ring-1 ring-[#0A8F9D]/15">
-                      <div className="text-[10px] font-semibold uppercase tracking-wide text-[#0A8F9D]">
-                        JKM · Jaminan Kematian
-                      </div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-[#063B4D]">
-                        Rp 42 Juta
-                      </div>
-                      <p className="text-[10px] text-[#466873]">Santunan ahli waris</p>
-                    </div>
+          {/* Personal BPJS TK BPU Protection & Wage Impact Card */}
+          <div className="lg:col-span-5 space-y-4">
+            <TropicalFreshCard tone="canopy" motif="monstera" className="space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-xl bg-white text-[#55742E]">
+                      <Shield className="size-4.5" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-[#063B4D]">
+                      Hak Proteksi BPJS TK BPU
+                    </h3>
+                    <p className="text-[11px] font-medium text-[#3F5821]">
+                      Jaring pengaman pekerja di {province.provinsi}
+                    </p>
                   </div>
+                </div>
+                <span className="rounded-full bg-[#6B8F3D] px-2.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                  {profession === "ojol" ? "Mulai Rp 8.400/bln" : "Rp 16.800/bln"}
+                </span>
+              </div>
 
-                  <p className="border-t border-[#063B4D]/8 pt-2.5 text-[11px] leading-relaxed text-[#254B57]">
-                    <strong className="text-[#3F5821]">Preseden APBD:</strong> Merujuk{" "}
-                    <em>Perbup Sleman No. 45/2022</em>, pekerja rentan dapat memperoleh{" "}
-                    <strong className="text-[#063B4D]">subsidi iuran 100%</strong> dari APBD/DBHCHT
-                    melalui Disnaker, Dinas Sosial, atau kelompok tani setempat.
+              <div className="rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#6B8F3D]/18 space-y-3">
+                <div className="rounded-xl bg-[#FDF4F2] p-2.5 ring-1 ring-[#C65A4B]/20 text-xs">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-[#8D3428]">
+                    Estimasi Erosi Upah Akibat Panas ({province.provinsi})
+                  </div>
+                  <div className="mt-0.5 font-mono text-base font-bold text-[#C65A4B] tabular-nums">
+                    ~Rp {monthlyWageErosionRp.toLocaleString("id-ID")} / bulan
+                  </div>
+                  <p className="text-[10px] text-[#466873]">
+                    Bandingkan dengan iuran proteksi BPU hanya Rp 560/hari (atau ~Rp 280/hari
+                    dengan diskon 50% ojol/kurir).
                   </p>
                 </div>
-              </TropicalFreshCard>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl bg-[#F3F8EC] p-2.5 ring-1 ring-[#6B8F3D]/15">
+                    <div className="text-[10px] font-semibold uppercase text-[#55742E]">JKK</div>
+                    <div className="font-display text-xs font-semibold text-[#063B4D]">
+                      Biaya Medis Tanpa Batas
+                    </div>
+                    <p className="text-[10px] text-[#466873]">Saat kerja/di jalan</p>
+                  </div>
+                  <div className="rounded-xl bg-[#EDF8F7] p-2.5 ring-1 ring-[#0A8F9D]/15">
+                    <div className="text-[10px] font-semibold uppercase text-[#0A8F9D]">JKM</div>
+                    <div className="font-mono text-xs font-bold text-[#063B4D]">Rp 42 Juta</div>
+                    <p className="text-[10px] text-[#466873]">+ beasiswa 2 anak</p>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 border-t border-[#063B4D]/8 pt-2.5 text-[11px] leading-relaxed text-[#254B57]">
+                  <div>
+                    <strong className="text-[#063B4D]">1. Daftar Mandiri:</strong> Lewat aplikasi{" "}
+                    <strong>JMO (Jamsostek Mobile)</strong> atau agen perbankan terdekat.
+                  </div>
+                  <div>
+                    <strong className="text-[#3F5821]">2. Jalur Subsidi 100% Gratis:</strong>{" "}
+                    Tanyakan kuota pekerja rentan (APBD/DBHCHT/Dana Desa seperti{" "}
+                    <em>Perbup Sleman 45/2022</em>) lewat ketua komunitas, kelompok tani, kelurahan,
+                    atau Dinsos/Disnaker setempat.
+                  </div>
+                </div>
+              </div>
+            </TropicalFreshCard>
+
+            {/* Light Pointer for Leaders/Foremen */}
+            <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-3.5 ring-1 ring-[#063B4D]/10 text-xs">
+              <div className="text-[#254B57]">
+                <strong className="text-[#063B4D] block">Anda Mandor / Admin Grup WA?</strong>
+                <span className="text-[11px]">
+                  Buka Studio Siaran PNG &amp; kalkulator galon kru di Role Koordinator.
+                </span>
+              </div>
+              <Button variant="outline" size="sm" onClick={onSwitchToCoordinator}>
+                <span>Koordinator</span>
+                <ArrowRight className="size-3.5" />
+              </Button>
             </div>
           </div>
         </div>
