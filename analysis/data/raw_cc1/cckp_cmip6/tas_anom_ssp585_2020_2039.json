@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "apiVersion": "v1",
+    "status": "success",
+    "messages": []
+  },
+  "data": {
+    "IDN": {
+      "2020-07": 0.64
+    }
+  }
+}

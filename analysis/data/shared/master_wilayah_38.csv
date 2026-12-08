@@ -1,0 +1,39 @@
+kode_kemendagri,kode_bps,provinsi,provinsi_induk_34,region_pulau,ibukota,lat,lon,elev_m_approx,elev_flag_high,catatan_geografi
+11,11,Aceh,Aceh,Sumatera,Banda Aceh,5.5483,95.3238,8,0,Pesisir utara; pedalaman Bukit Barisan lebih sejuk
+12,12,Sumatera Utara,Sumatera Utara,Sumatera,Medan,3.5952,98.6722,25,0,Dataran rendah timur padat penduduk
+13,13,Sumatera Barat,Sumatera Barat,Sumatera,Padang,-0.9471,100.4172,10,0,Pesisir barat; pedalaman dataran tinggi
+14,14,Riau,Riau,Sumatera,Pekanbaru,0.5071,101.4478,12,0,Dataran rendah ekuator & gambut
+15,15,Jambi,Jambi,Sumatera,Jambi,-1.6101,103.6131,35,0,Dataran rendah sungai Batanghari
+16,16,Sumatera Selatan,Sumatera Selatan,Sumatera,Palembang,-2.9761,104.7754,8,0,Dataran rendah lembab lembah Musi
+17,17,Bengkulu,Bengkulu,Sumatera,Bengkulu,-3.7928,102.2608,15,0,Pesisir barat Samudra Hindia
+18,18,Lampung,Lampung,Sumatera,Bandar Lampung,-5.4292,105.2610,95,0,Pesisir selatan Sumatera
+19,19,Kepulauan Bangka Belitung,Kepulauan Bangka Belitung,Sumatera,Pangkalpinang,-2.1316,106.1169,30,0,Kepulauan maritim dataran rendah
+21,21,Kepulauan Riau,Kepulauan Riau,Sumatera,Tanjungpinang,0.9186,104.4556,18,0,Kepulauan ekuator maritim
+31,31,DKI Jakarta,DKI Jakarta,Jawa,Jakarta,-6.1751,106.8650,8,0,Metropolitan pesisir & urban heat island kuat
+32,32,Jawa Barat,Jawa Barat,Jawa,Bandung,-6.9175,107.6191,710,1,Quality Gate: Ibukota dataran tinggi 710m; Pantura/Bodebek jauh lebih panas
+33,33,Jawa Tengah,Jawa Tengah,Jawa,Semarang,-6.9667,110.4167,10,0,Pesisir Pantura padat penduduk
+34,34,DI Yogyakarta,DI Yogyakarta,Jawa,Yogyakarta,-7.7956,110.3695,114,0,Dataran selatan Jawa; lokasi final ANAVA UGM
+35,35,Jawa Timur,Jawa Timur,Jawa,Surabaya,-7.2575,112.7521,5,0,Pesisir utara timur & koridor industri
+36,36,Banten,Banten,Jawa,Serang,-6.1200,106.1503,25,0,Dataran rendah barat Jawa
+51,51,Bali,Bali,Bali & Nusa Tenggara,Denpasar,-8.6705,115.2126,25,0,Pesisir selatan Bali
+52,52,Nusa Tenggara Barat,Nusa Tenggara Barat,Bali & Nusa Tenggara,Mataram,-8.5833,116.1167,18,0,Dataran rendah Lombok barat
+53,53,Nusa Tenggara Timur,Nusa Tenggara Timur,Bali & Nusa Tenggara,Kupang,-10.1772,123.6070,45,0,Iklim sabana tropis kering-panas
+61,61,Kalimantan Barat,Kalimantan Barat,Kalimantan,Pontianak,-0.0263,109.3425,4,0,Tepat di garis khatulistiwa lembab
+62,62,Kalimantan Tengah,Kalimantan Tengah,Kalimantan,Palangka Raya,-2.2136,113.9108,25,0,Dataran rendah gambut pedalaman
+63,63,Kalimantan Selatan,Kalimantan Selatan,Kalimantan,Banjarbaru,-3.4400,114.8300,20,0,Ibukota resmi UU 8/2022 dataran rendah
+64,64,Kalimantan Timur,Kalimantan Timur,Kalimantan,Samarinda,-0.5022,117.1536,10,0,Dataran rendah ekuator koridor IKN
+65,65,Kalimantan Utara,Kalimantan Utara,Kalimantan,Tanjung Selor,2.8375,117.3653,12,0,Dataran rendah pesisir timur laut
+71,71,Sulawesi Utara,Sulawesi Utara,Sulawesi,Manado,1.4748,124.8421,15,0,Pesisir utara Sulawesi
+72,72,Sulawesi Tengah,Sulawesi Tengah,Sulawesi,Palu,-0.8917,119.8707,15,0,Lembah kering-panas Teluk Palu
+73,73,Sulawesi Selatan,Sulawesi Selatan,Sulawesi,Makassar,-5.1477,119.4327,6,0,Pesisir barat hub KTI
+74,74,Sulawesi Tenggara,Sulawesi Tenggara,Sulawesi,Kendari,-3.9985,122.5130,20,0,Pesisir teluk timur Sulawesi
+75,75,Gorontalo,Gorontalo,Sulawesi,Gorontalo,0.5435,123.0568,15,0,Dataran rendah Teluk Tomini
+76,76,Sulawesi Barat,Sulawesi Barat,Sulawesi,Mamuju,-2.6748,118.8885,15,0,Pesisir Selat Makassar
+81,81,Maluku,Maluku,Maluku & Papua,Ambon,-3.6954,128.1814,15,0,Kepulauan maritim Laut Banda
+82,82,Maluku Utara,Maluku Utara,Maluku & Papua,Sofifi,0.7372,127.5588,15,0,Kepulauan ekuator Halmahera
+92,91,Papua Barat,Papua Barat,Maluku & Papua,Manokwari,-0.8615,134.0620,30,0,Pesisir kepala burung
+96,92,Papua Barat Daya,Papua Barat,Maluku & Papua,Sorong,-0.8762,131.2558,10,0,DOB pemekaran Papua Barat (UU 29/2022)
+91,94,Papua,Papua,Maluku & Papua,Jayapura,-2.5916,140.6690,20,0,Pesisir utara Papua
+93,95,Papua Selatan,Papua,Maluku & Papua,Merauke,-8.4932,140.4018,5,0,DOB pemekaran Papua (UU 14/2022); zona panas selatan
+94,96,Papua Tengah,Papua,Maluku & Papua,Nabire,-3.3667,135.4961,15,1,Quality Gate: Ibukota pesisir Nabire namun pedalaman pegunungan >2000m
+95,97,Papua Pegunungan,Papua,Maluku & Papua,Wamena,-4.0977,138.9445,1650,1,Quality Gate: Lembah Baliem 1650m sejuk secara klimatologis; jangan klasifikasikan panas ekstrem

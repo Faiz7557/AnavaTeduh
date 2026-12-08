@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="972pt" height="266.4pt" viewBox="0 0 972 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T16:54:59.935965</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4 
+L 972 266.4 
+L 972 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.5115 67.68 
+L 16.446 67.68 
+L 16.446 22.32 
+L 9.5115 22.32 
+z
+" style="fill: #c8523b; stroke: #c8523b; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="22.22475" y="28.62" transform="rotate(-0 22.22475 28.62)">Kuadran 1</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="22.22475" y="48.78" transform="rotate(-0 22.22475 48.78)">Episenter Krisis Kredit</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="22.22475" y="68.94" transform="rotate(-0 22.22475 68.94)">3 prov · 66,4% kredit macet</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="10.66725" y="110.317875" transform="rotate(-0 10.66725 110.317875)">TWP90 median</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m9cf266a2b4" d="M 0 4.123106 
+C 1.09346 4.123106 2.142283 3.688669 2.915476 2.915476 
+C 3.688669 2.142283 4.123106 1.09346 4.123106 0 
+C 4.123106 -1.09346 3.688669 -2.142283 2.915476 -2.915476 
+C 2.142283 -3.688669 1.09346 -4.123106 0 -4.123106 
+C -1.09346 -4.123106 -2.142283 -3.688669 -2.915476 -2.915476 
+C -3.688669 -2.142283 -4.123106 -1.09346 -4.123106 0 
+C -4.123106 1.09346 -3.688669 2.142283 -2.915476 2.915476 
+C -2.142283 3.688669 -1.09346 4.123106 0 4.123106 
+z
+" style="stroke: #1e293b"/>
+    </defs>
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="135.48825" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="149.81955" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="164.15085" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="178.48215" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="195.58725" y="110.373063" transform="rotate(-0 195.58725 110.373063)">3,29%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="10.66725" y="141.817875" transform="rotate(-0 10.66725 141.817875)">Utang / UMP 2026</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="135.48825" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="149.81955" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="164.15085" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <defs>
+     <path id="m2601288070" d="M 0 4.123106 
+C 1.09346 4.123106 2.142283 3.688669 2.915476 2.915476 
+C 3.688669 2.142283 4.123106 1.09346 4.123106 0 
+C 4.123106 -1.09346 3.688669 -2.142283 2.915476 -2.915476 
+C 2.142283 -3.688669 1.09346 -4.123106 0 -4.123106 
+C -1.09346 -4.123106 -2.142283 -3.688669 -2.915476 -2.915476 
+C -3.688669 -2.142283 -4.123106 -1.09346 -4.123106 0 
+C -4.123106 1.09346 -3.688669 2.142283 -2.915476 2.915476 
+C -2.142283 3.688669 -1.09346 4.123106 0 4.123106 
+z
+" style="stroke: #dbe2e8"/>
+    </defs>
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m2601288070" x="178.48215" y="139.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="195.58725" y="141.873063" transform="rotate(-0 195.58725 141.873063)">126%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="10.66725" y="173.317875" transform="rotate(-0 10.66725 173.317875)">Penetrasi peminjam</text>
+   </g>
+   <g id="PathCollection_9">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="135.48825" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_10">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="149.81955" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_11">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="164.15085" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_12">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="178.48215" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="195.58725" y="173.373063" transform="rotate(-0 195.58725 173.373063)">14,7%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="10.66725" y="204.817875" transform="rotate(-0 10.66725 204.817875)">Pemuda NEET</text>
+   </g>
+   <g id="PathCollection_13">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="135.48825" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_14">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="149.81955" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_15">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="164.15085" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="178.48215" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="195.58725" y="204.873063" transform="rotate(-0 195.58725 204.873063)">23,7%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="10.66725" y="236.317875" transform="rotate(-0 10.66725 236.317875)">Pekerja informal</text>
+   </g>
+   <g id="PathCollection_17">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m9cf266a2b4" x="135.48825" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_18">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m2601288070" x="149.81955" y="234" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_19">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m2601288070" x="164.15085" y="234" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_20">
+    <g clip-path="url(#p1422a13cb4)">
+     <use xlink:href="#m2601288070" x="178.48215" y="234" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="195.58725" y="236.373062" transform="rotate(-0 195.58725 236.373062)">45,1%</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_3">
+    <path d="M 251.6615 67.68 
+L 258.596 67.68 
+L 258.596 22.32 
+L 251.6615 22.32 
+z
+" style="fill: #d9a441; stroke: #d9a441; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="264.37475" y="28.62" transform="rotate(-0 264.37475 28.62)">Kuadran 2</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="264.37475" y="48.78" transform="rotate(-0 264.37475 48.78)">Tekanan Utang–UMP</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="264.37475" y="68.94" transform="rotate(-0 264.37475 68.94)">15 prov · 24,5% kredit macet</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="252.81725" y="110.317875" transform="rotate(-0 252.81725 110.317875)">TWP90 median</text>
+   </g>
+   <g id="PathCollection_21">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="377.63825" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_22">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="391.96955" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_23">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="406.30085" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_24">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m2601288070" x="420.63215" y="108" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="437.73725" y="110.373063" transform="rotate(-0 437.73725 110.373063)">1,77%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="252.81725" y="141.817875" transform="rotate(-0 252.81725 141.817875)">Utang / UMP 2026</text>
+   </g>
+   <g id="PathCollection_25">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="377.63825" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_26">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="391.96955" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_27">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="406.30085" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_28">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="420.63215" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="437.73725" y="141.873063" transform="rotate(-0 437.73725 141.873063)">137%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="252.81725" y="173.317875" transform="rotate(-0 252.81725 173.317875)">Penetrasi peminjam</text>
+   </g>
+   <g id="PathCollection_29">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="377.63825" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_30">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="391.96955" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_31">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m2601288070" x="406.30085" y="171" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_32">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m2601288070" x="420.63215" y="171" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="437.73725" y="173.373063" transform="rotate(-0 437.73725 173.373063)">6,0%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="252.81725" y="204.817875" transform="rotate(-0 252.81725 204.817875)">Pemuda NEET</text>
+   </g>
+   <g id="PathCollection_33">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="377.63825" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_34">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="391.96955" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_35">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m2601288070" x="406.30085" y="202.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_36">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m2601288070" x="420.63215" y="202.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="437.73725" y="204.873063" transform="rotate(-0 437.73725 204.873063)">18,6%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="252.81725" y="236.317875" transform="rotate(-0 252.81725 236.317875)">Pekerja informal</text>
+   </g>
+   <g id="PathCollection_37">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="377.63825" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_38">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="391.96955" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_39">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m9cf266a2b4" x="406.30085" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_40">
+    <g clip-path="url(#p8f6c4d4a95)">
+     <use xlink:href="#m2601288070" x="420.63215" y="234" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="437.73725" y="236.373062" transform="rotate(-0 437.73725 236.373062)">64,3%</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_4">
+    <path d="M 493.8115 67.68 
+L 500.746 67.68 
+L 500.746 22.32 
+L 493.8115 22.32 
+z
+" style="fill: #9ebcd0; stroke: #9ebcd0; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="506.52475" y="28.62" transform="rotate(-0 506.52475 28.62)">Kuadran 3</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="506.52475" y="48.78" transform="rotate(-0 506.52475 48.78)">Transisi Ekspansi</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="506.52475" y="68.94" transform="rotate(-0 506.52475 68.94)">18 prov · 9,1% kredit macet</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="494.96725" y="110.317875" transform="rotate(-0 494.96725 110.317875)">TWP90 median</text>
+   </g>
+   <g id="PathCollection_41">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="619.78825" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_42">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="634.11955" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_43">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="648.45085" y="108" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_44">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="662.78215" y="108" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="679.88725" y="110.373063" transform="rotate(-0 679.88725 110.373063)">1,65%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="494.96725" y="141.817875" transform="rotate(-0 494.96725 141.817875)">Utang / UMP 2026</text>
+   </g>
+   <g id="PathCollection_45">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="619.78825" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_46">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="634.11955" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_47">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="648.45085" y="139.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_48">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="662.78215" y="139.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="679.88725" y="141.873063" transform="rotate(-0 679.88725 141.873063)">90%</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="494.96725" y="173.317875" transform="rotate(-0 494.96725 173.317875)">Penetrasi peminjam</text>
+   </g>
+   <g id="PathCollection_49">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="619.78825" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_50">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="634.11955" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_51">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="648.45085" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_52">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="662.78215" y="171" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="679.88725" y="173.373063" transform="rotate(-0 679.88725 173.373063)">6,6%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="494.96725" y="204.817875" transform="rotate(-0 494.96725 204.817875)">Pemuda NEET</text>
+   </g>
+   <g id="PathCollection_53">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="619.78825" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_54">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="634.11955" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_55">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="648.45085" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_56">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="662.78215" y="202.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="679.88725" y="204.873063" transform="rotate(-0 679.88725 204.873063)">19,5%</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="494.96725" y="236.317875" transform="rotate(-0 494.96725 236.317875)">Pekerja informal</text>
+   </g>
+   <g id="PathCollection_57">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="619.78825" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_58">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m9cf266a2b4" x="634.11955" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_59">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="648.45085" y="234" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_60">
+    <g clip-path="url(#p557cf9165d)">
+     <use xlink:href="#m2601288070" x="662.78215" y="234" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="679.88725" y="236.373062" transform="rotate(-0 679.88725 236.373062)">55,1%</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_5">
+    <path d="M 735.9615 67.68 
+L 742.896 67.68 
+L 742.896 22.32 
+L 735.9615 22.32 
+z
+" style="fill: #94a3b8; stroke: #94a3b8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="748.67475" y="28.62" transform="rotate(-0 748.67475 28.62)">Kuadran 4</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="748.67475" y="48.78" transform="rotate(-0 748.67475 48.78)">Penetrasi Awal</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="748.67475" y="68.94" transform="rotate(-0 748.67475 68.94)">2 prov · 0,0% kredit macet</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="737.11725" y="110.317875" transform="rotate(-0 737.11725 110.317875)">TWP90 median</text>
+   </g>
+   <g id="PathCollection_61">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="861.93825" y="108" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_62">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="876.26955" y="108" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_63">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="890.60085" y="108" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_64">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="904.93215" y="108" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="922.03725" y="110.373063" transform="rotate(-0 922.03725 110.373063)">0,92%</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="737.11725" y="141.817875" transform="rotate(-0 737.11725 141.817875)">Utang / UMP 2026</text>
+   </g>
+   <g id="PathCollection_65">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="861.93825" y="139.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_66">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="876.26955" y="139.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_67">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="890.60085" y="139.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_68">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="904.93215" y="139.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="922.03725" y="141.873063" transform="rotate(-0 922.03725 141.873063)">66%</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="737.11725" y="173.317875" transform="rotate(-0 737.11725 173.317875)">Penetrasi peminjam</text>
+   </g>
+   <g id="PathCollection_69">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="861.93825" y="171" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_70">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="876.26955" y="171" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_71">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="890.60085" y="171" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_72">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="904.93215" y="171" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="922.03725" y="173.373063" transform="rotate(-0 922.03725 173.373063)">0,5%</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="737.11725" y="204.817875" transform="rotate(-0 737.11725 204.817875)">Pemuda NEET</text>
+   </g>
+   <g id="PathCollection_73">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="861.93825" y="202.5" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_74">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="876.26955" y="202.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_75">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="890.60085" y="202.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="PathCollection_76">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m2601288070" x="904.93215" y="202.5" style="fill: #dbe2e8; stroke: #dbe2e8"/>
+    </g>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="922.03725" y="204.873063" transform="rotate(-0 922.03725 204.873063)">16,4%</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="737.11725" y="236.317875" transform="rotate(-0 737.11725 236.317875)">Pekerja informal</text>
+   </g>
+   <g id="PathCollection_77">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="861.93825" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_78">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="876.26955" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_79">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="890.60085" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="PathCollection_80">
+    <g clip-path="url(#p9cef23c8f7)">
+     <use xlink:href="#m9cf266a2b4" x="904.93215" y="234" style="fill: #1e293b; stroke: #1e293b"/>
+    </g>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="922.03725" y="236.373062" transform="rotate(-0 922.03725 236.373062)">90,0%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1422a13cb4">
+   <rect x="7.2" y="7.2" width="231.15" height="252"/>
+  </clipPath>
+  <clipPath id="p8f6c4d4a95">
+   <rect x="249.35" y="7.2" width="231.15" height="252"/>
+  </clipPath>
+  <clipPath id="p557cf9165d">
+   <rect x="491.5" y="7.2" width="231.15" height="252"/>
+  </clipPath>
+  <clipPath id="p9cef23c8f7">
+   <rect x="733.65" y="7.2" width="231.15" height="252"/>
+  </clipPath>
+ </defs>
+</svg>

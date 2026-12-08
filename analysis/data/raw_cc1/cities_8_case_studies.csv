@@ -1,0 +1,9 @@
+city_id,kota,provinsi,lat,lon,elev_m,zona_iklim,alasan_studi_kasus
+yogya,Yogyakarta (Sleman/UGM),DI Yogyakarta,-7.7714,110.3775,135,Monsun Jawa Selatan,Tuan rumah Final KIS ANAVA #21 FMIPA UGM & koridor pekerja informal/ojol/konstruksi kampus
+sby,Surabaya,Jawa Timur,-7.2575,112.7521,5,Pesisir Utara Jawa,Metropolitan pelabuhan/logistik dengan kelembapan & panas ekstrem
+smg,Semarang,Jawa Tengah,-6.9667,110.4167,10,Pantura Pesisir,Koridor Pantura padat pekerja konstruksi & transportasi jalanan
+plm,Palembang,Sumatera Selatan,-2.9761,104.7754,8,Ekuatorial Lembab,Lembah sungai Musi dengan kelembapan tinggi (uji Hari Termometer Menipu)
+mks,Makassar,Sulawesi Selatan,-5.1477,119.4327,6,Maritim KTI,Hub logistik & nelayan/pelabuhan Kawasan Timur Indonesia
+kpg,Kupang,Nusa Tenggara Timur,-10.1772,123.6070,45,Sabana Kering-Panas,Kontras iklim kering-panas vs lembab-panas untuk validasi komponen WBGT
+bvd,Tanah Merah (Boven Digoel),Papua Selatan,-6.0970,140.2990,25,Ekuatorial Selatan Papua,Rekor suhu maksimum harian BMKG Agustus 2026 (37.9 C)
+pku,Pekanbaru,Riau,0.5071,101.4478,12,Ekuatorial Gambut,Pusat pekerja perkebunan sawit & konstruksi dataran rendah ekuatorial

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="477.088887pt" height="136.368pt" viewBox="0 0 477.088887 136.368" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T16:54:57.300271</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 136.368 
+L 477.088887 136.368 
+L 477.088887 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 53.0832 
+L 167.230189 53.0832 
+L 167.230189 25.2048 
+L 7.2 25.2048 
+z
+" clip-path="url(#p8db4c77e94)" style="fill: #9ebcd0"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.2 111.1632 
+L 242.396368 111.1632 
+L 242.396368 83.2848 
+L 7.2 83.2848 
+z
+" clip-path="url(#p8db4c77e94)" style="fill: #c8523b"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="170.430792" y="42.041344" transform="rotate(-0 170.430792 42.041344)">100%  batas setara 1× UMP bulanan 2026</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="245.644981" y="100.121344" transform="rotate(-0 245.644981 100.121344)">147%  Jawa Timur (Jabar 144%, DIY 140%)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8db4c77e94">
+   <rect x="7.2" y="7.2" width="424.08" height="121.968"/>
+  </clipPath>
+ </defs>
+</svg>

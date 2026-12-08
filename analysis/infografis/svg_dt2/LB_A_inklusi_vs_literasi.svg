@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="535.13625pt" height="210.802531pt" viewBox="0 0 535.13625 210.802531" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T16:54:55.827414</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 210.802531 
+L 535.13625 210.802531 
+L 535.13625 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 103.85625 173.246281 
+L 527.93625 173.246281 
+L 527.93625 23.558281 
+L 103.85625 23.558281 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 103.85625 166.442281 
+L 372.067574 166.442281 
+L 372.067574 116.488864 
+L 103.85625 116.488864 
+z
+" clip-path="url(#p0b53822fb2)" style="fill: #c8523b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 103.85625 80.315699 
+L 464.74833 80.315699 
+L 464.74833 30.362281 
+L 103.85625 30.362281 
+z
+" clip-path="url(#p0b53822fb2)" style="fill: #9ebcd0"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m7bef4f59f5" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7bef4f59f5" x="103.85625" y="173.246281" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="103.85625" y="187.844719" transform="rotate(-0 103.85625 187.844719)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m7bef4f59f5" x="180.961705" y="173.246281" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="180.961705" y="187.844719" transform="rotate(-0 180.961705 187.844719)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m7bef4f59f5" x="258.067159" y="173.246281" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="258.067159" y="187.844719" transform="rotate(-0 258.067159 187.844719)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m7bef4f59f5" x="335.172614" y="173.246281" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="335.172614" y="187.844719" transform="rotate(-0 335.172614 187.844719)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m7bef4f59f5" x="412.278068" y="173.246281" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="412.278068" y="187.844719" transform="rotate(-0 412.278068 187.844719)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m7bef4f59f5" x="489.383523" y="173.246281" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="489.383523" y="187.844719" transform="rotate(-0 489.383523 187.844719)">100</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="315.89625" y="201.522844" transform="rotate(-0 315.89625 201.522844)">Persentase Penduduk (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="m72b3b4a857" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m72b3b4a857" x="103.85625" y="141.465572" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(7.2 140.425729)">Literasi Keuangan</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(31.515625 151.623541)">(SNLIK 2026)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m72b3b4a857" x="103.85625" y="55.33899" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(11.66875 54.299146)">Inklusi Keuangan</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(31.515625 65.496959)">(SNLIK 2026)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 103.85625 173.246281 
+L 103.85625 23.558281 
+" style="fill: none; stroke: #1e293b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 103.85625 173.246281 
+L 527.93625 173.246281 
+" style="fill: none; stroke: #1e293b; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="377.850483" y="144.362916" transform="rotate(-0 377.850483 144.362916)">69.57%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1e293b" x="470.531239" y="58.236334" transform="rotate(-0 470.531239 58.236334)">93.61%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c8523b" x="396.856977" y="171.609876" transform="rotate(-0 396.856977 171.609876)">Celah 24,04 pp</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1e293b" x="315.89625" y="15.558281" transform="rotate(-0 315.89625 15.558281)">Kesenjangan Inklusi vs Literasi Keuangan Indonesia 2026 — SNLIK</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0b53822fb2">
+   <rect x="103.85625" y="23.558281" width="424.08" height="149.688"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,313 @@
+{
+  "timestamp": "2026-12-07T15:57:00",
+  "sources": {
+    "geojson_38": {
+      "status": "ok",
+      "source_url": "https://raw.githubusercontent.com/ardian28/GeoJson-Indonesia-38-Provinsi/main/Provinsi/38%20Provinsi%20Indonesia%20-%20Provinsi.json",
+      "path": "C:\\Uner\\Lomba\\Anava UGM\\2026\\analysis\\data\\shared\\indo_38_prov.geojson",
+      "features": 38,
+      "bytes": 865886
+    },
+    "nasa_daily": {
+      "daily_1981_2025": {
+        "status": "cached",
+        "rows": 624568,
+        "provinces": 38,
+        "path": "C:\\Uner\\Lomba\\Anava UGM\\2026\\analysis\\data\\raw_cc1\\nasa_power\\nasa_daily_38prov_1981_2025.parquet"
+      },
+      "daily_2026": {
+        "status": "cached",
+        "rows": 11552,
+        "date_max": "2026-10-31",
+        "path": "C:\\Uner\\Lomba\\Anava UGM\\2026\\analysis\\data\\raw_cc1\\nasa_power\\nasa_daily_38prov_2026.parquet"
+      }
+    },
+    "nasa_hourly": {
+      "hourly_38prov_2024": {
+        "status": "cached",
+        "rows": 333792,
+        "locations": 38,
+        "path": "C:\\Uner\\Lomba\\Anava UGM\\2026\\analysis\\data\\raw_cc1\\nasa_power\\nasa_hourly_38prov_2024.parquet"
+      },
+      "hourly_8cities_2024": {
+        "status": "cached",
+        "rows": 70272,
+        "locations": 8,
+        "path": "C:\\Uner\\Lomba\\Anava UGM\\2026\\analysis\\data\\raw_cc1\\nasa_power\\nasa_hourly_8cities_2024.parquet"
+      }
+    },
+    "cmip6": {
+      "tas_anom_ssp245_2020_2039": "cached",
+      "tas_anom_ssp245_2040_2059": "cached",
+      "tas_anom_ssp585_2020_2039": "cached",
+      "tas_anom_ssp585_2040_2059": "cached",
+      "tas_ts_ssp245_2015_2100": "cached",
+      "tas_ts_ssp585_2015_2100": "cached",
+      "tasmax_anom_ssp245_2040_2059": "cached",
+      "tasmax_anom_ssp585_2040_2059": "cached",
+      "tas_clim_hist_1995_2014": "cached",
+      "open_meteo_cmip6_8cities": {
+        "status": "failed",
+        "error": "Failed request after retries: https://climate-api.open-meteo.com/v1/climate?latitude=-7.2575&longitude=112.7521&start_date=2025-01-01&end_date=2050-12-31&models=EC_Earth3P_HR,MRI_AGCM3_2_S,CMCC_CM2_VH"
+      }
+    },
+    "ojk_lpbbti_archive": {
+      "index_urls_checked": [
+        {
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Default.aspx",
+          "status": 200,
+          "len": 380157
+        }
+      ],
+      "downloaded": [
+        {
+          "file": "Mapping Statistik LPBBTI.xlsx",
+          "bytes": 23507,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Mapping Statistik LPBBTI.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Agustus 2025.xlsx",
+          "bytes": 392898,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI Agustus 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI April 2025.xlsx",
+          "bytes": 392011,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI April 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Desember 2025.xlsx",
+          "bytes": 392769,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI Desember 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Juli 2025.xlsx",
+          "bytes": 391107,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI Juli 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Juni 2025.xlsx",
+          "bytes": 395294,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI Juni 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Mei 2025.xlsx",
+          "bytes": 390873,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI Mei 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI November 2025.xlsx",
+          "bytes": 392980,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI November 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Oktober 2025.xlsx",
+          "bytes": 393041,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI Oktober 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI September 2025.xlsx",
+          "bytes": 394433,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK LPBBTI September 2025.xlsx"
+        },
+        {
+          "file": "STATISTIK Fintech Lending April 2023.xlsx",
+          "bytes": 374488,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20Fintech%20Lending%20April%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK Fintech Lending Februari 2023.xlsx",
+          "bytes": 355324,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20Fintech%20Lending%20Februari%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK Fintech Lending Jan 2023.xlsx",
+          "bytes": 347411,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20Fintech%20Lending%20Jan%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK Fintech Lending Maret 2023.xlsx",
+          "bytes": 364617,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20Fintech%20Lending%20Maret%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK Fintech Lending May 2023.xlsx",
+          "bytes": 383578,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20Fintech%20Lending%20May%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Agustus 2024.xlsx",
+          "bytes": 388039,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Agustus%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Desember 2023.xlsx",
+          "bytes": 542276,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Desember%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Desember 2024.xlsx",
+          "bytes": 390605,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Desember%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Juli 2024.xlsx",
+          "bytes": 387016,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Juli%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Juni 2024.xlsx",
+          "bytes": 417402,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Juni%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Mei 2024.xlsx",
+          "bytes": 417784,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Mei%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI November 2023.xlsx",
+          "bytes": 552157,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20November%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI November 2024.xlsx",
+          "bytes": 390071,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20November%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Oktober 2023.xlsx",
+          "bytes": 551456,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Oktober%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI Oktober 2024.xlsx",
+          "bytes": 390096,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20Oktober%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK LPBBTI September 2024.xlsx",
+          "bytes": 391116,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20LPBBTI%20September%202024.xlsx"
+        },
+        {
+          "file": "STATISTIK P2P Lending Agustus 2023.xlsx",
+          "bytes": 411413,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20P2P%20Lending%20Agustus%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK P2P Lending Juli 2023.xlsx",
+          "bytes": 403752,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20P2P%20Lending%20Juli%202023.xlsx"
+        },
+        {
+          "file": "STATISTIK P2P Lending September 2023.xlsx",
+          "bytes": 367802,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/STATISTIK%20P2P%20Lending%20September%202023.xlsx"
+        },
+        {
+          "file": "Statistik LPBBTI Maret 2025.xlsx",
+          "bytes": 390861,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik LPBBTI Maret 2025.xlsx"
+        },
+        {
+          "file": "Statistik Fintech Lending Juni 2023.xlsx",
+          "bytes": 393133,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20Fintech%20Lending%20Juni%202023.xlsx"
+        },
+        {
+          "file": "Statistik LPBBTI Februari 2025.xlsx",
+          "bytes": 390441,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20LPBBTI%20Februari%202025.xlsx"
+        },
+        {
+          "file": "Statistik LPBBTI Januari 2025.xlsx",
+          "bytes": 390633,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20LPBBTI%20Januari%202025.xlsx"
+        },
+        {
+          "file": "Statistik P2P Lending Periode April 2024.xlsx",
+          "bytes": 531450,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20P2P%20Lending%20Periode%20April%202024.xlsx"
+        },
+        {
+          "file": "Statistik P2P Lending Periode Februari 2024.xlsx",
+          "bytes": 532223,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20P2P%20Lending%20Periode%20Februari%202024.xlsx"
+        },
+        {
+          "file": "Statistik P2P Lending Periode Januari 2024.xlsx",
+          "bytes": 532191,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20P2P%20Lending%20Periode%20Januari%202024.xlsx"
+        },
+        {
+          "file": "Statistik P2P Lending Periode Maret 2024.xlsx",
+          "bytes": 530862,
+          "url": "https://www.ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/Documents/Statistik%20P2P%20Lending%20Periode%20Maret%202024.xlsx"
+        }
+      ],
+      "skipped_cached": [
+        "Mapping Statistik LPBBTI.xlsx",
+        "STATISTIK LPBBTI Agustus 2025.xlsx",
+        "STATISTIK LPBBTI April 2025.xlsx",
+        "STATISTIK LPBBTI Desember 2025.xlsx",
+        "STATISTIK LPBBTI Juli 2025.xlsx",
+        "STATISTIK LPBBTI Juni 2025.xlsx",
+        "STATISTIK LPBBTI Mei 2025.xlsx",
+        "STATISTIK LPBBTI November 2025.xlsx",
+        "STATISTIK LPBBTI Oktober 2025.xlsx",
+        "STATISTIK LPBBTI September 2025.xlsx",
+        "Statistik LPBBTI Maret 2025.xlsx"
+      ],
+      "errors": [],
+      "discovered_pages_count": 37,
+      "discovered_xlsx_count": 58,
+      "status": "ok",
+      "file_count": 37,
+      "files": [
+        "Mapping Statistik LPBBTI.xlsx",
+        "STATISTIK Fintech Lending April 2023.xlsx",
+        "STATISTIK Fintech Lending Februari 2023.xlsx",
+        "STATISTIK Fintech Lending Jan 2023.xlsx",
+        "Statistik Fintech Lending Juni 2023.xlsx",
+        "STATISTIK Fintech Lending Maret 2023.xlsx",
+        "STATISTIK Fintech Lending May 2023.xlsx",
+        "STATISTIK LPBBTI Agustus 2024.xlsx",
+        "STATISTIK LPBBTI Agustus 2025.xlsx",
+        "STATISTIK LPBBTI April 2025.xlsx",
+        "STATISTIK LPBBTI Desember 2023.xlsx",
+        "STATISTIK LPBBTI Desember 2024.xlsx",
+        "STATISTIK LPBBTI Desember 2025.xlsx",
+        "Statistik LPBBTI Februari 2025.xlsx",
+        "Statistik LPBBTI Januari 2025.xlsx",
+        "STATISTIK LPBBTI Juli 2024.xlsx",
+        "STATISTIK LPBBTI Juli 2025.xlsx",
+        "STATISTIK LPBBTI Juni 2024.xlsx",
+        "STATISTIK LPBBTI Juni 2025.xlsx",
+        "Statistik LPBBTI Maret 2025.xlsx",
+        "STATISTIK LPBBTI Mei 2024.xlsx",
+        "STATISTIK LPBBTI Mei 2025.xlsx",
+        "STATISTIK LPBBTI November 2023.xlsx",
+        "STATISTIK LPBBTI November 2024.xlsx",
+        "STATISTIK LPBBTI November 2025.xlsx",
+        "STATISTIK LPBBTI Oktober 2023.xlsx",
+        "STATISTIK LPBBTI Oktober 2024.xlsx",
+        "STATISTIK LPBBTI Oktober 2025.xlsx",
+        "STATISTIK LPBBTI September 2024.xlsx",
+        "STATISTIK LPBBTI September 2025.xlsx",
+        "STATISTIK P2P Lending Agustus 2023.xlsx",
+        "STATISTIK P2P Lending Juli 2023.xlsx",
+        "Statistik P2P Lending Periode April 2024.xlsx",
+        "Statistik P2P Lending Periode Februari 2024.xlsx",
+        "Statistik P2P Lending Periode Januari 2024.xlsx",
+        "Statistik P2P Lending Periode Maret 2024.xlsx",
+        "STATISTIK P2P Lending September 2023.xlsx"
+      ]
+    },
+    "ojk_sjkpublic_probe": {
+      "url": "https://data.ojk.go.id/SJKPublic",
+      "http_status": 200,
+      "note": "Portal interaktif SJKPublic OJK (mulai Jan 2026); memerlukan pemilihan filter & ekspor manual via browser bila API publik tidak tersedia."
+    }
+  }
+}

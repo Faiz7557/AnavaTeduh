@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "topic": "DT-2: IMUN-FIN ATLAS (Transformasi Digital)",
+    "label": "KONTEKS_MAKRO_DATA_RESMI",
+    "catatan_integritas": "Angka makro nasional terverifikasi dari rilis resmi OJK, BI, BPS, LPS, PPATK, Komdigi (2024-2026). TIDAK BOLEH didownscale paksa atau dicampur langsung sebagai variabel dependen regresi panel 38 provinsi tanpa data resmi level provinsi."
+  },
+  "ojk_lpbbti_nasional": {
+    "sumber": "OJK RDKB & Statistik LPBBTI 2024-2026",
+    "outstanding_sep_2026_triliun_rp": 106.48,
+    "yoy_growth_sep_2026_pct": 17.02,
+    "twp90_series_2026_pct": {
+      "2026-04": 4.62,
+      "2026-08": 4.73,
+      "2026-09": 5.36
+    },
+    "pangsa_kredit_macet_usia_19_34_pct": 50.69,
+    "batas_warning_ojk_twp90_pct": 5.0
+  },
+  "snlik_nasional": {
+    "sumber": "OJK, BPS, LPS - SNLIK 2025 & SNLIK 2026",
+    "snlik_2026_inklusi_pct": 93.61,
+    "snlik_2026_literasi_pct": 69.57,
+    "snlik_2026_gap_pp": 24.04,
+    "snlik_2026_urban_literasi_pct": 72.54,
+    "snlik_2026_urban_inklusi_pct": 95.47,
+    "snlik_2026_rural_literasi_pct": 64.42,
+    "snlik_2026_rural_inklusi_pct": 90.39,
+    "snlik_2025_sustainability_inklusi_pct": 80.51,
+    "snlik_2025_sustainability_literasi_pct": 66.46
+  },
+  "bi_qris_nasional": {
+    "sumber": "Bank Indonesia 2026",
+    "pengguna_juta_2026": 71.91,
+    "merchant_juta_2026": 51.31,
+    "pangsa_umkm_merchant_pct": 96.5
+  },
+  "ppatk_judol_nasional": {
+    "sumber": "PPATK 2025-2026 (Konteks Makro Terpisah)",
+    "pemain_juta_low": 12.0,
+    "pemain_juta_high": 12.3,
+    "pangsa_penghasilan_bawah_5jt_pct": 71.0,
+    "pangsa_deposit_qris_2025_pct": 78.5,
+    "pangsa_deposit_qris_s1_2026_pct": 88.6
+  },
+  "iasc_ojk_scam_funnel": {
+    "sumber": "Indonesia Anti-Scam Centre (IASC) OJK, Nov 2024 - Nov 2026",
+    "total_laporan": 780706,
+    "total_kerugian_dilaporkan_triliun_rp": 9.1,
+    "rekening_diblokir": 792397,
+    "rasio_rekening_diblokir_pct": 51.0,
+    "dana_dibekukan_miliar_rp_low": 950.98,
+    "dana_dibekukan_miliar_rp_high": 970.3,
+    "rasio_dana_dibekukan_pct": 10.5,
+    "dana_dikembalikan_miliar_rp": 210.89,
+    "rasio_recovery_dari_beku_pct": 22.18,
+    "rasio_recovery_dari_total_kerugian_pct": 2.32
+  },
+  "imdi_2025_nasional": {
+    "sumber": "Kementerian Komunikasi dan Digital (Komdigi) - IMDI 2025",
+    "skor_nasional": 44.53,
+    "pilar_infrastruktur": 53.06,
+    "pilar_literasi_digital": 49.28,
+    "pilar_pekerjaan": 42.91,
+    "pilar_pemberdayaan": 34.32
+  },
+  "bps_nasional_2025": {
+    "informal_pct": 57.80,
+    "kemiskinan_mar2025_pct": 8.47,
+    "neet_2025_pct": 19.44,
+    "tpt_feb2025_pct": 4.68,
+    "tpt_agu2025_pct": 4.75,
+    "populasi_2025_ribu": 284438.8
+  }
+}

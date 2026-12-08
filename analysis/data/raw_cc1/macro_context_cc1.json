@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "topic": "CC-1: TEDUH-ID (Perubahan Iklim)",
+    "label": "KONTEKS_MAKRO_DATA_RESMI",
+    "catatan_integritas": "Seluruh angka bersumber dari BMKG, Permenaker No. 5/2018, BPJS Ketenagakerjaan, BPS, Studi FEB UGM & William & Mary (IFLS), serta Lancet Countdown."
+  },
+  "bmkg_suhu_nasional": {
+    "sumber": "BMKG Climate Monitoring 2024-2026",
+    "normal_1991_2020_c": 26.70,
+    "rata_rata_2024_c": 27.50,
+    "anomali_2024_c": 0.80,
+    "rata_rata_2025_c": 27.05,
+    "anomali_2025_c": 0.35,
+    "normal_agustus_1991_2020_c": 26.27,
+    "rata_rata_agustus_2026_c": 27.22,
+    "anomali_agustus_2026_c": 0.95,
+    "anomali_stasiun_maks_agustus_2026_c": 2.40,
+    "suhu_maks_harian_agustus_2026_c": 37.90,
+    "stasiun_maks_agustus_2026": "Stasiun Meteorologi Tanah Merah, Boven Digoel (Papua Selatan)"
+  },
+  "permenaker_5_2018_nab_wbgt_c": {
+    "sumber": "Permenaker RI No. 5 Tahun 2018 Lampiran I (Pekerja Teraklimatisasi)",
+    "siklus_kerja_istirahat": {
+      "75_100_pct": {"ringan": 31.0, "sedang": 28.0, "berat": null, "sangat_berat": null},
+      "50_75_pct": {"ringan": 31.0, "sedang": 29.0, "berat": 27.5, "sangat_berat": null},
+      "25_50_pct": {"ringan": 32.0, "sedang": 30.0, "berat": 29.0, "sangat_berat": 28.0},
+      "0_25_pct": {"ringan": 32.5, "sedang": 31.5, "berat": 30.5, "sangat_berat": 30.0}
+    },
+    "ambang_kunci_konstruksi_pertanian_berat_50_75": 27.5,
+    "ambang_kunci_sedang_75_100": 28.0,
+    "ambang_kunci_berat_25_50": 29.0,
+    "ambang_kunci_stop_kritis_berat": 30.5
+  },
+  "bpjs_tk_bpu": {
+    "sumber": "BPJS Ketenagakerjaan & Kemnaker 2024-2025",
+    "peserta_aktif_2024_juta": 9.9,
+    "peserta_aktif_akhir_2025_juta": 14.2,
+    "cakupan_informal_pct_low": 16.0,
+    "cakupan_informal_pct_high": 24.0,
+    "pekerja_informal_belum_terlindungi_juta_min": 70.0,
+    "iuran_jkk_jkm_bpu_rp_per_bulan": 16800
+  },
+  "benchmark_ekonomi_iklim": {
+    "feb_ugm_ifls_studi": {
+      "penulis": "Nugroho, Satriawan, & Asyahid (FEB UGM) & College of William & Mary",
+      "dampak_plus_1c_omzet_usaha_kecil_pct_low": -13.0,
+      "dampak_plus_1c_omzet_usaha_kecil_pct_high": -14.0,
+      "dampak_plus_1c_pendapatan_pekerja_pct_max": -20.0
+    },
+    "lancet_countdown_indonesia": {
+      "potensi_hilang_pendapatan_tenaga_kerja_usd_miliar_per_tahun": 21.7,
+      "risiko_pdb_pemanasan_tinggi_pct_low": 4.0,
+      "risiko_pdb_pemanasan_tinggi_pct_high": 6.0
+    }
+  }
+}

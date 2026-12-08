@@ -1,8 +1,23 @@
-node_modules/
-dist/
-.vercel/
-.env
-.env.local
-*.log
+# Excluded workspace folders (separate reference repo & private registration docs)
+ref-lomba/
+Berkas Pendaftaran/
+
+# Node / Vite / Vercel build outputs
+**/node_modules/
+prototype/dist/
+**/.vercel/
 *.tsbuildinfo
 
+# Python & Jupyter caches
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
