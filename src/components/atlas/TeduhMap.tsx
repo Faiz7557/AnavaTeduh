@@ -337,7 +337,7 @@ export function TeduhMap({
               viewBox="0 0 920 385"
               className="h-auto w-full select-none"
               role="img"
-              aria-label="Peta interaktif 38 provinsi Indonesia TEDUH-ID"
+              aria-label="Peta interaktif 38 provinsi Indonesia Teduh"
             >
               <defs>
                 <pattern
@@ -671,7 +671,7 @@ export function TeduhMap({
                 <div className="space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-baseline justify-between text-xs">
-                      <span className="font-display font-semibold text-[#063B4D]">Skor Risiko TEDUH-ID</span>
+                      <span className="font-display font-semibold text-[#063B4D]">Skor Risiko Teduh</span>
                       <span className="font-mono text-base font-bold tabular-nums text-[#0A8F9D]">
                         {inspectedProv.teduh_risk_score.toFixed(1)}
                         <span className="text-[11px] font-normal text-[#466873]"> / 100</span>
@@ -682,7 +682,7 @@ export function TeduhMap({
                         percentage={inspectedProv.teduh_risk_score}
                         totalBars={18}
                         className="h-5"
-                        ariaLabel={`Skor Risiko TEDUH-ID ${inspectedProv.provinsi}: ${inspectedProv.teduh_risk_score.toFixed(1)} dari 100`}
+                        ariaLabel={`Skor Risiko Teduh ${inspectedProv.provinsi}: ${inspectedProv.teduh_risk_score.toFixed(1)} dari 100`}
                       />
                     </div>
                   </div>

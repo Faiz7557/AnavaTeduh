@@ -316,7 +316,7 @@ export function TeduhExecutiveOverview({
         title="Ringkasan Risiko Termal & Ekonomi Nasional"
         headerAction={scopeToggle}
         company={{
-          name: "TEDUH-ID · 38 Provinsi Indonesia",
+          name: "Teduh · 38 Provinsi Indonesia",
           email: "NASA POWER (1984–2026) · BPS 2025 · Permenaker RI No. 5/2018 · World Bank CCKP",
           logoNode: <TeduhLogoMark className="size-11" />,
         }}

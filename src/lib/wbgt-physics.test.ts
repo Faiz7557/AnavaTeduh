@@ -7,7 +7,7 @@ import type { TeduhMasterV2 } from "@/types/teduh";
 const dataPath = path.resolve(__dirname, "../../public/data/teduh_master_v2.json");
 const master = JSON.parse(fs.readFileSync(dataPath, "utf-8")) as TeduhMasterV2;
 
-describe("TEDUH-ID Deterministic Biometeorology & Parity Tests", () => {
+describe("Teduh Deterministic Biometeorology & Parity Tests", () => {
   it("passes Stull (2011) standard reference case: T=20°C, RH=50% => Tw ≈ 13.70°C", () => {
     const tw = stullTw(20.0, 50.0);
     expect(Math.abs(tw - 13.7)).toBeLessThan(0.05);

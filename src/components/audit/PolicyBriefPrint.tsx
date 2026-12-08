@@ -1,3 +1,4 @@
+import { TeduhBrandLockup } from "@/components/ui/tropical-brand";
 import { runProvinceSimulation, type SimulationParams } from "@/lib/wbgt-physics";
 import type { ProvinceRecord, TeduhMasterV2 } from "@/types/teduh";
 
@@ -26,8 +27,15 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
       {/* Official Header */}
       <div className="flex items-start justify-between border-b-2 border-[#0A8F9D] pb-3">
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-widest text-[#0A8F9D]">
-            TEDUH-ID · RINGKASAN KEBIJAKAN ADAPTASI STRES PANAS KERJA (1 HALAMAN)
+          <div className="flex items-center gap-3">
+            <TeduhBrandLockup
+              layout="horizontal"
+              logoClassName="size-7"
+              wordmarkClassName="h-4 w-auto"
+            />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#0A8F9D]">
+              · RINGKASAN KEBIJAKAN ADAPTASI STRES PANAS KERJA (1 HALAMAN)
+            </span>
           </div>
           <h1 className="mt-1 font-display text-2xl font-bold text-[#063B4D]">
             Protokol Jam Kerja Adaptif WBGT &amp; Subsidi BPJS TK BPU — {province.provinsi}
@@ -104,7 +112,7 @@ export function PolicyBriefPrint({ data, province, params }: PolicyBriefPrintPro
             <tr className="bg-stone-100 text-left">
               <th className="border border-stone-300 p-1.5">Parameter Skenario Terpilih</th>
               <th className="border border-stone-300 p-1.5">Baseline 2024</th>
-              <th className="border border-stone-300 p-1.5">Skenario TEDUH-ID</th>
+              <th className="border border-stone-300 p-1.5">Skenario Teduh</th>
               <th className="border border-stone-300 p-1.5">Dampak Terukur</th>
             </tr>
           </thead>

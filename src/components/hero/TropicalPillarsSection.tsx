@@ -60,7 +60,7 @@ export function TropicalPillarsSection({
 
   return (
     <section
-      aria-label="Misi dan Pilar Adaptasi TEDUH-ID"
+      aria-label="Misi dan Pilar Adaptasi Teduh"
       className="space-y-6"
     >
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -75,7 +75,7 @@ export function TropicalPillarsSection({
 
           <p className="text-sm leading-relaxed text-[#466873]">
             Melalui fisika biometeorologi yang transparan, rekomendasi shift berbasis hukum K3, dan
-            penargetan subsidi jaminan sosial, TEDUH-ID menjembatani data iklim satelit hingga
+            penargetan subsidi jaminan sosial, Teduh menjembatani data iklim satelit hingga
             tangan pekerja informal di lapangan.
           </p>
 

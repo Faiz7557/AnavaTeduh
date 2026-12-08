@@ -298,7 +298,7 @@ export function TeduhSimulator({
                 </div>
                 <p className="text-[11px] leading-relaxed text-[#254B57]">
                   Kabupaten Sleman sudah membuktikan subsidi iuran BPU lewat APBD dapat berjalan.{" "}
-                  <strong className="text-[#063B4D]">TEDUH-ID</strong> memperluas penargetannya ke
+                  <strong className="text-[#063B4D]">Teduh</strong> memperluas penargetannya ke
                   38 provinsi berbasis peta risiko WBGT terverifikasi.
                 </p>
               </div>

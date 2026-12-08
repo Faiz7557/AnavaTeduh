@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Teduh Logo — White</title>
+    <g id="emblem-payung-nusantara">
+      <g id="sun-rays">
+        <path id="ray-1" d="M 102.52 143.67 A 168.00 168.00 0 0 1 123.61 108.57 L 166.17 141.81 A 114.00 114.00 0 0 0 151.86 165.63 Z" fill="#FFFFFF" />
+        <path id="ray-2" d="M 143.59 87.15 A 168.00 168.00 0 0 1 177.13 63.66 L 202.48 111.34 A 114.00 114.00 0 0 0 179.72 127.28 Z" fill="#FFFFFF" />
+        <path id="ray-3" d="M 204.09 52.22 A 168.00 168.00 0 0 1 244.28 44.41 L 248.05 98.28 A 114.00 114.00 0 0 0 220.77 103.58 Z" fill="#FFFFFF" />
+        <path id="ray-4" d="M 267.72 44.41 A 168.00 168.00 0 0 1 307.91 52.22 L 291.23 103.58 A 114.00 114.00 0 0 0 263.95 98.28 Z" fill="#FFFFFF" />
+        <path id="ray-5" d="M 334.87 63.66 A 168.00 168.00 0 0 1 368.41 87.15 L 332.28 127.28 A 114.00 114.00 0 0 0 309.52 111.34 Z" fill="#FFFFFF" />
+        <path id="ray-6" d="M 388.39 108.57 A 168.00 168.00 0 0 1 409.48 143.67 L 360.14 165.63 A 114.00 114.00 0 0 0 345.83 141.81 Z" fill="#FFFFFF" />
+      </g>
+      <path id="sun-dome" d="M 160.00 212.00 A 96 96 0 0 1 352.00 212.00 Z" fill="#FFFFFF" />
+      <g id="pendopo-roof">
+        <path id="pendopo-roof-primary" d="M 52 276 C 122 260 194 218 256 176 C 318 218 390 260 460 276 C 442 296 416 308 386 304 C 338 296 294 274 256 244 C 218 274 174 296 126 304 C 96 308 70 296 52 276 Z" fill="#FFFFFF" />
+        <path id="pendopo-roof-inner" d="M 118 320 C 170 306 216 286 256 262 C 296 286 342 306 394 320 C 378 336 356 342 332 338 C 302 332 278 320 256 304 C 234 320 210 332 180 338 C 156 342 134 336 118 320 Z" fill="#FFFFFF" />
+      </g>
+      <g id="sheltered-oasis">
+        <path id="leaf-left" d="M 206 438 C 162 436 132 406 124 366 C 162 372 192 396 206 438 Z" fill="#FFFFFF" />
+        <path id="leaf-right" d="M 306 438 C 350 436 380 406 388 366 C 350 372 320 396 306 438 Z" fill="#FFFFFF" />
+        <path id="hydration-drop" d="M 256 324 C 256 324 296 376 296 408 C 296 432 278 450 256 450 C 234 450 216 432 216 408 C 216 376 256 324 256 324 Z" fill="#FFFFFF" />
+      </g>
+    </g>
+</svg>

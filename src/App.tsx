@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TeduhLogoMark, TropicalPalmWatermark } from "@/components/ui/tropical-brand";
+import { TeduhBrandLockup, TropicalPalmWatermark } from "@/components/ui/tropical-brand";
 import { TropicalHero } from "@/components/hero/TropicalHero";
 import { TropicalPillarsSection } from "@/components/hero/TropicalPillarsSection";
 import { TeduhExecutiveOverview } from "@/components/overview/TeduhExecutiveOverview";
@@ -175,7 +175,7 @@ export default function App() {
       <div className="flex min-h-screen items-center justify-center bg-[#F7FAF9] p-6">
         <div className="max-w-md rounded-2xl bg-white p-6 text-center ring-1 ring-[#B8227B]/25 shadow-sm">
           <h1 className="font-display text-2xl font-semibold text-[#B8227B]">
-            Gagal Memuat Data TEDUH-ID
+            Gagal Memuat Data Teduh
           </h1>
           <p className="mt-2 text-xs text-muted-foreground">{loadError}</p>
         </div>
@@ -199,15 +199,11 @@ export default function App() {
                 }}
                 className="flex items-center gap-2.5 text-left cursor-pointer group"
               >
-                <TeduhLogoMark className="size-9 transition-transform duration-300 group-hover:scale-105" />
-                <span className="leading-none">
-                  <span className="block font-display text-lg font-bold tracking-tight text-[#063B4D]">
-                    TEDUH-ID
-                  </span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#466873]">
-                    Atlas Iklim Kerja
-                  </span>
-                </span>
+                <TeduhBrandLockup
+                  layout="horizontal"
+                  logoClassName="size-10 transition-transform duration-300 group-hover:scale-105"
+                  wordmarkClassName="h-[23px] w-auto"
+                />
               </button>
 
               {liveForecast ? (
@@ -430,7 +426,7 @@ export default function App() {
                       Aksi Nyata · Dari Data ke Lapangan
                     </span>
                     <h2 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
-                      Siap Membawa Protokol TEDUH-ID ke Daerah Anda?
+                      Siap Membawa Protokol Teduh ke Daerah Anda?
                     </h2>
                     <p className="text-xs leading-relaxed text-[#254B57] sm:text-sm">
                       Unduh Ringkasan Kebijakan 1 halaman untuk Disnakerda/Bappeda{" "}
@@ -467,15 +463,14 @@ export default function App() {
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
               <div className="space-y-3 md:col-span-5">
-                <div className="flex items-center gap-2.5">
-                  <TeduhLogoMark className="size-9" />
-                  <div>
-                    <div className="font-display text-lg font-bold tracking-tight text-[#063B4D]">
-                      TEDUH-ID
-                    </div>
-                    <div className="text-[11px] font-medium text-[#466873]">
-                      Atlas Stres Panas Kerja &amp; Proteksi Pekerja Informal
-                    </div>
+                <div className="space-y-1.5">
+                  <TeduhBrandLockup
+                    layout="horizontal"
+                    logoClassName="size-10"
+                    wordmarkClassName="h-[24px] w-auto"
+                  />
+                  <div className="text-[11px] font-medium text-[#466873]">
+                    Atlas Stres Panas Kerja &amp; Proteksi Pekerja Informal Indonesia
                   </div>
                 </div>
                 <p className="max-w-sm text-xs leading-relaxed text-[#466873]">
@@ -572,7 +567,7 @@ export default function App() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#063B4D]/8 pt-5 text-[11px] text-[#466873]">
-              <span>&copy; 2026 TEDUH-ID · KIS ANAVA #21 FMIPA UGM</span>
+              <span>&copy; 2026 Teduh · KIS ANAVA #21 FMIPA UGM</span>
               <span>Validasi 2024: n = 13.908 · r = 0,981 · RMSE = 0,50°C</span>
             </div>
           </div>

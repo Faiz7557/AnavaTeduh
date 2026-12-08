@@ -70,7 +70,7 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
             <Badge variant="outline">0 Data Sintetis · 100% Reproducible</Badge>
           </div>
           <DialogTitle className="font-display text-2xl font-semibold text-[#063B4D]">
-            Buka Hitungannya — Audit Rumus, Validasi &amp; Batasan Jujur TEDUH-ID
+            Buka Hitungannya — Audit Rumus, Validasi &amp; Batasan Jujur Teduh
           </DialogTitle>
           <DialogDescription>
             Seluruh angka di prototipe ini ditarik langsung dari ekspor{" "}
@@ -233,7 +233,7 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
           {/* TAB 3: Honest Competitors */}
           <TabsContent value="competitors" className="space-y-3 text-xs">
             <p className="text-[#57534E]">
-              Kami tidak mengklaim TEDUH-ID &ldquo;pertama di dunia&rdquo;. Berikut peta jujur sistem
+              Kami tidak mengklaim Teduh &ldquo;pertama di dunia&rdquo;. Berikut peta jujur sistem
               eksisting dan celah operasional yang kami tutup:
             </p>
             <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
@@ -242,7 +242,7 @@ export function AuditModal({ open, onOpenChange, data, province }: AuditModalPro
                   <tr>
                     <th className="px-3 py-2.5">Sistem Eksisting</th>
                     <th className="px-3 py-2.5">Kuat di...</th>
-                    <th className="px-3 py-2.5">Celah yang Ditutup TEDUH-ID</th>
+                    <th className="px-3 py-2.5">Celah yang Ditutup Teduh</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">

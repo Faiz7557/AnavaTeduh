@@ -1,10 +1,18 @@
 {
-  "name": "TEDUH-ID — Atlas Stres Panas Kerja & TEDUH-Clock",
-  "short_name": "TEDUH-ID",
+  "name": "Teduh — Atlas Stres Panas Kerja & Proteksi Pekerja Informal",
+  "short_name": "Teduh",
   "description": "Peta kepatuhan NAB panas Permenaker 5/2018 & panduan jam aman kerja luar ruang bagi pekerja informal Indonesia.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0d0a",
-  "theme_color": "#1f7a6e",
-  "lang": "id"
+  "background_color": "#F7FAF9",
+  "theme_color": "#063B4D",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }

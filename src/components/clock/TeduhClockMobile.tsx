@@ -213,13 +213,13 @@ export function TeduhClockMobile({
 
     if (waTone === "jawa") {
       return [
-        `${tierIcon} *INFO PANAS TEDUH-ID — ${locationTitle}*`,
+        `${tierIcon} *INFO PANAS TEDUH — ${locationTitle}*`,
         `Kang/Mbak sedulur ${jobName}, ati-ati dino iki panas lembap:`,
         `• Jam ${activePoint.label} WIB: HP nulis *${activePoint.ta}°C*, tapi panas nang awak (WBGT) wis *${activeWbgt.toFixed(1)}°C* (${status.shortLabel.toUpperCase()})!`,
         `• Puncak paling panas jam *${peakPoint.label} WIB* (${peakPoint.wbgtOut}°C WBGT).`,
         `• Ojo lali ngombe banyu ben 15–20 menit lan ngiyup sedhela (${status.cycle}).`,
         `• ${bestHoursText}`,
-        `Cek jadwal aman lengkap (tanpa install): TEDUH-ID`,
+        `Cek jadwal aman lengkap (tanpa install): Teduh`,
       ].join("\n");
     }
 
@@ -231,18 +231,18 @@ export function TeduhClockMobile({
         `Puncak Siang: ${peakPoint.label} WIB (${peakPoint.wbgtOut}°C WBGT)`,
         `Tindakan Wajib: ${status.cycle}. ${status.hydration}.`,
         `Catatan Naungan: Bekerja di bawah tenda menurunkan WBGT dari ${activePoint.wbgtOut}°C ke ${activePoint.wbgtShade}°C.`,
-        `Sumber: TEDUH-ID (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)`,
+        `Sumber: Teduh (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)`,
       ].join("\n");
     }
 
     return [
-      `${tierIcon} *Peringatan Panas TEDUH-ID — ${locationTitle}*`,
+      `${tierIcon} *Peringatan Panas Teduh — ${locationTitle}*`,
       `Halo rekan ${jobName}! Hati-hati jam ${activePoint.label} WIB:`,
       `• Di termometer HP cuma *${activePoint.ta}°C*, tapi panas riil di tubuh (WBGT) tembus *${activeWbgt.toFixed(1)}°C* (*${status.shortLabel.toUpperCase()}*).`,
       `• Puncak terik hari ini pukul *${peakPoint.label} WIB* (${peakPoint.wbgtOut}°C WBGT).`,
       `• Saran: ${status.cycle}. ${status.hydration}.`,
       `• ${bestHoursText}`,
-      `Tetap sehat, cari tempat teduh kalau mulai pusing! — TEDUH-ID`,
+      `Tetap sehat, cari tempat teduh kalau mulai pusing! — Teduh`,
     ].join("\n");
   }, [activePoint, activeWbgt, bestHoursText, locationTitle, peakPoint, profession, status, waTone]);
 
@@ -274,7 +274,7 @@ export function TeduhClockMobile({
 
     ctx.fillStyle = "rgba(255,255,255,0.86)";
     ctx.font = "600 28px system-ui, sans-serif";
-    ctx.fillText("TEDUH-ID · KARTU JAM AMAN KERJA (PERMENAKER 5/2018)", 64, 86);
+    ctx.fillText("TEDUH · KARTU JAM AMAN KERJA (PERMENAKER 5/2018)", 64, 86);
 
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "700 58px system-ui, sans-serif";
@@ -347,7 +347,7 @@ export function TeduhClockMobile({
     ctx.fillStyle = "#466873";
     ctx.font = "500 24px system-ui, sans-serif";
     ctx.fillText(
-      `Sumber: TEDUH-ID (${liveForecast?.source === "live-open-meteo" ? "Live Open-Meteo × Liljegren" : "NASA POWER 2024"}) · Permenaker RI No. 5/2018`,
+      `Sumber: Teduh (${liveForecast?.source === "live-open-meteo" ? "Live Open-Meteo × Liljegren" : "NASA POWER 2024"}) · Permenaker RI No. 5/2018`,
       64,
       1285,
     );
@@ -993,10 +993,10 @@ export function TeduhClockMobile({
                         </span>
                         <span className="font-display text-xs font-semibold text-[#063B4D]">
                           {waTone === "jawa"
-                            ? "Info Panas TEDUH-ID"
+                            ? "Info Panas Teduh"
                             : waTone === "mandor"
                               ? "Panduan K3 Iklim Kerja"
-                              : "Peringatan Panas TEDUH-ID"}
+                              : "Peringatan Panas Teduh"}
                         </span>
                       </div>
                       <p className="text-[11px] font-medium text-[#466873]">
@@ -1135,10 +1135,10 @@ export function TeduhClockMobile({
 
                   <p className="text-[11px] italic text-[#466873]">
                     {waTone === "jawa"
-                      ? "Cek jadwal aman lengkap tanpa install — TEDUH-ID"
+                      ? "Cek jadwal aman lengkap tanpa install — Teduh"
                       : waTone === "mandor"
-                        ? "Sumber: TEDUH-ID (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)"
-                        : "Tetap sehat, cari tempat teduh kalau mulai pusing! — TEDUH-ID"}
+                        ? "Sumber: Teduh (Stull–Liljegren WBGT × Permenaker RI No. 5/2018)"
+                        : "Tetap sehat, cari tempat teduh kalau mulai pusing! — Teduh"}
                   </p>
                 </div>
 

@@ -61,7 +61,7 @@ export function TropicalHero({
 }: TropicalHeroProps) {
   return (
     <section
-      aria-label="Beranda TEDUH-ID"
+      aria-label="Beranda Teduh"
       className="relative overflow-hidden border-b border-[#063B4D]/8 bg-[#F7FAF9]"
     >
       {/* Full-bleed Right-Anchored Tropical Aerial Backdrop */}
@@ -105,7 +105,7 @@ export function TropicalHero({
 
             <p className="max-w-xl text-sm leading-relaxed text-[#365964] sm:text-base">
               Di iklim lembap tropis, <strong className="text-[#063B4D]">96,8% hari bahaya WBGT</strong>{" "}
-              terjadi saat suhu termometer tampak biasa (&le;33°C). TEDUH-ID menyatukan deret fisika
+              terjadi saat suhu termometer tampak biasa (&le;33°C). Teduh menyatukan deret fisika
               NASA POWER 42 tahun, NAB Permenaker 5/2018, dan kalkulator subsidi APBD BPJS TK BPU.
             </p>
 

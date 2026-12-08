@@ -15,7 +15,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, BookOpen, Map as MapIcon, ShieldCheck, SunMedium, Thermometer } from "lucide-react";
 
-/* Pinned 3D WebGL depth-map hero engineered for TEDUH-ID ("Dari Terik ke Teduh"):
+/* Pinned 3D WebGL depth-map hero engineered for Teduh ("Dari Terik ke Teduh"):
    - 1440x2560 heightfield-raymarched Indonesian tropical aerial + pixel-exact depth map
    - 8-step WebGL parallax occlusion shader + scroll-linked thermal heat shimmer (ground-only)
      and dynamic midday-heat -> cool-sanctuary color grading
@@ -185,7 +185,7 @@ const DEFAULT_BEATS: ThermalBeat[] = [
   },
   {
     id: "teduh",
-    place: "TEDUH-ID · RUANG TEDUH BERBASIS DATA",
+    place: "TEDUH · RUANG TEDUH BERBASIS DATA",
     timeLabel: "TEDUH",
     dryTempC: 32.8,
     wbgtC: 26.8,
@@ -958,7 +958,7 @@ function FloorMist({ wisp, frame }: { wisp: FloorWisp; frame: MotionValue<StageF
 
 type StageFrame = { p: number; w: number; h: number; bw: number; view: View };
 
-/* ---------- TEDUH-ID wordmark ---------- */
+/* ---------- Teduh wordmark ---------- */
 
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
@@ -970,7 +970,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
           onClick();
         }
       }}
-      aria-label="TEDUH-ID, Atlas Stres Panas Kerja"
+      aria-label="Teduh, Atlas Stres Panas Kerja"
       className="group inline-flex items-center gap-3 text-white outline-none focus-visible:ring-1 focus-visible:ring-white active:scale-[0.98] transition-transform duration-150"
     >
       <span className="grid size-10 place-items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
@@ -993,7 +993,7 @@ function Wordmark({ onClick }: { onClick?: () => void }) {
       </span>
       <span className="flex flex-col leading-none">
         <span className="text-[27px] tracking-[-0.015em]" style={{ fontFamily: SERIF }}>
-          TEDUH-ID
+          Teduh
         </span>
         <span
           className="mt-[2px] text-[9px] font-semibold uppercase tracking-[0.3em] text-white/75"
@@ -1505,7 +1505,7 @@ function StillVersion({
 }) {
   return (
     <section
-      aria-label="TEDUH-ID — Panas yang Tak Terbaca Termometer"
+      aria-label="Teduh — Panas yang Tak Terbaca Termometer"
       className="@container relative min-h-[100svh] w-full overflow-hidden no-print"
       style={{ background: NIGHT }}
     >
@@ -1655,7 +1655,7 @@ export function ForestPassageHero({
 
   return (
     <section
-      aria-label="TEDUH-ID — Panas yang Tak Terbaca Termometer"
+      aria-label="Teduh — Panas yang Tak Terbaca Termometer"
       className="relative w-full no-print"
       style={{ background: NIGHT }}
     >
