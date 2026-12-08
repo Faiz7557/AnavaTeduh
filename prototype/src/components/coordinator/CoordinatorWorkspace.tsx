@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   Bike,
+  Calendar,
   Check,
   CheckSquare,
   ClipboardCheck,
@@ -30,9 +31,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MetricTile } from "@/components/ui/metric-tile";
+import { RoleTropicalHero, type RoleHeroKpi } from "@/components/ui/role-tropical-hero";
 import { Slider } from "@/components/ui/slider";
 import {
-  TropicalEyebrow,
   TropicalFreshCard,
   TropicalPalmWatermark,
 } from "@/components/ui/tropical-brand";
@@ -489,82 +490,140 @@ export function CoordinatorWorkspace({
   const checkedCount = trackMeta.checklistItems.filter((_, i) => checkedItems[i]).length;
   const estTeamWageLossMlnRpMo = (province.erosi_upah_pekerja_mid_rp_bln * crewSize) / 1e6;
 
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const heroKpis: RoleHeroKpi[] = [
+    {
+      icon: Droplets,
+      value: `${crewPlan.totalLitersDay.toLocaleString("id-ID")} L`,
+      label: `Kebutuhan Air (${crewSize} Kru)`,
+      caption: `${crewPlan.litersPerWorkerDay} L/orang · shift 8 jam`,
+      accentClass: "text-[#0A8F9D]",
+      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+    },
+    {
+      icon: Droplets,
+      value: `${crewPlan.gallons19L} Galon`,
+      label: "Logistik Galon 19L & Oralit",
+      caption: `+ ${crewPlan.electrolyteSachets} sachet elektrolit/hari`,
+      accentClass: "text-[#55742E]",
+      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+    },
+    {
+      icon: Umbrella,
+      value: `-${crewPlan.meanShadeDropC.toFixed(1)}°C`,
+      label: "Efek Tenda / Naungan",
+      caption: `Jaga +${crewPlan.wlfSavedPp} pp kapasitas kerja`,
+      accentClass: "text-[#D98A3A]",
+      badgeClass: "bg-[#D98A3A]/16 text-[#9A5A17]",
+    },
+    {
+      icon: ShieldCheck,
+      value: `Rp ${(collectiveBpu.monthlyTotalRp / 1000).toLocaleString("id-ID")} rb`,
+      label: "Kolektif BPU Tim / Bln",
+      caption: `${crewSize} org · Rp ${collectiveBpu.monthlyPerWorkerRp.toLocaleString("id-ID")}/bln`,
+      accentClass: "text-[#B8227B]",
+      badgeClass: "bg-[#B8227B]/12 text-[#B8227B]",
+    },
+  ];
+
   return (
     <div className="bg-tropical-mist">
-      {/* Role 2 Header & 3-Track Enabler Switcher */}
-      <section
-        aria-label="Workspace Koordinator Lapangan"
-        className="border-b border-[#063B4D]/8 bg-white/90 backdrop-blur-xs"
-      >
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-4">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <TropicalEyebrow>ROLE 2 · KOORDINATOR LAPANGAN &amp; PENGGERAK EKOSISTEM</TropicalEyebrow>
-                <Badge variant="canopy">{trackMeta.legalBadge}</Badge>
-                <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
-                  {liveForecast?.source === "live-open-meteo" ? (
-                    <Radio className="size-3 text-[#0A8F9D]" />
-                  ) : (
-                    <WifiOff className="size-3" />
-                  )}
-                  {liveForecast?.source === "live-open-meteo" ? "Live Open-Meteo" : "Klimatologi 2024"}
-                </Badge>
-              </div>
-              <h1 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
-                Operasi Lapangan &amp; Siaran Tim:{" "}
-                <span className="text-[#55742E]">{locationTitle}</span>
-              </h1>
-              <p className="max-w-2xl text-xs leading-relaxed text-[#466873] sm:text-sm">
-                Jembatan antara kebijakan daerah dan pekerja informal: hitung kebutuhan galon &amp;
-                shift kru, rancang kalender 12×12 bulan, siarkan kartu WA 3 bahasa, dan hitung
-                pendaftaran kolektif BPJS TK BPU / SERTAKAN.
-              </p>
-            </div>
-
-            {/* Location Picker + Handoff Pill */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1.5 rounded-full bg-[#F7FAF9] px-3 py-1.5 ring-1 ring-[#063B4D]/12">
-                <MapPin className="size-3.5 text-[#6B8F3D]" />
-                <select
-                  aria-label="Pilih Lokasi Operasi Lapangan"
-                  value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val.startsWith("city:")) {
-                      const c = data.cities_8.find((x) => x.city_id === val.slice(5));
-                      if (c) onSelectCity(c);
-                    } else {
-                      onSelectProvince(val.slice(5));
-                    }
-                  }}
-                  className="bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer"
-                >
-                  <optgroup label="8 Kota Studi Kasus (Profil 24 Jam)">
-                    {data.cities_8.map((c) => (
-                      <option key={c.city_id} value={`city:${c.city_id}`}>
-                        ★ {c.kota}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="38 Provinsi Indonesia">
-                    {data.provinces_38.map((p) => (
-                      <option key={p.provinsi} value={`prov:${p.provinsi}`}>
-                        {p.ibukota} ({p.provinsi})
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-              </div>
-              <Button size="sm" variant="default" onClick={() => onHandoffToWorker(activeTrack)}>
-                <SunMedium className="size-3.5" />
-                <span>Pratinjau Pekerja</span>
+      {/* Role 2 Tailored Tropical Split-Aerial Hero */}
+      <RoleTropicalHero
+        ariaLabel="Beranda Role Koordinator Lapangan dan Penggerak Ekosistem"
+        eyebrow="ROLE 2 · KOORDINATOR LAPANGAN · THE MISSING MIDDLE"
+        badges={
+          <>
+            <Badge variant="canopy">{trackMeta.legalBadge}</Badge>
+            <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
+              {liveForecast?.source === "live-open-meteo" ? (
+                <Radio className="size-3 text-[#0A8F9D]" />
+              ) : (
+                <WifiOff className="size-3" />
+              )}
+              {liveForecast?.source === "live-open-meteo" ? "Live Open-Meteo" : "Klimatologi 2024"}
+            </Badge>
+          </>
+        }
+        headline={
+          <>
+            Atur Shift <span className="text-[#0A8F9D]">Kru Aman</span>,
+            <br />
+            Siarkan ke <span className="text-[#6B8F3D]">Lapangan.</span>
+          </>
+        }
+        description={
+          <>
+            Jembatan eksekusi untuk <strong className="text-[#063B4D]">Mandor SMKK</strong>,{" "}
+            <strong className="text-[#063B4D]">Komunitas Ojol/CSR</strong>, dan{" "}
+            <strong className="text-[#063B4D]">Gapoktan/Pos UKK</strong> di{" "}
+            <strong className="text-[#063B4D]">{locationTitle}</strong> — hitung logistik galon
+            kru, petakan kalender 12×12, dan siarkan kartu WA 3 bahasa ke tim.
+          </>
+        }
+        imageSrc="/assets/tropical/pillar-shelter.webp"
+        imageAlt="Cahaya pagi tropis menembus kanopi teduh untuk koordinasi pekerja luar ruang"
+        controls={
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
+              <MapPin className="size-4 shrink-0 text-[#6B8F3D]" />
+              <select
+                aria-label="Pilih Lokasi Operasi Lapangan"
+                value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val.startsWith("city:")) {
+                    const c = data.cities_8.find((x) => x.city_id === val.slice(5));
+                    if (c) onSelectCity(c);
+                  } else {
+                    onSelectProvince(val.slice(5));
+                  }
+                }}
+                className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
+              >
+                <optgroup label="8 Kota Studi Kasus (Profil 24 Jam)">
+                  {data.cities_8.map((c) => (
+                    <option key={c.city_id} value={`city:${c.city_id}`}>
+                      ★ {c.kota}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="38 Provinsi Indonesia">
+                  {data.provinces_38.map((p) => (
+                    <option key={p.provinsi} value={`prov:${p.provinsi}`}>
+                      {p.ibukota} ({p.provinsi})
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+              <Button
+                size="sm"
+                variant="canopy"
+                className="h-9 px-4"
+                onClick={handleCopyToolboxBrief}
+              >
+                {copiedBrief ? <Check className="size-3.5" /> : <ClipboardCheck className="size-3.5" />}
+                <span>{copiedBrief ? "Tersalin" : "Briefing K3"}</span>
               </Button>
             </div>
-          </div>
 
-          {/* 3 Sub-Role Track Cards + Policy Context Sync Bar */}
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-12 bg-white/92 backdrop-blur-xs"
+              onClick={() => onHandoffToWorker(activeTrack)}
+            >
+              <SunMedium className="size-4 text-[#D98A3A]" />
+              <span>Pratinjau Pekerja</span>
+            </Button>
+          </div>
+        }
+        extraLeftContent={
+          <div className="flex flex-wrap items-center gap-2">
             {(["konstruksi", "ojol", "petani"] as CoordinatorTrack[]).map((tId) => {
               const cfg = TRACK_CONFIG[tId];
               const Icon = cfg.icon;
@@ -575,61 +634,80 @@ export function CoordinatorWorkspace({
                   type="button"
                   onClick={() => handleTrackSwitch(tId)}
                   className={cn(
-                    "flex items-center gap-3 rounded-2xl p-3.5 text-left transition-all cursor-pointer",
+                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                     active
-                      ? "bg-[#063B4D] text-white shadow-sm ring-1 ring-[#063B4D]"
-                      : "bg-[#F7FAF9] text-[#063B4D] ring-1 ring-[#063B4D]/10 hover:bg-[#ECF5F4]",
+                      ? "bg-[#063B4D] text-white shadow-xs ring-1 ring-[#063B4D]"
+                      : "bg-white/90 text-[#063B4D] ring-1 ring-[#063B4D]/12 hover:bg-[#ECF5F4]",
                   )}
                 >
-                  <Avatar className="size-10 shrink-0 rounded-xl after:border-0">
-                    <AvatarFallback
-                      className={cn(
-                        "rounded-xl",
-                        active ? "bg-[#6B8F3D] text-white" : "bg-[#6B8F3D]/16 text-[#55742E]",
-                      )}
-                    >
-                      <Icon className="size-4.5" />
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0">
-                    <div className="truncate font-display text-xs font-semibold sm:text-sm">
-                      {cfg.title}
-                    </div>
-                    <div
-                      className={cn(
-                        "truncate text-[11px]",
-                        active ? "text-[#A6E3E0]" : "text-[#466873]",
-                      )}
-                    >
-                      {cfg.subtitle}
-                    </div>
-                  </div>
+                  <Icon className={cn("size-3.5", active ? "text-[#A6E3E0]" : "text-[#6B8F3D]")} />
+                  <span>{cfg.shortTitle}</span>
                 </button>
               );
             })}
           </div>
+        }
+        rightCard={
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#55742E]">
+                Ringkasan Apel &amp; Sinkronisasi
+              </span>
+              <Badge variant="canopy" className="font-mono text-[10px]">
+                Apel {checkedCount}/{trackMeta.checklistItems.length} Siap
+              </Badge>
+            </div>
 
-          {/* Policy Context Carry-Over Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F3F8EC] px-4 py-2.5 text-xs text-[#254B57] ring-1 ring-[#6B8F3D]/22">
-            <span>
-              <strong className="text-[#3F5821]">Sinkron dari Role 1 (Kebijakan):</strong> Paket
-              aktif {province.provinsi} menggunakan{" "}
-              <strong className="font-mono text-[#063B4D]">
-                Shift {simParams.shiftPreset.toUpperCase()}
-              </strong>{" "}
-              &amp; target naungan{" "}
-              <strong className="font-mono text-[#063B4D]">{simParams.shelterPct}%</strong>.
-            </span>
-            <button
-              type="button"
-              onClick={onBackToPolicy}
-              className="text-xs font-semibold text-[#55742E] underline-offset-2 hover:underline cursor-pointer"
-            >
-              Ubah Paket di Kebijakan
-            </button>
+            <div className="rounded-2xl bg-[#F3F8EC] p-3 text-xs ring-1 ring-[#6B8F3D]/20 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-[#3F5821]">Paket dari Role 1 (Kebijakan)</span>
+                <button
+                  type="button"
+                  onClick={onBackToPolicy}
+                  className="text-[11px] font-semibold text-[#55742E] underline cursor-pointer"
+                >
+                  Ubah
+                </button>
+              </div>
+              <p className="text-[11px] text-[#254B57]">
+                Shift <strong className="font-mono">{simParams.shiftPreset.toUpperCase()}</strong> ·
+                Target naungan <strong className="font-mono">{simParams.shelterPct}%</strong> ·
+                Puncak {crewPlan.peakHourLabel} WIB ({crewPlan.peakWbgtOut}°C WBGT).
+              </p>
+            </div>
+
+            <div className="space-y-1.5 text-xs">
+              {(
+                [
+                  ["coord-ops", "01", "Crew Ops & Checklist Apel", `Air ${crewPlan.totalLitersDay} L · ${crewPlan.gallons19L} galon untuk ${crewSize} org`, Users],
+                  ["coord-calendar", "02", "Kalender Shift 12×12", "Peta aman 12 bulan Permenaker + toggle tenda", Calendar],
+                  ["coord-broadcast", "03", "Studio Siaran WA & PNG", "3 bahasa lokal + link 3-detik pekerja", MessageSquareText],
+                ] as const
+              ).map(([secId, num, title, sub, Icon]) => (
+                <button
+                  key={secId}
+                  type="button"
+                  onClick={() => jumpTo(secId)}
+                  className="group flex w-full items-center gap-2.5 rounded-2xl bg-[#F7FAF9] p-2 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#6B8F3D]/35 cursor-pointer"
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#6B8F3D] font-mono text-[10px] font-bold text-white">
+                    {num}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#55742E]">
+                      <Icon className="size-3 text-[#6B8F3D]" />
+                      <span>{title}</span>
+                    </div>
+                    <div className="truncate text-[10.5px] text-[#466873]">{sub}</div>
+                  </div>
+                  <ArrowRight className="size-3.5 shrink-0 text-[#466873] group-hover:translate-x-0.5 group-hover:text-[#55742E]" />
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        }
+        kpis={heroKpis}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
         {/* Quality Gate Elevation Banner if applicable */}
@@ -650,7 +728,7 @@ export function CoordinatorWorkspace({
         ) : null}
 
         {/* MODUL 1: CREW OPS, HYDRATION LOGISTICS & APEL CHECKLIST */}
-        <Card className="overflow-hidden">
+        <Card id="coord-ops" className="overflow-hidden scroll-mt-20">
           <CardHeader className="border-b border-foreground/8 bg-card pb-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -855,7 +933,7 @@ export function CoordinatorWorkspace({
         {/* MODUL 2 & 3: 12x12 SEASONAL PLANNER + WHATSAPP BROADCAST STUDIO */}
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 items-start">
           {/* LEFT (7 cols): Exclusive 12x12 Permenaker Seasonal Shift Calendar */}
-          <Card className="overflow-hidden xl:col-span-7">
+          <Card id="coord-calendar" className="overflow-hidden xl:col-span-7 scroll-mt-20">
             <CardHeader className="border-b border-foreground/8 bg-card pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1003,7 +1081,7 @@ export function CoordinatorWorkspace({
           </Card>
 
           {/* RIGHT (5 cols): Exclusive Community WhatsApp Broadcast Studio + PNG Card */}
-          <div className="xl:col-span-5">
+          <div id="coord-broadcast" className="xl:col-span-5 scroll-mt-20">
             <TropicalFreshCard tone="seafoam" motif="palm" className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">

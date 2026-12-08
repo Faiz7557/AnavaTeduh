@@ -1,3 +1,10 @@
+import { useRef, type ReactNode } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   ArrowRight,
   Flame,
@@ -14,9 +21,11 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ForestPassageHero } from "@/components/ui/forest-passage-hero";
 import {
   TropicalEyebrow,
   TropicalFreshCard,
+  TropicalMonsteraWatermark,
   TropicalPalmWatermark,
 } from "@/components/ui/tropical-brand";
 import type { ProvinceRecord, TeduhRole } from "@/types/teduh";
@@ -26,7 +35,10 @@ interface EcosystemHubProps {
   selectedProv: string;
   onSelectProvince: (prov: string) => void;
   onSelectRole: (role: Exclude<TeduhRole, "hub">) => void;
+  stickyHeaderSlot?: ReactNode;
 }
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const HERO_KPIS = [
   {
@@ -185,68 +197,98 @@ export function EcosystemHub({
   selectedProv,
   onSelectProvince,
   onSelectRole,
+  stickyHeaderSlot,
 }: EcosystemHubProps) {
+  const reduceMotion = useReducedMotion();
+  const ecosystemRef = useRef<HTMLDivElement>(null);
+  const roleGridRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-linked parallax layers for the main landing page below the 3D WebGL stage
+  const { scrollYProgress: ecoScroll } = useScroll({
+    target: ecosystemRef,
+    offset: ["start end", "end start"],
+  });
+  const palmDriftY = useTransform(ecoScroll, [0, 1], [reduceMotion ? 0 : -60, reduceMotion ? 0 : 90]);
+  const monsteraDriftY = useTransform(ecoScroll, [0, 1], [reduceMotion ? 0 : 70, reduceMotion ? 0 : -80]);
+
+  const { scrollYProgress: gridScroll } = useScroll({
+    target: roleGridRef,
+    offset: ["start end", "end start"],
+  });
+  const leftColY = useTransform(gridScroll, [0, 1], [reduceMotion ? 0 : 18, reduceMotion ? 0 : -18]);
+  const rightColY = useTransform(gridScroll, [0, 1], [reduceMotion ? 0 : -14, reduceMotion ? 0 : 16]);
+
+  const scrollToEcosystem = () => {
+    const el = document.getElementById("ecosystem-roles");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <div>
-      {/* Compact Editorial Tropical Hero */}
-      <section
-        aria-label="Beranda Ekosistem Teduh"
-        className="relative overflow-hidden border-b border-[#063B4D]/8 bg-[#F7FAF9]"
+      {/* 1. 3D Interactive WebGL Depth-Map Parallax Hero (Exclusive to Main Landing Page) */}
+      <ForestPassageHero
+        selectedProv={selectedProv}
+        onSelectRole={onSelectRole}
+        onJumpToEcosystem={scrollToEcosystem}
+      />
+
+      {/* Sticky 5-Tab Navigation Header docks cleanly right after the 3D stage */}
+      {stickyHeaderSlot}
+
+      {/* 2. Parallax Ecosystem Role Hub Canvas */}
+      <div
+        id="ecosystem-roles"
+        ref={ecosystemRef}
+        className="relative overflow-hidden bg-tropical-mist scroll-mt-16"
       >
-        <div className="pointer-events-none absolute inset-0">
-          <img
-            src="/assets/tropical/hero-tropical.webp"
-            alt="Pemandangan udara kanopi palem tropis Indonesia bertemu pantai pasir putih dan laguna toska"
-            className="h-full w-full object-cover object-[72%_center] sm:object-right opacity-92"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(96deg, #F7FAF9 0%, #F7FAF9 36%, rgba(247,250,249,0.94) 52%, rgba(247,250,249,0.5) 68%, rgba(6,59,77,0.18) 100%)",
-            }}
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-24"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(247,250,249,0) 0%, rgba(247,250,249,0.9) 78%, #F7FAF9 100%)",
-            }}
-          />
-        </div>
+        {/* Subtle Scroll-Linked Botanical Parallax Depth Accents */}
+        <motion.div
+          aria-hidden
+          style={{ y: palmDriftY }}
+          className="pointer-events-none absolute -left-20 top-12 hidden lg:block text-[#0A8F9D]/9"
+        >
+          <TropicalPalmWatermark className="size-80" />
+        </motion.div>
+        <motion.div
+          aria-hidden
+          style={{ y: monsteraDriftY }}
+          className="pointer-events-none absolute -right-16 top-[42%] hidden lg:block text-[#6B8F3D]/10"
+        >
+          <TropicalMonsteraWatermark className="size-72" />
+        </motion.div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-11">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
-              <TropicalEyebrow>
-                EKOSISTEM 4-PERAN ADAPTASI STRES PANAS · 38 PROVINSI INDONESIA
-              </TropicalEyebrow>
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 space-y-12">
+          {/* National Verified KPI Strip + Global Context Region Bar */}
+          <motion.section
+            aria-label="Ringkasan Nasional dan Konteks Wilayah"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: EASE_OUT }}
+            className="space-y-5"
+          >
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div className="space-y-1.5 max-w-2xl">
+                <TropicalEyebrow>EKOSISTEM 4-PERAN · MODUL EKSKLUSIF TANPA DUPLIKASI</TropicalEyebrow>
+                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#063B4D] sm:text-4xl">
+                  Satu Sains <span className="text-[#0A8F9D]">WBGT</span>, Empat Peran{" "}
+                  <span className="text-[#6B8F3D]">Sinergi Nyata.</span>
+                </h2>
+                <p className="text-sm leading-relaxed text-[#466873]">
+                  Pilih wilayah fokus lalu masuk ke ruang kerja sesuai peran Anda. Seluruh konteks
+                  provinsi, kota, dan skenario kebijakan tetap tersinkron otomatis lintas peran.
+                </p>
+              </div>
 
-              <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#063B4D] sm:text-5xl lg:text-[54px]">
-                Satu Sains <span className="text-[#0A8F9D]">WBGT</span>,
-                <br />
-                Empat Peran <span className="text-[#6B8F3D]">Sinergi Nyata.</span>
-              </h1>
-
-              <p className="max-w-xl text-sm leading-relaxed text-[#365964] sm:text-base">
-                Di iklim lembap tropis, <strong className="text-[#063B4D]">96,8% hari bahaya WBGT</strong>{" "}
-                luput dari termometer biasa (&le;33°C). Teduh menghubungkan{" "}
-                <strong className="text-[#063B4D]">Lab Sains</strong>,{" "}
-                <strong className="text-[#063B4D]">Kebijakan Pemda</strong>,{" "}
-                <strong className="text-[#063B4D]">Koordinator Lapangan</strong>, hingga{" "}
-                <strong className="text-[#063B4D]">Pekerja Informal</strong> dalam satu alur
-                perlindungan tanpa login dan 0 data sintetis.
-              </p>
-
-              {/* Active Region Picker + Quick Role Jump */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
+              {/* Active Context Region Pill */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex items-center gap-1.5 rounded-full bg-white/96 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.16)]">
                   <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
                   <select
                     aria-label="Pilih Wilayah Konteks Aktif"
                     value={selectedProv}
                     onChange={(e) => onSelectProvince(e.target.value)}
-                    className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
+                    className="h-9 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
                   >
                     {provinces.length > 0 ? (
                       provinces.map((p) => (
@@ -268,213 +310,153 @@ export function EcosystemHub({
                     <ArrowRight className="size-3.5" />
                   </Button>
                 </div>
-
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="h-12 bg-white/92 backdrop-blur-xs"
-                  onClick={() => onSelectRole("pekerja")}
-                >
-                  <SunMedium className="size-4 text-[#D98A3A]" />
-                  <span>Cek 3-Detik Pekerja</span>
-                </Button>
               </div>
             </div>
 
-            {/* Right: Floating Ecosystem Context Card */}
-            <div className="lg:col-span-5 lg:flex lg:justify-end">
-              <div className="w-full max-w-md rounded-3xl bg-white/92 p-5 backdrop-blur-md ring-1 ring-white/90 shadow-[0_18px_40px_-16px_rgba(6,59,77,0.28)] space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0A8F9D]">
-                    Alur Sinergi Lintas-Peran
-                  </span>
-                  <Badge variant="safe" className="font-mono text-[10px]">
-                    Konteks: {selectedProv}
-                  </Badge>
-                </div>
-
-                <ol className="space-y-2 text-xs">
-                  {(
-                    [
-                      ["riset", "01", "Lab Sains & Audit", "Validasi WBGT, GEV 42 thn, & Quality Gate Elevasi", "#B8227B"],
-                      ["kebijakan", "02", "Pembuat Kebijakan", "Peta 38 Prov, SE Permenaker, & Subsidi BPU APBD", "#0A8F9D"],
-                      ["koordinator", "03", "Koordinator Lapangan", "Shift 12×12, Galon Air Kru, Kartu WA, & SERTAKAN", "#6B8F3D"],
-                      ["pekerja", "04", "Pekerja Informal", "Status 3-Detik GPS, Triase P3K, & Akses BPU", "#D98A3A"],
-                    ] as const
-                  ).map(([roleId, num, label, desc, color]) => (
-                    <li key={roleId}>
-                      <button
-                        type="button"
-                        onClick={() => onSelectRole(roleId)}
-                        className="group flex w-full items-center gap-3 rounded-2xl bg-[#F7FAF9] p-2.5 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#0A8F9D]/30 cursor-pointer"
+            {/* 4 Verified KPI Tiles */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {HERO_KPIS.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_OUT }}
+                    className="flex items-center gap-3.5 rounded-2xl bg-white/95 px-4 py-3.5 backdrop-blur-md ring-1 ring-[#063B4D]/10 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.12)]"
+                  >
+                    <Avatar className="size-10.5 shrink-0 rounded-xl after:border-0">
+                      <AvatarFallback className={`rounded-xl ${item.badge}`}>
+                        <Icon className="size-5" />
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0">
+                      <div
+                        className={`font-display text-2xl font-semibold leading-tight tracking-tight tabular-nums ${item.accent}`}
                       >
-                        <span
-                          className="flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold text-white"
-                          style={{ backgroundColor: color }}
-                        >
-                          {num}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#0A8F9D]">
-                            {label}
-                          </div>
-                          <div className="truncate text-[11px] text-[#466873]">{desc}</div>
-                        </div>
-                        <ArrowRight className="size-3.5 shrink-0 text-[#466873] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0A8F9D]" />
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-
-                <p className="border-t border-[#063B4D]/8 pt-2.5 text-[11px] leading-relaxed text-[#466873]">
-                  Seluruh pilihan wilayah &amp; skenario tetap sinkron saat Anda berpindah peran.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* 4 Verified KPI Tiles */}
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {HERO_KPIS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="flex items-center gap-3.5 rounded-2xl bg-white/94 px-4 py-3.5 backdrop-blur-md ring-1 ring-[#063B4D]/10 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.12)]"
-                >
-                  <Avatar className="size-10.5 shrink-0 rounded-xl after:border-0">
-                    <AvatarFallback className={`rounded-xl ${item.badge}`}>
-                      <Icon className="size-5" />
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0">
-                    <div
-                      className={`font-display text-2xl font-semibold leading-tight tracking-tight tabular-nums ${item.accent}`}
-                    >
-                      {item.value}
+                        {item.value}
+                      </div>
+                      <div className="truncate text-xs font-semibold text-[#063B4D]">{item.label}</div>
+                      <div className="truncate text-[10px] text-[#466873]">{item.caption}</div>
                     </div>
-                    <div className="truncate text-xs font-semibold text-[#063B4D]">{item.label}</div>
-                    <div className="truncate text-[10px] text-[#466873]">{item.caption}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Main Role Selection & Closed-Loop Synergy Canvas */}
-      <div className="bg-tropical-mist">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-10">
-          {/* Section Header */}
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-1.5 max-w-2xl">
-              <TropicalEyebrow>PILIH PERAN ANDA · MODUL EKSKLUSIF TANPA DUPLIKASI</TropicalEyebrow>
-              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#063B4D] sm:text-4xl">
-                Empat Ruang Kerja, Satu Misi Proteksi Pekerja
-              </h2>
-              <p className="text-sm leading-relaxed text-[#466873]">
-                Setiap peran dirancang sesuai mandat hukum Indonesia (UU 23/2014, Permenaker 5/2018,
-                Permen PUPR 10/2021 SMKK, Permenkes 100/2015 Pos UKK) serta prinsip pengurangan
-                beban kognitif di bawah stres panas.
-              </p>
+                  </motion.div>
+                );
+              })}
             </div>
-            <div className="flex items-center gap-2 text-xs text-[#466873]">
-              <Badge variant="outline" className="font-mono">
-                Wilayah aktif: {selectedProv}
-              </Badge>
-            </div>
-          </div>
+          </motion.section>
 
-          {/* 4-Role Selector Grid */}
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {ROLE_CARDS.map((card) => {
+          {/* 4-Role Selector Grid with Gentle Opposing Column Scroll Parallax */}
+          <div ref={roleGridRef} className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {ROLE_CARDS.map((card, idx) => {
               const Icon = card.icon;
+              const colY = idx % 2 === 0 ? leftColY : rightColY;
               return (
-                <TropicalFreshCard
+                <motion.div
                   key={card.id}
-                  tone={card.tone}
-                  motif={card.id === "kebijakan" ? "wave" : card.id === "koordinator" ? "monstera" : "palm"}
-                  className="flex flex-col justify-between p-5 sm:p-6"
+                  style={reduceMotion ? undefined : { y: colY }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: (idx % 2) * 0.08, ease: EASE_OUT }}
+                  className="h-full"
                 >
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`flex size-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-xs ${card.accentBg}`}
-                        >
-                          <Icon className="size-5.5" />
-                        </span>
-                        <div>
-                          <div className={`font-mono text-[10px] font-bold tracking-wider ${card.accentText}`}>
-                            {card.step}
+                  <TropicalFreshCard
+                    tone={card.tone}
+                    motif={
+                      card.id === "kebijakan"
+                        ? "wave"
+                        : card.id === "koordinator"
+                          ? "monstera"
+                          : "palm"
+                    }
+                    className="flex h-full flex-col justify-between p-5 transition-shadow duration-300 hover:shadow-[0_18px_40px_-16px_rgba(6,59,77,0.22)] sm:p-6"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`flex size-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-xs ${card.accentBg}`}
+                          >
+                            <Icon className="size-5.5" />
+                          </span>
+                          <div>
+                            <div
+                              className={`font-mono text-[10px] font-bold tracking-wider ${card.accentText}`}
+                            >
+                              {card.step}
+                            </div>
+                            <h3 className="font-display text-xl font-semibold leading-snug text-[#063B4D]">
+                              {card.title}
+                            </h3>
+                            <p className="text-[11px] font-medium text-[#466873]">{card.subtitle}</p>
                           </div>
-                          <h3 className="font-display text-xl font-semibold leading-snug text-[#063B4D]">
-                            {card.title}
-                          </h3>
-                          <p className="text-[11px] font-medium text-[#466873]">{card.subtitle}</p>
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#063B4D]/8 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#063B4D]/8 pb-2 text-[11px]">
+                          <span className="font-semibold text-[#063B4D]">{card.persona}</span>
+                          <Badge variant={card.badgeVariant} className="text-[10px]">
+                            {card.legalAnchor}
+                          </Badge>
+                        </div>
+
+                        <p className="text-xs italic leading-relaxed text-[#254B57]">
+                          &ldquo;{card.question}&rdquo;
+                        </p>
+
+                        <div className="space-y-1.5 pt-1">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-[#466873]">
+                            Modul Eksklusif di Role Ini:
+                          </div>
+                          <ul className="space-y-1 text-xs text-[#063B4D]">
+                            {card.modules.map((m) => (
+                              <li key={m} className="flex items-start gap-2">
+                                <span
+                                  className={`mt-1.5 size-1.5 shrink-0 rounded-full ${card.accentBg}`}
+                                />
+                                <span>{m}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-white/95 p-3.5 ring-1 ring-[#063B4D]/8 space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#063B4D]/8 pb-2 text-[11px]">
-                        <span className="font-semibold text-[#063B4D]">{card.persona}</span>
-                        <Badge variant={card.badgeVariant} className="text-[10px]">
-                          {card.legalAnchor}
-                        </Badge>
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#063B4D]/8 pt-3.5">
+                      <div className="text-[11px] text-[#254B57]">
+                        <span className="font-semibold text-[#063B4D]">Output Aksi: </span>
+                        {card.output}
                       </div>
-
-                      <p className="text-xs italic leading-relaxed text-[#254B57]">
-                        &ldquo;{card.question}&rdquo;
-                      </p>
-
-                      <div className="space-y-1.5 pt-1">
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#466873]">
-                          Modul Eksklusif di Role Ini:
-                        </div>
-                        <ul className="space-y-1 text-xs text-[#063B4D]">
-                          {card.modules.map((m) => (
-                            <li key={m} className="flex items-start gap-2">
-                              <span
-                                className={`mt-1.5 size-1.5 shrink-0 rounded-full ${card.accentBg}`}
-                              />
-                              <span>{m}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <Button
+                        size="sm"
+                        variant={
+                          card.id === "koordinator"
+                            ? "canopy"
+                            : card.id === "riset"
+                              ? "destructive"
+                              : "default"
+                        }
+                        onClick={() => onSelectRole(card.id)}
+                      >
+                        <span>{card.cta}</span>
+                        <ArrowRight className="size-3.5" />
+                      </Button>
                     </div>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#063B4D]/8 pt-3.5">
-                    <div className="text-[11px] text-[#254B57]">
-                      <span className="font-semibold text-[#063B4D]">Output Aksi: </span>
-                      {card.output}
-                    </div>
-                    <Button
-                      size="sm"
-                      variant={
-                        card.id === "koordinator"
-                          ? "canopy"
-                          : card.id === "riset"
-                            ? "destructive"
-                            : "default"
-                      }
-                      onClick={() => onSelectRole(card.id)}
-                    >
-                      <span>{card.cta}</span>
-                      <ArrowRight className="size-3.5" />
-                    </Button>
-                  </div>
-                </TropicalFreshCard>
+                  </TropicalFreshCard>
+                </motion.div>
               );
             })}
           </div>
 
           {/* Closed-Loop Stakeholder Synergy Architecture Strip */}
-          <section
+          <motion.section
             aria-label="Sinergi Ekosistem Tertutup Teduh"
+            initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: EASE_OUT }}
             className="relative overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-[#063B4D]/10 shadow-[0_10px_28px_-16px_rgba(6,59,77,0.16)] sm:p-7"
           >
             <TropicalPalmWatermark className="absolute -right-8 -top-8 size-52 text-[#0A8F9D]/8" />
@@ -529,12 +511,18 @@ export function EcosystemHub({
                     accent: "border-dashed border-[#D98A3A]/50 bg-[#FDF7EE]/70",
                     tagColor: "text-[#9A5A17]",
                   },
-                ].map((item) => (
-                  <div
+                ].map((item, idx) => (
+                  <motion.div
                     key={item.step}
+                    initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.45, delay: idx * 0.07, ease: EASE_OUT }}
                     className={`rounded-2xl border p-4 space-y-2 ${item.accent}`}
                   >
-                    <div className={`font-mono text-[10px] font-bold tracking-wider ${item.tagColor}`}>
+                    <div
+                      className={`font-mono text-[10px] font-bold tracking-wider ${item.tagColor}`}
+                    >
                       {item.step}
                     </div>
                     <div className="font-display text-sm font-semibold text-[#063B4D]">
@@ -542,11 +530,11 @@ export function EcosystemHub({
                       <span className="block text-xs font-medium text-[#466873]">{item.to}</span>
                     </div>
                     <p className="text-[11px] leading-relaxed text-[#254B57]">{item.desc}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* Official Sources Trust Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/90 px-5 py-3.5 ring-1 ring-[#063B4D]/8">

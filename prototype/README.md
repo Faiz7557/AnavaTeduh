@@ -9,8 +9,10 @@
 Seluruh fitur dikelompokkan sesuai kewenangan regulasi Indonesia (**UU No. 23/2014**, **Permenaker RI No. 5/2018**, **Permen PUPR No. 10/2021 SMKK**, **Permenkes No. 100/2015 Pos UKK**, **Inpres No. 2/2021**, & **Perbup Sleman No. 45/2022**) tanpa login dan dengan **0 data sintetis**:
 
 1. **Beranda Ekosistem (`EcosystemHub` · `/`)**
-   - Hero tropis ringkas + 4 KPI terverifikasi + pemilih wilayah konteks aktif + **4 Kartu Role Interaktif** + diagram alur *Closed-Loop Protection Cycle* (`Lab Sains → Kebijakan → Koordinator → Pekerja`).
+   - **3D Interactive WebGL Depth-Map Hero (`ForestPassageHero`)**: 8-step parallax occlusion raymarching pada foto udara tropis Indonesia + depth-map, *mouse tilt* 3D, *ground-only heat shimmer*, 5 babak cerita data, & *Thermal Contrast HUD* dengan tombol pintas 4-Role.
+   - **Parallax Role Hub**: Transisi mulus ke sticky 5-tab navigation bar, 4 KPI terverifikasi, pemilih wilayah konteks aktif, **4 Kartu Role dengan scroll-parallax**, dan *Closed-Loop Protection Cycle*.
 2. **Role 1 — Pembuat Kebijakan & Perencana Daerah (`PolicyWorkspace` · `/?role=kebijakan`)**
+   - **2D Editorial Tropical Hero Khusus Kebijakan** (profil prioritas provinsi + 4 KPI dinamis).
    - **Ringkasan Eksekutif (`TeduhExecutiveOverview`)**: Profil nasional 38 provinsi vs provinsi aktif.
    - **Peta Kontras 38 Provinsi (`TeduhMap`)**: Saklar 5 detik (*Termometer Biasa Tmax* ⇄ *WBGT Menipu 96,8%* ⇄ *4 Klaster GMM*), *Time-Machine* 42 tahun (`1984–2025 → 2026 YTD → CMIP6 2050`), dan arsir *Quality Gate Elevasi*.
    - **Matriks Prioritas & Resep Kewenangan (`PolicyPriorityMatrix`)**: Triase 38 provinsi dengan pemisahan mandat **Disnaker Provinsi (K3)** vs **Pemda Kab/Kota & PPK (SMKK & Subsidi BPU)**.

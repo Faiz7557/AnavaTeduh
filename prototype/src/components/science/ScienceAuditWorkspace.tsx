@@ -10,6 +10,7 @@ import {
   Flame,
   FlaskConical,
   Landmark,
+  MapPin,
   Mountain,
   Radio,
   Scale,
@@ -21,9 +22,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MetricTile } from "@/components/ui/metric-tile";
+import { RoleTropicalHero, type RoleHeroKpi } from "@/components/ui/role-tropical-hero";
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TropicalEyebrow, TropicalFreshCard } from "@/components/ui/tropical-brand";
+import { TropicalFreshCard } from "@/components/ui/tropical-brand";
 import {
   classifyPermenaker,
   computeWbgtLiljegren,
@@ -445,109 +447,194 @@ export function ScienceAuditWorkspace({
     );
   };
 
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const heroKpis: RoleHeroKpi[] = [
+    {
+      icon: Database,
+      value: `n = ${val.n_province_days.toLocaleString("id-ID")}`,
+      label: "Sampel Validasi 2024",
+      caption: "Provinsi-hari jam-jaman sejati",
+      accentClass: "text-[#063B4D]",
+      badgeClass: "bg-[#063B4D]/8 text-[#063B4D]",
+    },
+    {
+      icon: Activity,
+      value: `r = ${val.pearson_r.toFixed(4)}`,
+      label: "Korelasi Pearson",
+      caption: "Harian terkoreksi e_a vs jam-jaman",
+      accentClass: "text-[#0A8F9D]",
+      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+    },
+    {
+      icon: CheckCircle2,
+      value: `${val.rmse_calibrated_c.toFixed(2)}°C`,
+      label: "RMSE Terkalibrasi",
+      caption: `MAE = ${val.mae_calibrated_c.toFixed(2)}°C · Parity <10⁻⁶ °C`,
+      accentClass: "text-[#55742E]",
+      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+    },
+    {
+      icon: AlertTriangle,
+      value: `${val.rmse_naive_rhmean_c.toFixed(2)}°C`,
+      label: "RMSE Metode Naif",
+      caption: "Bias +1,30°C jika pakai RH_mean",
+      accentClass: "text-[#B8227B]",
+      badgeClass: "bg-[#B8227B]/12 text-[#B8227B]",
+    },
+  ];
+
   return (
     <div className="bg-tropical-mist">
-      {/* Role 4 Header Banner */}
-      <section
-        aria-label="Workspace Lab Sains dan Audit"
-        className="border-b border-[#063B4D]/8 bg-white/90 backdrop-blur-xs"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <TropicalEyebrow>ROLE 4 · LAB SAINS, VALIDASI &amp; AUDIT K3</TropicalEyebrow>
-              <Badge variant="stop">
-                <FlaskConical className="size-3" />
-                BMKG · KATALIS-HEAT · Pengawas K3 · FMIPA UGM
-              </Badge>
-              <Badge variant="safe">0 Data Sintetis · Parity &lt; 10⁻⁶ °C</Badge>
+      {/* Role 4 Tailored 2D Tropical Split-Aerial Hero */}
+      <RoleTropicalHero
+        ariaLabel="Beranda Lab Sains, Validasi dan Audit K3"
+        eyebrow="ROLE 4 · LAB SAINS, VALIDASI & AUDIT K3 · 0 DATA SINTETIS"
+        badges={
+          <>
+            <Badge variant="stop">
+              <FlaskConical className="size-3" />
+              BMKG · KATALIS-HEAT · Pengawas K3 · FMIPA UGM
+            </Badge>
+            <Badge variant="safe">Parity &lt; 10⁻⁶ °C</Badge>
+          </>
+        }
+        headline={
+          <>
+            Audit Fisika <span className="text-[#0A8F9D]">WBGT</span>,
+            <br />
+            Uji Bukti <span className="text-[#B8227B]">42 Tahun.</span>
+          </>
+        }
+        description={
+          <>
+            Ruang transparansi penuh untuk <strong className="text-[#063B4D]">Peneliti</strong>,{" "}
+            <strong className="text-[#063B4D]">BMKG</strong>,{" "}
+            <strong className="text-[#063B4D]">Pengawas Spesialis K3</strong>, dan{" "}
+            <strong className="text-[#063B4D]">Juri Statistika FMIPA UGM</strong> — bedah kurva
+            GEV, uji paritas Stull–Liljegren, cek Quality Gate elevasi, &amp; unduh data mentah.
+          </>
+        }
+        imageSrc="/assets/tropical/pillar-atlas.webp"
+        imageAlt="Pemandangan lanskap atlas tropis Indonesia untuk audit biometeorologi 38 provinsi"
+        controls={
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
+              <MapPin className="size-4 shrink-0 text-[#B8227B]" />
+              <select
+                aria-label="Pilih Wilayah untuk Diaudit"
+                value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
+                onChange={(e) => {
+                  const valStr = e.target.value;
+                  if (valStr.startsWith("city:")) {
+                    const c = data.cities_8.find((x) => x.city_id === valStr.slice(5));
+                    if (c) onSelectCity(c);
+                  } else {
+                    onSelectProvince(valStr.slice(5));
+                  }
+                }}
+                className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
+              >
+                <optgroup label="8 Kota Studi Kasus">
+                  {data.cities_8.map((c) => (
+                    <option key={c.city_id} value={`city:${c.city_id}`}>
+                      ★ {c.kota}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="38 Provinsi Indonesia">
+                  {data.provinces_38.map((p) => (
+                    <option key={p.provinsi} value={`prov:${p.provinsi}`}>
+                      {p.provinsi} ({p.ibukota})
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+              <Button size="sm" variant="destructive" className="h-9 px-4" onClick={handleExportCsv38}>
+                <Download className="size-3.5" />
+                <span>CSV 38 Prov</span>
+              </Button>
             </div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
-              Audit Fisika WBGT, GEV 42 Tahun &amp; Reproducibility:{" "}
-              <span className="text-[#B8227B]">{locationLabel}</span>
-            </h1>
-            <p className="max-w-2xl text-xs leading-relaxed text-[#466873] sm:text-sm">
-              Uji langsung persamaan Stull–Liljegren, verifikasi tren 42 tahun &amp; return period
-              GEV non-stasioner, bedah Quality Gate elevasi, dan unduh bundel data terverifikasi.
-            </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Pilih Provinsi untuk Diaudit"
-              value={province.provinsi}
-              onChange={(e) => onSelectProvince(e.target.value)}
-              className="h-9 rounded-full bg-[#F7FAF9] px-3.5 text-xs font-semibold text-[#063B4D] ring-1 ring-[#063B4D]/14 outline-none cursor-pointer"
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-12 bg-white/92 backdrop-blur-xs"
+              onClick={handleExportProvinceJson}
             >
-              {data.provinces_38.map((p) => (
-                <option key={p.provinsi} value={p.provinsi}>
-                  {p.provinsi} ({p.ibukota})
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="Atau Pilih 8 Kota Studi Kasus"
-              value={activeCity?.city_id ?? ""}
-              onChange={(e) => {
-                const c = data.cities_8.find((x) => x.city_id === e.target.value);
-                if (c) onSelectCity(c);
-              }}
-              className="h-9 rounded-full bg-[#FDF2F8] px-3 text-xs font-semibold text-[#8E165D] ring-1 ring-[#B8227B]/25 outline-none cursor-pointer"
-            >
-              <option value="">8 Kota Studi Kasus...</option>
-              {data.cities_8.map((c) => (
-                <option key={c.city_id} value={c.city_id}>
-                  ★ {c.kota}
-                </option>
-              ))}
-            </select>
-            <Button size="sm" variant="outline" onClick={handleExportCsv38}>
-              <Download className="size-3.5 text-[#0A8F9D]" />
-              <span>CSV 38 Prov</span>
-            </Button>
-            <Button size="sm" variant="destructive" onClick={handleExportProvinceJson}>
-              <Download className="size-3.5" />
+              <Download className="size-4 text-[#0A8F9D]" />
               <span>JSON Audit</span>
             </Button>
           </div>
-        </div>
-      </section>
+        }
+        rightCard={
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8E165D]">
+                Bukti Statistika · {province.provinsi}
+              </span>
+              <Badge variant="stop" className="font-mono text-[10px]">
+                LRT {province.lrt_stat.toFixed(1)}
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-2xl bg-[#F7FAF9] p-3 ring-1 ring-[#063B4D]/8">
+                <div className="text-[10.5px] font-medium text-[#466873]">Tren 42 Thn</div>
+                <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-[#0A8F9D]">
+                  {province.mk_d275_decade >= 0 ? "+" : ""}
+                  {province.mk_d275_decade.toFixed(1)}
+                </div>
+                <div className="text-[10px] text-[#466873]">hr/dek · MK p{province.mk_d275_p < 0.001 ? "<0,001" : `=${province.mk_d275_p.toFixed(2)}`}</div>
+              </div>
+              <div className="rounded-2xl bg-[#FDF2F8] p-3 ring-1 ring-[#B8227B]/20">
+                <div className="text-[10.5px] font-semibold text-[#8E165D]">GEV 20-Thn Kini</div>
+                <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-[#B8227B]">
+                  ~{province.rp_2025_of_1984_20yr_event.toFixed(1)} th
+                </div>
+                <div className="text-[10px] text-[#6B1046]">μ₁ +{province.mu1_shift_42yr.toFixed(2)}°C</div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 text-xs">
+              {(
+                [
+                  ["sci-gev", "01", "GEV & Tren 42 Tahun", `Kurva non-stasioner & parameter ${locationLabel}`, TrendingUp],
+                  ["sci-sandbox", "02", "Sandbox Stull–Liljegren", "Uji slider & paritas Python < 10⁻⁶ °C", SlidersHorizontal],
+                  ["sci-claims", "03", "Claims Register & Batasan", `${data.claims_register.length} klaim + Quality Gate Elevasi`, CheckCircle2],
+                ] as const
+              ).map(([secId, num, title, sub, Icon]) => (
+                <button
+                  key={secId}
+                  type="button"
+                  onClick={() => jumpTo(secId)}
+                  className="group flex w-full items-center gap-2.5 rounded-2xl bg-[#F7FAF9] p-2 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#B8227B]/35 cursor-pointer"
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#B8227B] font-mono text-[10px] font-bold text-white">
+                    {num}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#B8227B]">
+                      <Icon className="size-3 text-[#B8227B]" />
+                      <span>{title}</span>
+                    </div>
+                    <div className="truncate text-[10.5px] text-[#466873]">{sub}</div>
+                  </div>
+                  <ArrowRight className="size-3.5 shrink-0 text-[#466873] group-hover:translate-x-0.5 group-hover:text-[#B8227B]" />
+                </button>
+              ))}
+            </div>
+          </div>
+        }
+        kpis={heroKpis}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
-        {/* 4 Calibration Validation Hero Tiles */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <MetricTile
-            icon={Database}
-            label="Sampel Validasi 2024"
-            value={`n = ${val.n_province_days.toLocaleString("id-ID")}`}
-            caption="provinsi-hari jam-jaman sejati"
-            tone="neutral"
-          />
-          <MetricTile
-            icon={Activity}
-            label="Korelasi Pearson (r)"
-            value={val.pearson_r.toFixed(4)}
-            caption="Harian terkoreksi e_a vs jam-jaman"
-            tone="primary"
-          />
-          <MetricTile
-            icon={CheckCircle2}
-            label="RMSE Terkalibrasi"
-            value={`${val.rmse_calibrated_c.toFixed(2)}°C`}
-            caption={`MAE = ${val.mae_calibrated_c.toFixed(2)}°C`}
-            tone="canopy"
-          />
-          <MetricTile
-            icon={AlertTriangle}
-            label="RMSE Metode Naif"
-            value={`${val.rmse_naive_rhmean_c.toFixed(2)}°C`}
-            caption="Bias +1,30°C jika pakai RH_mean"
-            tone="stop"
-          />
-        </div>
-
         {/* MODUL 1: SCIENTIFIC TIME-SERIES & GEV CHARTS + RAW PROVINCE PARAMETERS */}
-        <Card className="overflow-hidden">
+        <Card id="sci-gev" className="overflow-hidden scroll-mt-20">
           <CardHeader className="border-b border-foreground/8 bg-card pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -718,7 +805,7 @@ export function ScienceAuditWorkspace({
         </Card>
 
         {/* MODUL 2: INTERACTIVE STULL-LILJEGREN PHYSICS SANDBOX & PYTHON PARITY VERIFIER */}
-        <Card className="overflow-hidden">
+        <Card id="sci-sandbox" className="overflow-hidden scroll-mt-20">
           <CardHeader className="border-b border-foreground/8 bg-card pb-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -1032,7 +1119,7 @@ export function ScienceAuditWorkspace({
         </Card>
 
         {/* MODUL 4: CLAIMS REGISTER, COMPETITORS & WORKING TODAY VS PILOT */}
-        <Card className="overflow-hidden">
+        <Card id="sci-claims" className="overflow-hidden scroll-mt-20">
           <CardHeader className="border-b border-foreground/8 bg-card pb-4">
             <Badge variant="outline" className="w-fit font-mono text-[10px]">
               MODUL 4 · AUDIT INTEGRITAS &amp; BATASAN JUJUR

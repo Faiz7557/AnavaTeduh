@@ -1,19 +1,30 @@
+import { useMemo } from "react";
 import {
   ArrowRight,
   FileText,
+  Flame,
   FlaskConical,
   HardHat,
   Landmark,
+  Layers,
+  Map as MapIcon,
   MapPin,
+  Mountain,
+  ShieldCheck,
+  SlidersHorizontal,
+  Umbrella,
+  Wallet,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TropicalEyebrow, TropicalPalmWatermark } from "@/components/ui/tropical-brand";
+import { RoleTropicalHero, type RoleHeroKpi } from "@/components/ui/role-tropical-hero";
+import { SegmentedProgressBar } from "@/components/ui/shadcn-studio-chart-component-01";
+import { TropicalPalmWatermark } from "@/components/ui/tropical-brand";
 import { TeduhExecutiveOverview } from "@/components/overview/TeduhExecutiveOverview";
 import { TeduhMap } from "@/components/atlas/TeduhMap";
 import { PolicyPriorityMatrix } from "@/components/policy/PolicyPriorityMatrix";
 import { TeduhSimulator } from "@/components/simulator/TeduhSimulator";
-import type { SimulationParams } from "@/lib/wbgt-physics";
+import { runProvinceSimulation, type SimulationParams } from "@/lib/wbgt-physics";
 import type {
   CityCaseStudy,
   IndoGeoCollection,
@@ -48,41 +59,91 @@ export function PolicyWorkspace({
   onHandoffToCoordinator,
   onOpenScienceLab,
 }: PolicyWorkspaceProps) {
+  const heatmap = activeCity?.heatmap_12x12 ?? data.heatmaps_38prov[province.provinsi];
+  const sim = useMemo(
+    () => runProvinceSimulation(province, heatmap, simParams),
+    [province, heatmap, simParams],
+  );
+
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const heroKpis: RoleHeroKpi[] = [
+    {
+      icon: Flame,
+      value: `${province.hari_exceed_275_2024} hr`,
+      label: "Hari WBGT >27,5°C (2024)",
+      caption: `${province.share_menipu_pct.toFixed(1)}% luput termometer ≤33°C`,
+      accentClass: "text-[#C65A4B]",
+      badgeClass: "bg-[#F6B7B4]/45 text-[#C65A4B]",
+    },
+    {
+      icon: Wallet,
+      value: `Rp ${province.kerugian_ekonomi_mid_triliun_rp.toFixed(2)} T`,
+      label: "Erosi Upah Provinsi / Thn",
+      caption: `${Math.round(province.est_pekerja_informal_ribu).toLocaleString("id-ID")} rb pekerja informal`,
+      accentClass: "text-[#B8227B]",
+      badgeClass: "bg-[#B8227B]/12 text-[#B8227B]",
+    },
+    {
+      icon: Umbrella,
+      value: `-${sim.reductionPct.toFixed(1)}%`,
+      label: "Reduksi Skenario Aktif",
+      caption: `Shift ${simParams.shiftPreset.toUpperCase()} + Shelter ${simParams.shelterPct}%`,
+      accentClass: "text-[#0A8F9D]",
+      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+    },
+    {
+      icon: ShieldCheck,
+      value: `Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M`,
+      label: "Pagu Subsidi BPU / Thn",
+      caption: `Rp ${sim.bpuMonthlyTariffRp.toLocaleString("id-ID")}/bln · rasio ${sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}`,
+      accentClass: "text-[#55742E]",
+      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+    },
+  ];
+
   return (
     <div className="bg-tropical-mist">
-      {/* Compact Role 1 Context Header Banner */}
-      <section
-        aria-label="Workspace Pembuat Kebijakan"
-        className="border-b border-[#063B4D]/8 bg-white/88 backdrop-blur-xs"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <TropicalEyebrow>ROLE 1 · PEMBUAT KEBIJAKAN &amp; PERENCANA DAERAH</TropicalEyebrow>
-              <Badge variant="safe">
-                <Landmark className="size-3" />
-                Disnaker Prov · Bappeda/BPKAD · BPJS TK · PPK
-              </Badge>
-            </div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-[#063B4D] sm:text-3xl">
-              Command Center Kebijakan &amp; Alokasi Fiskal:{" "}
-              <span className="text-[#0A8F9D]">{province.provinsi}</span>
-            </h1>
-            <p className="max-w-2xl text-xs leading-relaxed text-[#466873] sm:text-sm">
-              Petakan kontras suhu menipu di 38 provinsi, susun prioritas sesuai mandat UU 23/2014
-              &amp; Permenaker 5/2018, lalu simulasikan bauran anggaran subsidi BPJS TK BPU dan
-              teruskan skenario ke koordinator lapangan.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-full bg-[#F7FAF9] px-3 py-1.5 ring-1 ring-[#063B4D]/12">
-              <MapPin className="size-3.5 text-[#0A8F9D]" />
+      {/* Role 1 Tailored Tropical Split-Aerial Hero */}
+      <RoleTropicalHero
+        ariaLabel="Beranda Role Pembuat Kebijakan dan Perencana Daerah"
+        eyebrow="ROLE 1 · COMMAND CENTER KEBIJAKAN · 38 PROVINSI"
+        badges={
+          <Badge variant="safe">
+            <Landmark className="size-3" />
+            UU 23/2014 · Permenaker 5/2018 · Perbup Sleman 45/2022
+          </Badge>
+        }
+        headline={
+          <>
+            Petakan Risiko <span className="text-[#0A8F9D]">WBGT</span>,
+            <br />
+            Alokasi Fiskal <span className="text-[#6B8F3D]">Tepat Sasaran.</span>
+          </>
+        }
+        description={
+          <>
+            Dirancang untuk <strong className="text-[#063B4D]">Disnaker Provinsi (K3)</strong>,{" "}
+            <strong className="text-[#063B4D]">Bappeda/BPKAD Kab/Kota</strong>,{" "}
+            <strong className="text-[#063B4D]">PPK PU</strong>, dan{" "}
+            <strong className="text-[#063B4D]">BPJS TK</strong> — pisahkan zona kritis dari
+            dataran tinggi, hitung bauran APBD/DBHCHT/Dana Desa, lalu cetak Policy Brief 1 halaman.
+          </>
+        }
+        imageSrc="/assets/tropical/hero-tropical.webp"
+        imageAlt="Pemandangan udara kanopi palem tropis dan pesisir Indonesia untuk pemetaan kebijakan 38 provinsi"
+        controls={
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
+              <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
               <select
                 aria-label="Pilih Provinsi Fokus Kebijakan"
                 value={province.provinsi}
                 onChange={(e) => onSelectProvince(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer"
+                className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
               >
                 {data.provinces_38.map((p) => (
                   <option key={p.provinsi} value={p.provinsi}>
@@ -90,15 +151,87 @@ export function PolicyWorkspace({
                   </option>
                 ))}
               </select>
+              <Button size="sm" variant="canopy" className="h-9 px-4" onClick={onPrintPolicyBrief}>
+                <FileText className="size-3.5" />
+                <span>Policy Brief</span>
+              </Button>
             </div>
 
-            <Button variant="seafoam" size="sm" onClick={onPrintPolicyBrief}>
-              <FileText className="size-3.5" />
-              <span>Policy Brief PDF</span>
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-12 bg-white/92 backdrop-blur-xs"
+              onClick={onHandoffToCoordinator}
+            >
+              <HardHat className="size-4 text-[#6B8F3D]" />
+              <span>Teruskan ke Korlap</span>
             </Button>
           </div>
-        </div>
-      </section>
+        }
+        rightCard={
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0A8F9D]">
+                Profil Prioritas Provinsi
+              </span>
+              <Badge variant={province.elev_flag_high === 1 ? "gate" : "safe"} className="font-mono text-[10px]">
+                {province.elev_flag_high === 1 ? (
+                  <>
+                    <Mountain className="size-3" /> Quality Gate
+                  </>
+                ) : (
+                  `Skor ${province.teduh_risk_score.toFixed(1)}/100`
+                )}
+              </Badge>
+            </div>
+
+            <div>
+              <div className="font-display text-lg font-semibold text-[#063B4D]">
+                {province.provinsi}{" "}
+                <span className="text-xs font-normal text-[#466873]">({province.ibukota})</span>
+              </div>
+              <p className="mt-0.5 text-[11px] text-[#466873]">{province.tipologi_gmm}</p>
+            </div>
+
+            <SegmentedProgressBar
+              percentage={province.teduh_risk_score}
+              totalBars={18}
+              className="h-4"
+              ariaLabel={`Skor risiko ${province.provinsi}: ${province.teduh_risk_score.toFixed(1)}`}
+            />
+
+            <div className="space-y-1.5 pt-1 text-xs">
+              {(
+                [
+                  ["policy-map", "01", "Peta Kontras 38 Prov", "Tmax vs WBGT 96,8% & Time-Machine 2050", MapIcon],
+                  ["policy-matrix", "02", "Triase & Mandat UU 23/2014", "Pisahkan peran Disnaker Prov vs Kab/Kota", Layers],
+                  ["policy-simulator", "03", "Simulator & 4 Kanal BPU", "APBD · DBHCHT · Dana Desa · CSR SERTAKAN", SlidersHorizontal],
+                ] as const
+              ).map(([secId, num, title, sub, Icon]) => (
+                <button
+                  key={secId}
+                  type="button"
+                  onClick={() => jumpTo(secId)}
+                  className="group flex w-full items-center gap-2.5 rounded-2xl bg-[#F7FAF9] p-2 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#0A8F9D]/30 cursor-pointer"
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#0A8F9D] font-mono text-[10px] font-bold text-white">
+                    {num}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#0A8F9D]">
+                      <Icon className="size-3 text-[#0A8F9D]" />
+                      <span>{title}</span>
+                    </div>
+                    <div className="truncate text-[10.5px] text-[#466873]">{sub}</div>
+                  </div>
+                  <ArrowRight className="size-3.5 shrink-0 text-[#466873] group-hover:translate-x-0.5 group-hover:text-[#0A8F9D]" />
+                </button>
+              ))}
+            </div>
+          </div>
+        }
+        kpis={heroKpis}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
         {/* 1. Executive Overview */}
@@ -110,33 +243,39 @@ export function PolicyWorkspace({
         />
 
         {/* 2. 38-Province Contrast Map & Time-Machine */}
-        <TeduhMap
-          data={data}
-          geojson={geojson}
-          selectedProv={province.provinsi}
-          selectedCityId={activeCity?.city_id ?? null}
-          onSelectProvince={onSelectProvince}
-          onSelectCity={onSelectCity}
-        />
+        <div id="policy-map" className="scroll-mt-20">
+          <TeduhMap
+            data={data}
+            geojson={geojson}
+            selectedProv={province.provinsi}
+            selectedCityId={activeCity?.city_id ?? null}
+            onSelectProvince={onSelectProvince}
+            onSelectCity={onSelectCity}
+          />
+        </div>
 
         {/* 3. Priority Triage Matrix & Separated Legal Mandates */}
-        <PolicyPriorityMatrix
-          provinces={data.provinces_38}
-          selectedProv={province}
-          onSelectProvince={onSelectProvince}
-        />
+        <div id="policy-matrix" className="scroll-mt-20">
+          <PolicyPriorityMatrix
+            provinces={data.provinces_38}
+            selectedProv={province}
+            onSelectProvince={onSelectProvince}
+          />
+        </div>
 
         {/* 4. Policy Simulator & 4-Channel BPU Funding Mix */}
-        <TeduhSimulator
-          data={data}
-          province={province}
-          activeCity={activeCity}
-          params={simParams}
-          onChangeParams={onChangeParams}
-          onPrintPolicyBrief={onPrintPolicyBrief}
-          onOpenScienceLab={onOpenScienceLab}
-          onHandoffToCoordinator={onHandoffToCoordinator}
-        />
+        <div id="policy-simulator" className="scroll-mt-20">
+          <TeduhSimulator
+            data={data}
+            province={province}
+            activeCity={activeCity}
+            params={simParams}
+            onChangeParams={onChangeParams}
+            onPrintPolicyBrief={onPrintPolicyBrief}
+            onOpenScienceLab={onOpenScienceLab}
+            onHandoffToCoordinator={onHandoffToCoordinator}
+          />
+        </div>
 
         {/* Cross-Role Handoff Banner: Role 1 -> Role 2 & Role 4 */}
         <section

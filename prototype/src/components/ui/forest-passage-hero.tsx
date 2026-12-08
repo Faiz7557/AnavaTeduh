@@ -13,7 +13,18 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { ArrowRight, BookOpen, Map as MapIcon, ShieldCheck, SunMedium, Thermometer } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  FlaskConical,
+  HardHat,
+  Landmark,
+  ShieldCheck,
+  SunMedium,
+  Thermometer,
+} from "lucide-react";
+import { TeduhBrandLockup } from "@/components/ui/tropical-brand";
+import type { TeduhRole } from "@/types/teduh";
 
 /* Pinned 3D WebGL depth-map hero engineered for Teduh ("Dari Terik ke Teduh"):
    - 1440x2560 heightfield-raymarched Indonesian tropical aerial + pixel-exact depth map
@@ -62,9 +73,9 @@ export interface ForestPassageHeroProps {
   beats?: ThermalBeat[];
   ctaLabel?: string;
   ctaHref?: string;
-  onEnterAtlas?: () => void;
-  onEnterClock?: () => void;
-  onOpenAudit?: () => void;
+  selectedProv?: string;
+  onSelectRole?: (role: Exclude<TeduhRole, "hub">) => void;
+  onJumpToEcosystem?: () => void;
 }
 
 const DEFAULT_SCENE: HeroSceneConfig = {
@@ -193,14 +204,14 @@ const DEFAULT_BEATS: ThermalBeat[] = [
     statusTone: "sanctuary",
     from: 0.77,
     lines: [
-      [{ text: "Beda jam, beda perlindungan." }],
+      [{ text: "Satu sains WBGT, empat peran." }],
       [
         { text: "Masuk ke " },
         { text: "ruang teduh.", italic: true, accent: "mint" },
       ],
     ],
     subcopy:
-      "Geser kerja sebelum pukul 11.00, teduhkan jeda siang, dan lindungi pekerja harian lewat subsidi BPU Rp 16.800/bulan.",
+      "Sinergikan Lab Sains, Kebijakan Pemda, Koordinator Lapangan, hingga Kartu 3-Detik Pekerja — pangkas 82,4% jam bahaya & perluas subsidi BPU.",
     proofBadge: "Backtest Rekor Panas 2024 · Yogyakarta/UGM: -93,8% jam bahaya",
   },
 ];
@@ -963,45 +974,22 @@ type StageFrame = { p: number; w: number; h: number; bw: number; view: View };
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
     <a
-      href="#teduh-workspace"
+      href="#ecosystem-roles"
       onClick={(e) => {
         if (onClick) {
           e.preventDefault();
           onClick();
         }
       }}
-      aria-label="Teduh, Atlas Stres Panas Kerja"
+      aria-label="Teduh, Ekosistem 4-Peran Adaptasi Stres Panas"
       className="group inline-flex items-center gap-3 text-white outline-none focus-visible:ring-1 focus-visible:ring-white active:scale-[0.98] transition-transform duration-150"
     >
-      <span className="grid size-10 place-items-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-md">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 28 28"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          <path d="M3.5 17.5 C5.8 8.5, 22.2 8.5, 24.5 17.5 Z" />
-          <path d="M14 17.5 V24.5" />
-          <path d="M8.5 24.5 H19.5" />
-          <circle cx="21.5" cy="6.2" r="2.3" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="text-[27px] tracking-[-0.015em]" style={{ fontFamily: SERIF }}>
-          Teduh
-        </span>
-        <span
-          className="mt-[2px] text-[9px] font-semibold uppercase tracking-[0.3em] text-white/75"
-          style={{ fontFamily: SANS }}
-        >
-          Atlas Stres Panas Kerja
-        </span>
-      </span>
+      <TeduhBrandLockup
+        layout="horizontal"
+        variant="white"
+        logoClassName="size-10 drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-105"
+        wordmarkClassName="h-[24px] w-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
+      />
     </a>
   );
 }
@@ -1124,16 +1112,16 @@ function Lines({
   last,
   ctaLabel,
   ctaHref,
-  onEnterAtlas,
-  onEnterClock,
+  onJumpToEcosystem,
+  onSelectRole,
 }: {
   beat: ThermalBeat;
   lead: number;
   last: boolean;
   ctaLabel: string;
   ctaHref: string;
-  onEnterAtlas?: () => void;
-  onEnterClock?: () => void;
+  onJumpToEcosystem?: () => void;
+  onSelectRole?: (role: Exclude<TeduhRole, "hub">) => void;
 }) {
   const group: Variants = {
     hidden: {},
@@ -1240,23 +1228,47 @@ function Lines({
         </span>
       </motion.div>
 
-      {/* Final Beat Dual CTA */}
+      {/* Final Beat Ecosystem & Quick Role CTAs */}
       {last ? (
-        <div className="-m-1.5 mt-5 overflow-hidden p-1.5 @3xl:mt-6">
+        <div className="-m-1.5 mt-5 overflow-hidden p-1.5 @3xl:mt-6 space-y-3">
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
-            <TrailButton label={ctaLabel} href={ctaHref} onClick={onEnterAtlas} />
-            {onEnterClock ? (
+            <TrailButton label={ctaLabel} href={ctaHref} onClick={onJumpToEcosystem} />
+            {onSelectRole ? (
               <button
                 type="button"
-                onClick={onEnterClock}
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-black/35 px-5 text-[13.5px] font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-white/18 active:scale-[0.97] cursor-pointer"
+                onClick={() => onSelectRole("pekerja")}
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-black/40 px-5 text-[13.5px] font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-white/20 active:scale-[0.97] cursor-pointer"
                 style={{ fontFamily: SANS }}
               >
-                <SunMedium className="size-4 text-emerald-300" />
-                <span>Cek TEDUH-Clock Hari Ini</span>
+                <SunMedium className="size-4 text-[#FDE68A]" />
+                <span>Cek 3-Detik Pekerja</span>
               </button>
             ) : null}
           </motion.div>
+
+          {onSelectRole ? (
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              {(
+                [
+                  ["kebijakan", "Kebijakan", Landmark],
+                  ["koordinator", "Koordinator", HardHat],
+                  ["pekerja", "Pekerja", SunMedium],
+                  ["riset", "Lab Sains", FlaskConical],
+                ] as const
+              ).map(([rId, lbl, Icon]) => (
+                <button
+                  key={rId}
+                  type="button"
+                  onClick={() => onSelectRole(rId)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md transition-colors hover:bg-white/20 cursor-pointer"
+                  style={{ fontFamily: SANS }}
+                >
+                  <Icon className="size-3 text-[#99F6E4]" />
+                  <span>{lbl}</span>
+                </button>
+              ))}
+            </motion.div>
+          ) : null}
         </div>
       ) : null}
     </motion.div>
@@ -1405,51 +1417,59 @@ function ThermalTelemetryRail({
 /* ---------- shared chrome ---------- */
 
 function TopBar({
-  onEnterAtlas,
-  onEnterClock,
-  onOpenAudit,
+  selectedProv,
+  onSelectRole,
+  onJumpToEcosystem,
 }: {
-  onEnterAtlas?: () => void;
-  onEnterClock?: () => void;
-  onOpenAudit?: () => void;
+  selectedProv?: string;
+  onSelectRole?: (role: Exclude<TeduhRole, "hub">) => void;
+  onJumpToEcosystem?: () => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 @3xl:px-12 @3xl:pt-8">
-      <Wordmark onClick={onEnterAtlas} />
-
-      <div className="flex flex-wrap items-center gap-2" style={{ fontFamily: SANS }}>
-        <span
-          className="hidden @5xl:inline-flex items-center rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[11px] font-medium text-white/75 backdrop-blur-md"
-          style={{ fontFamily: MONO }}
-        >
-          KIS ANAVA #21 · FMIPA UGM
-        </span>
-        <button
-          type="button"
-          onClick={onEnterAtlas}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-white/20 active:scale-[0.97] cursor-pointer"
-        >
-          <MapIcon className="size-3.5" />
-          <span>Langsung ke Atlas</span>
-        </button>
-        <button
-          type="button"
-          onClick={onEnterClock}
-          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/45 bg-[#1F7A6E]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-[#1F7A6E] active:scale-[0.97] cursor-pointer"
-        >
-          <SunMedium className="size-3.5" />
-          <span>TEDUH-Clock</span>
-        </button>
-        {onOpenAudit ? (
-          <button
-            type="button"
-            onClick={onOpenAudit}
-            className="hidden @3xl:inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md transition-[transform,background-color,color] duration-200 hover:bg-white/15 hover:text-white active:scale-[0.97] cursor-pointer"
+    <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 @3xl:px-12 @3xl:pt-7">
+      <div className="flex items-center gap-3">
+        <Wordmark onClick={onJumpToEcosystem} />
+        {selectedProv ? (
+          <span
+            className="hidden @5xl:inline-flex items-center rounded-full border border-white/18 bg-black/30 px-3 py-1 text-[10.5px] font-medium text-white/80 backdrop-blur-md"
+            style={{ fontFamily: MONO }}
           >
-            <BookOpen className="size-3.5" />
-            <span>Buka Hitungannya</span>
-          </button>
+            3D Depth Parallax · {selectedProv}
+          </span>
         ) : null}
+      </div>
+
+      {/* 4-Role Instant Switcher Pill over Cinematic 3D Stage */}
+      <div className="flex flex-wrap items-center gap-1.5" style={{ fontFamily: SANS }}>
+        <div className="inline-flex items-center gap-1 rounded-full border border-white/18 bg-black/35 p-1 backdrop-blur-md">
+          {(
+            [
+              ["kebijakan", "Kebijakan", Landmark],
+              ["koordinator", "Koordinator", HardHat],
+              ["pekerja", "Pekerja", SunMedium],
+              ["riset", "Lab Sains", FlaskConical],
+            ] as const
+          ).map(([rId, lbl, Icon]) => (
+            <button
+              key={rId}
+              type="button"
+              onClick={() => onSelectRole?.(rId)}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/90 transition-colors hover:bg-white/20 hover:text-white active:scale-[0.97] cursor-pointer"
+            >
+              <Icon className="size-3.5 text-[#99F6E4]" />
+              <span className="hidden sm:inline">{lbl}</span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={onJumpToEcosystem}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#99F6E4]/45 bg-[#0A8F9D]/85 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-[#0A8F9D] active:scale-[0.97] cursor-pointer"
+        >
+          <span>Pilih Peran</span>
+          <ArrowDown className="size-3.5" />
+        </button>
       </div>
     </div>
   );
@@ -1489,18 +1509,18 @@ function StillVersion({
   beats,
   ctaLabel,
   ctaHref,
-  onEnterAtlas,
-  onEnterClock,
-  onOpenAudit,
+  selectedProv,
+  onSelectRole,
+  onJumpToEcosystem,
   wrapRef,
 }: {
   scene: HeroSceneConfig;
   beats: ThermalBeat[];
   ctaLabel: string;
   ctaHref: string;
-  onEnterAtlas?: () => void;
-  onEnterClock?: () => void;
-  onOpenAudit?: () => void;
+  selectedProv?: string;
+  onSelectRole?: (role: Exclude<TeduhRole, "hub">) => void;
+  onJumpToEcosystem?: () => void;
   wrapRef: RefObject<HTMLDivElement | null>;
 }) {
   return (
@@ -1518,9 +1538,9 @@ function StillVersion({
       <Shade />
       <div ref={wrapRef} className="relative flex min-h-[100svh] flex-col justify-between">
         <TopBar
-          onEnterAtlas={onEnterAtlas}
-          onEnterClock={onEnterClock}
-          onOpenAudit={onOpenAudit}
+          selectedProv={selectedProv}
+          onSelectRole={onSelectRole}
+          onJumpToEcosystem={onJumpToEcosystem}
         />
         <div className="px-5 pb-10 pt-20 @3xl:px-12 @3xl:pb-14">
           <ol className="grid gap-6 @3xl:grid-cols-2 @3xl:gap-x-16 @3xl:gap-y-10">
@@ -1545,7 +1565,7 @@ function StillVersion({
             ))}
           </ol>
           <div className="mt-8">
-            <TrailButton label={ctaLabel} href={ctaHref} onClick={onEnterAtlas} />
+            <TrailButton label={ctaLabel} href={ctaHref} onClick={onJumpToEcosystem} />
           </div>
         </div>
       </div>
@@ -1558,11 +1578,11 @@ function StillVersion({
 export function ForestPassageHero({
   scene = DEFAULT_SCENE,
   beats = DEFAULT_BEATS,
-  ctaLabel = "Jelajahi Atlas 38 Provinsi",
-  ctaHref = "#teduh-workspace",
-  onEnterAtlas,
-  onEnterClock,
-  onOpenAudit,
+  ctaLabel = "Pilih Peran Ekosistem",
+  ctaHref = "#ecosystem-roles",
+  selectedProv,
+  onSelectRole,
+  onJumpToEcosystem,
 }: ForestPassageHeroProps) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -1639,9 +1659,9 @@ export function ForestPassageHero({
         beats={beats}
         ctaLabel={ctaLabel}
         ctaHref={ctaHref}
-        onEnterAtlas={onEnterAtlas}
-        onEnterClock={onEnterClock}
-        onOpenAudit={onOpenAudit}
+        selectedProv={selectedProv}
+        onSelectRole={onSelectRole}
+        onJumpToEcosystem={onJumpToEcosystem}
         wrapRef={wrapRef}
       />
     );
@@ -1699,9 +1719,9 @@ export function ForestPassageHero({
           <div className="relative flex h-full flex-col justify-between">
             <motion.div {...chrome}>
               <TopBar
-                onEnterAtlas={onEnterAtlas}
-                onEnterClock={onEnterClock}
-                onOpenAudit={onOpenAudit}
+                selectedProv={selectedProv}
+                onSelectRole={onSelectRole}
+                onJumpToEcosystem={onJumpToEcosystem}
               />
             </motion.div>
 
@@ -1716,8 +1736,8 @@ export function ForestPassageHero({
                       last={index === beats.length - 1}
                       ctaLabel={ctaLabel}
                       ctaHref={ctaHref}
-                      onEnterAtlas={onEnterAtlas}
-                      onEnterClock={onEnterClock}
+                      onJumpToEcosystem={onJumpToEcosystem}
+                      onSelectRole={onSelectRole}
                     />
                   ) : null}
                 </AnimatePresence>
@@ -1741,11 +1761,11 @@ export function ForestPassageHero({
         </div>
       </div>
 
-      {/* Smooth dark canopy to warm editorial transition */}
+      {/* Smooth dark canopy to luminous sunlit tropical mist transition */}
       <div
         aria-hidden
-        className="h-16 w-full"
-        style={{ background: "linear-gradient(to bottom, #0b0d0a 0%, #FAF8F5 100%)" }}
+        className="h-20 w-full"
+        style={{ background: "linear-gradient(to bottom, #0b0d0a 0%, #F7FAF9 100%)" }}
       />
     </section>
   );

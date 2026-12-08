@@ -27,9 +27,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MetricTile } from "@/components/ui/metric-tile";
+import { RoleTropicalHero, type RoleHeroKpi } from "@/components/ui/role-tropical-hero";
 import { SegmentedProgressBar } from "@/components/ui/shadcn-studio-chart-component-01";
 import {
-  TropicalEyebrow,
   TropicalFreshCard,
   TropicalPalmWatermark,
 } from "@/components/ui/tropical-brand";
@@ -183,66 +183,92 @@ export function TeduhClockMobile({
 
   const monthlyWageErosionRp = Math.round(province.erosi_upah_pekerja_mid_rp_bln);
 
+  const heroKpis: RoleHeroKpi[] = [
+    {
+      icon: Thermometer,
+      value: `${activePoint.ta.toFixed(1)}°C`,
+      label: "Termometer HP Sekarang",
+      caption: `Kelembapan ${activePoint.rh}% · Pukul ${activePoint.label} WIB`,
+      accentClass: "text-[#063B4D]",
+      badgeClass: "bg-[#063B4D]/8 text-[#063B4D]",
+    },
+    {
+      icon: Flame,
+      value: `${activeWbgt.toFixed(1)}°C`,
+      label: "Panas Riil Badan (WBGT)",
+      caption: `Status ${status.shortLabel} · NAB ${nabMain.toFixed(1)}°C`,
+      accentClass:
+        status.tier === "safe"
+          ? "text-[#0A8F9D]"
+          : status.tier === "caution"
+            ? "text-[#D98A3A]"
+            : status.tier === "danger"
+              ? "text-[#C65A4B]"
+              : "text-[#B8227B]",
+      badgeClass:
+        status.tier === "safe"
+          ? "bg-[#A6E3E0]/50 text-[#0A8F9D]"
+          : status.tier === "caution"
+            ? "bg-[#D98A3A]/16 text-[#9A5A17]"
+            : status.tier === "danger"
+              ? "bg-[#F6B7B4]/45 text-[#C65A4B]"
+              : "bg-[#B8227B]/12 text-[#B8227B]",
+    },
+    {
+      icon: Umbrella,
+      value: `-${shadeDrop.toFixed(1)}°C`,
+      label: "Efek Berteduh Sekarang",
+      caption: `Turun ke ${activePoint.wbgtShade.toFixed(1)}°C di bawah naungan`,
+      accentClass: "text-[#55742E]",
+      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+    },
+    {
+      icon: Clock,
+      value: `${safeHoursCount}/12 Jam`,
+      label: "Jendela Aman Hari Ini",
+      caption: profession === "ojol" ? "BPU mulai Rp 280/hr (diskon 50%)" : "Proteksi BPU Rp 560/hari",
+      accentClass: "text-[#0A8F9D]",
+      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+    },
+  ];
+
   return (
     <div className="bg-tropical-mist">
-      {/* Ultra-Clean Mobile-First Worker Hero (Zero Cognitive Overload) */}
-      <section
-        aria-label="Beranda Mode Pekerja 3-Detik"
-        className="relative overflow-hidden border-b border-[#063B4D]/8 bg-[#F7FAF9]"
-      >
-        <div className="pointer-events-none absolute inset-0">
-          <img
-            src="/assets/tropical/pillar-shelter.webp"
-            alt="Kanopi teduh tropis melindungi pekerja luar ruang Indonesia"
-            className="h-full w-full object-cover object-right opacity-85"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(96deg, #F7FAF9 0%, #F7FAF9 42%, rgba(247,250,249,0.94) 58%, rgba(247,250,249,0.55) 75%, rgba(6,59,77,0.2) 100%)",
-            }}
-          />
-        </div>
-
-        <div className="relative mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <TropicalEyebrow>ROLE 3 · PEKERJA INFORMAL (CEK 3 DETIK)</TropicalEyebrow>
-              <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
-                {liveForecast?.source === "live-open-meteo" ? (
-                  <Radio className="size-3 text-[#0A8F9D]" />
-                ) : (
-                  <WifiOff className="size-3" />
-                )}
-                {liveForecast?.source === "live-open-meteo" ? "Live Hari Ini" : "Mode Offline 2024"}
-              </Badge>
-            </div>
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(quickShareText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#6B8F3D] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#55742E] transition-colors"
-            >
-              <Share2 className="size-3.5" />
-              <span>Kirim Status ke WA</span>
-            </a>
-          </div>
-
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-1.5">
-              <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] text-[#063B4D] sm:text-4xl">
-                Cek Jam <span className="text-[#0A8F9D]">Aman</span>, Kerja{" "}
-                <span className="text-[#6B8F3D]">Lebih Teduh.</span>
-              </h1>
-              <p className="max-w-xl text-xs leading-relaxed text-[#365964] sm:text-sm">
-                Tampilan ringkas khusus lapangan: tanpa grafik rumit. Cukup pilih lokasi, pekerjaan,
-                dan posisi Anda untuk tahu kapan harus berteduh dan minum.
-              </p>
-            </div>
-
-            {/* One-Tap GPS + Location Pill */}
-            <div className="flex items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-3.5 ring-1 ring-[#063B4D]/12 shadow-xs w-full md:w-auto md:min-w-[340px]">
+      {/* Role 3 Tailored 2D Tropical Split-Aerial Hero (Mobile-First 3-Second Glance) */}
+      <RoleTropicalHero
+        ariaLabel="Beranda Mode Pekerja 3-Detik"
+        eyebrow="ROLE 3 · PEKERJA INFORMAL (TEDUH-CLOCK 3 DETIK)"
+        badges={
+          <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
+            {liveForecast?.source === "live-open-meteo" ? (
+              <Radio className="size-3 text-[#0A8F9D]" />
+            ) : (
+              <WifiOff className="size-3" />
+            )}
+            {liveForecast?.source === "live-open-meteo" ? "Live Hari Ini" : "Mode Offline 2024"}
+          </Badge>
+        }
+        headline={
+          <>
+            Cek Jam <span className="text-[#0A8F9D]">Aman</span>,
+            <br />
+            Kerja <span className="text-[#6B8F3D]">Lebih Teduh.</span>
+          </>
+        }
+        description={
+          <>
+            Panduan super ringkas untuk <strong className="text-[#063B4D]">Ojol/Kurir/PKL</strong>,{" "}
+            <strong className="text-[#063B4D]">Tukang Proyek</strong>, dan{" "}
+            <strong className="text-[#063B4D]">Petani</strong> di{" "}
+            <strong className="text-[#063B4D]">{locationTitle}</strong> — cek batas aman Permenaker
+            dalam 3 detik, triase gejala P3K 119/112, &amp; akses BPJS BPU.
+          </>
+        }
+        imageSrc="/assets/tropical/pillar-workers.webp"
+        imageAlt="Pekerja lapangan luar ruang Indonesia di bawah naungan teduh tropis"
+        controls={
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
               <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
               <select
                 aria-label="Pilih Lokasi Kerja Saya"
@@ -256,7 +282,7 @@ export function TeduhClockMobile({
                     onSelectProvince(val.slice(5));
                   }
                 }}
-                className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer"
+                className="h-9 min-w-0 flex-1 bg-transparent text-xs font-semibold text-[#063B4D] outline-none cursor-pointer sm:text-sm"
               >
                 <optgroup label="8 Kota Studi Kasus">
                   {data.cities_8.map((c) => (
@@ -276,7 +302,7 @@ export function TeduhClockMobile({
               <Button
                 size="sm"
                 variant="canopy"
-                className="h-9 px-3.5"
+                className="h-9 px-4"
                 onClick={onUseGps}
                 disabled={gpsLoading}
               >
@@ -284,9 +310,102 @@ export function TeduhClockMobile({
                 <span>{gpsLoading ? "Mencari..." : "GPS Saya"}</span>
               </Button>
             </div>
+
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(quickShareText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#063B4D]/14 bg-white/94 px-5 text-sm font-semibold text-[#063B4D] shadow-xs hover:bg-[#ECF5F4] transition-colors"
+            >
+              <Share2 className="size-4 text-[#6B8F3D]" />
+              <span>Kirim ke WA</span>
+            </a>
           </div>
-        </div>
-      </section>
+        }
+        rightCard={
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className="size-2.5 rounded-full"
+                  style={{ backgroundColor: status.color }}
+                />
+                <span className="text-xs font-semibold text-[#063B4D]">
+                  {locationTitle} · {activePoint.label} WIB
+                </span>
+              </div>
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase text-white"
+                style={{ backgroundColor: status.color }}
+              >
+                {status.shortLabel}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-2xl bg-[#F7FAF9] p-3 ring-1 ring-[#063B4D]/8">
+                <div className="text-[10.5px] font-medium text-[#466873]">Termometer HP</div>
+                <div className="mt-0.5 font-display text-2xl font-semibold tabular-nums text-[#063B4D]">
+                  {activePoint.ta.toFixed(1)}°C
+                </div>
+                <div className="text-[10.5px] text-[#466873]">RH {activePoint.rh}%</div>
+              </div>
+              <div
+                className="rounded-2xl p-3 ring-1"
+                style={{
+                  backgroundColor: `${status.color}12`,
+                  ["--tw-ring-color" as string]: `${status.color}38`,
+                }}
+              >
+                <div className="text-[10.5px] font-semibold" style={{ color: status.color }}>
+                  WBGT Badan
+                </div>
+                <div
+                  className="mt-0.5 font-display text-2xl font-semibold tabular-nums"
+                  style={{ color: status.color }}
+                >
+                  {activeWbgt.toFixed(1)}°C
+                </div>
+                <div className="text-[10.5px] text-[#466873]">
+                  Teduh: -{shadeDrop.toFixed(1)}°C
+                </div>
+              </div>
+            </div>
+
+            {/* Instant Sun / Shade Switch right inside Hero Card */}
+            <div className="grid grid-cols-2 gap-1 rounded-full bg-[#ECF5F4] p-1 text-[11px] ring-1 ring-[#063B4D]/8">
+              <button
+                type="button"
+                onClick={() => setInShade(false)}
+                className={cn(
+                  "rounded-full py-1.5 font-semibold transition-colors cursor-pointer",
+                  !inShade ? "bg-[#C65A4B] text-white" : "text-[#466873] hover:text-[#063B4D]",
+                )}
+              >
+                Terik ({activePoint.wbgtOut.toFixed(1)}°)
+              </button>
+              <button
+                type="button"
+                onClick={() => setInShade(true)}
+                className={cn(
+                  "rounded-full py-1.5 font-semibold transition-colors cursor-pointer",
+                  inShade ? "bg-[#0A8F9D] text-white" : "text-[#466873] hover:text-[#063B4D]",
+                )}
+              >
+                Teduh ({activePoint.wbgtShade.toFixed(1)}°)
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[#063B4D]/8 pt-2.5 text-[11px] text-[#466873]">
+              <span>Puncak terik hari ini:</span>
+              <span className="font-mono font-semibold text-[#B8227B] tabular-nums">
+                {peakPoint.label} WIB ({peakPoint.wbgtOut.toFixed(1)}°C)
+              </span>
+            </div>
+          </div>
+        }
+        kpis={heroKpis}
+      />
 
       {/* Focused Single-Stack + Clean 2-Col Mobile-First Workspace */}
       <div className="mx-auto max-w-5xl px-4 py-7 sm:px-6 space-y-6">

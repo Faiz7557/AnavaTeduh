@@ -13,7 +13,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TeduhBrandLockup } from "@/components/ui/tropical-brand";
-import { EcosystemHub } from "@/components/hub/EcosystemHub";
 import { PolicyBriefPrint } from "@/components/audit/PolicyBriefPrint";
 import { fetchLiveOrFallbackWbgt, type LiveForecastBundle } from "@/lib/open-meteo";
 import type { SimulationParams } from "@/lib/wbgt-physics";
@@ -27,7 +26,10 @@ import type {
   WorkerProfession,
 } from "@/types/teduh";
 
-// Lazy-load heavy role workspaces so Role 3 (Mobile Worker) & Hub stay ultra-fast (<2s QR load)
+// Lazy-load heavy workspaces so direct QR deep-links (e.g. ?role=pekerja) skip 3D WebGL & ECharts completely
+const EcosystemHub = lazy(() =>
+  import("@/components/hub/EcosystemHub").then((m) => ({ default: m.EcosystemHub })),
+);
 const PolicyWorkspace = lazy(() =>
   import("@/components/policy/PolicyWorkspace").then((m) => ({ default: m.PolicyWorkspace })),
 );
@@ -284,107 +286,100 @@ export default function App() {
     );
   }
 
+  const stickyHeader = (
+    <header className="sticky top-0 z-40 border-b border-[#063B4D]/8 bg-[#F7FAF9]/92 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
+        {/* Brand Emblem + Live Telemetry Pill */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => navigateRole("hub")}
+            className="flex items-center gap-2 text-left cursor-pointer group"
+          >
+            <TeduhBrandLockup
+              layout="horizontal"
+              logoClassName="size-9.5 transition-transform duration-300 group-hover:scale-105"
+              wordmarkClassName="h-[22px] w-auto"
+            />
+          </button>
+
+          {liveForecast ? (
+            <Badge
+              variant={liveForecast.source === "live-open-meteo" ? "safe" : "secondary"}
+              className="hidden xl:inline-flex"
+            >
+              <Radio className="size-3 text-[#0A8F9D]" />
+              {liveForecast.source === "live-open-meteo" ? "Live Open-Meteo" : "Offline 2024"}
+            </Badge>
+          ) : null}
+        </div>
+
+        {/* Center 5-Tab Persistent Role Switcher */}
+        <nav
+          aria-label="Navigasi Peran Ekosistem Teduh"
+          className="flex items-center gap-1 overflow-x-auto rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10 max-w-full"
+        >
+          {ROLE_NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = role === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                onClick={() => navigateRole(item.id)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer",
+                  active ? item.activeClass : "text-[#466873] hover:text-[#063B4D]",
+                )}
+              >
+                <Icon className="size-3.5" />
+                <span className="hidden sm:inline">{item.label}</span>
+                <span className="sm:hidden">{item.shortLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right Contextual Action */}
+        <div className="hidden md:flex items-center gap-2">
+          {role === "pekerja" ? (
+            <Button variant="canopy" size="sm" onClick={handleUseGps} disabled={gpsLoading}>
+              <LocateFixed className="size-3.5" />
+              <span>{gpsLoading ? "Mencari GPS..." : "GPS Saya"}</span>
+            </Button>
+          ) : (
+            <Button variant="seafoam" size="sm" onClick={handlePrintPolicyBrief}>
+              <FileText className="size-3.5" />
+              <span>Policy Brief PDF</span>
+            </Button>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+
   return (
     <div className="min-h-screen bg-[#F7FAF9] text-[#063B4D]">
       <div className="no-print">
-        {/* Persistent Multi-Role Floating Tropical Header */}
-        <header className="sticky top-0 z-40 border-b border-[#063B4D]/8 bg-[#F7FAF9]/92 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
-            {/* Brand Emblem + Live Telemetry Pill */}
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => navigateRole("hub")}
-                className="flex items-center gap-2 text-left cursor-pointer group"
-              >
-                <TeduhBrandLockup
-                  layout="horizontal"
-                  logoClassName="size-9.5 transition-transform duration-300 group-hover:scale-105"
-                  wordmarkClassName="h-[22px] w-auto"
-                />
-              </button>
-
-              {liveForecast ? (
-                <Badge
-                  variant={liveForecast.source === "live-open-meteo" ? "safe" : "secondary"}
-                  className="hidden xl:inline-flex"
-                >
-                  <Radio className="size-3 text-[#0A8F9D]" />
-                  {liveForecast.source === "live-open-meteo" ? "Live Open-Meteo" : "Offline 2024"}
-                </Badge>
-              ) : null}
-            </div>
-
-            {/* Center 5-Tab Persistent Role Switcher */}
-            <nav
-              aria-label="Navigasi Peran Ekosistem Teduh"
-              className="flex items-center gap-1 overflow-x-auto rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10 max-w-full"
-            >
-              {ROLE_NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = role === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => navigateRole(item.id)}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer",
-                      active ? item.activeClass : "text-[#466873] hover:text-[#063B4D]",
-                    )}
-                  >
-                    <Icon className="size-3.5" />
-                    <span className="hidden sm:inline">{item.label}</span>
-                    <span className="sm:hidden">{item.shortLabel}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Right Contextual Action */}
-            <div className="hidden md:flex items-center gap-2">
-              {role === "pekerja" ? (
-                <Button
-                  variant="canopy"
-                  size="sm"
-                  onClick={handleUseGps}
-                  disabled={gpsLoading}
-                >
-                  <LocateFixed className="size-3.5" />
-                  <span>{gpsLoading ? "Mencari GPS..." : "GPS Saya"}</span>
-                </Button>
-              ) : (
-                <Button variant="seafoam" size="sm" onClick={handlePrintPolicyBrief}>
-                  <FileText className="size-3.5" />
-                  <span>Policy Brief PDF</span>
-                </Button>
-              )}
-            </div>
-          </div>
-        </header>
+        {/* On 2D role workspaces, sticky header sits directly at top; on Hub, it docks seamlessly below the full-bleed 3D WebGL hero */}
+        {role !== "hub" ? stickyHeader : null}
 
         {/* Active Role Workspace */}
         {!data || !geojson || !activeProvince ? (
-          <main className="bg-tropical-mist">
-            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-              <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
-                <div className="flex items-center gap-2.5 text-sm text-[#466873]">
-                  <Compass className="size-5 animate-spin text-[#0A8F9D]" />
-                  <span>Memuat bundel 38 provinsi &amp; deret 42 tahun NASA POWER...</span>
+          <>
+            {role === "hub" ? stickyHeader : null}
+            <main className="bg-tropical-mist">
+              <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+                <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
+                  <div className="flex items-center gap-2.5 text-sm text-[#466873]">
+                    <Compass className="size-5 animate-spin text-[#0A8F9D]" />
+                    <span>Memuat bundel 38 provinsi &amp; deret 42 tahun NASA POWER...</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </main>
-        ) : role === "hub" ? (
-          <main>
-            <EcosystemHub
-              provinces={data.provinces_38}
-              selectedProv={activeProvince.provinsi}
-              onSelectProvince={handleSelectProvince}
-              onSelectRole={(target) => navigateRole(target)}
-            />
-          </main>
+            </main>
+          </>
         ) : (
           <Suspense
             fallback={
@@ -400,7 +395,17 @@ export default function App() {
               </main>
             }
           >
-            {role === "kebijakan" ? (
+            {role === "hub" ? (
+              <main>
+                <EcosystemHub
+                  provinces={data.provinces_38}
+                  selectedProv={activeProvince.provinsi}
+                  onSelectProvince={handleSelectProvince}
+                  onSelectRole={(target) => navigateRole(target)}
+                  stickyHeaderSlot={stickyHeader}
+                />
+              </main>
+            ) : role === "kebijakan" ? (
               <main>
                 <PolicyWorkspace
                   data={data}
