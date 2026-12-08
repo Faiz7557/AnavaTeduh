@@ -1,15 +1,17 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Compass,
-  FileText,
-  FlaskConical,
-  HardHat,
-  Home,
-  Landmark,
-  LocateFixed,
-  Radio,
-  SunMedium,
-} from "lucide-react";
+  TeduhCompassIcon,
+  TeduhDocumentIcon,
+  TeduhFlaskIcon,
+  TeduhGpsIcon,
+  TeduhHardHatIcon,
+  TeduhHomeIcon,
+  TeduhLandmarkIcon,
+  TeduhRadioIcon,
+  TeduhSunWorkerIcon,
+  type TeduhIconProps,
+} from "@/components/ui/teduh-icons";
+import type { ComponentType } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TeduhBrandLockup } from "@/components/ui/tropical-brand";
@@ -82,42 +84,42 @@ const ROLE_NAV_ITEMS: Array<{
   id: TeduhRole;
   label: string;
   shortLabel: string;
-  icon: typeof Home;
+  icon: ComponentType<TeduhIconProps>;
   activeClass: string;
 }> = [
   {
     id: "hub",
     label: "Beranda",
     shortLabel: "Beranda",
-    icon: Home,
+    icon: TeduhHomeIcon,
     activeClass: "bg-white text-[#063B4D] ring-1 ring-[#063B4D]/12 shadow-xs",
   },
   {
     id: "kebijakan",
     label: "Kebijakan",
     shortLabel: "Kebijakan",
-    icon: Landmark,
+    icon: TeduhLandmarkIcon,
     activeClass: "bg-[#0A8F9D] text-white shadow-xs",
   },
   {
     id: "koordinator",
     label: "Koordinator",
     shortLabel: "Korlap",
-    icon: HardHat,
+    icon: TeduhHardHatIcon,
     activeClass: "bg-[#6B8F3D] text-white shadow-xs",
   },
   {
     id: "pekerja",
     label: "Pekerja",
     shortLabel: "Pekerja",
-    icon: SunMedium,
+    icon: TeduhSunWorkerIcon,
     activeClass: "bg-[#D98A3A] text-white shadow-xs",
   },
   {
     id: "riset",
     label: "Lab Sains",
     shortLabel: "Sains",
-    icon: FlaskConical,
+    icon: TeduhFlaskIcon,
     activeClass: "bg-[#B8227B] text-white shadow-xs",
   },
 ];
@@ -308,7 +310,7 @@ export default function App() {
               variant={liveForecast.source === "live-open-meteo" ? "safe" : "secondary"}
               className="hidden xl:inline-flex"
             >
-              <Radio className="size-3 text-[#0A8F9D]" />
+              <TeduhRadioIcon className="size-3.5" />
               {liveForecast.source === "live-open-meteo" ? "Live Open-Meteo" : "Offline 2024"}
             </Badge>
           ) : null}
@@ -333,7 +335,14 @@ export default function App() {
                   active ? item.activeClass : "text-[#466873] hover:text-[#063B4D]",
                 )}
               >
-                <Icon className="size-3.5" />
+                <span
+                  className={cn(
+                    "inline-flex size-5 items-center justify-center rounded-full transition-colors",
+                    active && item.id !== "hub" ? "bg-white/95 shadow-2xs" : "",
+                  )}
+                >
+                  <Icon className="size-4" />
+                </span>
                 <span className="hidden sm:inline">{item.label}</span>
                 <span className="sm:hidden">{item.shortLabel}</span>
               </button>
@@ -345,12 +354,14 @@ export default function App() {
         <div className="hidden md:flex items-center gap-2">
           {role === "pekerja" ? (
             <Button variant="canopy" size="sm" onClick={handleUseGps} disabled={gpsLoading}>
-              <LocateFixed className="size-3.5" />
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                <TeduhGpsIcon className="size-3.5" />
+              </span>
               <span>{gpsLoading ? "Mencari GPS..." : "GPS Saya"}</span>
             </Button>
           ) : (
             <Button variant="seafoam" size="sm" onClick={handlePrintPolicyBrief}>
-              <FileText className="size-3.5" />
+              <TeduhDocumentIcon className="size-4" />
               <span>Policy Brief PDF</span>
             </Button>
           )}
@@ -373,7 +384,7 @@ export default function App() {
               <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
                 <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
                   <div className="flex items-center gap-2.5 text-sm text-[#466873]">
-                    <Compass className="size-5 animate-spin text-[#0A8F9D]" />
+                    <TeduhCompassIcon className="size-6 animate-spin" />
                     <span>Memuat bundel 38 provinsi &amp; deret 42 tahun NASA POWER...</span>
                   </div>
                 </div>
@@ -387,7 +398,7 @@ export default function App() {
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
                   <div className="flex h-64 items-center justify-center rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
                     <div className="flex items-center gap-2.5 text-sm text-[#466873]">
-                      <Compass className="size-5 animate-spin text-[#0A8F9D]" />
+                      <TeduhCompassIcon className="size-6 animate-spin" />
                       <span>Menyiapkan ruang kerja peran...</span>
                     </div>
                   </div>

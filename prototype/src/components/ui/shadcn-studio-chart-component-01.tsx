@@ -393,14 +393,14 @@ const SalesMetricsCard = ({
                 <li key={metric.title}>
                   <Card className='ring-[#063B4D]/10 rounded-xl py-3 shadow-none ring-1 transition-all hover:bg-[#F7FAF9] hover:ring-[#0A8F9D]/25 [--card-spacing:--spacing(3.5)]'>
                     <CardContent className='flex items-center gap-3 px-4'>
-                      <Avatar className='size-9.5 rounded-xl after:border-0'>
+                      <Avatar className='size-10.5 rounded-xl after:border-0'>
                         <AvatarFallback
                           className={cn(
-                            'bg-[#A6E3E0]/45 text-[#0A8F9D] shrink-0 rounded-xl',
+                            'bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/16 text-[#0A8F9D] shrink-0 rounded-xl',
                             metric.badgeClassName
                           )}
                         >
-                          <metric.icon className='size-4.5' />
+                          <metric.icon className='size-6.5' />
                         </AvatarFallback>
                       </Avatar>
                       <div className='min-w-0 flex flex-col gap-0.5'>
@@ -520,9 +520,9 @@ const SalesMetricsCard = ({
                     key={indicator.label}
                     className='flex items-center gap-2.5 rounded-xl bg-white/94 px-3 py-2.5 ring-1 ring-[#063B4D]/8'
                   >
-                    <Avatar className='size-8.5 rounded-xl after:border-0'>
-                      <AvatarFallback className='bg-[#A6E3E0]/45 text-[#0A8F9D] rounded-xl'>
-                        <indicator.icon className='size-4' />
+                    <Avatar className='size-9.5 rounded-xl after:border-0'>
+                      <AvatarFallback className='bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/16 text-[#0A8F9D] rounded-xl'>
+                        <indicator.icon className='size-6' />
                       </AvatarFallback>
                     </Avatar>
                     <div className='min-w-0'>

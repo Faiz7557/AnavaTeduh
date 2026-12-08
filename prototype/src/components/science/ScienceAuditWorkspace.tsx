@@ -1,23 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as echarts from "echarts";
+import { ArrowRight } from "lucide-react";
 import {
-  Activity,
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Database,
-  Download,
-  Flame,
-  FlaskConical,
-  Landmark,
-  MapPin,
-  Mountain,
-  Radio,
-  Scale,
-  ShieldAlert,
-  SlidersHorizontal,
-  TrendingUp,
-} from "lucide-react";
+  TeduhActivityIcon,
+  TeduhAlertTriangleIcon,
+  TeduhCheckBadgeIcon,
+  TeduhDatabaseIcon,
+  TeduhDownloadIcon,
+  TeduhFlameIcon,
+  TeduhFlaskIcon,
+  TeduhLandmarkIcon,
+  TeduhMapPinIcon,
+  TeduhMountainIcon,
+  TeduhRadioIcon,
+  TeduhScaleIcon,
+  TeduhShieldAlertIcon,
+  TeduhSlidersIcon,
+  TeduhTrendUpIcon,
+} from "@/components/ui/teduh-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -454,36 +454,36 @@ export function ScienceAuditWorkspace({
 
   const heroKpis: RoleHeroKpi[] = [
     {
-      icon: Database,
+      icon: TeduhDatabaseIcon,
       value: `n = ${val.n_province_days.toLocaleString("id-ID")}`,
       label: "Sampel Validasi 2024",
       caption: "Provinsi-hari jam-jaman sejati",
       accentClass: "text-[#063B4D]",
-      badgeClass: "bg-[#063B4D]/8 text-[#063B4D]",
+      badgeClass: "bg-[#F4F8F9]",
     },
     {
-      icon: Activity,
+      icon: TeduhActivityIcon,
       value: `r = ${val.pearson_r.toFixed(4)}`,
       label: "Korelasi Pearson",
       caption: "Harian terkoreksi e_a vs jam-jaman",
       accentClass: "text-[#0A8F9D]",
-      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+      badgeClass: "bg-[#ECF8F7]",
     },
     {
-      icon: CheckCircle2,
+      icon: TeduhCheckBadgeIcon,
       value: `${val.rmse_calibrated_c.toFixed(2)}°C`,
       label: "RMSE Terkalibrasi",
       caption: `MAE = ${val.mae_calibrated_c.toFixed(2)}°C · Parity <10⁻⁶ °C`,
       accentClass: "text-[#55742E]",
-      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+      badgeClass: "bg-[#F3F7ED]",
     },
     {
-      icon: AlertTriangle,
+      icon: TeduhAlertTriangleIcon,
       value: `${val.rmse_naive_rhmean_c.toFixed(2)}°C`,
       label: "RMSE Metode Naif",
       caption: "Bias +1,30°C jika pakai RH_mean",
       accentClass: "text-[#B8227B]",
-      badgeClass: "bg-[#B8227B]/12 text-[#B8227B]",
+      badgeClass: "bg-[#FBF0F7]",
     },
   ];
 
@@ -496,7 +496,7 @@ export function ScienceAuditWorkspace({
         badges={
           <>
             <Badge variant="stop">
-              <FlaskConical className="size-3" />
+              <TeduhFlaskIcon className="size-3.5" />
               BMKG · KATALIS-HEAT · Pengawas K3 · FMIPA UGM
             </Badge>
             <Badge variant="safe">Parity &lt; 10⁻⁶ °C</Badge>
@@ -523,7 +523,7 @@ export function ScienceAuditWorkspace({
         controls={
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
-              <MapPin className="size-4 shrink-0 text-[#B8227B]" />
+              <TeduhMapPinIcon className="size-5 shrink-0" />
               <select
                 aria-label="Pilih Wilayah untuk Diaudit"
                 value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
@@ -554,7 +554,9 @@ export function ScienceAuditWorkspace({
                 </optgroup>
               </select>
               <Button size="sm" variant="destructive" className="h-9 px-4" onClick={handleExportCsv38}>
-                <Download className="size-3.5" />
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                  <TeduhDownloadIcon className="size-3.5" />
+                </span>
                 <span>CSV 38 Prov</span>
               </Button>
             </div>
@@ -565,7 +567,7 @@ export function ScienceAuditWorkspace({
               className="h-12 bg-white/92 backdrop-blur-xs"
               onClick={handleExportProvinceJson}
             >
-              <Download className="size-4 text-[#0A8F9D]" />
+              <TeduhDownloadIcon className="size-4.5" />
               <span>JSON Audit</span>
             </Button>
           </div>
@@ -602,9 +604,9 @@ export function ScienceAuditWorkspace({
             <div className="space-y-1.5 text-xs">
               {(
                 [
-                  ["sci-gev", "01", "GEV & Tren 42 Tahun", `Kurva non-stasioner & parameter ${locationLabel}`, TrendingUp],
-                  ["sci-sandbox", "02", "Sandbox Stull–Liljegren", "Uji slider & paritas Python < 10⁻⁶ °C", SlidersHorizontal],
-                  ["sci-claims", "03", "Claims Register & Batasan", `${data.claims_register.length} klaim + Quality Gate Elevasi`, CheckCircle2],
+                  ["sci-gev", "01", "GEV & Tren 42 Tahun", `Kurva non-stasioner & parameter ${locationLabel}`, TeduhTrendUpIcon],
+                  ["sci-sandbox", "02", "Sandbox Stull–Liljegren", "Uji slider & paritas Python < 10⁻⁶ °C", TeduhSlidersIcon],
+                  ["sci-claims", "03", "Claims Register & Batasan", `${data.claims_register.length} klaim + Quality Gate Elevasi`, TeduhCheckBadgeIcon],
                 ] as const
               ).map(([secId, num, title, sub, Icon]) => (
                 <button
@@ -613,12 +615,12 @@ export function ScienceAuditWorkspace({
                   onClick={() => jumpTo(secId)}
                   className="group flex w-full items-center gap-2.5 rounded-2xl bg-[#F7FAF9] p-2 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#B8227B]/35 cursor-pointer"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#B8227B] font-mono text-[10px] font-bold text-white">
-                    {num}
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#063B4D]/10 shadow-2xs">
+                    <Icon className="size-5.5" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#B8227B]">
-                      <Icon className="size-3 text-[#B8227B]" />
+                      <span className="font-mono text-[10px] font-bold text-[#B8227B]">{num}</span>
                       <span>{title}</span>
                     </div>
                     <div className="truncate text-[10.5px] text-[#466873]">{sub}</div>
@@ -662,15 +664,15 @@ export function ScienceAuditWorkspace({
                 <Tabs defaultValue="gev" className="w-full">
                   <TabsList>
                     <TabsTrigger value="gev">
-                      <AlertTriangle className="mr-1.5 size-3.5 text-[#B8227B]" />
+                      <TeduhAlertTriangleIcon className="mr-1.5 size-4" />
                       GEV Ekstrem (1984 vs 2025)
                     </TabsTrigger>
                     <TabsTrigger value="trend">
-                      <Activity className="mr-1.5 size-3.5 text-[#0A8F9D]" />
+                      <TeduhActivityIcon className="mr-1.5 size-4" />
                       Tren 42 Tahun
                     </TabsTrigger>
                     <TabsTrigger value="live">
-                      <Radio className="mr-1.5 size-3.5 text-[#6B8F3D]" />
+                      <TeduhRadioIcon className="mr-1.5 size-4" />
                       Kurva Teknis 24 Jam
                     </TabsTrigger>
                   </TabsList>
@@ -729,14 +731,14 @@ export function ScienceAuditWorkspace({
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
                   <MetricTile
                     compact
-                    icon={TrendingUp}
+                    icon={TeduhTrendUpIcon}
                     label="Tren 42 Thn (Theil–Sen)"
                     value={`${province.mk_d275_decade >= 0 ? "+" : ""}${province.mk_d275_decade.toFixed(1)} hr/dek`}
                     tone="primary"
                   />
                   <MetricTile
                     compact
-                    icon={AlertTriangle}
+                    icon={TeduhAlertTriangleIcon}
                     label="Periode Ulang GEV 2025"
                     value={`~${province.rp_2025_of_1984_20yr_event.toFixed(1)} thn`}
                     caption={`Dari 20 thn di 1984 (${province.rl20_1984_c.toFixed(1)}°C)`}
@@ -744,7 +746,7 @@ export function ScienceAuditWorkspace({
                   />
                   <MetricTile
                     compact
-                    icon={Flame}
+                    icon={TeduhFlameIcon}
                     label="Anomali 2026 YTD"
                     value={`${province.anom_wbgt_2026_c >= 0 ? "+" : ""}${province.anom_wbgt_2026_c.toFixed(2)}°C`}
                     caption={`${province.delta_days275_2026 >= 0 ? "+" : ""}${province.delta_days275_2026.toFixed(1)} hr vs normal 1991–2020`}
@@ -848,7 +850,7 @@ export function ScienceAuditWorkspace({
               {/* Left (5 cols): Sliders */}
               <div className="space-y-4 rounded-2xl bg-[#F7FAF9] p-4.5 ring-1 ring-[#063B4D]/10 lg:col-span-5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#063B4D]">
-                  <SlidersHorizontal className="size-4 text-[#0A8F9D]" />
+                  <TeduhSlidersIcon className="size-5" />
                   <span>Input Meteorologi Titik (Manual / Kasus Uji)</span>
                 </div>
 
@@ -1073,7 +1075,7 @@ export function ScienceAuditWorkspace({
                 </CardDescription>
               </div>
               <Button size="sm" variant="outline" onClick={onJumpToPolicy}>
-                <Landmark className="size-3.5 text-[#0A8F9D]" />
+                <TeduhLandmarkIcon className="size-4.5" />
                 <span>Lihat Dampaknya di Peta Kebijakan</span>
               </Button>
             </div>
@@ -1095,7 +1097,7 @@ export function ScienceAuditWorkspace({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-display text-base font-semibold text-[#063B4D]">
-                      <Mountain className="size-4 text-[#0A8F9D]" />
+                      <TeduhMountainIcon className="size-5" />
                       {p.provinsi}
                     </span>
                     <Badge variant="gate" className="font-mono text-[10px]">
@@ -1133,15 +1135,15 @@ export function ScienceAuditWorkspace({
             <Tabs defaultValue="claims">
               <TabsList className="flex flex-wrap h-auto gap-1">
                 <TabsTrigger value="claims">
-                  <CheckCircle2 className="mr-1.5 size-3.5" />
+                  <TeduhCheckBadgeIcon className="mr-1.5 size-4" />
                   Claims Register ({data.claims_register.length})
                 </TabsTrigger>
                 <TabsTrigger value="competitors">
-                  <Scale className="mr-1.5 size-3.5" />
+                  <TeduhScaleIcon className="mr-1.5 size-4" />
                   Peta Kompetitor Jujur ({COMPETITORS.length})
                 </TabsTrigger>
                 <TabsTrigger value="limits">
-                  <ShieldAlert className="mr-1.5 size-3.5" />
+                  <TeduhShieldAlertIcon className="mr-1.5 size-4" />
                   Terbukti Hari Ini vs Pilot Sleman–UGM
                 </TabsTrigger>
               </TabsList>

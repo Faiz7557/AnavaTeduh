@@ -1,21 +1,20 @@
 import { useMemo, useState } from "react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import {
-  Activity,
-  ArrowDownRight,
-  ArrowRight,
-  Calendar,
-  Clock,
-  FileText,
-  Flame,
-  Landmark,
-  Scale,
-  ShieldCheck,
-  SunMedium,
-  TrendingUp,
-  Umbrella,
-  Users,
-  Wallet,
-} from "lucide-react";
+  TeduhActivityIcon,
+  TeduhCalendarIcon,
+  TeduhClockIcon,
+  TeduhDocumentIcon,
+  TeduhFlameIcon,
+  TeduhLandmarkIcon,
+  TeduhScaleIcon,
+  TeduhShieldCheckIcon,
+  TeduhSunWorkerIcon,
+  TeduhTrendUpIcon,
+  TeduhUmbrellaIcon,
+  TeduhUsersIcon,
+  TeduhWalletIcon,
+} from "@/components/ui/teduh-icons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -140,7 +139,9 @@ export function TeduhSimulator({
               <ArrowRight className="size-3.5" />
             </Button>
             <Button size="sm" onClick={onPrintPolicyBrief}>
-              <FileText className="size-3.5" />
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                <TeduhDocumentIcon className="size-3.5" />
+              </span>
               <span>Cetak Policy Brief PDF</span>
             </Button>
           </div>
@@ -156,9 +157,9 @@ export function TeduhSimulator({
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <Avatar className="size-7.5 rounded-lg after:border-0">
-                      <AvatarFallback className="rounded-lg bg-primary/10 text-primary">
-                        <Clock className="size-3.5" />
+                    <Avatar className="size-9 rounded-xl after:border-0">
+                      <AvatarFallback className="rounded-xl bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18">
+                        <TeduhClockIcon className="size-6" />
                       </AvatarFallback>
                     </Avatar>
                     <label className="text-xs font-semibold text-foreground">
@@ -230,9 +231,9 @@ export function TeduhSimulator({
               <div className="space-y-2.5 border-t border-[#063B4D]/8 pt-4">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2.5">
-                    <Avatar className="size-7.5 rounded-lg after:border-0">
-                      <AvatarFallback className="rounded-lg bg-[#6B8F3D]/16 text-[#55742E]">
-                        <Umbrella className="size-3.5" />
+                    <Avatar className="size-9 rounded-xl after:border-0">
+                      <AvatarFallback className="rounded-xl bg-[#F3F7ED] ring-1 ring-[#6B8F3D]/20">
+                        <TeduhUmbrellaIcon className="size-6" />
                       </AvatarFallback>
                     </Avatar>
                     <label className="font-semibold text-foreground">
@@ -261,9 +262,9 @@ export function TeduhSimulator({
               <div className="space-y-2.5 border-t border-foreground/8 pt-4">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2.5">
-                    <Avatar className="size-7.5 rounded-lg after:border-0">
-                      <AvatarFallback className="rounded-lg bg-primary/10 text-primary">
-                        <ShieldCheck className="size-3.5" />
+                    <Avatar className="size-9 rounded-xl after:border-0">
+                      <AvatarFallback className="rounded-xl bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18">
+                        <TeduhShieldCheckIcon className="size-6" />
                       </AvatarFallback>
                     </Avatar>
                     <label className="font-semibold text-foreground">
@@ -341,9 +342,9 @@ export function TeduhSimulator({
             <TropicalFreshCard tone="canopy" motif="monstera" className="p-4 sm:p-4.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Avatar className="size-8.5 shrink-0 rounded-xl after:border-0 shadow-xs">
-                    <AvatarFallback className="rounded-xl bg-white text-[#55742E]">
-                      <Landmark className="size-4" />
+                  <Avatar className="size-10 shrink-0 rounded-xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-xl bg-white ring-1 ring-[#6B8F3D]/20">
+                      <TeduhLandmarkIcon className="size-6.5" />
                     </AvatarFallback>
                   </Avatar>
                   <div>
@@ -433,7 +434,7 @@ export function TeduhSimulator({
               <div className="relative grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <MetricTile
                   compact
-                  icon={Activity}
+                  icon={TeduhActivityIcon}
                   label={`WLF Beban ${params.workloadW}W`}
                   value={
                     <span className="inline-flex items-baseline gap-1.5">
@@ -448,7 +449,7 @@ export function TeduhSimulator({
                 />
                 <MetricTile
                   compact
-                  icon={Wallet}
+                  icon={TeduhWalletIcon}
                   label="Erosi Upah Teredam"
                   value={`Rp ${sim.econSavedTriliunRp.toFixed(2)} T/thn`}
                   caption={`dari Rp ${sim.econLossBaseTriliunRp.toFixed(2)} T (${params.outdoorSharePct}% out)`}
@@ -460,10 +461,10 @@ export function TeduhSimulator({
             {/* APBD BPU Fiscal Box + 4-Channel Funding Mix (Fresh Seafoam Palm Card) */}
             <TropicalFreshCard tone="seafoam" motif="palm" className="p-4 sm:p-4.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Avatar className="size-7.5 rounded-lg after:border-0 shadow-xs">
-                    <AvatarFallback className="rounded-lg bg-white text-[#0A8F9D]">
-                      <ShieldCheck className="size-4" />
+                <div className="flex items-center gap-2.5">
+                  <Avatar className="size-9 rounded-xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-xl bg-white ring-1 ring-[#0A8F9D]/20">
+                      <TeduhShieldCheckIcon className="size-6" />
                     </AvatarFallback>
                   </Avatar>
                   <span className="font-display text-xs sm:text-sm font-semibold text-[#063B4D]">
@@ -477,21 +478,21 @@ export function TeduhSimulator({
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <MetricTile
                   compact
-                  icon={Users}
+                  icon={TeduhUsersIcon}
                   label="Terlindungi"
                   value={`${Math.round(sim.bpuWorkersCoveredRibu).toLocaleString("id-ID")} rb`}
                   tone="neutral"
                 />
                 <MetricTile
                   compact
-                  icon={ShieldCheck}
+                  icon={TeduhShieldCheckIcon}
                   label="Total Pagu / Thn"
                   value={`Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M`}
                   tone="primary"
                 />
                 <MetricTile
                   compact
-                  icon={Scale}
+                  icon={TeduhScaleIcon}
                   label="Rasio Hemat"
                   value={sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}
                   tone="danger"
@@ -557,9 +558,9 @@ export function TeduhSimulator({
             {/* CMIP6 2050 Escalation Strip (Fresh Blush Warm Tropical Card) */}
             <TropicalFreshCard tone="blush" motif="wave" className="p-4 sm:p-4.5 space-y-3 text-xs">
               <div className="flex items-center gap-2.5">
-                <Avatar className="size-7.5 rounded-lg after:border-0 shadow-xs">
-                  <AvatarFallback className="rounded-lg bg-white text-[#C65A4B]">
-                    <TrendingUp className="size-4" />
+                <Avatar className="size-9 rounded-xl after:border-0 shadow-xs">
+                  <AvatarFallback className="rounded-xl bg-white ring-1 ring-[#C65A4B]/20">
+                    <TeduhTrendUpIcon className="size-6" />
                   </AvatarFallback>
                 </Avatar>
                 <div>
@@ -573,9 +574,9 @@ export function TeduhSimulator({
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 font-mono tabular-nums text-[11px]">
                 <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 ring-1 ring-[#063B4D]/10">
-                  <Avatar className="size-7.5 shrink-0 rounded-lg after:border-0">
-                    <AvatarFallback className="rounded-lg bg-[#063B4D]/10 text-[#063B4D]">
-                      <Calendar className="size-3.5" />
+                  <Avatar className="size-9 shrink-0 rounded-xl after:border-0">
+                    <AvatarFallback className="rounded-xl bg-[#F4F8F9] ring-1 ring-[#063B4D]/12">
+                      <TeduhCalendarIcon className="size-5.5" />
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0">
@@ -586,9 +587,9 @@ export function TeduhSimulator({
                   </div>
                 </div>
                 <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 ring-1 ring-[#D98A3A]/35">
-                  <Avatar className="size-7.5 shrink-0 rounded-lg after:border-0">
-                    <AvatarFallback className="rounded-lg bg-[#D98A3A]/18 text-[#9A5A17]">
-                      <SunMedium className="size-3.5" />
+                  <Avatar className="size-9 shrink-0 rounded-xl after:border-0">
+                    <AvatarFallback className="rounded-xl bg-[#FCF6EC] ring-1 ring-[#D98A3A]/22">
+                      <TeduhSunWorkerIcon className="size-5.5" />
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0">
@@ -599,9 +600,9 @@ export function TeduhSimulator({
                   </div>
                 </div>
                 <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 ring-1 ring-[#B8227B]/30">
-                  <Avatar className="size-7.5 shrink-0 rounded-lg after:border-0">
-                    <AvatarFallback className="rounded-lg bg-[#B8227B]/14 text-[#B8227B]">
-                      <Flame className="size-3.5" />
+                  <Avatar className="size-9 shrink-0 rounded-xl after:border-0">
+                    <AvatarFallback className="rounded-xl bg-[#FBF0F7] ring-1 ring-[#B8227B]/18">
+                      <TeduhFlameIcon className="size-5.5" />
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0">

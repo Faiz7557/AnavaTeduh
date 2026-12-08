@@ -1,27 +1,25 @@
 import { useMemo, useState } from "react";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import {
-  AlertOctagon,
-  ArrowRight,
-  Bike,
-  Check,
-  CheckCircle2,
-  Clock,
-  Droplets,
-  Flame,
-  HardHat,
-  HeartPulse,
-  LocateFixed,
-  MapPin,
-  PhoneCall,
-  Radio,
-  Share2,
-  Shield,
-  Sprout,
-  Sun,
-  Thermometer,
-  Umbrella,
-  WifiOff,
-} from "lucide-react";
+  TeduhBikeIcon,
+  TeduhClockIcon,
+  TeduhEmergencyIcon,
+  TeduhFlameIcon,
+  TeduhGpsIcon,
+  TeduhHardHatIcon,
+  TeduhHeartPulseIcon,
+  TeduhMapPinIcon,
+  TeduhPhoneEmergencyIcon,
+  TeduhRadioIcon,
+  TeduhShareIcon,
+  TeduhShieldCheckIcon,
+  TeduhSproutIcon,
+  TeduhSunWorkerIcon,
+  TeduhThermometerIcon,
+  TeduhUmbrellaIcon,
+  TeduhWaterDropIcon,
+  TeduhWifiOffIcon,
+} from "@/components/ui/teduh-icons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -185,15 +183,15 @@ export function TeduhClockMobile({
 
   const heroKpis: RoleHeroKpi[] = [
     {
-      icon: Thermometer,
+      icon: TeduhThermometerIcon,
       value: `${activePoint.ta.toFixed(1)}°C`,
       label: "Termometer HP Sekarang",
       caption: `Kelembapan ${activePoint.rh}% · Pukul ${activePoint.label} WIB`,
       accentClass: "text-[#063B4D]",
-      badgeClass: "bg-[#063B4D]/8 text-[#063B4D]",
+      badgeClass: "bg-[#F4F8F9]",
     },
     {
-      icon: Flame,
+      icon: TeduhFlameIcon,
       value: `${activeWbgt.toFixed(1)}°C`,
       label: "Panas Riil Badan (WBGT)",
       caption: `Status ${status.shortLabel} · NAB ${nabMain.toFixed(1)}°C`,
@@ -207,28 +205,28 @@ export function TeduhClockMobile({
               : "text-[#B8227B]",
       badgeClass:
         status.tier === "safe"
-          ? "bg-[#A6E3E0]/50 text-[#0A8F9D]"
+          ? "bg-[#ECF8F7]"
           : status.tier === "caution"
-            ? "bg-[#D98A3A]/16 text-[#9A5A17]"
+            ? "bg-[#FCF6EC]"
             : status.tier === "danger"
-              ? "bg-[#F6B7B4]/45 text-[#C65A4B]"
-              : "bg-[#B8227B]/12 text-[#B8227B]",
+              ? "bg-[#FDF2F0]"
+              : "bg-[#FBF0F7]",
     },
     {
-      icon: Umbrella,
+      icon: TeduhUmbrellaIcon,
       value: `-${shadeDrop.toFixed(1)}°C`,
       label: "Efek Berteduh Sekarang",
       caption: `Turun ke ${activePoint.wbgtShade.toFixed(1)}°C di bawah naungan`,
       accentClass: "text-[#55742E]",
-      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+      badgeClass: "bg-[#F3F7ED]",
     },
     {
-      icon: Clock,
+      icon: TeduhClockIcon,
       value: `${safeHoursCount}/12 Jam`,
       label: "Jendela Aman Hari Ini",
       caption: profession === "ojol" ? "BPU mulai Rp 280/hr (diskon 50%)" : "Proteksi BPU Rp 560/hari",
       accentClass: "text-[#0A8F9D]",
-      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+      badgeClass: "bg-[#ECF8F7]",
     },
   ];
 
@@ -241,9 +239,9 @@ export function TeduhClockMobile({
         badges={
           <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
             {liveForecast?.source === "live-open-meteo" ? (
-              <Radio className="size-3 text-[#0A8F9D]" />
+              <TeduhRadioIcon className="size-3.5" />
             ) : (
-              <WifiOff className="size-3" />
+              <TeduhWifiOffIcon className="size-3.5" />
             )}
             {liveForecast?.source === "live-open-meteo" ? "Live Hari Ini" : "Mode Offline 2024"}
           </Badge>
@@ -269,7 +267,7 @@ export function TeduhClockMobile({
         controls={
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
-              <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
+              <TeduhMapPinIcon className="size-5 shrink-0" />
               <select
                 aria-label="Pilih Lokasi Kerja Saya"
                 value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
@@ -306,7 +304,9 @@ export function TeduhClockMobile({
                 onClick={onUseGps}
                 disabled={gpsLoading}
               >
-                <LocateFixed className="size-3.5" />
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                  <TeduhGpsIcon className="size-3.5" />
+                </span>
                 <span>{gpsLoading ? "Mencari..." : "GPS Saya"}</span>
               </Button>
             </div>
@@ -317,7 +317,7 @@ export function TeduhClockMobile({
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#063B4D]/14 bg-white/94 px-5 text-sm font-semibold text-[#063B4D] shadow-xs hover:bg-[#ECF5F4] transition-colors"
             >
-              <Share2 className="size-4 text-[#6B8F3D]" />
+              <TeduhShareIcon className="size-4.5" />
               <span>Kirim ke WA</span>
             </a>
           </div>
@@ -424,9 +424,9 @@ export function TeduhClockMobile({
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {(
                 [
-                  ["ojol", "Ojol · Kurir · PKL", "Beban Sedang · 300W", Bike],
-                  ["konstruksi", "Tukang · Proyek", "Beban Berat · 400W", HardHat],
-                  ["petani", "Petani · Kebun", "Beban Berat · 400W", Sprout],
+                  ["ojol", "Ojol · Kurir · PKL", "Beban Sedang · 300W", TeduhBikeIcon],
+                  ["konstruksi", "Tukang · Proyek", "Beban Berat · 400W", TeduhHardHatIcon],
+                  ["petani", "Petani · Kebun", "Beban Berat · 400W", TeduhSproutIcon],
                 ] as const
               ).map(([id, label, sub, Icon]) => {
                 const active = profession === id;
@@ -442,16 +442,16 @@ export function TeduhClockMobile({
                         : "bg-[#F7FAF9] text-[#063B4D] ring-1 ring-[#063B4D]/10 hover:bg-[#ECF5F4]",
                     )}
                   >
-                    <Avatar className="size-10 shrink-0 rounded-xl after:border-0">
+                    <Avatar className="size-11.5 shrink-0 rounded-2xl after:border-0">
                       <AvatarFallback
                         className={cn(
-                          "rounded-xl",
+                          "rounded-2xl",
                           active
-                            ? "bg-[#4CC6C3]/25 text-[#A6E3E0]"
-                            : "bg-[#A6E3E0]/45 text-[#0A8F9D]",
+                            ? "bg-white/95 ring-1 ring-white/80 shadow-xs"
+                            : "bg-white ring-1 ring-[#063B4D]/12",
                         )}
                       >
-                        <Icon className="size-4.5" />
+                        <Icon className="size-7.5" />
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
@@ -481,7 +481,14 @@ export function TeduhClockMobile({
                     : "text-[#466873] hover:text-[#063B4D]",
                 )}
               >
-                <Sun className="size-4" />
+                <span
+                  className={cn(
+                    "inline-flex size-5.5 items-center justify-center rounded-full",
+                    !inShade ? "bg-white/95" : "",
+                  )}
+                >
+                  <TeduhSunWorkerIcon className="size-4" />
+                </span>
                 <span>Di Terik Langsung ({activePoint.wbgtOut.toFixed(1)}°C)</span>
               </button>
               <button
@@ -494,7 +501,14 @@ export function TeduhClockMobile({
                     : "text-[#466873] hover:text-[#063B4D]",
                 )}
               >
-                <Umbrella className="size-4" />
+                <span
+                  className={cn(
+                    "inline-flex size-5.5 items-center justify-center rounded-full",
+                    inShade ? "bg-white/95" : "",
+                  )}
+                >
+                  <TeduhUmbrellaIcon className="size-4" />
+                </span>
                 <span>Di Bawah Teduh ({activePoint.wbgtShade.toFixed(1)}°C)</span>
               </button>
             </div>
@@ -530,14 +544,14 @@ export function TeduhClockMobile({
             {/* 3 Simple High-Contrast Numbers */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <MetricTile
-                icon={Thermometer}
+                icon={TeduhThermometerIcon}
                 label="Termometer HP"
                 value={`${activePoint.ta.toFixed(1)}°C`}
                 caption={`Lembap ${activePoint.rh}% · Tampak biasa?`}
                 tone="neutral"
               />
               <MetricTile
-                icon={Flame}
+                icon={TeduhFlameIcon}
                 label="Panas di Badan (WBGT)"
                 value={`${activeWbgt.toFixed(1)}°C`}
                 caption={`Status: ${status.shortLabel} (NAB ${status.thresholdUsed.toFixed(1)}°C)`}
@@ -552,7 +566,7 @@ export function TeduhClockMobile({
                 }
               />
               <MetricTile
-                icon={Umbrella}
+                icon={TeduhUmbrellaIcon}
                 label="Efek Berteduh"
                 value={`-${shadeDrop.toFixed(1)}°C`}
                 caption={`Jadi ${activePoint.wbgtShade.toFixed(1)}°C di bawah naungan`}
@@ -613,7 +627,7 @@ export function TeduhClockMobile({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Clock className="size-4 text-[#0A8F9D]" />
+                    <TeduhClockIcon className="size-5" />
                     <span className="font-display text-xs font-semibold uppercase tracking-wider text-[#063B4D]">
                       Yang Perlu Anda Lakukan Sekarang
                     </span>
@@ -630,22 +644,22 @@ export function TeduhClockMobile({
                   {guidance.bullets.map((b, i) => {
                     const meta =
                       i === 0
-                        ? { icon: Clock, title: "Pola Kerja–Teduh" }
+                        ? { icon: TeduhClockIcon, title: "Pola Kerja–Teduh" }
                         : i === 1
-                          ? { icon: Droplets, title: "Aturan Minum" }
-                          : { icon: Umbrella, title: "Tips Lapangan" };
+                          ? { icon: TeduhWaterDropIcon, title: "Aturan Minum" }
+                          : { icon: TeduhUmbrellaIcon, title: "Tips Lapangan" };
                     const BulletIcon = meta.icon;
                     return (
                       <div
                         key={i}
                         className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/8 space-y-1.5"
                       >
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <span
-                            className="flex size-5 shrink-0 items-center justify-center rounded-md text-white"
-                            style={{ backgroundColor: status.color }}
+                            className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#F7FAF9] ring-1"
+                            style={{ ["--tw-ring-color" as string]: `${status.color}40` }}
                           >
-                            <BulletIcon className="size-3" />
+                            <BulletIcon className="size-5" />
                           </span>
                           <span className="font-display text-[11px] font-semibold text-[#063B4D]">
                             {meta.title}
@@ -672,15 +686,12 @@ export function TeduhClockMobile({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
-                    <AvatarFallback
-                      className="rounded-xl bg-white"
-                      style={{ color: triage.color }}
-                    >
+                  <Avatar className="size-11 shrink-0 rounded-2xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-2xl bg-white ring-1 ring-[#063B4D]/10">
                       {triage.callEmergency ? (
-                        <AlertOctagon className="size-5" />
+                        <TeduhEmergencyIcon className="size-7" />
                       ) : (
-                        <HeartPulse className="size-5" />
+                        <TeduhHeartPulseIcon className="size-7" />
                       )}
                     </AvatarFallback>
                   </Avatar>
@@ -695,9 +706,11 @@ export function TeduhClockMobile({
                 </div>
                 <a
                   href="tel:119"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#B8227B] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-xs hover:bg-[#931861]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#B8227B] px-3 py-1 font-mono text-[11px] font-bold text-white shadow-xs hover:bg-[#931861]"
                 >
-                  <PhoneCall className="size-3" />
+                  <span className="inline-flex size-4.5 items-center justify-center rounded-full bg-white/95">
+                    <TeduhPhoneEmergencyIcon className="size-3.5" />
+                  </span>
                   <span>DARURAT 119 / 112</span>
                 </a>
               </div>
@@ -783,9 +796,9 @@ export function TeduhClockMobile({
             <TropicalFreshCard tone="canopy" motif="monstera" className="space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Avatar className="size-9.5 shrink-0 rounded-xl after:border-0 shadow-xs">
-                    <AvatarFallback className="rounded-xl bg-white text-[#55742E]">
-                      <Shield className="size-4.5" />
+                  <Avatar className="size-11 shrink-0 rounded-2xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-2xl bg-white ring-1 ring-[#6B8F3D]/20">
+                      <TeduhShieldCheckIcon className="size-7" />
                     </AvatarFallback>
                   </Avatar>
                   <div>

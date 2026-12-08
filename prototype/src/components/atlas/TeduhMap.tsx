@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { Pause, Play } from "lucide-react";
 import {
-  Flame,
-  Layers,
-  MapPin,
-  Mountain,
-  Pause,
-  Play,
-  Thermometer,
-  ThermometerSun,
-  Users,
-  Wallet,
-} from "lucide-react";
+  TeduhFlameIcon,
+  TeduhLayersIcon,
+  TeduhMapPinIcon,
+  TeduhMountainIcon,
+  TeduhThermometerIcon,
+  TeduhThermometerSunIcon,
+  TeduhUsersIcon,
+  TeduhWalletIcon,
+} from "@/components/ui/teduh-icons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -258,7 +257,7 @@ export function TeduhMap({
                   : "text-[#466873] hover:text-[#063B4D]",
               )}
             >
-              <Thermometer className="size-3.5 text-[#D98A3A]" />
+              <TeduhThermometerIcon className="size-4" />
               <span>Termometer Biasa (Tmax)</span>
             </button>
             <button
@@ -271,7 +270,14 @@ export function TeduhMap({
                   : "text-[#466873] hover:text-[#063B4D]",
               )}
             >
-              <Flame className="size-3.5" />
+              <span
+                className={cn(
+                  "inline-flex size-4.5 items-center justify-center rounded-full",
+                  layer === "wbgt" ? "bg-white/95" : "",
+                )}
+              >
+                <TeduhFlameIcon className="size-3.5" />
+              </span>
               <span>WBGT Menipu (96,8%)</span>
             </button>
             <button
@@ -284,7 +290,14 @@ export function TeduhMap({
                   : "text-[#466873] hover:text-[#063B4D]",
               )}
             >
-              <Layers className="size-3.5" />
+              <span
+                className={cn(
+                  "inline-flex size-4.5 items-center justify-center rounded-full",
+                  layer === "cluster" ? "bg-white/95" : "",
+                )}
+              >
+                <TeduhLayersIcon className="size-3.5" />
+              </span>
               <span>4 Klaster GMM</span>
             </button>
           </div>
@@ -481,8 +494,8 @@ export function TeduhMap({
                 </div>
               )}
 
-              <span className="inline-flex items-center gap-1 text-[#063B4D] font-semibold">
-                <Mountain className="size-3.5 text-[#0A8F9D]" />
+              <span className="inline-flex items-center gap-1.5 text-[#063B4D] font-semibold">
+                <TeduhMountainIcon className="size-4.5" />
                 Arsir Laguna = Quality Gate Elevasi
               </span>
             </div>
@@ -580,19 +593,19 @@ export function TeduhMap({
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Avatar className="size-10 rounded-xl after:border-0">
+                  <Avatar className="size-11.5 rounded-2xl after:border-0">
                     <AvatarFallback
                       className={cn(
-                        "rounded-xl",
+                        "rounded-2xl",
                         inspectedProv.elev_flag_high
-                          ? "bg-[#A6E3E0]/55 text-[#063B4D]"
-                          : "bg-[#A6E3E0]/45 text-[#0A8F9D]",
+                          ? "bg-[#EEF7F9] ring-1 ring-[#063B4D]/14"
+                          : "bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18",
                       )}
                     >
                       {inspectedProv.elev_flag_high ? (
-                        <Mountain className="size-5" />
+                        <TeduhMountainIcon className="size-7" />
                       ) : (
-                        <MapPin className="size-5" />
+                        <TeduhMapPinIcon className="size-7" />
                       )}
                     </AvatarFallback>
                   </Avatar>
@@ -613,7 +626,7 @@ export function TeduhMap({
                   <div className="space-y-2 text-xs text-[#063B4D]">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-display font-semibold text-[#063B4D]">
-                        <Mountain className="size-3.5 text-[#0A8F9D]" />
+                        <TeduhMountainIcon className="size-4.5" />
                         Quality Gate Elevasi
                       </span>
                       <span className="rounded-full bg-[#063B4D] px-2 py-0.5 font-mono text-[10px] font-bold text-[#A6E3E0]">
@@ -633,7 +646,7 @@ export function TeduhMap({
               <div className="grid grid-cols-2 gap-2.5">
                 <MetricTile
                   compact
-                  icon={Flame}
+                  icon={TeduhFlameIcon}
                   label="WBGT >27,5°C"
                   value={
                     <>
@@ -645,21 +658,21 @@ export function TeduhMap({
                 />
                 <MetricTile
                   compact
-                  icon={ThermometerSun}
+                  icon={TeduhThermometerSunIcon}
                   label="Luput Termo."
                   value={`${inspectedProv.share_menipu_pct.toFixed(1)}%`}
                   tone="danger"
                 />
                 <MetricTile
                   compact
-                  icon={Users}
+                  icon={TeduhUsersIcon}
                   label="Informal"
                   value={`${inspectedProv.informal_pct_2025.toFixed(1)}%`}
                   tone="neutral"
                 />
                 <MetricTile
                   compact
-                  icon={Wallet}
+                  icon={TeduhWalletIcon}
                   label="Erosi Upah"
                   value={`Rp ${inspectedProv.kerugian_ekonomi_mid_triliun_rp.toFixed(1)} T`}
                   tone="primary"
@@ -714,7 +727,7 @@ export function TeduhMap({
             {/* Quick Case-Study Shortcuts */}
             <div className="mt-4 border-t border-foreground/8 pt-3.5">
               <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <MapPin className="size-3.5 text-primary" />
+                <TeduhMapPinIcon className="size-4" />
                 Sorotan Cepat Juri
               </div>
               <div className="flex flex-wrap gap-1.5">

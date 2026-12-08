@@ -13,16 +13,15 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import {
-  ArrowDown,
-  ArrowRight,
-  FlaskConical,
-  HardHat,
-  Landmark,
-  ShieldCheck,
-  SunMedium,
-  Thermometer,
-} from "lucide-react";
+  TeduhFlaskIcon,
+  TeduhHardHatIcon,
+  TeduhLandmarkIcon,
+  TeduhShieldCheckIcon,
+  TeduhSunWorkerIcon,
+  TeduhThermometerSunIcon,
+} from "@/components/ui/teduh-icons";
 import { TeduhBrandLockup } from "@/components/ui/tropical-brand";
 import type { TeduhRole } from "@/types/teduh";
 
@@ -1223,7 +1222,9 @@ function Lines({
           className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/40 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-md"
           style={{ fontFamily: MONO }}
         >
-          <ShieldCheck className="size-3.5 text-emerald-300 shrink-0" />
+          <span className="inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-white/92">
+            <TeduhShieldCheckIcon className="size-3.5" />
+          </span>
           {beat.proofBadge}
         </span>
       </motion.div>
@@ -1240,7 +1241,9 @@ function Lines({
                 className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-black/40 px-5 text-[13.5px] font-semibold text-white backdrop-blur-md transition-[transform,background-color] duration-200 hover:bg-white/20 active:scale-[0.97] cursor-pointer"
                 style={{ fontFamily: SANS }}
               >
-                <SunMedium className="size-4 text-[#FDE68A]" />
+                <span className="inline-flex size-6 items-center justify-center rounded-full bg-white/95">
+                  <TeduhSunWorkerIcon className="size-4.5" />
+                </span>
                 <span>Cek 3-Detik Pekerja</span>
               </button>
             ) : null}
@@ -1250,10 +1253,10 @@ function Lines({
             <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-1.5 pt-0.5">
               {(
                 [
-                  ["kebijakan", "Kebijakan", Landmark],
-                  ["koordinator", "Koordinator", HardHat],
-                  ["pekerja", "Pekerja", SunMedium],
-                  ["riset", "Lab Sains", FlaskConical],
+                  ["kebijakan", "Kebijakan", TeduhLandmarkIcon],
+                  ["koordinator", "Koordinator", TeduhHardHatIcon],
+                  ["pekerja", "Pekerja", TeduhSunWorkerIcon],
+                  ["riset", "Lab Sains", TeduhFlaskIcon],
                 ] as const
               ).map(([rId, lbl, Icon]) => (
                 <button
@@ -1263,7 +1266,9 @@ function Lines({
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md transition-colors hover:bg-white/20 cursor-pointer"
                   style={{ fontFamily: SANS }}
                 >
-                  <Icon className="size-3 text-[#99F6E4]" />
+                  <span className="inline-flex size-4.5 items-center justify-center rounded-full bg-white/92">
+                    <Icon className="size-3.5" />
+                  </span>
                   <span>{lbl}</span>
                 </button>
               ))}
@@ -1316,7 +1321,9 @@ function ThermalTelemetryRail({
             className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70"
             style={{ fontFamily: MONO }}
           >
-            <Thermometer className="size-3.5 text-amber-300" />
+            <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/92">
+              <TeduhThermometerSunIcon className="size-4" />
+            </span>
             KONTRAS TERMOMETER VS WBGT
           </span>
           <span
@@ -1444,10 +1451,10 @@ function TopBar({
         <div className="inline-flex items-center gap-1 rounded-full border border-white/18 bg-black/35 p-1 backdrop-blur-md">
           {(
             [
-              ["kebijakan", "Kebijakan", Landmark],
-              ["koordinator", "Koordinator", HardHat],
-              ["pekerja", "Pekerja", SunMedium],
-              ["riset", "Lab Sains", FlaskConical],
+              ["kebijakan", "Kebijakan", TeduhLandmarkIcon],
+              ["koordinator", "Koordinator", TeduhHardHatIcon],
+              ["pekerja", "Pekerja", TeduhSunWorkerIcon],
+              ["riset", "Lab Sains", TeduhFlaskIcon],
             ] as const
           ).map(([rId, lbl, Icon]) => (
             <button
@@ -1456,7 +1463,9 @@ function TopBar({
               onClick={() => onSelectRole?.(rId)}
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/90 transition-colors hover:bg-white/20 hover:text-white active:scale-[0.97] cursor-pointer"
             >
-              <Icon className="size-3.5 text-[#99F6E4]" />
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/92">
+                <Icon className="size-3.5" />
+              </span>
               <span className="hidden sm:inline">{lbl}</span>
             </button>
           ))}

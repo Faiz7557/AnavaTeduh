@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
 import {
-  ChartNoAxesCombined,
-  CirclePercent,
-  Flame,
-  Globe2,
-  MapPin,
-  ShieldCheck,
-  ThermometerSun,
-  Umbrella,
-  Wallet,
-} from "lucide-react";
+  TeduhChartBarIcon,
+  TeduhFlameIcon,
+  TeduhGlobeIcon,
+  TeduhMapPinIcon,
+  TeduhPercentIcon,
+  TeduhShieldCheckIcon,
+  TeduhThermometerSunIcon,
+  TeduhUmbrellaIcon,
+  TeduhWalletIcon,
+} from "@/components/ui/teduh-icons";
 import SalesMetricsCard, {
   type CohortIndicator,
   type RevenueSlice,
@@ -94,7 +94,7 @@ export function TeduhExecutiveOverview({
             : "text-[#466873] hover:text-[#063B4D]",
         )}
       >
-        <Globe2 className="size-3.5 text-[#0A8F9D]" />
+        <TeduhGlobeIcon className="size-4" />
         <span>Nasional (38 Prov)</span>
       </button>
       <button
@@ -109,7 +109,14 @@ export function TeduhExecutiveOverview({
             : "text-[#466873] hover:text-[#063B4D]",
         )}
       >
-        <MapPin className="size-3.5" />
+        <span
+          className={cn(
+            "inline-flex size-4.5 items-center justify-center rounded-full",
+            scope === "province" ? "bg-white/95" : "",
+          )}
+        >
+          <TeduhMapPinIcon className="size-3.5" />
+        </span>
         <span className="max-w-36 truncate">{province.provinsi}</span>
       </button>
     </div>
@@ -118,34 +125,34 @@ export function TeduhExecutiveOverview({
   if (scope === "province") {
     const provMetrics: SalesMetric[] = [
       {
-        icon: Flame,
+        icon: TeduhFlameIcon,
         title: "Hari WBGT >27,5°C",
         value: `${province.hari_exceed_275_2024} hr/thn`,
         caption: `Tren ${province.mk_d275_decade >= 0 ? "+" : ""}${province.mk_d275_decade.toFixed(1)} hr/dekade`,
-        badgeClassName: "bg-[#B8227B]/12 text-[#B8227B]",
+        badgeClassName: "bg-[#FBF0F7] ring-1 ring-[#B8227B]/18",
         valueClassName: "text-[#B8227B]",
       },
       {
-        icon: ThermometerSun,
+        icon: TeduhThermometerSunIcon,
         title: "Luput Termometer",
         value: `${province.share_menipu_pct.toFixed(1)}%`,
         caption: `Tmax rerata ${province.t2m_max_mean_2024.toFixed(1)}°C`,
-        badgeClassName: "bg-[#F6B7B4]/45 text-[#C65A4B]",
+        badgeClassName: "bg-[#FDF2F0] ring-1 ring-[#C65A4B]/20",
         valueClassName: "text-[#C65A4B]",
       },
       {
-        icon: Wallet,
+        icon: TeduhWalletIcon,
         title: "Erosi Upah (Mid)",
         value: `Rp ${province.kerugian_ekonomi_mid_triliun_rp.toFixed(2)} T`,
         caption: `${Math.round(province.est_pekerja_informal_ribu).toLocaleString("id-ID")} rb pekerja informal`,
-        badgeClassName: "bg-[#063B4D]/8 text-[#063B4D]",
+        badgeClassName: "bg-[#F4F8F9] ring-1 ring-[#063B4D]/12",
       },
       {
-        icon: ShieldCheck,
+        icon: TeduhShieldCheckIcon,
         title: "Subsidi BPU APBD",
         value: `Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M`,
         caption: `Rp ${sim.bpuMonthlyTariffRp.toLocaleString("id-ID")}/bln · rasio ${sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}`,
-        badgeClassName: "bg-[#A6E3E0]/45 text-[#0A8F9D]",
+        badgeClassName: "bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18",
         valueClassName: "text-[#0A8F9D]",
       },
     ];
@@ -173,12 +180,12 @@ export function TeduhExecutiveOverview({
 
     const provIndicators: CohortIndicator[] = [
       {
-        icon: ChartNoAxesCombined,
+        icon: TeduhChartBarIcon,
         label: `Erosi Teredam Rp ${sim.econSavedTriliunRp.toFixed(2)} T/thn`,
         sublabel: `Hemat ${sim.wlfSavedPp.toFixed(1)} pp WLF (${simParams.outdoorSharePct}% outdoor)`,
       },
       {
-        icon: CirclePercent,
+        icon: TeduhPercentIcon,
         label: `Cakupan ${Math.round(sim.bpuWorkersCoveredRibu).toLocaleString("id-ID")} rb Pekerja BPU`,
         sublabel: `Sasaran ${simParams.bpuCoveragePct}% · pagu Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M/thn`,
       },
@@ -200,8 +207,8 @@ export function TeduhExecutiveOverview({
             name: `${province.provinsi} · ${province.ibukota}`,
             email: `${province.tipologi_gmm} · Elevasi ~${province.elev_m_approx} m dpl`,
             logoNode: (
-              <div className="flex size-10.5 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
-                <MapPin className="size-5" />
+              <div className="flex size-11.5 shrink-0 items-center justify-center rounded-2xl bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/20">
+                <TeduhMapPinIcon className="size-7" />
               </div>
             ),
           }}
@@ -244,35 +251,35 @@ export function TeduhExecutiveOverview({
   // Default: Verified National Executive Overview (38 Provinces)
   const nationalMetrics: SalesMetric[] = [
     {
-      icon: Flame,
+      icon: TeduhFlameIcon,
       title: "Hari Termometer Menipu",
       value: `${nationalClusterStats.menipuPct.toFixed(1).replace(".", ",")}%`,
       caption: "WBGT >27,5°C saat Tmax ≤ 33°C (2024)",
-      badgeClassName: "bg-[#F6B7B4]/45 text-[#C65A4B]",
+      badgeClassName: "bg-[#FDF2F0] ring-1 ring-[#C65A4B]/20",
       valueClassName: "text-[#C65A4B]",
     },
     {
-      icon: Wallet,
+      icon: TeduhWalletIcon,
       title: "Erosi Upah Informal",
       value: `Rp ${nationalClusterStats.grandTotal.toFixed(1).replace(".", ",")} T/thn`,
       caption: "Rentang Rp 98,2–335,9 T · FEB UGM",
-      badgeClassName: "bg-[#B8227B]/12 text-[#B8227B]",
+      badgeClassName: "bg-[#FBF0F7] ring-1 ring-[#B8227B]/18",
       valueClassName: "text-[#B8227B]",
     },
     {
-      icon: ShieldCheck,
+      icon: TeduhUmbrellaIcon,
       title: "Reduksi Shift + Shelter",
       value: "-82,4%",
       caption: "Yogyakarta/UGM: -93,8% jam bahaya",
-      badgeClassName: "bg-[#A6E3E0]/45 text-[#0A8F9D]",
+      badgeClassName: "bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18",
       valueClassName: "text-[#0A8F9D]",
     },
     {
-      icon: Umbrella,
+      icon: TeduhShieldCheckIcon,
       title: "Subsidi BPJS TK BPU",
       value: "Rp 16.800/bln",
       caption: "Pagu Rp 6,73 T/thn nasional (JKK+JKM)",
-      badgeClassName: "bg-[#6B8F3D]/15 text-[#55742E]",
+      badgeClassName: "bg-[#F3F7ED] ring-1 ring-[#6B8F3D]/20",
     },
   ];
 
@@ -299,12 +306,12 @@ export function TeduhExecutiveOverview({
 
   const nationalIndicators: CohortIndicator[] = [
     {
-      icon: ChartNoAxesCombined,
+      icon: TeduhChartBarIcon,
       label: `Hemat Produktivitas Rp ${nationalClusterStats.totalHemat.toFixed(1).replace(".", ",")} T/thn`,
       sublabel: "Kombinasi shift pagi–sore & tenda blok 80% radiasi",
     },
     {
-      icon: CirclePercent,
+      icon: TeduhPercentIcon,
       label: `Pagu BPU Rp ${nationalClusterStats.bpuTriliun.toFixed(2).replace(".", ",")} T/thn (${nationalClusterStats.ratio.toFixed(1).replace(".", ",")}× rasio)`,
       sublabel: "Validasi 2024: n = 13.908 · r = 0,981 · RMSE 0,50°C",
     },

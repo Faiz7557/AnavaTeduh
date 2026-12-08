@@ -1,20 +1,20 @@
 import { useMemo } from "react";
+import { ArrowRight } from "lucide-react";
 import {
-  ArrowRight,
-  FileText,
-  Flame,
-  FlaskConical,
-  HardHat,
-  Landmark,
-  Layers,
-  Map as MapIcon,
-  MapPin,
-  Mountain,
-  ShieldCheck,
-  SlidersHorizontal,
-  Umbrella,
-  Wallet,
-} from "lucide-react";
+  TeduhDocumentIcon,
+  TeduhFlameIcon,
+  TeduhFlaskIcon,
+  TeduhHardHatIcon,
+  TeduhLandmarkIcon,
+  TeduhLayersIcon,
+  TeduhMapIcon,
+  TeduhMapPinIcon,
+  TeduhMountainIcon,
+  TeduhShieldCheckIcon,
+  TeduhSlidersIcon,
+  TeduhUmbrellaIcon,
+  TeduhWalletIcon,
+} from "@/components/ui/teduh-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { RoleTropicalHero, type RoleHeroKpi } from "@/components/ui/role-tropical-hero";
@@ -72,36 +72,36 @@ export function PolicyWorkspace({
 
   const heroKpis: RoleHeroKpi[] = [
     {
-      icon: Flame,
+      icon: TeduhFlameIcon,
       value: `${province.hari_exceed_275_2024} hr`,
       label: "Hari WBGT >27,5°C (2024)",
       caption: `${province.share_menipu_pct.toFixed(1)}% luput termometer ≤33°C`,
       accentClass: "text-[#C65A4B]",
-      badgeClass: "bg-[#F6B7B4]/45 text-[#C65A4B]",
+      badgeClass: "bg-[#FDF2F0]",
     },
     {
-      icon: Wallet,
+      icon: TeduhWalletIcon,
       value: `Rp ${province.kerugian_ekonomi_mid_triliun_rp.toFixed(2)} T`,
       label: "Erosi Upah Provinsi / Thn",
       caption: `${Math.round(province.est_pekerja_informal_ribu).toLocaleString("id-ID")} rb pekerja informal`,
       accentClass: "text-[#B8227B]",
-      badgeClass: "bg-[#B8227B]/12 text-[#B8227B]",
+      badgeClass: "bg-[#FBF0F7]",
     },
     {
-      icon: Umbrella,
+      icon: TeduhUmbrellaIcon,
       value: `-${sim.reductionPct.toFixed(1)}%`,
       label: "Reduksi Skenario Aktif",
       caption: `Shift ${simParams.shiftPreset.toUpperCase()} + Shelter ${simParams.shelterPct}%`,
       accentClass: "text-[#0A8F9D]",
-      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+      badgeClass: "bg-[#ECF8F7]",
     },
     {
-      icon: ShieldCheck,
+      icon: TeduhShieldCheckIcon,
       value: `Rp ${sim.bpuCostMiliarRpYr.toFixed(1)} M`,
       label: "Pagu Subsidi BPU / Thn",
       caption: `Rp ${sim.bpuMonthlyTariffRp.toLocaleString("id-ID")}/bln · rasio ${sim.benefitCostRatio > 0 ? `${sim.benefitCostRatio.toFixed(1)}×` : "—"}`,
       accentClass: "text-[#55742E]",
-      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+      badgeClass: "bg-[#F3F7ED]",
     },
   ];
 
@@ -113,7 +113,7 @@ export function PolicyWorkspace({
         eyebrow="ROLE 1 · COMMAND CENTER KEBIJAKAN · 38 PROVINSI"
         badges={
           <Badge variant="safe">
-            <Landmark className="size-3" />
+            <TeduhLandmarkIcon className="size-3.5" />
             UU 23/2014 · Permenaker 5/2018 · Perbup Sleman 45/2022
           </Badge>
         }
@@ -138,7 +138,7 @@ export function PolicyWorkspace({
         controls={
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
-              <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
+              <TeduhMapPinIcon className="size-5 shrink-0" />
               <select
                 aria-label="Pilih Provinsi Fokus Kebijakan"
                 value={province.provinsi}
@@ -152,7 +152,9 @@ export function PolicyWorkspace({
                 ))}
               </select>
               <Button size="sm" variant="canopy" className="h-9 px-4" onClick={onPrintPolicyBrief}>
-                <FileText className="size-3.5" />
+                <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                  <TeduhDocumentIcon className="size-3.5" />
+                </span>
                 <span>Policy Brief</span>
               </Button>
             </div>
@@ -163,7 +165,7 @@ export function PolicyWorkspace({
               className="h-12 bg-white/92 backdrop-blur-xs"
               onClick={onHandoffToCoordinator}
             >
-              <HardHat className="size-4 text-[#6B8F3D]" />
+              <TeduhHardHatIcon className="size-5" />
               <span>Teruskan ke Korlap</span>
             </Button>
           </div>
@@ -177,7 +179,7 @@ export function PolicyWorkspace({
               <Badge variant={province.elev_flag_high === 1 ? "gate" : "safe"} className="font-mono text-[10px]">
                 {province.elev_flag_high === 1 ? (
                   <>
-                    <Mountain className="size-3" /> Quality Gate
+                    <TeduhMountainIcon className="size-3.5" /> Quality Gate
                   </>
                 ) : (
                   `Skor ${province.teduh_risk_score.toFixed(1)}/100`
@@ -203,9 +205,9 @@ export function PolicyWorkspace({
             <div className="space-y-1.5 pt-1 text-xs">
               {(
                 [
-                  ["policy-map", "01", "Peta Kontras 38 Prov", "Tmax vs WBGT 96,8% & Time-Machine 2050", MapIcon],
-                  ["policy-matrix", "02", "Triase & Mandat UU 23/2014", "Pisahkan peran Disnaker Prov vs Kab/Kota", Layers],
-                  ["policy-simulator", "03", "Simulator & 4 Kanal BPU", "APBD · DBHCHT · Dana Desa · CSR SERTAKAN", SlidersHorizontal],
+                  ["policy-map", "01", "Peta Kontras 38 Prov", "Tmax vs WBGT 96,8% & Time-Machine 2050", TeduhMapIcon],
+                  ["policy-matrix", "02", "Triase & Mandat UU 23/2014", "Pisahkan peran Disnaker Prov vs Kab/Kota", TeduhLayersIcon],
+                  ["policy-simulator", "03", "Simulator & 4 Kanal BPU", "APBD · DBHCHT · Dana Desa · CSR SERTAKAN", TeduhSlidersIcon],
                 ] as const
               ).map(([secId, num, title, sub, Icon]) => (
                 <button
@@ -214,12 +216,12 @@ export function PolicyWorkspace({
                   onClick={() => jumpTo(secId)}
                   className="group flex w-full items-center gap-2.5 rounded-2xl bg-[#F7FAF9] p-2 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#0A8F9D]/30 cursor-pointer"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#0A8F9D] font-mono text-[10px] font-bold text-white">
-                    {num}
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#063B4D]/10 shadow-2xs">
+                    <Icon className="size-5.5" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#0A8F9D]">
-                      <Icon className="size-3 text-[#0A8F9D]" />
+                      <span className="font-mono text-[10px] font-bold text-[#0A8F9D]">{num}</span>
                       <span>{title}</span>
                     </div>
                     <div className="truncate text-[10.5px] text-[#466873]">{sub}</div>
@@ -301,7 +303,9 @@ export function PolicyWorkspace({
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Button variant="canopy" size="lg" onClick={onHandoffToCoordinator}>
-                <HardHat className="size-4" />
+                <span className="inline-flex size-5.5 items-center justify-center rounded-full bg-white/95">
+                  <TeduhHardHatIcon className="size-4" />
+                </span>
                 <span>Teruskan ke Koordinator</span>
                 <ArrowRight className="size-4" />
               </Button>
@@ -311,7 +315,7 @@ export function PolicyWorkspace({
                 className="bg-white/95"
                 onClick={onOpenScienceLab}
               >
-                <FlaskConical className="size-4 text-[#B8227B]" />
+                <TeduhFlaskIcon className="size-5" />
                 <span>Audit di Lab Sains</span>
               </Button>
             </div>

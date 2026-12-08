@@ -1,31 +1,28 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentType } from "react";
+import { ArrowRight, Check, CheckSquare, Copy, Square } from "lucide-react";
 import {
-  ArrowRight,
-  Bike,
-  Calendar,
-  Check,
-  CheckSquare,
-  ClipboardCheck,
-  Clock,
-  Copy,
-  Download,
-  Droplets,
-  HardHat,
-  HeartHandshake,
-  MapPin,
-  MessageSquareText,
-  Mountain,
-  Radio,
-  Share2,
-  ShieldCheck,
-  Sprout,
-  Square,
-  Sun,
-  SunMedium,
-  Umbrella,
-  Users,
-  WifiOff,
-} from "lucide-react";
+  TeduhBikeIcon,
+  TeduhBroadcastIcon,
+  TeduhCalendarIcon,
+  TeduhClipboardIcon,
+  TeduhClockIcon,
+  TeduhDownloadIcon,
+  TeduhGallonIcon,
+  TeduhHandshakeIcon,
+  TeduhHardHatIcon,
+  TeduhMapPinIcon,
+  TeduhMountainIcon,
+  TeduhRadioIcon,
+  TeduhShareIcon,
+  TeduhShieldCheckIcon,
+  TeduhSproutIcon,
+  TeduhSunWorkerIcon,
+  TeduhUmbrellaIcon,
+  TeduhUsersIcon,
+  TeduhWaterDropIcon,
+  TeduhWifiOffIcon,
+  type TeduhIconProps,
+} from "@/components/ui/teduh-icons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -85,7 +82,7 @@ const TRACK_CONFIG: Record<
     defaultWorkload: WorkloadWatts;
     defaultWaTone: WaTone;
     defaultTariff: BpuTariffScheme;
-    icon: typeof HardHat;
+    icon: ComponentType<TeduhIconProps>;
     checklistTitle: string;
     checklistItems: string[];
     bpuChannelHint: string;
@@ -99,7 +96,7 @@ const TRACK_CONFIG: Record<
     defaultWorkload: 400,
     defaultWaTone: "mandor",
     defaultTariff: "reguler",
-    icon: HardHat,
+    icon: TeduhHardHatIcon,
     checklistTitle: "Checklist Apel Pagi & SMKK Iklim Panas",
     checklistItems: [
       "Pengecoran & angkut material berat dijadwalkan pukul 06.00–11.00 & 15.00–17.00.",
@@ -119,7 +116,7 @@ const TRACK_CONFIG: Record<
     defaultWorkload: 300,
     defaultWaTone: "santai",
     defaultTariff: "diskon50",
-    icon: Bike,
+    icon: TeduhBikeIcon,
     checklistTitle: "Checklist Kesiapan Basecamp & Pos Teduh Ojol",
     checklistItems: [
       "Sebar kartu jam aman harian di grup WA komunitas sebelum pukul 09.00 WIB.",
@@ -139,7 +136,7 @@ const TRACK_CONFIG: Record<
     defaultWorkload: 400,
     defaultWaTone: "jawa",
     defaultTariff: "reguler",
-    icon: Sprout,
+    icon: TeduhSproutIcon,
     checklistTitle: "Checklist Lapangan Gapoktan & Kader Pos UKK",
     checklistItems: [
       "Arahkan mencangkul/panen berat pada fajar (05.30–10.30); sortir hasil di saung teduh.",
@@ -497,36 +494,36 @@ export function CoordinatorWorkspace({
 
   const heroKpis: RoleHeroKpi[] = [
     {
-      icon: Droplets,
+      icon: TeduhWaterDropIcon,
       value: `${crewPlan.totalLitersDay.toLocaleString("id-ID")} L`,
       label: `Kebutuhan Air (${crewSize} Kru)`,
       caption: `${crewPlan.litersPerWorkerDay} L/orang · shift 8 jam`,
       accentClass: "text-[#0A8F9D]",
-      badgeClass: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+      badgeClass: "bg-[#ECF8F7]",
     },
     {
-      icon: Droplets,
+      icon: TeduhGallonIcon,
       value: `${crewPlan.gallons19L} Galon`,
       label: "Logistik Galon 19L & Oralit",
       caption: `+ ${crewPlan.electrolyteSachets} sachet elektrolit/hari`,
       accentClass: "text-[#55742E]",
-      badgeClass: "bg-[#6B8F3D]/16 text-[#55742E]",
+      badgeClass: "bg-[#F3F7ED]",
     },
     {
-      icon: Umbrella,
+      icon: TeduhUmbrellaIcon,
       value: `-${crewPlan.meanShadeDropC.toFixed(1)}°C`,
       label: "Efek Tenda / Naungan",
       caption: `Jaga +${crewPlan.wlfSavedPp} pp kapasitas kerja`,
       accentClass: "text-[#D98A3A]",
-      badgeClass: "bg-[#D98A3A]/16 text-[#9A5A17]",
+      badgeClass: "bg-[#FCF6EC]",
     },
     {
-      icon: ShieldCheck,
+      icon: TeduhShieldCheckIcon,
       value: `Rp ${(collectiveBpu.monthlyTotalRp / 1000).toLocaleString("id-ID")} rb`,
       label: "Kolektif BPU Tim / Bln",
       caption: `${crewSize} org · Rp ${collectiveBpu.monthlyPerWorkerRp.toLocaleString("id-ID")}/bln`,
       accentClass: "text-[#B8227B]",
-      badgeClass: "bg-[#B8227B]/12 text-[#B8227B]",
+      badgeClass: "bg-[#FBF0F7]",
     },
   ];
 
@@ -541,9 +538,9 @@ export function CoordinatorWorkspace({
             <Badge variant="canopy">{trackMeta.legalBadge}</Badge>
             <Badge variant={liveForecast?.source === "live-open-meteo" ? "safe" : "secondary"}>
               {liveForecast?.source === "live-open-meteo" ? (
-                <Radio className="size-3 text-[#0A8F9D]" />
+                <TeduhRadioIcon className="size-3.5" />
               ) : (
-                <WifiOff className="size-3" />
+                <TeduhWifiOffIcon className="size-3.5" />
               )}
               {liveForecast?.source === "live-open-meteo" ? "Live Open-Meteo" : "Klimatologi 2024"}
             </Badge>
@@ -570,7 +567,7 @@ export function CoordinatorWorkspace({
         controls={
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white/95 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.18)] max-w-md">
-              <MapPin className="size-4 shrink-0 text-[#6B8F3D]" />
+              <TeduhMapPinIcon className="size-5 shrink-0" />
               <select
                 aria-label="Pilih Lokasi Operasi Lapangan"
                 value={activeCity ? `city:${activeCity.city_id}` : `prov:${province.provinsi}`}
@@ -606,7 +603,13 @@ export function CoordinatorWorkspace({
                 className="h-9 px-4"
                 onClick={handleCopyToolboxBrief}
               >
-                {copiedBrief ? <Check className="size-3.5" /> : <ClipboardCheck className="size-3.5" />}
+                {copiedBrief ? (
+                  <Check className="size-3.5" />
+                ) : (
+                  <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                    <TeduhClipboardIcon className="size-3.5" />
+                  </span>
+                )}
                 <span>{copiedBrief ? "Tersalin" : "Briefing K3"}</span>
               </Button>
             </div>
@@ -617,7 +620,7 @@ export function CoordinatorWorkspace({
               className="h-12 bg-white/92 backdrop-blur-xs"
               onClick={() => onHandoffToWorker(activeTrack)}
             >
-              <SunMedium className="size-4 text-[#D98A3A]" />
+              <TeduhSunWorkerIcon className="size-5" />
               <span>Pratinjau Pekerja</span>
             </Button>
           </div>
@@ -640,7 +643,14 @@ export function CoordinatorWorkspace({
                       : "bg-white/90 text-[#063B4D] ring-1 ring-[#063B4D]/12 hover:bg-[#ECF5F4]",
                   )}
                 >
-                  <Icon className={cn("size-3.5", active ? "text-[#A6E3E0]" : "text-[#6B8F3D]")} />
+                  <span
+                    className={cn(
+                      "inline-flex size-5 items-center justify-center rounded-full",
+                      active ? "bg-white/95" : "",
+                    )}
+                  >
+                    <Icon className="size-4" />
+                  </span>
                   <span>{cfg.shortTitle}</span>
                 </button>
               );
@@ -679,9 +689,9 @@ export function CoordinatorWorkspace({
             <div className="space-y-1.5 text-xs">
               {(
                 [
-                  ["coord-ops", "01", "Crew Ops & Checklist Apel", `Air ${crewPlan.totalLitersDay} L · ${crewPlan.gallons19L} galon untuk ${crewSize} org`, Users],
-                  ["coord-calendar", "02", "Kalender Shift 12×12", "Peta aman 12 bulan Permenaker + toggle tenda", Calendar],
-                  ["coord-broadcast", "03", "Studio Siaran WA & PNG", "3 bahasa lokal + link 3-detik pekerja", MessageSquareText],
+                  ["coord-ops", "01", "Crew Ops & Checklist Apel", `Air ${crewPlan.totalLitersDay} L · ${crewPlan.gallons19L} galon untuk ${crewSize} org`, TeduhUsersIcon],
+                  ["coord-calendar", "02", "Kalender Shift 12×12", "Peta aman 12 bulan Permenaker + toggle tenda", TeduhCalendarIcon],
+                  ["coord-broadcast", "03", "Studio Siaran WA & PNG", "3 bahasa lokal + link 3-detik pekerja", TeduhBroadcastIcon],
                 ] as const
               ).map(([secId, num, title, sub, Icon]) => (
                 <button
@@ -690,12 +700,12 @@ export function CoordinatorWorkspace({
                   onClick={() => jumpTo(secId)}
                   className="group flex w-full items-center gap-2.5 rounded-2xl bg-[#F7FAF9] p-2 text-left ring-1 ring-[#063B4D]/8 transition-all hover:bg-white hover:ring-[#6B8F3D]/35 cursor-pointer"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#6B8F3D] font-mono text-[10px] font-bold text-white">
-                    {num}
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#063B4D]/10 shadow-2xs">
+                    <Icon className="size-5.5" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[#063B4D] group-hover:text-[#55742E]">
-                      <Icon className="size-3 text-[#6B8F3D]" />
+                      <span className="font-mono text-[10px] font-bold text-[#6B8F3D]">{num}</span>
                       <span>{title}</span>
                     </div>
                     <div className="truncate text-[10.5px] text-[#466873]">{sub}</div>
@@ -713,7 +723,7 @@ export function CoordinatorWorkspace({
         {/* Quality Gate Elevation Banner if applicable */}
         {province.elev_flag_high === 1 ? (
           <div className="flex items-start gap-3 rounded-2xl bg-elevation-hatch p-4 text-xs text-[#063B4D] ring-1 ring-[#063B4D]/18">
-            <Mountain className="mt-0.5 size-4 shrink-0 text-[#0A8F9D]" />
+            <TeduhMountainIcon className="mt-0.5 size-5.5 shrink-0" />
             <div>
               <div className="font-semibold text-[#063B4D]">
                 Quality Gate Elevasi ({province.ibukota}, ~{province.elev_m_approx} m dpl)
@@ -750,7 +760,7 @@ export function CoordinatorWorkspace({
                 {copiedBrief ? (
                   <Check className="size-3.5 text-[#6B8F3D]" />
                 ) : (
-                  <ClipboardCheck className="size-3.5 text-[#0A8F9D]" />
+                  <TeduhClipboardIcon className="size-4" />
                 )}
                 <span>{copiedBrief ? "Briefing Tersalin!" : "Salin Lembar Toolbox Briefing"}</span>
               </Button>
@@ -764,8 +774,8 @@ export function CoordinatorWorkspace({
                 <div className="rounded-2xl bg-[#F7FAF9] p-4 ring-1 ring-[#063B4D]/10 space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#063B4D]">
-                        <Users className="size-4 text-[#0A8F9D]" />
+                      <span className="inline-flex items-center gap-2 font-semibold text-[#063B4D]">
+                        <TeduhUsersIcon className="size-5" />
                         Jumlah Anggota Tim / Binaan Aktif
                       </span>
                       <Badge variant="safe" className="font-mono tabular-nums">
@@ -798,7 +808,13 @@ export function CoordinatorWorkspace({
                           : "bg-[#C65A4B] text-white shadow-xs",
                       )}
                     >
-                      {withShelter ? <Umbrella className="size-4" /> : <Sun className="size-4" />}
+                      <span className="inline-flex size-5.5 items-center justify-center rounded-full bg-white/95">
+                        {withShelter ? (
+                          <TeduhUmbrellaIcon className="size-4" />
+                        ) : (
+                          <TeduhSunWorkerIcon className="size-4" />
+                        )}
+                      </span>
                       <span>
                         {withShelter ? "Tenda/Naungan Aktif (-80% Rad)" : "Terik Langsung (Tanpa Tenda)"}
                       </span>
@@ -837,7 +853,7 @@ export function CoordinatorWorkspace({
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <MetricTile
                     compact
-                    icon={Droplets}
+                    icon={TeduhWaterDropIcon}
                     label="Kebutuhan Air Tim / Hari"
                     value={`${crewPlan.totalLitersDay.toLocaleString("id-ID")} L`}
                     caption={`${crewPlan.litersPerWorkerDay} L/orang (shift 8 jam)`}
@@ -845,7 +861,7 @@ export function CoordinatorWorkspace({
                   />
                   <MetricTile
                     compact
-                    icon={Droplets}
+                    icon={TeduhGallonIcon}
                     label="Galon 19L Siap Sedia"
                     value={`${crewPlan.gallons19L} galon`}
                     caption={`+ ${crewPlan.electrolyteSachets} sachet oralit/elektrolit`}
@@ -853,7 +869,7 @@ export function CoordinatorWorkspace({
                   />
                   <MetricTile
                     compact
-                    icon={Umbrella}
+                    icon={TeduhUmbrellaIcon}
                     label="Dampak Naungan / Tenda"
                     value={`-${crewPlan.meanShadeDropC.toFixed(1)}°C`}
                     caption={`Jaga +${crewPlan.wlfSavedPp} pp kapasitas kerja`}
@@ -861,7 +877,7 @@ export function CoordinatorWorkspace({
                   />
                   <MetricTile
                     compact
-                    icon={Clock}
+                    icon={TeduhClockIcon}
                     label="Puncak Terik Hari Ini"
                     value={`${crewPlan.peakHourLabel}`}
                     caption={`${crewPlan.peakWbgtOut}°C WBGT · ${safeHourChips.length}/12 jam aman`}
@@ -1085,9 +1101,9 @@ export function CoordinatorWorkspace({
             <TropicalFreshCard tone="seafoam" motif="palm" className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Avatar className="size-9.5 rounded-xl after:border-0 shadow-xs">
-                    <AvatarFallback className="rounded-xl bg-white text-[#0A8F9D]">
-                      <MessageSquareText className="size-4.5" />
+                  <Avatar className="size-11 rounded-2xl after:border-0 shadow-xs">
+                    <AvatarFallback className="rounded-2xl bg-white ring-1 ring-[#0A8F9D]/20">
+                      <TeduhBroadcastIcon className="size-7" />
                     </AvatarFallback>
                   </Avatar>
                   <div>
@@ -1180,7 +1196,9 @@ export function CoordinatorWorkspace({
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#6B8F3D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#55742E] transition-colors shadow-xs"
                 >
-                  <Share2 className="size-3.5" />
+                  <span className="inline-flex size-5 items-center justify-center rounded-full bg-white/95">
+                    <TeduhShareIcon className="size-3.5" />
+                  </span>
                   <span>Kirim ke Grup WA</span>
                 </a>
                 <Button size="sm" variant="outline" className="h-9.5 bg-white" onClick={handleCopyWa}>
@@ -1197,7 +1215,7 @@ export function CoordinatorWorkspace({
                   className="h-9.5 bg-white"
                   onClick={handleDownloadPngCard}
                 >
-                  <Download className="size-3.5" />
+                  <TeduhDownloadIcon className="size-4" />
                   <span>Kartu PNG</span>
                 </Button>
               </div>
@@ -1255,7 +1273,7 @@ export function CoordinatorWorkspace({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
                 <MetricTile
                   compact
-                  icon={ShieldCheck}
+                  icon={TeduhShieldCheckIcon}
                   label={`Iuran ${crewSize} Org / Bln`}
                   value={`Rp ${(collectiveBpu.monthlyTotalRp / 1000).toLocaleString("id-ID")} rb`}
                   caption={`Rp ${collectiveBpu.dailyPerWorkerRp.toLocaleString("id-ID")}/pekerja/hari`}
@@ -1263,7 +1281,7 @@ export function CoordinatorWorkspace({
                 />
                 <MetricTile
                   compact
-                  icon={HeartHandshake}
+                  icon={TeduhHandshakeIcon}
                   label="Total / Tahun"
                   value={`Rp ${(collectiveBpu.annualTotalRp / 1e6).toFixed(2)} Jt`}
                   caption="Layak didanai CSR / Dana Desa / SMKK"
@@ -1271,7 +1289,7 @@ export function CoordinatorWorkspace({
                 />
                 <MetricTile
                   compact
-                  icon={Users}
+                  icon={TeduhUsersIcon}
                   label="Erosi Upah Tim / Bln"
                   value={`Rp ${estTeamWageLossMlnRpMo.toFixed(1)} Jt`}
                   caption={`Estimasi panas ${province.provinsi} (${crewSize} org)`}
@@ -1315,7 +1333,9 @@ export function CoordinatorWorkspace({
               size="lg"
               onClick={() => onHandoffToWorker(activeTrack)}
             >
-              <SunMedium className="size-4" />
+              <span className="inline-flex size-5.5 items-center justify-center rounded-full bg-white/95">
+                <TeduhSunWorkerIcon className="size-4" />
+              </span>
               <span>Pratinjau Mode Pekerja</span>
               <ArrowRight className="size-4" />
             </Button>

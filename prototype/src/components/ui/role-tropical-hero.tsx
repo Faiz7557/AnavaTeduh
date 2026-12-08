@@ -1,11 +1,10 @@
-import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType, ReactNode } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { TropicalEyebrow } from "@/components/ui/tropical-brand";
 import { cn } from "@/lib/utils";
 
 export interface RoleHeroKpi {
-  icon: LucideIcon;
+  icon: ComponentType<{ className?: string }>;
   value: string;
   label: string;
   caption?: string;
@@ -118,9 +117,9 @@ export function RoleTropicalHero({
                 key={item.label}
                 className="flex items-center gap-3.5 rounded-2xl bg-white/94 px-4 py-3.5 backdrop-blur-md ring-1 ring-[#063B4D]/10 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.12)] transition-colors hover:bg-white hover:ring-[#0A8F9D]/25"
               >
-                <Avatar className="size-10.5 shrink-0 rounded-xl after:border-0">
-                  <AvatarFallback className={cn("rounded-xl", item.badgeClass)}>
-                    <Icon className="size-5" />
+                <Avatar className="size-11.5 shrink-0 rounded-2xl after:border-0">
+                  <AvatarFallback className={cn("rounded-2xl ring-1 ring-[#063B4D]/8", item.badgeClass)}>
+                    <Icon className="size-7" />
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">

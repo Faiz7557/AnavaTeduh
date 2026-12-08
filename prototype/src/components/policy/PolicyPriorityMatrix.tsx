@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
+import { ArrowUpDown } from "lucide-react";
 import {
-  ArrowUpDown,
-  Building2,
-  Landmark,
-  Layers,
-  Mountain,
-  Scale,
-  ShieldAlert,
-} from "lucide-react";
+  TeduhBuildingIcon,
+  TeduhLandmarkIcon,
+  TeduhLayersIcon,
+  TeduhMountainIcon,
+  TeduhScaleIcon,
+  TeduhShieldAlertIcon,
+} from "@/components/ui/teduh-icons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TropicalFreshCard } from "@/components/ui/tropical-brand";
@@ -177,7 +177,14 @@ export function PolicyPriorityMatrix({
                   : "bg-[#ECF5F4] text-[#063B4D] ring-1 ring-[#063B4D]/10 hover:bg-[#A6E3E0]/45",
               )}
             >
-              <Layers className="size-3" />
+              <span
+                className={cn(
+                  "inline-flex size-4.5 items-center justify-center rounded-full",
+                  clusterFilter === key ? "bg-white/95" : "",
+                )}
+              >
+                <TeduhLayersIcon className="size-3.5" />
+              </span>
               <span>{label}</span>
             </button>
           ))}
@@ -223,10 +230,9 @@ export function PolicyPriorityMatrix({
                           <div className="flex items-center gap-1.5">
                             <span className="font-semibold text-[#063B4D]">{p.provinsi}</span>
                             {p.elev_flag_high === 1 ? (
-                              <Mountain
-                                className="size-3.5 text-[#0A8F9D]"
-                                aria-label="Quality Gate Elevasi"
-                              />
+                              <span title="Quality Gate Elevasi" aria-label="Quality Gate Elevasi">
+                                <TeduhMountainIcon className="size-4" />
+                              </span>
                             ) : null}
                           </div>
                           <div className="mt-0.5 flex items-center gap-1.5">
@@ -282,7 +288,7 @@ export function PolicyPriorityMatrix({
                 {/* Mandate 1: Provincial Level (UU 23/2014) */}
                 <div className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/10 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#063B4D]">
-                    <Landmark className="size-3.5 text-[#0A8F9D]" />
+                    <TeduhLandmarkIcon className="size-5 shrink-0" />
                     <span>Mandat Pemerintah Provinsi (Disnakertrans &amp; UPT K3)</span>
                   </div>
                   <p className="text-[11px] leading-relaxed text-[#254B57]">
@@ -296,7 +302,7 @@ export function PolicyPriorityMatrix({
                 {/* Mandate 2: Regency / Municipal Level */}
                 <div className="rounded-xl bg-white/95 p-3 ring-1 ring-[#063B4D]/10 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#063B4D]">
-                    <Building2 className="size-3.5 text-[#6B8F3D]" />
+                    <TeduhBuildingIcon className="size-5 shrink-0" />
                     <span>Mandat Kab/Kota &amp; Desa (Bappeda · Dinsos · PPK PU)</span>
                   </div>
                   <p className="text-[11px] leading-relaxed text-[#254B57]">
@@ -313,9 +319,9 @@ export function PolicyPriorityMatrix({
             <div className="rounded-2xl bg-[#F7FAF9] p-3.5 ring-1 ring-[#063B4D]/10 space-y-1.5 text-[11px] text-[#254B57]">
               <div className="flex items-center gap-2 font-semibold text-[#063B4D]">
                 {selectedProv.elev_flag_high === 1 ? (
-                  <ShieldAlert className="size-3.5 text-[#0A8F9D]" />
+                  <TeduhShieldAlertIcon className="size-5 shrink-0" />
                 ) : (
-                  <Scale className="size-3.5 text-[#0A8F9D]" />
+                  <TeduhScaleIcon className="size-5 shrink-0" />
                 )}
                 <span>Batas Kewenangan &amp; Sinergi Antar-Instansi</span>
               </div>

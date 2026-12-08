@@ -12,13 +12,13 @@ export type MetricTileTone =
   | "neutral";
 
 const TONE_BADGE: Record<MetricTileTone, string> = {
-  primary: "bg-[#A6E3E0]/45 text-[#0A8F9D]",
-  canopy: "bg-[#6B8F3D]/15 text-[#55742E]",
-  danger: "bg-[#F6B7B4]/45 text-[#C65A4B]",
-  stop: "bg-[#B8227B]/12 text-[#B8227B]",
-  caution: "bg-[#D98A3A]/16 text-[#B56A1E]",
-  gate: "bg-[#A6E3E0]/55 text-[#063B4D]",
-  neutral: "bg-[#063B4D]/8 text-[#063B4D]",
+  primary: "bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18 text-[#0A8F9D]",
+  canopy: "bg-[#F3F7ED] ring-1 ring-[#6B8F3D]/20 text-[#55742E]",
+  danger: "bg-[#FDF2F0] ring-1 ring-[#C65A4B]/20 text-[#C65A4B]",
+  stop: "bg-[#FBF0F7] ring-1 ring-[#B8227B]/18 text-[#B8227B]",
+  caution: "bg-[#FCF6EC] ring-1 ring-[#D98A3A]/22 text-[#B56A1E]",
+  gate: "bg-[#EEF7F9] ring-1 ring-[#063B4D]/14 text-[#063B4D]",
+  neutral: "bg-[#F4F8F9] ring-1 ring-[#063B4D]/12 text-[#063B4D]",
 };
 
 const TONE_VALUE: Record<MetricTileTone, string> = {
@@ -62,9 +62,9 @@ export function MetricTile({
         className,
       )}
     >
-      <Avatar className={cn("rounded-xl after:border-0", compact ? "size-8" : "size-9.5")}>
-        <AvatarFallback className={cn("shrink-0 rounded-xl", TONE_BADGE[tone])}>
-          <Icon className={compact ? "size-4" : "size-4.5"} />
+      <Avatar className={cn("rounded-2xl after:border-0", compact ? "size-9.5" : "size-11")}>
+        <AvatarFallback className={cn("shrink-0 rounded-2xl", TONE_BADGE[tone])}>
+          <Icon className={compact ? "size-6" : "size-7"} />
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex flex-col gap-0.5">

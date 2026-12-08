@@ -1,23 +1,24 @@
-import { useRef, type ReactNode } from "react";
+import { useRef, type ComponentType, type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import {
-  ArrowRight,
-  Flame,
-  FlaskConical,
-  HardHat,
-  Landmark,
-  MapPin,
-  RefreshCcw,
-  ShieldCheck,
-  SunMedium,
-  Umbrella,
-  Wallet,
-} from "lucide-react";
+  TeduhCycleIcon,
+  TeduhFlameIcon,
+  TeduhFlaskIcon,
+  TeduhHardHatIcon,
+  TeduhLandmarkIcon,
+  TeduhMapPinIcon,
+  TeduhShieldCheckIcon,
+  TeduhSunWorkerIcon,
+  TeduhUmbrellaIcon,
+  TeduhWalletIcon,
+  type TeduhIconProps,
+} from "@/components/ui/teduh-icons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,36 +43,36 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const HERO_KPIS = [
   {
-    icon: Flame,
+    icon: TeduhFlameIcon,
     value: "96,8%",
     label: "Hari Termometer Menipu",
     caption: "WBGT >27,5°C saat Tmax ≤33°C",
     accent: "text-[#C65A4B]",
-    badge: "bg-[#F6B7B4]/45 text-[#C65A4B]",
+    badge: "bg-[#FDF2F0] ring-1 ring-[#C65A4B]/20",
   },
   {
-    icon: Wallet,
+    icon: TeduhWalletIcon,
     value: "Rp 201,8 T",
     label: "Erosi Upah Informal / Thn",
     caption: "Rentang Rp 98,2–335,9 T · FEB UGM",
     accent: "text-[#B8227B]",
-    badge: "bg-[#B8227B]/12 text-[#B8227B]",
+    badge: "bg-[#FBF0F7] ring-1 ring-[#B8227B]/18",
   },
   {
-    icon: Umbrella,
+    icon: TeduhUmbrellaIcon,
     value: "-82,4%",
     label: "Reduksi Shift + Shelter",
     caption: "DIY/UGM: -93,8% jam bahaya 2024",
     accent: "text-[#0A8F9D]",
-    badge: "bg-[#A6E3E0]/50 text-[#0A8F9D]",
+    badge: "bg-[#ECF8F7] ring-1 ring-[#0A8F9D]/18",
   },
   {
-    icon: ShieldCheck,
+    icon: TeduhShieldCheckIcon,
     value: "Rp 16.800",
     label: "Subsidi BPJS TK BPU / Bln",
     caption: "Atau Rp 8.400/bln (diskon 50% ojol)",
     accent: "text-[#55742E]",
-    badge: "bg-[#6B8F3D]/16 text-[#55742E]",
+    badge: "bg-[#F3F7ED] ring-1 ring-[#6B8F3D]/20",
   },
 ];
 
@@ -96,7 +97,7 @@ const ROLE_CARDS: Array<{
   modules: string[];
   output: string;
   cta: string;
-  icon: typeof Landmark;
+  icon: ComponentType<TeduhIconProps>;
   tone: "seafoam" | "canopy" | "mango" | "magenta";
   accentBg: string;
   accentText: string;
@@ -118,7 +119,7 @@ const ROLE_CARDS: Array<{
     ],
     output: "Policy Brief & Draf Surat Edaran / Klausul SMKK (PDF 1 Hlm)",
     cta: "Masuk Workspace Kebijakan",
-    icon: Landmark,
+    icon: TeduhLandmarkIcon,
     tone: "seafoam",
     accentBg: "bg-[#0A8F9D]",
     accentText: "text-[#0A8F9D]",
@@ -140,7 +141,7 @@ const ROLE_CARDS: Array<{
     ],
     output: "Kartu Siaran WA (PNG 1080×1350) & Lembar Toolbox Briefing K3",
     cta: "Masuk Workspace Koordinator",
-    icon: HardHat,
+    icon: TeduhHardHatIcon,
     tone: "canopy",
     accentBg: "bg-[#6B8F3D]",
     accentText: "text-[#55742E]",
@@ -162,7 +163,7 @@ const ROLE_CARDS: Array<{
     ],
     output: "Panduan Aksi Instan, P3K 30 Detik, & Bagikan Status Lokasi ke WA",
     cta: "Buka Mode Pekerja 3-Detik",
-    icon: SunMedium,
+    icon: TeduhSunWorkerIcon,
     tone: "mango",
     accentBg: "bg-[#D98A3A]",
     accentText: "text-[#9A5A17]",
@@ -184,7 +185,7 @@ const ROLE_CARDS: Array<{
     ],
     output: "Bundel Data Reproducibility (CSV 38 Prov & JSON Audit Provinsi)",
     cta: "Buka Lab Sains & Audit",
-    icon: FlaskConical,
+    icon: TeduhFlaskIcon,
     tone: "magenta",
     accentBg: "bg-[#B8227B]",
     accentText: "text-[#8E165D]",
@@ -283,7 +284,7 @@ export function EcosystemHub({
               {/* Active Context Region Pill */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="flex items-center gap-1.5 rounded-full bg-white/96 p-1.5 pl-4 ring-1 ring-[#063B4D]/12 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.16)]">
-                  <MapPin className="size-4 shrink-0 text-[#0A8F9D]" />
+                  <TeduhMapPinIcon className="size-5 shrink-0" />
                   <select
                     aria-label="Pilih Wilayah Konteks Aktif"
                     value={selectedProv}
@@ -326,9 +327,9 @@ export function EcosystemHub({
                     transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE_OUT }}
                     className="flex items-center gap-3.5 rounded-2xl bg-white/95 px-4 py-3.5 backdrop-blur-md ring-1 ring-[#063B4D]/10 shadow-[0_8px_24px_-12px_rgba(6,59,77,0.12)]"
                   >
-                    <Avatar className="size-10.5 shrink-0 rounded-xl after:border-0">
-                      <AvatarFallback className={`rounded-xl ${item.badge}`}>
-                        <Icon className="size-5" />
+                    <Avatar className="size-11.5 shrink-0 rounded-2xl after:border-0">
+                      <AvatarFallback className={`rounded-2xl ${item.badge}`}>
+                        <Icon className="size-7" />
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
@@ -374,11 +375,9 @@ export function EcosystemHub({
                   >
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`flex size-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-xs ${card.accentBg}`}
-                          >
-                            <Icon className="size-5.5" />
+                        <div className="flex items-center gap-3.5">
+                          <span className="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-white/95 ring-1 ring-[#063B4D]/12 shadow-xs">
+                            <Icon className="size-8.5" />
                           </span>
                           <div>
                             <div
@@ -463,8 +462,8 @@ export function EcosystemHub({
             <div className="relative space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0A8F9D]">
-                    <RefreshCcw className="size-3.5" />
+                  <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0A8F9D]">
+                    <TeduhCycleIcon className="size-4.5" />
                     <span>Closed-Loop Protection Cycle · Sinergi Hulu ke Hilir</span>
                   </div>
                   <h3 className="font-display text-2xl font-semibold text-[#063B4D]">
