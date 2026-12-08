@@ -158,24 +158,21 @@ export function TeduhBrandLockup({
 }
 
 /**
- * Tiny organic tropical leaf sprout icon echoing the editorial pill eyebrow accent.
+ * Tiny organic multi-tone sculptural Teduh leaf sprout matching `TeduhLogoMark` DNA.
  */
-export function TropicalSproutIcon({ className = "size-3.5" }: { className?: string }) {
+export function TropicalSproutIcon({ className = "size-4" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 16 16"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("shrink-0", className)}
       aria-hidden="true"
     >
-      <path
-        d="M8 13.5V7.5M8 7.5C8 4.6 5.8 2.6 2.5 2.8C2.6 6 4.7 8 8 7.5ZM8 9C8 6.4 10.1 4.6 13.5 4.8C13.3 7.8 11.2 9.5 8 9Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M 30 30 H 34 L 35 54 H 29 Z" fill="#063B4D" />
+      <path d="M 29 40 C 15 40 8 30 7 16 C 20 17 27 25 29 40 Z" fill="#6B8F3D" />
+      <path d="M 35 44 C 49 44 56 34 57 20 C 44 21 37 29 35 44 Z" fill="#0A8F9D" />
+      <circle cx="32" cy="15" r="5" fill="#D98A3A" />
     </svg>
   );
 }
