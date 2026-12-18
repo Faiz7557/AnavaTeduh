@@ -1,0 +1,515 @@
+provinsi,kode_wilayah,kabkota,tklb,sdlb,smplb,smlb,total_program
+D.K.I. Jakarta,010100,Kab. Adm. Kep. Seribu,0,0,0,0,0
+D.K.I. Jakarta,016000,Kota Adm. Jakarta Pusat,1,6,6,3,16
+D.K.I. Jakarta,016100,Kota Adm. Jakarta Utara,1,10,7,6,24
+D.K.I. Jakarta,016200,Kota Adm. Jakarta Barat,2,19,15,12,48
+D.K.I. Jakarta,016300,Kota Adm. Jakarta Selatan,3,25,25,22,75
+D.K.I. Jakarta,016400,Kota Adm. Jakarta Timur,1,25,22,21,69
+Jawa Barat,020500,Kab. Bogor,0,6,6,6,18
+Jawa Barat,020600,Kab. Sukabumi,3,11,11,11,36
+Jawa Barat,020700,Kab. Cianjur,1,10,10,9,30
+Jawa Barat,020800,Kab. Bandung,17,46,46,46,155
+Jawa Barat,021000,Kab. Sumedang,19,36,36,36,127
+Jawa Barat,021100,Kab. Garut,10,36,36,34,116
+Jawa Barat,021200,Kab. Tasikmalaya,4,16,15,15,50
+Jawa Barat,021400,Kab. Ciamis,6,25,25,25,81
+Jawa Barat,021500,Kab. Kuningan,3,16,16,16,51
+Jawa Barat,021600,Kab. Majalengka,3,14,14,14,45
+Jawa Barat,021700,Kab. Cirebon,6,15,14,14,49
+Jawa Barat,021800,Kab. Indramayu,4,6,6,6,22
+Jawa Barat,021900,Kab. Subang,2,10,10,10,32
+Jawa Barat,022000,Kab. Purwakarta,3,6,6,6,21
+Jawa Barat,022100,Kab. Karawang,1,5,5,5,16
+Jawa Barat,022200,Kab. Bekasi,3,10,10,10,33
+Jawa Barat,022300,Kab. Bandung Barat,7,19,18,18,62
+Jawa Barat,022500,Kab. Pangandaran,3,7,7,6,23
+Jawa Barat,026000,Kota Bandung,9,44,43,43,139
+Jawa Barat,026100,Kota Bogor,1,10,10,10,31
+Jawa Barat,026200,Kota Sukabumi,2,4,4,4,14
+Jawa Barat,026300,Kota Cirebon,3,6,5,5,19
+Jawa Barat,026500,Kota Bekasi,1,13,13,12,39
+Jawa Barat,026600,Kota Depok,0,10,10,10,30
+Jawa Barat,026700,Kota Cimahi,1,9,9,9,28
+Jawa Barat,026800,Kota Tasikmalaya,3,7,7,7,24
+Jawa Barat,026900,Kota Banjar,1,5,5,5,16
+Jawa Tengah,030100,Kab. Cilacap,0,7,7,6,20
+Jawa Tengah,030200,Kab. Banyumas,1,5,5,5,16
+Jawa Tengah,030300,Kab. Purbalingga,0,2,2,2,6
+Jawa Tengah,030400,Kab. Banjarnegara,0,2,3,2,7
+Jawa Tengah,030500,Kab. Kebumen,0,6,6,6,18
+Jawa Tengah,030600,Kab. Purworejo,0,3,3,3,9
+Jawa Tengah,030700,Kab. Wonosobo,3,3,3,2,11
+Jawa Tengah,030800,Kab. Magelang,0,3,3,3,9
+Jawa Tengah,030900,Kab. Boyolali,0,11,11,11,33
+Jawa Tengah,031000,Kab. Klaten,0,13,13,13,39
+Jawa Tengah,031100,Kab. Sukoharjo,0,7,7,7,21
+Jawa Tengah,031200,Kab. Wonogiri,0,10,9,9,28
+Jawa Tengah,031300,Kab. Karanganyar,1,15,15,14,45
+Jawa Tengah,031400,Kab. Sragen,0,7,7,6,20
+Jawa Tengah,031500,Kab. Grobogan,1,4,4,4,13
+Jawa Tengah,031600,Kab. Blora,4,7,6,5,22
+Jawa Tengah,031700,Kab. Rembang,0,2,2,2,6
+Jawa Tengah,031800,Kab. Pati,0,4,4,4,12
+Jawa Tengah,031900,Kab. Kudus,1,5,4,4,14
+Jawa Tengah,032000,Kab. Jepara,0,1,1,1,3
+Jawa Tengah,032100,Kab. Demak,1,1,1,1,4
+Jawa Tengah,032200,Kab. Semarang,1,9,9,9,28
+Jawa Tengah,032300,Kab. Temanggung,0,1,1,1,3
+Jawa Tengah,032400,Kab. Kendal,1,6,6,6,19
+Jawa Tengah,032500,Kab. Batang,0,1,1,1,3
+Jawa Tengah,032600,Kab. Pekalongan,0,2,1,1,4
+Jawa Tengah,032700,Kab. Pemalang,1,2,2,2,7
+Jawa Tengah,032800,Kab. Tegal,1,2,2,2,7
+Jawa Tengah,032900,Kab. Brebes,0,2,2,2,6
+Jawa Tengah,036000,Kota Magelang,1,4,4,4,13
+Jawa Tengah,036100,Kota Surakarta,1,17,17,16,51
+Jawa Tengah,036200,Kota Salatiga,1,7,7,7,22
+Jawa Tengah,036300,Kota Semarang,2,12,9,7,30
+Jawa Tengah,036400,Kota Pekalongan,0,2,2,2,6
+Jawa Tengah,036500,Kota Tegal,0,2,2,2,6
+D.I. Yogyakarta,040100,Kab. Bantul,12,20,20,20,72
+D.I. Yogyakarta,040200,Kab. Sleman,7,29,29,27,92
+D.I. Yogyakarta,040300,Kab. Gunungkidul,4,14,14,14,46
+D.I. Yogyakarta,040400,Kab. Kulon Progo,2,8,8,8,26
+D.I. Yogyakarta,046000,Kota Yogyakarta,2,9,8,8,27
+Jawa Timur,050100,Kab. Gresik,4,8,8,7,27
+Jawa Timur,050200,Kab. Sidoarjo,14,31,31,31,107
+Jawa Timur,050300,Kab. Mojokerto,7,15,14,11,47
+Jawa Timur,050400,Kab. Jombang,5,16,16,16,53
+Jawa Timur,050500,Kab. Bojonegoro,9,13,13,13,48
+Jawa Timur,050600,Kab. Tuban,5,6,6,5,22
+Jawa Timur,050700,Kab. Lamongan,4,10,10,9,33
+Jawa Timur,050800,Kab. Madiun,5,11,11,11,38
+Jawa Timur,050900,Kab. Ngawi,1,5,5,4,15
+Jawa Timur,051000,Kab. Magetan,6,8,8,8,30
+Jawa Timur,051100,Kab. Ponorogo,1,6,6,6,19
+Jawa Timur,051200,Kab. Pacitan,1,5,5,4,15
+Jawa Timur,051300,Kab. Kediri,5,27,26,26,84
+Jawa Timur,051400,Kab. Nganjuk,5,11,11,11,38
+Jawa Timur,051500,Kab. Blitar,5,11,11,11,38
+Jawa Timur,051600,Kab. Tulungagung,2,12,12,12,38
+Jawa Timur,051700,Kab. Trenggalek,0,3,3,3,9
+Jawa Timur,051800,Kab. Malang,3,13,12,11,39
+Jawa Timur,051900,Kab. Pasuruan,6,8,8,8,30
+Jawa Timur,052000,Kab. Probolinggo,0,5,5,5,15
+Jawa Timur,052100,Kab. Lumajang,5,8,8,8,29
+Jawa Timur,052200,Kab. Bondowoso,1,4,2,2,9
+Jawa Timur,052300,Kab. Situbondo,0,2,3,2,7
+Jawa Timur,052400,Kab. Jember,3,10,10,8,31
+Jawa Timur,052500,Kab. Banyuwangi,8,27,23,21,79
+Jawa Timur,052600,Kab. Pamekasan,5,6,6,6,23
+Jawa Timur,052700,Kab. Sampang,1,2,2,2,7
+Jawa Timur,052800,Kab. Sumenep,3,4,4,4,15
+Jawa Timur,052900,Kab. Bangkalan,3,4,4,3,14
+Jawa Timur,056000,Kota Surabaya,5,32,32,31,100
+Jawa Timur,056100,Kota Malang,4,13,12,13,42
+Jawa Timur,056200,Kota Madiun,3,7,7,7,24
+Jawa Timur,056300,Kota Kediri,1,5,5,5,16
+Jawa Timur,056400,Kota Mojokerto,3,5,5,5,18
+Jawa Timur,056500,Kota Blitar,4,5,5,5,19
+Jawa Timur,056600,Kota Pasuruan,3,3,3,3,12
+Jawa Timur,056700,Kota Probolinggo,1,4,4,4,13
+Jawa Timur,056800,Kota Batu,0,2,2,2,6
+Aceh,060100,Kab. Aceh Besar,2,2,2,2,8
+Aceh,060200,Kab. Pidie,1,3,2,2,8
+Aceh,060300,Kab. Aceh Utara,0,6,6,5,17
+Aceh,060400,Kab. Aceh Timur,0,2,2,2,6
+Aceh,060500,Kab. Aceh Tengah,2,8,8,8,26
+Aceh,060600,Kab. Aceh Barat,0,3,3,3,9
+Aceh,060700,Kab. Aceh Selatan,0,2,2,2,6
+Aceh,060800,Kab. Aceh Tenggara,0,2,2,1,5
+Aceh,061100,Kab. Simeulue,0,1,1,1,3
+Aceh,061200,Kab. Bireuen,2,6,6,6,20
+Aceh,061300,Kab. Aceh Singkil,0,1,1,1,3
+Aceh,061400,Kab. Aceh Tamiang,0,1,1,1,3
+Aceh,061500,Kab. Nagan Raya,0,2,1,1,4
+Aceh,061600,Kab. Aceh Jaya,0,1,1,1,3
+Aceh,061700,Kab. Aceh Barat Daya,0,1,1,1,3
+Aceh,061800,Kab. Gayo Lues,0,2,2,2,6
+Aceh,061900,Kab. Bener Meriah,1,5,5,4,15
+Aceh,062000,Kab. Pidie Jaya,0,2,2,2,6
+Aceh,066000,Kota Sabang,0,1,1,1,3
+Aceh,066100,Kota Banda Aceh,4,8,8,8,28
+Aceh,066200,Kota Lhokseumawe,3,3,3,3,12
+Aceh,066300,Kota Langsa,2,4,4,4,14
+Aceh,066400,Kota Subulussalam,0,2,2,2,6
+Sumatera Utara,070100,Kab. Deli Serdang,3,9,9,9,30
+Sumatera Utara,070200,Kab. Langkat,0,1,1,1,3
+Sumatera Utara,070300,Kab. Karo,0,3,2,2,7
+Sumatera Utara,070400,Kab. Simalungun,0,3,2,3,8
+Sumatera Utara,070500,Kab. Dairi,0,1,1,1,3
+Sumatera Utara,070600,Kab. Asahan,0,3,3,3,9
+Sumatera Utara,070700,Kab. Labuhanbatu,0,1,1,1,3
+Sumatera Utara,070800,Kab. Tapanuli Utara,0,1,1,1,3
+Sumatera Utara,070900,Kab. Tapanuli Tengah,0,1,1,0,2
+Sumatera Utara,071000,Kab. Tapanuli Selatan,0,1,1,1,3
+Sumatera Utara,071100,Kab. Nias,0,0,0,0,0
+Sumatera Utara,071500,Kab. Mandailing Natal,0,2,2,1,5
+Sumatera Utara,071600,Kab. Toba,0,2,2,2,6
+Sumatera Utara,071700,Kab. Nias Selatan,0,0,0,0,0
+Sumatera Utara,071800,Kab. Pakpak Bharat,0,1,1,1,3
+Sumatera Utara,071900,Kab. Humbang Hasundutan,0,1,1,1,3
+Sumatera Utara,072000,Kab. Samosir,0,0,0,0,0
+Sumatera Utara,072100,Kab. Serdang Bedagai,0,2,2,2,6
+Sumatera Utara,072200,Kab. Batu Bara,0,1,1,1,3
+Sumatera Utara,072300,Kab. Padang Lawas Utara,0,1,1,1,3
+Sumatera Utara,072400,Kab. Padang Lawas,0,0,0,0,0
+Sumatera Utara,072500,Kab. Labuhanbatu Utara,0,1,1,1,3
+Sumatera Utara,072600,Kab. Labuhanbatu Selatan,0,0,0,0,0
+Sumatera Utara,072700,Kab. Nias Barat,0,1,1,1,3
+Sumatera Utara,072800,Kab. Nias Utara,0,0,0,0,0
+Sumatera Utara,076000,Kota Medan,1,12,11,9,33
+Sumatera Utara,076100,Kota Binjai,0,4,3,3,10
+Sumatera Utara,076200,Kota Tebing Tinggi,0,3,3,3,9
+Sumatera Utara,076300,Kota Pematangsiantar,0,2,2,2,6
+Sumatera Utara,076400,Kota Tanjung Balai,0,1,1,1,3
+Sumatera Utara,076500,Kota Sibolga,0,1,1,1,3
+Sumatera Utara,076600,Kota Padang Sidempuan,0,2,2,1,5
+Sumatera Utara,076700,Kota Gunungsitoli,0,3,3,3,9
+Sumatera Barat,080100,Kab. Agam,3,15,14,10,42
+Sumatera Barat,080200,Kab. Pasaman,0,6,5,5,16
+Sumatera Barat,080300,Kab. Lima Puluh Kota,3,16,16,12,47
+Sumatera Barat,080400,Kab. Solok,2,13,13,10,38
+Sumatera Barat,080500,Kab. Padang Pariaman,0,13,13,10,36
+Sumatera Barat,080600,Kab. Pesisir Selatan,0,17,16,13,46
+Sumatera Barat,080700,Kab. Tanah Datar,0,10,10,9,29
+Sumatera Barat,080800,Kab. Sijunjung,0,5,5,5,15
+Sumatera Barat,081000,Kab. Kepulauan Mentawai,0,3,2,2,7
+Sumatera Barat,081100,Kab. Solok Selatan,0,4,4,4,12
+Sumatera Barat,081200,Kab. Dharmasraya,0,3,3,3,9
+Sumatera Barat,081300,Kab. Pasaman Barat,1,9,8,3,21
+Sumatera Barat,086000,Kota Bukittinggi,1,7,7,6,21
+Sumatera Barat,086100,Kota Padang,6,39,39,34,118
+Sumatera Barat,086200,Kota Padang Panjang,2,6,6,5,19
+Sumatera Barat,086300,Kota Sawahlunto,0,6,6,6,18
+Sumatera Barat,086400,Kota Solok,0,4,4,4,12
+Sumatera Barat,086500,Kota Payakumbuh,1,11,11,9,32
+Sumatera Barat,086600,Kota Pariaman,1,4,4,3,12
+Riau,090100,Kab. Kampar,0,4,4,4,12
+Riau,090200,Kab. Bengkalis,3,9,9,8,29
+Riau,090400,Kab. Indragiri Hulu,0,1,1,1,3
+Riau,090500,Kab. Indragiri Hilir,0,2,2,2,6
+Riau,090800,Kab. Pelalawan,0,2,2,2,6
+Riau,090900,Kab. Rokan Hulu,0,4,4,4,12
+Riau,091000,Kab. Rokan Hilir,0,4,2,1,7
+Riau,091100,Kab. Siak,1,3,3,3,10
+Riau,091400,Kab. Kuantan Singingi,0,1,1,1,3
+Riau,091500,Kab. Kepulauan Meranti,0,4,4,4,12
+Riau,096000,Kota Pekanbaru,2,15,15,14,46
+Riau,096200,Kota Dumai,5,8,5,5,23
+Jambi,100100,Kab. Batanghari,0,1,1,1,3
+Jambi,100200,Kab. Bungo,0,2,2,1,5
+Jambi,100300,Kab. Sarolangun,0,1,1,1,3
+Jambi,100400,Kab. Tanjung Jabung Barat,0,2,2,2,6
+Jambi,100500,Kab. Kerinci,1,3,3,2,9
+Jambi,100600,Kab. Tebo,1,2,2,2,7
+Jambi,100700,Kab. Muaro Jambi,1,3,3,2,9
+Jambi,100800,Kab. Tanjung Jabung Timur,0,1,1,1,3
+Jambi,100900,Kab. Merangin,0,2,2,2,6
+Jambi,106000,Kota Jambi,1,8,8,7,24
+Jambi,106100,Kota Sungai Penuh,0,1,1,1,3
+Sumatera Selatan,110100,Kab. Musi Banyuasin,0,1,1,1,3
+Sumatera Selatan,110200,Kab. Ogan Komering Ilir,0,1,1,1,3
+Sumatera Selatan,110300,Kab. Ogan Komering Ulu,0,1,1,1,3
+Sumatera Selatan,110400,Kab. Muara Enim,0,2,2,2,6
+Sumatera Selatan,110500,Kab. Lahat,0,1,1,1,3
+Sumatera Selatan,110600,Kab. Musi Rawas,0,3,3,2,8
+Sumatera Selatan,110700,Kab. Banyuasin,0,4,4,4,12
+Sumatera Selatan,110800,Kab. Ogan Komering Ulu Timur,0,1,1,1,3
+Sumatera Selatan,110900,Kab. Ogan Komering Ulu Selatan,1,1,1,1,4
+Sumatera Selatan,111000,Kab. Ogan Ilir,0,1,1,1,3
+Sumatera Selatan,111100,Kab. Empat Lawang,0,1,1,1,3
+Sumatera Selatan,111200,Kab. Penukal Abab Lematang Ilir,0,2,2,1,5
+Sumatera Selatan,111300,Kab. Musi Rawas Utara,0,1,1,1,3
+Sumatera Selatan,116000,Kota Palembang,5,15,13,13,46
+Sumatera Selatan,116100,Kota Prabumulih,0,3,2,2,7
+Sumatera Selatan,116200,Kota Lubuk Linggau,0,2,2,2,6
+Sumatera Selatan,116300,Kota Pagar Alam,1,2,2,1,6
+Lampung,120100,Kab. Lampung Selatan,1,4,4,3,12
+Lampung,120200,Kab. Lampung Tengah,0,3,3,3,9
+Lampung,120300,Kab. Lampung Utara,0,1,1,1,3
+Lampung,120400,Kab. Lampung Barat,0,1,0,0,1
+Lampung,120500,Kab. Tulang Bawang,0,1,1,1,3
+Lampung,120600,Kab. Tanggamus,0,2,2,1,5
+Lampung,120700,Kab. Lampung Timur,0,1,1,1,3
+Lampung,120800,Kab. Way Kanan,0,1,1,1,3
+Lampung,120900,Kab. Pesawaran,0,1,1,1,3
+Lampung,121000,Kab. Pringsewu,0,2,2,2,6
+Lampung,121100,Kab. Mesuji,0,1,1,1,3
+Lampung,121200,Kab. Tulang Bawang Barat,0,1,1,1,3
+Lampung,121300,Kab. Pesisir Barat,1,1,1,1,4
+Lampung,126000,Kota Bandar Lampung,1,8,8,7,24
+Lampung,126100,Kota Metro,0,6,6,6,18
+Kalimantan Barat,130100,Kab. Sambas,0,1,1,1,3
+Kalimantan Barat,130200,Kab. Mempawah,0,1,1,1,3
+Kalimantan Barat,130300,Kab. Sanggau,0,2,2,2,6
+Kalimantan Barat,130400,Kab. Sintang,1,1,1,1,4
+Kalimantan Barat,130500,Kab. Kapuas Hulu,0,1,1,1,3
+Kalimantan Barat,130600,Kab. Ketapang,0,3,3,3,9
+Kalimantan Barat,130800,Kab. Bengkayang,0,2,2,2,6
+Kalimantan Barat,130900,Kab. Landak,0,1,1,1,3
+Kalimantan Barat,131000,Kab. Sekadau,0,1,1,1,3
+Kalimantan Barat,131100,Kab. Melawi,1,2,2,1,6
+Kalimantan Barat,131200,Kab. Kayong Utara,0,1,1,1,3
+Kalimantan Barat,131300,Kab. Kubu Raya,1,3,3,2,9
+Kalimantan Barat,136000,Kota Pontianak,2,5,5,5,17
+Kalimantan Barat,136100,Kota Singkawang,0,4,4,3,11
+Kalimantan Tengah,140100,Kab. Kapuas,1,3,3,1,8
+Kalimantan Tengah,140200,Kab. Barito Selatan,1,3,2,2,8
+Kalimantan Tengah,140300,Kab. Barito Utara,1,2,2,2,7
+Kalimantan Tengah,140400,Kab. Kotawaringin Timur,3,7,5,4,19
+Kalimantan Tengah,140500,Kab. Kotawaringin Barat,1,3,3,3,10
+Kalimantan Tengah,140600,Kab. Katingan,2,6,4,6,18
+Kalimantan Tengah,140700,Kab. Seruyan,0,1,1,1,3
+Kalimantan Tengah,140800,Kab. Sukamara,0,1,1,0,2
+Kalimantan Tengah,140900,Kab. Lamandau,0,2,2,2,6
+Kalimantan Tengah,141000,Kab. Gunung Mas,0,1,1,1,3
+Kalimantan Tengah,141100,Kab. Pulang Pisau,0,1,1,1,3
+Kalimantan Tengah,141200,Kab. Murung Raya,1,2,2,2,7
+Kalimantan Tengah,141300,Kab. Barito Timur,0,2,2,2,6
+Kalimantan Tengah,146000,Kota Palangka Raya,6,10,5,6,27
+Kalimantan Selatan,150100,Kab. Banjar,0,3,3,3,9
+Kalimantan Selatan,150200,Kab. Tanah Laut,0,2,2,2,6
+Kalimantan Selatan,150300,Kab. Barito Kuala,0,1,1,1,3
+Kalimantan Selatan,150400,Kab. Tapin,0,2,2,2,6
+Kalimantan Selatan,150500,Kab. Hulu Sungai Selatan,0,2,2,2,6
+Kalimantan Selatan,150600,Kab. Hulu Sungai Tengah,0,1,1,1,3
+Kalimantan Selatan,150700,Kab. Hulu Sungai Utara,0,2,2,2,6
+Kalimantan Selatan,150800,Kab. Tabalong,1,1,1,1,4
+Kalimantan Selatan,150900,Kab. Kotabaru,0,1,1,1,3
+Kalimantan Selatan,151000,Kab. Balangan,0,1,1,1,3
+Kalimantan Selatan,151100,Kab. Tanah Bumbu,1,2,2,2,7
+Kalimantan Selatan,156000,Kota Banjarmasin,0,6,6,5,17
+Kalimantan Selatan,156100,Kota Banjarbaru,2,2,2,2,8
+Kalimantan Timur,160100,Kab. Paser,0,1,1,1,3
+Kalimantan Timur,160200,Kab. Kutai Kartanegara,3,7,7,7,24
+Kalimantan Timur,160300,Kab. Berau,1,1,1,1,4
+Kalimantan Timur,160900,Kab. Kutai Barat,0,1,1,1,3
+Kalimantan Timur,161000,Kab. Kutai Timur,0,3,3,2,8
+Kalimantan Timur,161100,Kab. Penajam Paser Utara,0,1,1,1,3
+Kalimantan Timur,161200,Kab. Mahakam Ulu,0,1,1,1,3
+Kalimantan Timur,166000,Kota Samarinda,2,11,11,11,35
+Kalimantan Timur,166100,Kota Balikpapan,2,4,4,4,14
+Kalimantan Timur,166300,Kota Bontang,1,6,6,6,19
+Sulawesi Utara,170100,Kab. Bolaang Mongondow,0,2,2,2,6
+Sulawesi Utara,170200,Kab. Minahasa,1,5,4,4,14
+Sulawesi Utara,170300,Kab. Kepulauan Sangihe,0,2,2,3,7
+Sulawesi Utara,170400,Kab. Kepulauan Talaud,0,4,4,4,12
+Sulawesi Utara,170500,Kab. Minahasa Selatan,0,2,2,2,6
+Sulawesi Utara,170600,Kab. Minahasa Utara,0,4,4,4,12
+Sulawesi Utara,170800,Kab. Bolaang Mongondow Utara,0,0,0,0,0
+Sulawesi Utara,170900,Kab. Kep. Siau Tagulandang Biaro,0,1,1,0,2
+Sulawesi Utara,171000,Kab. Minahasa Tenggara,0,2,2,2,6
+Sulawesi Utara,171100,Kab. Bolaang Mongondow Timur,0,3,1,1,5
+Sulawesi Utara,171200,Kab. Bolaang Mongondow Selatan,0,0,0,0,0
+Sulawesi Utara,176000,Kota Manado,2,10,9,9,30
+Sulawesi Utara,176100,Kota Bitung,0,6,6,6,18
+Sulawesi Utara,176200,Kota Tomohon,0,3,3,3,9
+Sulawesi Utara,176300,Kota Kotamobagu,0,1,1,1,3
+Sulawesi Tengah,180100,Kab. Banggai Kepulauan,0,1,1,1,3
+Sulawesi Tengah,180200,Kab. Donggala,0,1,1,1,3
+Sulawesi Tengah,180300,Kab. Poso,0,3,3,3,9
+Sulawesi Tengah,180400,Kab. Banggai,0,5,5,5,15
+Sulawesi Tengah,180500,Kab. Buol,0,2,2,2,6
+Sulawesi Tengah,180600,Kab. Tolitoli,0,1,1,1,3
+Sulawesi Tengah,180700,Kab. Morowali,1,1,1,1,4
+Sulawesi Tengah,180800,Kab. Parigi Moutong,0,2,2,2,6
+Sulawesi Tengah,180900,Kab. Tojo Una Una,0,1,1,1,3
+Sulawesi Tengah,181000,Kab. Sigi,1,3,2,2,8
+Sulawesi Tengah,181100,Kab. Banggai Laut,0,1,1,1,3
+Sulawesi Tengah,181200,Kab. Morowali Utara,0,1,1,1,3
+Sulawesi Tengah,186000,Kota Palu,1,12,11,11,35
+Sulawesi Selatan,190100,Kab. Maros,0,4,3,2,9
+Sulawesi Selatan,190200,Kab. Pangkajene Dan Kepulauan,0,2,2,2,6
+Sulawesi Selatan,190300,Kab. Gowa,0,7,7,6,20
+Sulawesi Selatan,190400,Kab. Takalar,0,9,8,8,25
+Sulawesi Selatan,190500,Kab. Jeneponto,0,5,5,4,14
+Sulawesi Selatan,190600,Kab. Barru,0,1,1,1,3
+Sulawesi Selatan,190700,Kab. Bone,0,9,9,9,27
+Sulawesi Selatan,190800,Kab. Wajo,0,2,2,2,6
+Sulawesi Selatan,190900,Kab. Soppeng,1,7,7,6,21
+Sulawesi Selatan,191000,Kab. Bantaeng,0,2,2,2,6
+Sulawesi Selatan,191100,Kab. Bulukumba,0,2,2,2,6
+Sulawesi Selatan,191200,Kab. Sinjai,0,2,2,2,6
+Sulawesi Selatan,191300,Kab. Kepulauan Selayar,0,1,1,1,3
+Sulawesi Selatan,191400,Kab. Pinrang,0,1,1,1,3
+Sulawesi Selatan,191500,Kab. Sidenreng Rappang,0,2,2,2,6
+Sulawesi Selatan,191600,Kab. Enrekang,0,1,1,1,3
+Sulawesi Selatan,191700,Kab. Luwu,0,4,4,4,12
+Sulawesi Selatan,191800,Kab. Tana Toraja,0,4,4,3,11
+Sulawesi Selatan,192400,Kab. Luwu Utara,0,3,3,3,9
+Sulawesi Selatan,192600,Kab. Luwu Timur,0,4,4,2,10
+Sulawesi Selatan,192700,Kab. Toraja Utara,0,1,1,1,3
+Sulawesi Selatan,196000,Kota Makassar,2,24,21,19,66
+Sulawesi Selatan,196100,Kota Parepare,0,2,2,1,5
+Sulawesi Selatan,196200,Kota Palopo,0,2,2,2,6
+Sulawesi Tenggara,200100,Kab. Konawe,0,8,5,5,18
+Sulawesi Tenggara,200200,Kab. Muna,1,20,17,14,52
+Sulawesi Tenggara,200300,Kab. Buton,0,2,1,2,5
+Sulawesi Tenggara,200400,Kab. Kolaka,0,10,10,9,29
+Sulawesi Tenggara,200500,Kab. Konawe Selatan,0,5,3,2,10
+Sulawesi Tenggara,200600,Kab. Wakatobi,0,1,1,1,3
+Sulawesi Tenggara,200700,Kab. Bombana,0,2,1,1,4
+Sulawesi Tenggara,200800,Kab. Kolaka Utara,1,3,3,1,8
+Sulawesi Tenggara,200900,Kab. Konawe Utara,0,2,1,1,4
+Sulawesi Tenggara,201000,Kab. Buton Utara,0,2,2,2,6
+Sulawesi Tenggara,201100,Kab. Kolaka Timur,0,1,1,1,3
+Sulawesi Tenggara,201200,Kab. Konawe Kepulauan,0,1,1,0,2
+Sulawesi Tenggara,201300,Kab. Muna Barat,0,7,7,4,18
+Sulawesi Tenggara,201400,Kab. Buton Selatan,0,1,1,0,2
+Sulawesi Tenggara,201600,Kab. Buton Tengah,0,2,2,2,6
+Sulawesi Tenggara,206000,Kota Kendari,0,8,7,6,21
+Sulawesi Tenggara,206100,Kota Bau Bau,0,6,6,6,18
+Maluku,210100,Kab. Maluku Tengah,0,2,2,2,6
+Maluku,210200,Kab. Maluku Tenggara,0,1,1,1,3
+Maluku,210300,Kab. Buru,0,1,1,1,3
+Maluku,210400,Kab. Kepulauan Tanimbar,0,1,1,1,3
+Maluku,210500,Kab. Seram Bagian Barat,0,2,2,2,6
+Maluku,210600,Kab. Seram Bagian Timur,0,0,0,0,0
+Maluku,210700,Kab. Kepulauan Aru,0,1,1,1,3
+Maluku,210800,Kab. Maluku Barat Daya,0,0,0,0,0
+Maluku,210900,Kab. Buru Selatan,0,1,1,1,3
+Maluku,216000,Kota Ambon,0,6,6,6,18
+Maluku,216100,Kota Tual,0,1,1,1,3
+Bali,220100,Kab. Buleleng,0,2,2,2,6
+Bali,220200,Kab. Jembrana,0,1,1,1,3
+Bali,220300,Kab. Tabanan,0,2,2,2,6
+Bali,220400,Kab. Badung,1,2,2,2,7
+Bali,220500,Kab. Gianyar,0,1,1,1,3
+Bali,220600,Kab. Klungkung,0,1,1,1,3
+Bali,220700,Kab. Bangli,0,1,1,1,3
+Bali,220800,Kab. Karangasem,0,1,1,1,3
+Bali,226000,Kota Denpasar,1,5,5,5,16
+Nusa Tenggara Barat,230100,Kab. Lombok Barat,1,5,5,4,15
+Nusa Tenggara Barat,230200,Kab. Lombok Tengah,1,6,5,5,17
+Nusa Tenggara Barat,230300,Kab. Lombok Timur,1,9,8,8,26
+Nusa Tenggara Barat,230400,Kab. Sumbawa,1,3,3,2,9
+Nusa Tenggara Barat,230500,Kab. Dompu,0,9,8,6,23
+Nusa Tenggara Barat,230600,Kab. Bima,0,12,12,12,36
+Nusa Tenggara Barat,230700,Kab. Sumbawa Barat,0,1,1,1,3
+Nusa Tenggara Barat,230800,Kab. Lombok Utara,0,3,3,2,8
+Nusa Tenggara Barat,236000,Kota Mataram,2,4,4,4,14
+Nusa Tenggara Barat,236100,Kota Bima,0,5,5,5,15
+Nusa Tenggara Timur,240100,Kab. Kupang,0,4,4,4,12
+Nusa Tenggara Timur,240300,Kab. Timor Tengah Selatan,0,2,2,2,6
+Nusa Tenggara Timur,240400,Kab. Timor Tengah Utara,0,2,2,2,6
+Nusa Tenggara Timur,240500,Kab. Belu,0,2,2,2,6
+Nusa Tenggara Timur,240600,Kab. Alor,0,3,3,3,9
+Nusa Tenggara Timur,240700,Kab. Flores Timur,0,2,2,2,6
+Nusa Tenggara Timur,240800,Kab. Sikka,1,5,5,5,16
+Nusa Tenggara Timur,240900,Kab. Ende,0,2,2,2,6
+Nusa Tenggara Timur,241000,Kab. Ngada,0,2,2,2,6
+Nusa Tenggara Timur,241100,Kab. Manggarai,1,4,3,3,11
+Nusa Tenggara Timur,241200,Kab. Sumba Timur,0,1,1,1,3
+Nusa Tenggara Timur,241300,Kab. Sumba Barat,0,2,2,2,6
+Nusa Tenggara Timur,241400,Kab. Lembata,1,3,3,3,10
+Nusa Tenggara Timur,241500,Kab. Rote Ndao,0,2,2,2,6
+Nusa Tenggara Timur,241600,Kab. Manggarai Barat,0,1,1,1,3
+Nusa Tenggara Timur,241700,Kab. Nagekeo,0,1,1,1,3
+Nusa Tenggara Timur,241800,Kab. Sumba Tengah,0,1,1,1,3
+Nusa Tenggara Timur,241900,Kab. Sumba Barat Daya,0,1,1,1,3
+Nusa Tenggara Timur,242000,Kab. Manggarai Timur,0,2,1,1,4
+Nusa Tenggara Timur,242100,Kab. Sabu Raijua,0,1,1,0,2
+Nusa Tenggara Timur,242200,Kab. Malaka,0,1,1,1,3
+Nusa Tenggara Timur,246000,Kota Kupang,0,5,5,5,15
+Papua,250100,Kab. Jayapura,0,0,0,0,0
+Papua,250200,Kab. Biak Numfor,0,3,3,2,8
+Papua,250300,Kab. Kepulauan Yapen,0,1,1,1,3
+Papua,251900,Kab. Sarmi,0,0,0,0,0
+Papua,252000,Kab. Keerom,0,0,0,0,0
+Papua,252600,Kab. Waropen,0,1,1,1,3
+Papua,252700,Kab. Supiori,0,0,0,0,0
+Papua,252800,Kab. Mamberamo Raya,0,0,0,0,0
+Papua,256000,Kota Jayapura,1,2,2,2,7
+Bengkulu,260100,Kab. Bengkulu Utara,0,1,1,1,3
+Bengkulu,260200,Kab. Rejang Lebong,0,2,2,1,5
+Bengkulu,260300,Kab. Bengkulu Selatan,0,1,1,1,3
+Bengkulu,260400,Kab. Mukomuko,0,2,1,2,5
+Bengkulu,260500,Kab. Kepahiang,0,1,1,1,3
+Bengkulu,260600,Kab. Lebong,0,1,1,1,3
+Bengkulu,260700,Kab. Kaur,0,2,2,2,6
+Bengkulu,260800,Kab. Seluma,0,1,1,1,3
+Bengkulu,260900,Kab. Bengkulu Tengah,0,1,1,1,3
+Bengkulu,266000,Kota Bengkulu,2,7,7,7,23
+Maluku Utara,270100,Kab. Pulau Taliabu,0,1,1,0,2
+Maluku Utara,270200,Kab. Halmahera Tengah,0,1,1,1,3
+Maluku Utara,270300,Kab. Halmahera Barat,0,2,2,2,6
+Maluku Utara,270400,Kab. halmahera Utara,0,2,2,2,6
+Maluku Utara,270500,Kab. Halmahera Selatan,0,5,5,4,14
+Maluku Utara,270600,Kab. Halmahera Timur,0,1,2,2,5
+Maluku Utara,270700,Kab. Kepulauan Sula,0,2,2,2,6
+Maluku Utara,270800,Kab. Pulau Morotai,0,1,1,1,3
+Maluku Utara,276000,Kota Ternate,1,4,3,3,11
+Maluku Utara,276100,Kota Tidore Kepulauan,0,2,2,2,6
+Banten,280100,Kab. Pandeglang,8,26,25,22,81
+Banten,280200,Kab. Lebak,1,14,14,13,42
+Banten,280300,Kab. Tangerang,9,23,21,20,73
+Banten,280400,Kab. Serang,4,14,13,10,41
+Banten,286000,Kota Cilegon,1,5,5,5,16
+Banten,286100,Kota Tangerang,5,18,17,15,55
+Banten,286200,Kota Serang,7,10,9,7,33
+Banten,286300,Kota Tangerang Selatan,7,23,23,19,72
+Kepulauan Bangka Belitung,290100,Kab. Bangka,0,2,2,2,6
+Kepulauan Bangka Belitung,290200,Kab. Belitung,0,1,1,1,3
+Kepulauan Bangka Belitung,290300,Kab. Bangka Tengah,1,2,2,1,6
+Kepulauan Bangka Belitung,290400,Kab. Bangka Barat,0,2,1,1,4
+Kepulauan Bangka Belitung,290500,Kab. Bangka Selatan,0,1,1,1,3
+Kepulauan Bangka Belitung,290600,Kab. Belitung Timur,1,1,1,1,4
+Kepulauan Bangka Belitung,296000,Kota Pangkal Pinang,0,2,2,2,6
+Gorontalo,300100,Kab. Boalemo,0,2,2,2,6
+Gorontalo,300200,Kab. Gorontalo,0,1,1,1,3
+Gorontalo,300300,Kab. Pohuwato,0,1,1,1,3
+Gorontalo,300400,Kab. Bone Bolango,0,2,2,2,6
+Gorontalo,300500,Kab. Gorontalo Utara,0,1,1,1,3
+Gorontalo,306000,Kota Gorontalo,0,1,1,1,3
+Kepulauan Riau,310100,Kab. Bintan,2,4,4,4,14
+Kepulauan Riau,310200,Kab. Karimun,3,5,5,4,17
+Kepulauan Riau,310300,Kab. Natuna,0,1,1,1,3
+Kepulauan Riau,310400,Kab. Lingga,0,1,1,1,3
+Kepulauan Riau,310500,Kab. Kepulauan Anambas,0,1,1,1,3
+Kepulauan Riau,316000,Kota Batam,4,10,6,5,25
+Kepulauan Riau,316100,Kota Tanjung Pinang,4,4,4,3,15
+Papua Barat,320100,Kab. Fak Fak,0,0,0,0,0
+Papua Barat,320200,Kab. Kaimana,0,0,0,0,0
+Papua Barat,320300,Kab. Teluk Wondama,0,0,0,0,0
+Papua Barat,320400,Kab. Teluk Bintuni,0,0,0,0,0
+Papua Barat,320500,Kab. Manokwari,0,1,1,1,3
+Papua Barat,321100,Kab. Pegunungan Arfak,0,0,0,0,0
+Papua Barat,321200,Kab. Manokwari Selatan,0,0,0,0,0
+Sulawesi Barat,330100,Kab. Mamuju,0,5,5,4,14
+Sulawesi Barat,330200,Kab. Pasangkayu,0,2,2,2,6
+Sulawesi Barat,330300,Kab. Polewali Mandar,0,4,4,4,12
+Sulawesi Barat,330400,Kab. Mamasa,0,2,2,2,6
+Sulawesi Barat,330500,Kab. Majene,0,9,9,9,27
+Sulawesi Barat,330600,Kab. Mamuju Tengah,0,3,3,3,9
+Kalimantan Utara,340100,Kab. Malinau,0,1,1,1,3
+Kalimantan Utara,340200,Kab. Bulungan,1,3,3,1,8
+Kalimantan Utara,340300,Kab. Tana Tidung,0,1,1,1,3
+Kalimantan Utara,340500,Kab. Nunukan,0,1,1,1,3
+Kalimantan Utara,346000,Kota Tarakan,0,1,1,1,3
+Papua Tengah,360100,Kab. Nabire,2,4,3,3,12
+Papua Tengah,360200,Kab. Puncak Jaya,0,0,0,0,0
+Papua Tengah,360300,Kab. Paniai,0,1,0,0,1
+Papua Tengah,360400,Kab. Mimika,0,1,1,1,3
+Papua Tengah,360500,Kab. Puncak,0,0,0,0,0
+Papua Tengah,360600,Kab. Dogiyai,0,1,1,1,3
+Papua Tengah,360700,Kab. Intan Jaya,0,0,0,0,0
+Papua Tengah,360800,Kab. Deiyai,0,1,0,0,1
+Papua Selatan,370100,Kab. Merauke,0,2,1,1,4
+Papua Selatan,370200,Kab. Boven Digoel,0,0,0,0,0
+Papua Selatan,370300,Kab. Mappi,0,0,0,0,0
+Papua Selatan,370400,Kab. Asmat,0,0,0,0,0
+Papua Pegunungan,380100,Kab. Jayawijaya,0,0,0,0,0
+Papua Pegunungan,380200,Kab. Pegunungan Bintang,0,0,0,0,0
+Papua Pegunungan,380300,Kab. Yahukimo,0,0,0,0,0
+Papua Pegunungan,380400,Kab. Tolikara,0,0,0,0,0
+Papua Pegunungan,380500,Kab. Mamberamo Tengah,0,0,0,0,0
+Papua Pegunungan,380600,Kab. Yalimo,0,0,0,0,0
+Papua Pegunungan,380700,Kab. Lanny Jaya,0,0,0,0,0
+Papua Pegunungan,380800,Kab. Nduga,0,0,0,0,0
+Papua Barat Daya,390100,Kab. Maybrat,0,0,0,0,0
+Papua Barat Daya,390200,Kab. Raja Ampat,0,1,1,0,2
+Papua Barat Daya,390300,Kab. Sorong Selatan,0,0,0,0,0
+Papua Barat Daya,390400,Kab. Sorong,0,1,1,1,3
+Papua Barat Daya,390500,Kab. Tambrauw,0,0,0,0,0
+Papua Barat Daya,390600,Kota Sorong,0,1,1,1,3

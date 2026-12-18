@@ -21,3 +21,6 @@ prototype/dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Large source PDFs (re-download via analysis/data/raw_gonogo/lansia/SUMBER.md)
+analysis/data/raw_gonogo/lansia/*.pdf

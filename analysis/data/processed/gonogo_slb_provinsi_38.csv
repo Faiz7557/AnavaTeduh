@@ -1,0 +1,39 @@
+provinsi,sdlb,total,n_kab,kab_nol,pop_ribu,kemiskinan_p0,sdlb_per_juta,wilayah
+Papua Pegunungan,0,0,8,8,1484.9,30.03,0.0,Tanah Papua
+Papua Barat,1,3,7,6,587.6,20.66,1.7018379850238257,Tanah Papua
+Lampung,34,100,15,0,9522.9,10.0,3.570340967562402,Luar Jawa lain
+Bali,16,50,9,0,4461.3,3.72,3.586398583372559,Luar Jawa lain
+Papua Selatan,2,4,4,3,549.7,19.71,3.6383481899217753,Tanah Papua
+Sumatera Utara,64,184,33,6,15785.8,7.36,4.054276628362199,Luar Jawa lain
+Sumatera Selatan,42,124,17,0,8928.5,10.15,4.704037632301058,Luar Jawa lain
+Papua Barat Daya,3,8,6,3,636.4,17.95,4.714016341923319,Tanah Papua
+Kalimantan Barat,28,86,14,0,5766.0,6.16,4.856052722858134,Luar Jawa lain
+Jawa Tengah,187,561,35,0,38233.9,9.48,4.890947562241885,Jawa
+Papua Tengah,8,20,8,3,1492.3,28.9,5.360852375527709,Tanah Papua
+Kalimantan Selatan,26,81,13,0,4323.3,3.84,6.013924548377397,Luar Jawa lain
+Gorontalo,8,24,6,0,1242.2,13.24,6.440186765416197,Luar Jawa lain
+Papua,7,21,9,5,1073.6,19.16,6.520119225037258,Tanah Papua
+Jambi,26,78,11,0,3768.5,7.19,6.89929680244129,Luar Jawa lain
+Kepulauan Bangka Belitung,11,32,7,0,1550.8,5.0,7.09311323188032,Luar Jawa lain
+Jawa Barat,402,1307,27,0,50759.0,7.02,7.919777773399791,Jawa
+DKI Jakarta,85,232,6,1,10678.0,4.28,7.960292189548605,Jawa
+Maluku,16,48,11,2,1970.6,15.38,8.11935451131635,Luar Jawa lain
+Riau,57,169,12,0,6811.2,6.16,8.368569415081044,Luar Jawa lain
+Kalimantan Timur,36,116,10,0,4267.6,5.17,8.435654700534258,Luar Jawa lain
+Nusa Tenggara Timur,49,145,22,0,5742.6,18.6,8.532720370563856,Luar Jawa lain
+Jawa Timur,367,1209,38,0,42089.3,9.5,8.719555801593279,Jawa
+Bengkulu,19,57,10,0,2138.0,12.08,8.886810102899906,Luar Jawa lain
+Kalimantan Utara,7,20,5,0,749.4,5.54,9.340805978115826,Luar Jawa lain
+Nusa Tenggara Barat,57,166,10,0,5731.1,11.78,9.945734675716702,Luar Jawa lain
+Sulawesi Selatan,101,286,24,0,9563.1,7.6,10.561428825380892,Luar Jawa lain
+Banten,133,413,8,0,12537.4,5.63,10.608260085823218,Jawa
+Sulawesi Tengah,34,101,13,0,3156.1,10.92,10.772789201863059,Luar Jawa lain
+Kepulauan Riau,26,80,7,0,2213.5,4.44,11.746103456065054,Luar Jawa lain
+Aceh,68,214,23,0,5626.0,12.33,12.086740135087096,Luar Jawa lain
+Maluku Utara,21,62,10,0,1373.8,5.81,15.286067841024893,Luar Jawa lain
+Kalimantan Tengah,44,127,14,0,2845.0,5.19,15.46572934973638,Luar Jawa lain
+Sulawesi Barat,25,74,6,0,1525.3,10.41,16.390218317707994,Luar Jawa lain
+Sulawesi Utara,45,130,15,2,2721.4,6.71,16.535606673035936,Luar Jawa lain
+DI Yogyakarta,80,263,5,0,3781.5,10.23,21.155626074309136,Jawa
+Sulawesi Tenggara,81,209,17,0,2836.7,10.54,28.554306059858288,Luar Jawa lain
+Sumatera Barat,191,550,19,0,5914.3,5.35,32.294607984038684,Luar Jawa lain

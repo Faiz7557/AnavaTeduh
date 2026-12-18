@@ -1,0 +1,39 @@
+provinsi,wilayah,region_pulau,lansia_pct_2025,lansia_ribu_2025,tergantung_pct_ski2023,tergantung_lo,tergantung_hi,n_tertimbang_ski,label_ski_dikoreksi,keterapian_fisik_2025,keterapian_terpotong,keterapian_per100rb_lansia_median,peringkat_pasokan_median,need_z_a05,p_kuadran_need_tinggi_pasokan_rendah,kemiskinan_p0
+Papua Pegunungan,Tanah Papua,Maluku & Papua,8.65,128.4,13.0,6.9,23.0,329,1,5,0,3.89,1.0,1.271,1.0,30.03
+Papua Tengah,Tanah Papua,Maluku & Papua,6.71,100.1,14.6,7.9,25.6,235,1,21,0,20.97,2.0,1.222,1.0,28.9
+Papua Barat Daya,Tanah Papua,Maluku & Papua,7.84,49.9,3.2,1.8,5.9,141,1,13,0,26.06,3.0,-1.056,0.0,17.95
+Gorontalo,Luar Jawa lain,Sulawesi,10.48,130.2,3.9,2.6,5.8,374,0,39,0,29.96,4.0,-0.356,0.0,13.24
+Lampung,Luar Jawa lain,Sumatera,11.39,1084.7,5.6,4.5,6.8,3117,0,327,0,30.15,5.0,0.206,1.0,10.0
+Sumatera Utara,Luar Jawa lain,Sumatera,10.25,1618.0,5.9,5.0,7.0,4605,0,516,0,31.89,6.0,0.037,1.0,7.36
+Jawa Timur,Jawa,Jawa,15.45,6502.8,4.5,4.0,5.0,18859,0,2xxx,1,33.39,7.0,0.803,1.0,9.5
+Maluku,Luar Jawa lain,Maluku & Papua,9.57,188.6,4.9,3.6,6.7,549,0,63,0,33.41,8.0,-0.324,0.0,15.38
+Nusa Tenggara Timur,Luar Jawa lain,Bali & Nusa Tenggara,9.94,570.8,5.2,4.5,6.1,1673,0,191,0,33.46,9.0,-0.182,0.0,18.6
+Kalimantan Barat,Luar Jawa lain,Kalimantan,9.88,569.7,6.0,4.8,7.5,1614,0,199,0,34.93,10.0,-0.018,1.0,6.16
+Jawa Barat,Jawa,Jawa,11.51,5842.4,4.9,4.2,5.7,16537,0,2xxx,1,37.19,11.0,0.077,0.669,7.02
+Bengkulu,Luar Jawa lain,Sumatera,10.25,219.1,4.0,3.0,5.3,620,0,86,0,39.24,12.0,-0.382,0.0,12.08
+Sulawesi Barat,Luar Jawa lain,Sulawesi,8.81,134.4,6.4,4.5,9.2,386,0,57,0,42.42,13.0,-0.151,0.331,10.41
+Sulawesi Tengah,Luar Jawa lain,Sulawesi,9.93,313.4,5.9,4.7,7.5,893,0,135,0,43.08,14.0,-0.029,1.0,10.92
+Sumatera Selatan,Luar Jawa lain,Sumatera,10.65,950.9,4.9,3.9,6.0,2710,0,418,0,43.96,15.0,-0.101,0.335,10.15
+Papua Selatan,Tanah Papua,Maluku & Papua,6.81,37.4,7.0,2.9,15.6,104,1,17,0,45.41,16.0,-0.432,0.331,19.71
+Maluku Utara,Luar Jawa lain,Maluku & Papua,8.58,117.9,4.9,3.5,6.8,333,0,56,0,47.51,17.0,-0.529,0.0,5.81
+Papua,Tanah Papua,Maluku & Papua,7.98,85.7,7.3,5.0,10.4,245,1,41,0,47.86,18.0,-0.124,0.331,19.16
+Nusa Tenggara Barat,Luar Jawa lain,Bali & Nusa Tenggara,9.72,557.1,5.0,3.3,7.3,1588,0,284,0,50.98,19.0,-0.271,0.0,11.78
+Sulawesi Tenggara,Luar Jawa lain,Sulawesi,8.86,251.3,5.4,4.2,7.0,716,0,129,0,51.33,20.0,-0.361,0.0,10.54
+Sumatera Barat,Luar Jawa lain,Sumatera,12.01,710.3,5.3,4.4,6.4,2060,0,380,0,53.5,21.0,0.268,0.0,5.35
+Sulawesi Selatan,Luar Jawa lain,Sulawesi,11.71,1119.8,6.0,5.1,7.1,3258,0,615,0,54.92,22.0,0.36,0.0,7.6
+Kalimantan Tengah,Luar Jawa lain,Kalimantan,9.22,262.3,6.1,4.6,7.9,736,0,145,0,55.28,23.0,-0.132,0.0,5.19
+Sulawesi Utara,Luar Jawa lain,Sulawesi,14.12,384.3,4.5,3.6,5.6,1122,0,217,0,56.47,24.0,0.528,0.0,6.71
+Jawa Tengah,Jawa,Jawa,14.43,5517.2,4.2,3.7,4.8,15952,0,3xxx,1,57.49,25.0,0.526,0.0,9.48
+Jambi,Luar Jawa lain,Sumatera,9.96,375.3,5.4,4.3,6.9,1053,0,218,0,58.08,26.0,-0.133,0.0,7.19
+Kalimantan Selatan,Luar Jawa lain,Kalimantan,10.26,443.6,5.6,4.3,7.3,1237,0,265,0,59.74,27.0,-0.027,0.0,3.84
+Bali,Luar Jawa lain,Bali & Nusa Tenggara,15.07,672.3,5.1,4.1,6.2,1956,0,427,0,63.51,28.0,0.856,0.0,3.72
+Banten,Jawa,Jawa,9.51,1192.3,4.3,3.0,6.0,3290,0,766,0,64.25,29.0,-0.469,0.0,5.63
+Papua Barat,Tanah Papua,Maluku & Papua,6.77,39.8,6.8,4.3,10.6,109,1,26,0,65.36,30.0,-0.484,0.0,20.66
+Kepulauan Bangka Belitung,Luar Jawa lain,Sumatera,10.26,159.1,5.3,3.9,7.2,451,0,114,0,71.65,31.0,-0.093,0.0,5.0
+Kalimantan Utara,Luar Jawa lain,Kalimantan,8.77,65.7,3.6,2.2,5.7,184,0,51,0,77.6,32.0,-0.776,0.0,5.54
+Kepulauan Riau,Luar Jawa lain,Sumatera,8.07,178.6,1.8,1.2,2.7,488,0,140,0,78.37,33.0,-1.317,0.0,4.44
+Riau,Luar Jawa lain,Sumatera,8.65,589.2,7.2,5.7,9.1,1622,0,466,0,79.09,34.0,-0.007,0.0,6.16
+DI Yogyakarta,Jawa,Jawa,17.83,674.2,4.3,3.3,5.5,1997,0,599,0,88.84,35.0,1.25,0.0,10.23
+Aceh,Luar Jawa lain,Sumatera,9.56,537.8,8.5,7.3,9.8,1538,0,484,0,89.99,36.0,0.467,0.0,12.33
+Kalimantan Timur,Luar Jawa lain,Kalimantan,9.05,386.2,4.5,3.1,6.5,1064,0,406,0,105.12,37.0,-0.52,0.0,5.17
+DKI Jakarta,Jawa,Jawa,12.01,1282.4,5.9,4.4,7.8,3593,0,2xxx,1,169.44,38.0,0.4,0.0,4.28
