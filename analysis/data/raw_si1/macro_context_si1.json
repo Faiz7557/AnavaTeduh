@@ -1,0 +1,33 @@
+{
+  "_catatan": "Konstanta literatur & kebijakan untuk SI-1 (lansia). Semua angka disalin dari laporan riset 'Knowledge Base/reports/Riset lansia latihan fungsi cegah jatuh.md' (sumber dibaca 18-19 Des 2026). Field 'verifikasi' = true berarti angka (biasanya CI) belum dicek ulang ke teks primer dan wajib diverifikasi sebelum dikutip di kanvas.",
+  "supas_2025": {"lansia_pct": 11.97, "penduduk_juta": 284.67, "sumber": "BPS SUPAS 2025 (rilis 5 Mei 2026) via Katadata", "url": "https://katadata.co.id/finansial/makro/69f98f9b16452/bps-indonesia-resmi-masuki-fase-penuaan-penduduk-lansia-hampir-12"},
+  "proyeksi_2045": {"lansia_pct_approx": 20, "lansia_juta_rentang": [61.4, 65.8], "sumber": "BPS Proyeksi 2020-2050 via GoodStats; Bappenas 2022", "url": "https://data.goodstats.id/statistic/penduduk-indonesia-semakin-menua-2Nn8D", "reliabilitas": "sedang"},
+  "fisioterapis_ifi_2024": {"nilai": 16527, "sumber": "IFI via CNBC Indonesia 30 Sep 2024", "url": "https://www.cnbcindonesia.com/news/20240930093219-4-575606/kebutuhan-fisioterapis-melonjak-setahun-butuh-22-juta-orang", "reliabilitas": "sedang-lemah"},
+  "kekurangan_fisioterapis_ifi_2026": {"nilai": 26000, "tahun_menutup": [10, 15], "sumber": "Ketua IFI via Times Indonesia Jun 2026", "url": "https://timesindonesia.co.id/indonesia-positif/596157/atasi-kekurangan-26000-fisioterapis-ifi-dorong-sinergi-perguruan-tinggi-penuhi-kebutuhan-nasional"},
+  "puskesmas": {"nilai": 10292, "sumber": "Dashboard Puskesmas Kemenkes", "url": "https://kemkes.go.id/eng/dashboard-puskesmas"},
+  "sp_kfr_2023": {"nilai": 1121, "sumber": "PERDOSRI 2023 via PPDS UB", "url": "https://ppds.fk.ub.ac.id/ikfr/en/analisa-kebutuhan-masyarakat/", "reliabilitas": "lemah"},
+  "permenkes_19_2024": {"isi": "Fisioterapis termasuk jenis tenaga minimum setiap puskesmas (Pasal 21(1)(j))", "url": "https://pasal.id/peraturan/permen/permenkes-no-19-tahun-2024"},
+  "jkn_rehab_maks_per_minggu": {"nilai": 2, "syarat": "hanya di RS yang memiliki Sp.KFR", "tahun_aturan": 2018, "url": "https://www.jawapos.com/humaniora/1807270200/batasi-layanan-ikatan-fisioterapi-protes-aturan-baru-bpjs", "catatan": "status berlaku 2026 belum dicek"},
+  "tarif_fisio_rumah_rp": {"nilai": 450000, "sumber": "Halodoc Homecare 2026", "url": "https://www.halodoc.com/artikel/cek-biaya-fisioterapi-homecare-tanpa-bikin-kantong-bolong"},
+  "cochrane_2019": {
+    "rar_semua_latihan": [0.77, 0.71, 0.83],
+    "rr_jumlah_orang_jatuh": [0.85, 0.81, 0.89],
+    "rar_keseimbangan_fungsional": [0.76, 0.70, 0.81],
+    "n_rct": 108, "n_peserta": 23407, "kepastian": "tinggi",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30703272/",
+    "verifikasi": {"rr_jumlah_orang_jatuh_ci": true, "rar_keseimbangan_fungsional_ci": true}
+  },
+  "otago_thomas_2010": {"patuh_12bln": [274, 747], "irr_jatuh": 0.68, "rr_mortalitas_12bln": 0.45},
+  "family_jama_2025": {"pct_jatuh_kontrol": 38.3, "pct_jatuh_intervensi": 29.7, "or": 0.67, "n_desa": 128, "n": 2610, "url": "https://jamanetwork.com/journals/jama/fullarticle/2838003", "catatan": "adherence latihan rumah tidak dikumpulkan"},
+  "adherence_program_teknologi_pooled": {"nilai": 0.82, "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11371225/", "reliabilitas": "rendah-sedang"},
+  "ifls5_2014_15": {"cedera_jatuh_2thn_pct_50plus": 12.8, "perempuan": 14.0, "laki": 11.5, "berulang": 5.2, "aor_adl_jatuh_berulang": {"laki": 2.36, "perempuan": 1.65}, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6008814/"},
+  "ckg_2025_gangguan_mobilitas_pct_diskrining": {"nilai": 64.6, "catatan": "tanpa denominator; bukan prevalensi", "url": "https://megapolitan.antaranews.com/berita/532267/kemenkes-sebut-infrastruktur-ramah-lansia-investasi-hale-nasional"},
+  "steadi_30s_chair_stand_cutoff": {
+    "keterangan": "Skor di bawah angka ini = di bawah rata-rata, risiko jatuh (CDC STEADI; norma Rikli-Jones, populasi AS)",
+    "L": {"60-64": 14, "65-69": 12, "70-74": 12, "75-79": 11, "80-84": 10, "85-89": 8, "90-94": 7},
+    "P": {"60-64": 12, "65-69": 11, "70-74": 10, "75-79": 10, "80-84": 9, "85-89": 8, "90-94": 4},
+    "url": "https://www.nj.gov/humanservices/doas/forms/STEADI-Assessment-30Sec-508.pdf"
+  },
+  "tug_cutoff_detik": {"nilai": 12, "url": "https://medlineplus.gov/lab-tests/fall-risk-assessment"},
+  "wfg_2022": {"url": "https://doi.org/10.1093/ageing/afac205", "isi": "Stratifikasi rendah/sedang/tinggi; tinggi = jatuh + (cedera, >=2 jatuh, tak bisa bangun, sinkop/frailty)"}
+}

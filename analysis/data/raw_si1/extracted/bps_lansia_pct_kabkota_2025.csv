@@ -1,0 +1,515 @@
+provinsi,kabkota,lansia_pct
+Aceh,Simeulue,8.81
+Aceh,Aceh Singkil,6.61
+Aceh,Aceh Selatan,11.17
+Aceh,Aceh Tenggara,8.55
+Aceh,Aceh Timur,8.27
+Aceh,Aceh Tengah,9.23
+Aceh,Aceh Barat,10.61
+Aceh,Aceh Besar,9.83
+Aceh,Pidie,11.08
+Aceh,Bireuen,10.33
+Aceh,Aceh Utara,9.69
+Aceh,Aceh Barat Daya,9.9
+Aceh,Gayo Lues,7.17
+Aceh,Aceh Tamiang,9.77
+Aceh,Nagan Raya,10.57
+Aceh,Aceh Jaya,9.02
+Aceh,Bener Meriah,8.55
+Aceh,Pidie Jaya,10.77
+Aceh,Kota Banda Aceh,8.91
+Aceh,Kota Sabang,9.76
+Aceh,Kota Langsa,10.08
+Aceh,Kota Lhokseumawe,9.25
+Aceh,Kota Subulussalam,5.69
+Sumatera Utara,Nias,7.7
+Sumatera Utara,Mandailing Natal,9.07
+Sumatera Utara,Tapanuli Selatan,9.68
+Sumatera Utara,Tapanuli Tengah,8.81
+Sumatera Utara,Tapanuli Utara,11.97
+Sumatera Utara,Toba Samosir,11.69
+Sumatera Utara,Labuhan Batu,8.46
+Sumatera Utara,Asahan,9.99
+Sumatera Utara,Simalungun,12.19
+Sumatera Utara,Dairi,10.62
+Sumatera Utara,Karo,11.24
+Sumatera Utara,Deli Serdang,9.84
+Sumatera Utara,Langkat,10.94
+Sumatera Utara,Nias Selatan,6.88
+Sumatera Utara,Humbang Hasundutan,11.26
+Sumatera Utara,Pakpak Bharat,7.36
+Sumatera Utara,Samosir,12.06
+Sumatera Utara,Serdang Bedagai,10.79
+Sumatera Utara,Batu Bara,9.97
+Sumatera Utara,Padang Lawas Utara,7.02
+Sumatera Utara,Padang Lawas,7.14
+Sumatera Utara,Labuhan Batu Selatan,6.89
+Sumatera Utara,Labuhan Batu Utara,8.24
+Sumatera Utara,Nias Utara,7.57
+Sumatera Utara,Nias Barat,7.46
+Sumatera Utara,Kota Sibolga,9.4
+Sumatera Utara,Kota Tanjung Balai,8.89
+Sumatera Utara,Kota Pematang Siantar,13.26
+Sumatera Utara,Kota Tebing Tinggi,11.74
+Sumatera Utara,Kota Medan,11.96
+Sumatera Utara,Kota Binjai,10.91
+Sumatera Utara,Kota Padangsidimpuan,9.73
+Sumatera Utara,Kota Gunungsitoli,8.01
+Sumatera Barat,Kepulauan Mentawai,7.99
+Sumatera Barat,Pesisir Selatan,12.1
+Sumatera Barat,Solok,12.05
+Sumatera Barat,Sijunjung,10.77
+Sumatera Barat,Tanah Datar,15.93
+Sumatera Barat,Padang Pariaman,12.88
+Sumatera Barat,Agam,14.61
+Sumatera Barat,Lima Puluh Kota,13.7
+Sumatera Barat,Pasaman,10.65
+Sumatera Barat,Solok Selatan,9.62
+Sumatera Barat,Dharmasraya,9.32
+Sumatera Barat,Pasaman Barat,8.69
+Sumatera Barat,Kota Padang,11.91
+Sumatera Barat,Kota Solok,9.85
+Sumatera Barat,Kota Sawah Lunto,13.09
+Sumatera Barat,Kota Padang Panjang,10.71
+Sumatera Barat,Kota Bukittinggi,11.61
+Sumatera Barat,Kota Payakumbuh,12.02
+Sumatera Barat,Kota Pariaman,11.86
+Riau,Kuantan Singingi,10.3
+Riau,Indragiri Hulu,8.39
+Riau,Indragiri Hilir,9.51
+Riau,Pelalawan,6.29
+Riau,Siak,6.96
+Riau,Kampar,8.11
+Riau,Rokan Hulu,7.84
+Riau,Bengkalis,9.9
+Riau,Rokan Hilir,8.28
+Riau,Kepulauan Meranti,11.2
+Riau,Kota Pekanbaru,9.38
+Riau,Kota Dumai,8.5
+Jambi,Kerinci,13.61
+Jambi,Merangin,9.25
+Jambi,Sarolangun,8.48
+Jambi,Batang Hari,9.42
+Jambi,Muaro Jambi,8.98
+Jambi,Tanjung Jabung Timur,11.25
+Jambi,Tanjung Jabung Barat,9.35
+Jambi,Tebo,9.3
+Jambi,Bungo,9.2
+Jambi,Kota Jambi,10.76
+Jambi,Kota Sungai Penuh,12.82
+Sumatera Selatan,Ogan Komering Ulu,10.44
+Sumatera Selatan,Ogan Komering Ilir,9.98
+Sumatera Selatan,Muara Enim,10.45
+Sumatera Selatan,Lahat,11.3
+Sumatera Selatan,Musi Rawas,10.74
+Sumatera Selatan,Musi Banyuasin,9.1
+Sumatera Selatan,Banyu Asin,10.25
+Sumatera Selatan,Ogan Komering Ulu Selatan,10.34
+Sumatera Selatan,Ogan Komering Ulu Timur,11.83
+Sumatera Selatan,Ogan Ilir,10.87
+Sumatera Selatan,Empat Lawang,10.98
+Sumatera Selatan,Penukal Abab Lematang Ilir,8.56
+Sumatera Selatan,Musi Rawas Utara,9.56
+Sumatera Selatan,Kota Palembang,11.79
+Sumatera Selatan,Kota Prabumulih,9.21
+Sumatera Selatan,Kota Pagar Alam,11.64
+Sumatera Selatan,Kota Lubuklinggau,9.7
+Bengkulu,Bengkulu Selatan,11.4
+Bengkulu,Rejang Lebong,10.72
+Bengkulu,Bengkulu Utara,10.74
+Bengkulu,Kaur,10.54
+Bengkulu,Seluma,10.5
+Bengkulu,Mukomuko,8.74
+Bengkulu,Lebong,11.35
+Bengkulu,Kepahiang,10.41
+Bengkulu,Bengkulu Tengah,9.43
+Bengkulu,Kota Bengkulu,9.44
+Lampung,Lampung Barat,10.17
+Lampung,Tanggamus,11.42
+Lampung,Lampung Selatan,10.5
+Lampung,Lampung Timur,12.56
+Lampung,Lampung Tengah,12.0
+Lampung,Lampung Utara,11.61
+Lampung,Way Kanan,10.71
+Lampung,Tulangbawang,9.66
+Lampung,Pesawaran,11.41
+Lampung,Pringsewu,12.16
+Lampung,Mesuji,9.63
+Lampung,Tulang Bawang Barat,11.94
+Lampung,Pesisir Barat,10.18
+Lampung,Kota Bandar Lampung,11.48
+Lampung,Kota Metro,12.03
+Kepulauan Bangka Belitung,Bangka,10.71
+Kepulauan Bangka Belitung,Belitung,12.04
+Kepulauan Bangka Belitung,Bangka Barat,9.47
+Kepulauan Bangka Belitung,Bangka Tengah,8.75
+Kepulauan Bangka Belitung,Bangka Selatan,8.78
+Kepulauan Bangka Belitung,Belitung Timur,11.73
+Kepulauan Bangka Belitung,Kota Pangkal Pinang,10.77
+Kepulauan Riau,Karimun,11.62
+Kepulauan Riau,Bintan,9.41
+Kepulauan Riau,Natuna,9.67
+Kepulauan Riau,Lingga,12.81
+Kepulauan Riau,Kepulauan Anambas,9.69
+Kepulauan Riau,Kota Batam,6.04
+Kepulauan Riau,Kota Tanjung Pinang,11.19
+DKI Jakarta,Kepulauan Seribu,8.64
+DKI Jakarta,Kota Jakarta Selatan,12.55
+DKI Jakarta,Kota Jakarta Timur,11.7
+DKI Jakarta,Kota Jakarta Pusat,14.12
+DKI Jakarta,Kota Jakarta Barat,11.68
+DKI Jakarta,Kota Jakarta Utara,11.19
+Jawa Barat,Bogor,9.2
+Jawa Barat,Sukabumi,12.07
+Jawa Barat,Cianjur,11.56
+Jawa Barat,Bandung,10.4
+Jawa Barat,Garut,10.2
+Jawa Barat,Tasikmalaya,14.59
+Jawa Barat,Ciamis,17.77
+Jawa Barat,Kuningan,14.09
+Jawa Barat,Cirebon,10.49
+Jawa Barat,Majalengka,14.13
+Jawa Barat,Sumedang,15.77
+Jawa Barat,Indramayu,11.83
+Jawa Barat,Subang,14.38
+Jawa Barat,Purwakarta,10.57
+Jawa Barat,Karawang,10.57
+Jawa Barat,Bekasi,8.06
+Jawa Barat,Bandung Barat,11.28
+Jawa Barat,Pangandaran,17.51
+Jawa Barat,Kota Bogor,11.71
+Jawa Barat,Kota Sukabumi,11.95
+Jawa Barat,Kota Bandung,13.1
+Jawa Barat,Kota Cirebon,12.3
+Jawa Barat,Kota Bekasi,11.34
+Jawa Barat,Kota Depok,10.66
+Jawa Barat,Kota Cimahi,11.56
+Jawa Barat,Kota Tasikmalaya,12.25
+Jawa Barat,Kota Banjar,14.88
+Jawa Tengah,Cilacap,14.65
+Jawa Tengah,Banyumas,15.03
+Jawa Tengah,Purbalingga,13.98
+Jawa Tengah,Banjarnegara,14.61
+Jawa Tengah,Kebumen,15.11
+Jawa Tengah,Purworejo,17.96
+Jawa Tengah,Wonosobo,13.86
+Jawa Tengah,Magelang,15.44
+Jawa Tengah,Boyolali,15.56
+Jawa Tengah,Klaten,16.78
+Jawa Tengah,Sukoharjo,15.14
+Jawa Tengah,Wonogiri,21.22
+Jawa Tengah,Karanganyar,15.78
+Jawa Tengah,Sragen,16.49
+Jawa Tengah,Grobogan,14.67
+Jawa Tengah,Blora,16.84
+Jawa Tengah,Rembang,15.15
+Jawa Tengah,Pati,15.63
+Jawa Tengah,Kudus,12.49
+Jawa Tengah,Jepara,12.5
+Jawa Tengah,Demak,11.98
+Jawa Tengah,Semarang,14.29
+Jawa Tengah,Temanggung,15.94
+Jawa Tengah,Kendal,13.55
+Jawa Tengah,Batang,12.99
+Jawa Tengah,Pekalongan,12.27
+Jawa Tengah,Pemalang,12.43
+Jawa Tengah,Tegal,11.33
+Jawa Tengah,Brebes,11.89
+Jawa Tengah,Kota Magelang,17.57
+Jawa Tengah,Kota Surakarta,15.98
+Jawa Tengah,Kota Salatiga,14.4
+Jawa Tengah,Kota Semarang,13.55
+Jawa Tengah,Kota Pekalongan,11.93
+Jawa Tengah,Kota Tegal,12.0
+DI Yogyakarta,Kulon Progo,19.6
+DI Yogyakarta,Bantul,16.75
+DI Yogyakarta,Gunung Kidul,21.49
+DI Yogyakarta,Sleman,15.89
+DI Yogyakarta,Kota Yogyakarta,17.39
+Jawa Timur,Pacitan,21.11
+Jawa Timur,Ponorogo,19.83
+Jawa Timur,Trenggalek,18.74
+Jawa Timur,Tulungagung,16.88
+Jawa Timur,Blitar,16.83
+Jawa Timur,Kediri,15.59
+Jawa Timur,Malang,15.36
+Jawa Timur,Lumajang,16.75
+Jawa Timur,Jember,15.44
+Jawa Timur,Banyuwangi,16.36
+Jawa Timur,Bondowoso,17.13
+Jawa Timur,Situbondo,17.35
+Jawa Timur,Probolinggo,14.76
+Jawa Timur,Pasuruan,13.43
+Jawa Timur,Sidoarjo,12.37
+Jawa Timur,Mojokerto,14.09
+Jawa Timur,Jombang,14.28
+Jawa Timur,Nganjuk,16.15
+Jawa Timur,Madiun,19.31
+Jawa Timur,Magetan,20.05
+Jawa Timur,Ngawi,19.32
+Jawa Timur,Bojonegoro,16.89
+Jawa Timur,Tuban,16.33
+Jawa Timur,Lamongan,16.97
+Jawa Timur,Gresik,12.6
+Jawa Timur,Bangkalan,12.28
+Jawa Timur,Sampang,11.32
+Jawa Timur,Pamekasan,12.8
+Jawa Timur,Sumenep,17.26
+Jawa Timur,Kota Kediri,14.2
+Jawa Timur,Kota Blitar,14.57
+Jawa Timur,Kota Malang,14.5
+Jawa Timur,Kota Probolinggo,12.72
+Jawa Timur,Kota Pasuruan,12.03
+Jawa Timur,Kota Mojokerto,13.84
+Jawa Timur,Kota Madiun,16.99
+Jawa Timur,Kota Surabaya,13.55
+Jawa Timur,Kota Batu,14.16
+Banten,Pandeglang,10.36
+Banten,Lebak,9.81
+Banten,Tangerang,8.17
+Banten,Serang,9.22
+Banten,Kota Tangerang,10.34
+Banten,Kota Cilegon,9.15
+Banten,Kota Serang,7.95
+Banten,Kota Tangerang Selatan,11.75
+Bali,Jembrana,15.46
+Bali,Tabanan,20.11
+Bali,Badung,13.91
+Bali,Gianyar,16.17
+Bali,Klungkung,16.68
+Bali,Bangli,15.86
+Bali,Karangasem,14.42
+Bali,Buleleng,14.2
+Bali,Kota Denpasar,12.57
+Nusa Tenggara Barat,Lombok Barat,8.95
+Nusa Tenggara Barat,Lombok Tengah,9.69
+Nusa Tenggara Barat,Lombok Timur,8.95
+Nusa Tenggara Barat,Sumbawa,11.57
+Nusa Tenggara Barat,Dompu,9.94
+Nusa Tenggara Barat,Bima,10.81
+Nusa Tenggara Barat,Sumbawa Barat,8.95
+Nusa Tenggara Barat,Lombok Utara,8.73
+Nusa Tenggara Barat,Kota Mataram,10.53
+Nusa Tenggara Barat,Kota Bima,10.24
+Nusa Tenggara Timur,Sumba Barat,7.96
+Nusa Tenggara Timur,Sumba Timur,9.42
+Nusa Tenggara Timur,Kupang,10.81
+Nusa Tenggara Timur,Timor Tengah Selatan,11.81
+Nusa Tenggara Timur,Timor Tengah Utara,10.98
+Nusa Tenggara Timur,Belu,9.38
+Nusa Tenggara Timur,Alor,9.63
+Nusa Tenggara Timur,Lembata,12.11
+Nusa Tenggara Timur,Flores Timur,12.29
+Nusa Tenggara Timur,Sikka,12.07
+Nusa Tenggara Timur,Ende,11.86
+Nusa Tenggara Timur,Ngada,11.4
+Nusa Tenggara Timur,Manggarai,8.72
+Nusa Tenggara Timur,Rote Ndao,10.05
+Nusa Tenggara Timur,Manggarai Barat,7.7
+Nusa Tenggara Timur,Sumba Tengah,8.2
+Nusa Tenggara Timur,Sumba Barat Daya,6.15
+Nusa Tenggara Timur,Nagekeo,11.48
+Nusa Tenggara Timur,Manggarai Timur,8.57
+Nusa Tenggara Timur,Sabu Raijua,9.38
+Nusa Tenggara Timur,Malaka,11.91
+Nusa Tenggara Timur,Kota Kupang,7.56
+Kalimantan Barat,Sambas,10.77
+Kalimantan Barat,Bengkayang,9.02
+Kalimantan Barat,Landak,9.16
+Kalimantan Barat,Mempawah,10.85
+Kalimantan Barat,Sanggau,10.27
+Kalimantan Barat,Ketapang,8.9
+Kalimantan Barat,Sintang,9.25
+Kalimantan Barat,Kapuas Hulu,9.77
+Kalimantan Barat,Sekadau,9.84
+Kalimantan Barat,Melawi,9.23
+Kalimantan Barat,Kayong Utara,9.11
+Kalimantan Barat,Kubu Raya,9.35
+Kalimantan Barat,Kota Pontianak,11.21
+Kalimantan Barat,Kota Singkawang,10.23
+Kalimantan Tengah,Kotawaringin Barat,9.41
+Kalimantan Tengah,Kotawaringin Timur,8.85
+Kalimantan Tengah,Kapuas,10.22
+Kalimantan Tengah,Barito Selatan,10.88
+Kalimantan Tengah,Barito Utara,9.44
+Kalimantan Tengah,Sukamara,7.53
+Kalimantan Tengah,Lamandau,8.43
+Kalimantan Tengah,Seruyan,7.02
+Kalimantan Tengah,Katingan,8.6
+Kalimantan Tengah,Pulang Pisau,11.38
+Kalimantan Tengah,Gunung Mas,7.48
+Kalimantan Tengah,Barito Timur,10.44
+Kalimantan Tengah,Murung Raya,7.27
+Kalimantan Tengah,Kota Palangka Raya,9.68
+Kalimantan Selatan,Tanah Laut,10.12
+Kalimantan Selatan,Kota Baru,8.37
+Kalimantan Selatan,Banjar,10.04
+Kalimantan Selatan,Barito Kuala,10.23
+Kalimantan Selatan,Tapin,10.55
+Kalimantan Selatan,Hulu Sungai Selatan,11.65
+Kalimantan Selatan,Hulu Sungai Tengah,12.44
+Kalimantan Selatan,Hulu Sungai Utara,10.86
+Kalimantan Selatan,Tabalong,9.58
+Kalimantan Selatan,Tanah Bumbu,8.14
+Kalimantan Selatan,Balangan,9.24
+Kalimantan Selatan,Kota Banjarmasin,11.84
+Kalimantan Selatan,Kota Banjar Baru,9.21
+Kalimantan Timur,Paser,9.27
+Kalimantan Timur,Kutai Barat,9.47
+Kalimantan Timur,Kutai Kartanegara,8.7
+Kalimantan Timur,Kutai Timur,6.71
+Kalimantan Timur,Berau,7.55
+Kalimantan Timur,Penajam Paser Utara,6.05
+Kalimantan Timur,Mahakam Ulu,10.41
+Kalimantan Timur,Kota Balikpapan,10.62
+Kalimantan Timur,Kota Samarinda,10.38
+Kalimantan Timur,Kota Bontang,8.44
+Kalimantan Utara,Malinau,8.03
+Kalimantan Utara,Bulungan,9.29
+Kalimantan Utara,Tana Tidung,6.89
+Kalimantan Utara,Nunukan,8.59
+Kalimantan Utara,Kota Tarakan,9.05
+Sulawesi Utara,Bolaang Mongondow,12.38
+Sulawesi Utara,Minahasa,17.65
+Sulawesi Utara,Kepulauan Sangihe,15.99
+Sulawesi Utara,Kepulauan Talaud,14.22
+Sulawesi Utara,Minahasa Selatan,16.45
+Sulawesi Utara,Minahasa Utara,13.81
+Sulawesi Utara,Bolaang Mongondow Utara,11.31
+Sulawesi Utara,Siau Tagulandang Biaro,16.92
+Sulawesi Utara,Minahasa Tenggara,13.36
+Sulawesi Utara,Bolaang Mongondow Selatan,9.32
+Sulawesi Utara,Bolaang Mongondow Timur,11.76
+Sulawesi Utara,Kota Manado,14.16
+Sulawesi Utara,Kota Bitung,10.9
+Sulawesi Utara,Kota Tomohon,15.72
+Sulawesi Utara,Kota Kotamobagu,11.96
+Sulawesi Tengah,Banggai Kepulauan,10.39
+Sulawesi Tengah,Banggai,11.02
+Sulawesi Tengah,Morowali,7.2
+Sulawesi Tengah,Poso,12.03
+Sulawesi Tengah,Donggala,10.07
+Sulawesi Tengah,Toli-Toli,9.99
+Sulawesi Tengah,Buol,8.38
+Sulawesi Tengah,Parigi Moutong,9.88
+Sulawesi Tengah,Tojo Una-Una,9.67
+Sulawesi Tengah,Sigi,10.27
+Sulawesi Tengah,Banggai Laut,8.39
+Sulawesi Tengah,Morowali Utara,9.88
+Sulawesi Tengah,Kota Palu,9.34
+Sulawesi Selatan,Kepulauan Selayar,13.19
+Sulawesi Selatan,Bulukumba,12.53
+Sulawesi Selatan,Bantaeng,10.96
+Sulawesi Selatan,Jeneponto,10.79
+Sulawesi Selatan,Takalar,11.59
+Sulawesi Selatan,Gowa,11.0
+Sulawesi Selatan,Sinjai,11.76
+Sulawesi Selatan,Maros,10.44
+Sulawesi Selatan,Pangkajene Dan Kepulauan,11.44
+Sulawesi Selatan,Barru,14.6
+Sulawesi Selatan,Bone,13.9
+Sulawesi Selatan,Soppeng,17.65
+Sulawesi Selatan,Wajo,15.01
+Sulawesi Selatan,Sidenreng Rappang,13.16
+Sulawesi Selatan,Pinrang,12.07
+Sulawesi Selatan,Enrekang,10.61
+Sulawesi Selatan,Luwu,10.19
+Sulawesi Selatan,Tana Toraja,11.72
+Sulawesi Selatan,Luwu Utara,10.26
+Sulawesi Selatan,Luwu Timur,8.99
+Sulawesi Selatan,Toraja Utara,11.01
+Sulawesi Selatan,Kota Makassar,10.81
+Sulawesi Selatan,Kota Parepare,10.18
+Sulawesi Selatan,Kota Palopo,9.0
+Sulawesi Tenggara,Buton,8.88
+Sulawesi Tenggara,Muna,9.66
+Sulawesi Tenggara,Konawe,9.31
+Sulawesi Tenggara,Kolaka,9.04
+Sulawesi Tenggara,Konawe Selatan,9.18
+Sulawesi Tenggara,Bombana,8.24
+Sulawesi Tenggara,Wakatobi,10.27
+Sulawesi Tenggara,Kolaka Utara,7.8
+Sulawesi Tenggara,Buton Utara,8.31
+Sulawesi Tenggara,Konawe Utara,6.87
+Sulawesi Tenggara,Kolaka Timur,9.59
+Sulawesi Tenggara,Konawe Kepulauan,7.95
+Sulawesi Tenggara,Muna Barat,9.63
+Sulawesi Tenggara,Buton Tengah,8.92
+Sulawesi Tenggara,Buton Selatan,8.12
+Sulawesi Tenggara,Kota Kendari,8.15
+Sulawesi Tenggara,Kota Baubau,8.96
+Gorontalo,Boalemo,9.6
+Gorontalo,Gorontalo,10.88
+Gorontalo,Pohuwato,9.23
+Gorontalo,Bone Bolango,11.1
+Gorontalo,Gorontalo Utara,9.57
+Gorontalo,Kota Gorontalo,11.37
+Sulawesi Barat,Majene,8.93
+Sulawesi Barat,Polewali Mandar,10.19
+Sulawesi Barat,Mamasa,9.74
+Sulawesi Barat,Mamuju,7.95
+Sulawesi Barat,Mamuju Utara,6.76
+Sulawesi Barat,Mamuju Tengah,7.46
+Maluku,Maluku Tenggara Barat,10.27
+Maluku,Maluku Tenggara,10.98
+Maluku,Maluku Tengah,11.1
+Maluku,Buru,7.6
+Maluku,Kepulauan Aru,7.85
+Maluku,Seram Bagian Barat,8.39
+Maluku,Seram Bagian Timur,7.28
+Maluku,Maluku Barat Daya,10.78
+Maluku,Buru Selatan,6.22
+Maluku,Kota Ambon,10.6
+Maluku,Kota Tual,8.77
+Maluku Utara,Halmahera Barat,9.9
+Maluku Utara,Halmahera Tengah,7.32
+Maluku Utara,Kepulauan Sula,9.05
+Maluku Utara,Halmahera Selatan,8.0
+Maluku Utara,Halmahera Utara,9.0
+Maluku Utara,Halmahera Timur,7.79
+Maluku Utara,Pulau Morotai,8.02
+Maluku Utara,Pulau Taliabu,7.42
+Maluku Utara,Kota Ternate,8.44
+Maluku Utara,Kota Tidore Kepulauan,9.67
+Papua Barat,Fakfak,7.53
+Papua Barat,Kaimana,6.16
+Papua Barat,Teluk Wondama,6.25
+Papua Barat,Teluk Bintuni,5.61
+Papua Barat,Manokwari,7.41
+Papua Barat,Manokwari Selatan,6.95
+Papua Barat,Pegunungan Arfak,5.89
+Papua Barat Daya,Raja Ampat,6.16
+Papua Barat Daya,Sorong,8.98
+Papua Barat Daya,Sorong Selatan,6.45
+Papua Barat Daya,Maybrat,7.71
+Papua Barat Daya,Tambrauw,5.55
+Papua Barat Daya,Kota Sorong,8.31
+Papua,Jayapura,7.14
+Papua,Kepulauan Yapen,8.3
+Papua,Biak Numfor,10.02
+Papua,Sarmi,7.56
+Papua,Keerom,8.12
+Papua,Waropen,6.69
+Papua,Supiori,7.68
+Papua,Mamberamo Raya,6.09
+Papua,Kota Jayapura,7.87
+Papua Selatan,Merauke,9.37
+Papua Selatan,Boven Digoel,4.78
+Papua Selatan,Mappi,5.63
+Papua Selatan,Asmat,4.01
+Papua Tengah,Mimika,5.31
+Papua Tengah,Dogiyai,6.42
+Papua Tengah,Deiyai,6.11
+Papua Tengah,Nabire,7.16
+Papua Tengah,Paniai,5.24
+Papua Tengah,Intan Jaya,8.24
+Papua Tengah,Puncak,6.19
+Papua Tengah,Puncak Jaya,9.58
+Papua Pegunungan,Nduga,3.92
+Papua Pegunungan,Jayawijaya,9.81
+Papua Pegunungan,Lanny Jaya,6.96
+Papua Pegunungan,Tolikara,14.64
+Papua Pegunungan,Mamberamo Tengah,4.1
+Papua Pegunungan,Yalimo,5.96
+Papua Pegunungan,Yahukimo,8.67
+Papua Pegunungan,Pegunungan Bintang,4.2

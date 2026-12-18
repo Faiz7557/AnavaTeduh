@@ -24,3 +24,4 @@ Thumbs.db
 
 # Large source PDFs (re-download via analysis/data/raw_gonogo/lansia/SUMBER.md)
 analysis/data/raw_gonogo/lansia/*.pdf
+analysis/data/raw_si1/bps/*.pdf
