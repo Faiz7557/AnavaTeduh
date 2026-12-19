@@ -87,7 +87,13 @@ function ProporsiSiluetMini() {
           const isMissing = idx === 4;
           return (
             <div key={idx} className="relative flex flex-col items-center gap-1">
-              <svg viewBox="0 0 48 86" className="h-16 w-9 sm:h-18 sm:w-10" aria-hidden="true">
+              <svg
+                viewBox="0 0 48 86"
+                width="40"
+                height="72"
+                className="h-16 w-9 sm:h-18 sm:w-10"
+                aria-hidden="true"
+              >
                 {isMissing ? (
                   <>
                     <circle

@@ -53,6 +53,7 @@
 }
 
 :root {
+  color-scheme: light;
   /* Lapisan permukaan & tinta (Warm Alabaster -> Deep Oxblood) */
   --background: #f4e9e5;
   --foreground: #3b1b22;
