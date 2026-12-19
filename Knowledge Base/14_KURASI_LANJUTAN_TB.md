@@ -18,7 +18,7 @@ Riset sebelumnya sudah kuat di sisi **diagnosis masalah**: di mana kasus hilang,
 | 2 | Penyebut rapuh hanya "diakui" | Estimasi area kecil Fay–Herriot + triangulasi SKI vs notifikasi; Bayesian hierarkis kab/kota (Seksi 16) | Ada **dua jenis kasus hilang**: 8 provinsi celah **pelaporan**, 22 provinsi celah **penemuan** |
 | 3 | Faktor risiko hanya sebagai korelat | PAF nasional (WHO) dan provinsi (Seksi 17) | Merokok terkait ±152 ribu kasus (14% insidensi); 7 provinsi prioritas skrining TB–DM |
 | 4 | Dampak solusi tidak dikuantifikasi | Model transmisi terkalibrasi (Seksi 18) + CEA (Seksi 19) | Penemuan 90% mencegah ±0,67 juta kematian 2025–2035 `[SIMULASI]`, **tetapi tidak cukup** untuk target 65. Rontgen+CAD: ICER ±0,07–0,08× PDB/kapita per DALY |
-| 5 | Klaim CAD tidak punya protokol uji | Protokol validasi CAD + ukuran sampel lokal (Seksi 20) | CAD perlu AUC ≥ 0,90 untuk lolos TPP WHO. Validasi lokal butuh ±13.800 orang disaring |
+| 5 | Klaim CAD tidak punya protokol uji | Protokol validasi CAD + ukuran sampel lokal (Seksi 20) | CAD perlu AUC ≥ 0,90 untuk lolos TPP WHO. Model demo tim di TBX11K: AUC 0,998, lolos TPP (`[PROTOTIPE]`, bukan kinerja Indonesia). Validasi lokal butuh ±13.800 orang disaring |
 | 6 | Inferensi ekologis rawan disalahbaca | DAG + d-separation + E-value + register hipotesis FDR (Seksi 21–22) | Efek kemiskinan **tidak teridentifikasi** dari data provinsi. Hanya 2 dari 16 uji lolos FDR |
 
 Selain itu, dokumen ini menyusun **arsitektur sistem TEMU-TB** (§4), **segmentasi user** (§5), **peta stakeholder** (§6), dan **rencana implementasi beranggaran** (§7).
@@ -41,7 +41,7 @@ Narasi ini lebih jujur dan lebih sulit dibantah juri.
 | Faktor risiko tidak dikaitkan ke beban | "Mengapa DM/rokok relevan?" | PAF nasional WHO + PAF provinsi Levin + kalibrasi silang RR | ✅ Seksi 17 |
 | Manfaat solusi hanya "kasus ditemukan" | "Lalu dampaknya ke kematian?" | Model S–E–L–I–T–R terkalibrasi + PSA 150 tarikan | ✅ Seksi 18 |
 | Tidak ada analisis biaya | "Mahal, siapa yang bayar?" | CEA pohon keputusan + PSA 5.000 + tornado + biaya program Jateng | ✅ Seksi 19 |
-| CAD hanya dari parameter ilustratif | "Bukti AI-nya mana?" | Protokol validasi (DeLong, Wilson, kalibrasi, DCA, subgrup) + ukuran sampel | ✅ Seksi 20 (pipa siap; data rontgen belum diunduh) |
+| CAD hanya dari parameter ilustratif | "Bukti AI-nya mana?" | Protokol validasi (DeLong, Wilson, kalibrasi, DCA, subgrup) + ukuran sampel | ✅ Seksi 12a + 20 (TBX11K diunduh, model demo dilatih) |
 | Korelasi ekologis tanpa kerangka kausal | "Korelasi bukan kausalitas" | DAG + uji identifikasi + E-value | ✅ Seksi 21 |
 | Banyak uji tanpa koreksi | "*p-hacking*?" | Register H1–H4 (pra-spesifikasi) + Holm + BH-FDR | ✅ Seksi 22 |
 | Belum ada data primer (wawancara G5) | "Masalah divalidasi siapa?" | Dikesampingkan sesuai keputusan tim; diganti triangulasi sekunder + instrumen tetap disiapkan (§8) | ⚠️ Celah terbuka |
@@ -165,7 +165,13 @@ Kasus dasar per 10.000 orang berisiko disaring (prevalensi 0,86% dari Zero TB Yo
 1. **Prasyarat matematis.** Pada ROC binormal sama-varians, titik TPP WHO (Se 90%, Sp 70%) baru tercapai bila **AUC ≥ 0,899**. CAD komersial dengan AUC ±0,90 (Qin dkk. 2021) berada tepat di batas. Ambang harus disetel per lokasi, dan klaim "lolos TPP" butuh data lokal.
 2. **Pipa validasi sudah siap** dan teruji pada kohort sintetis. Isinya: AUC + CI DeLong; Se/Sp pada ambang Se ≥ 90% + CI Wilson; kalibrasi (Brier, *slope*, *intercept*, Platt); *decision curve*; subgrup umur > 60 (Qin 2021: kinerja turun pada lansia dan riwayat TB).
 3. **Ukuran sampel studi validasi lokal** (Buderer 1996, presisi ±5%): 139 kasus TB. Pada prevalensi 1%, itu setara **13.830 orang disaring**; pada prevalensi 5% (kontak/klinik), 2.766 orang. Ini menjadi KPI fase pilot (§7).
-4. **Data:** TBX11K (CC BY 4.0) **belum diunduh** (beberapa GB). Begitu tersedia di `data/raw_tb_cad/{tb,non_tb}/`, Seksi 12a melatih model, menyimpan `tb_cad_prediksi.csv`, dan Seksi 20 otomatis memvalidasi prediksi nyata.
+4. **Model demo nyata pada TBX11K** (CC BY 4.0; diunduh 19 Des 2026, 3,3 GB, tidak di-commit):
+   - Skrip: `analysis/gonogo/latih_cad_tbx11k.py`. ResNet-18 pralatih ImageNet, *fine-tune* penuh 4 epoch di CPU (24 menit).
+   - Data: latih pada split **train** resmi (6.600 citra, 600 TB); uji pada split **val** resmi (1.800 citra, 200 TB). Label split **test** resmi tidak dipublikasikan.
+   - Hasil `[PROTOTIPE]`: **AUC 0,998 (95% CI DeLong 0,996–0,999)**. Pada ambang sensitivitas ≥ 90%: Se 90,5% (CI 85,6–93,8%) dan Sp 99,7% (99,3–99,9%), sehingga **lolos TPP pada data ini**.
+   - Kalibrasi: *slope* 0,98, *intercept* −3,1. Skor terlalu tinggi akibat bobot kelas, dan rekalibrasi Platt menurunkan Brier dari 0,026 ke 0,009.
+   - **Mengapa tidak boleh diklaim sebagai kinerja lapangan:** (a) citra berasal dari populasi dan perangkat di luar Indonesia; (b) prevalensi uji 11%, jauh di atas skrining komunitas (±1%); (c) tanpa metadata umur, jadi subgrup lansia tidak bisa diuji; (d) satu split, tanpa validasi eksternal. AUC CAD komersial di skrining nyata ±0,90 (Qin 2021), dan angka itulah yang dipakai di CEA, bukan 0,998.
+   - Metrik lengkap: `analysis/exports/CAD_METRIK_TBX11K.json`; prediksi: `analysis/data/processed/tb_cad_prediksi.csv`.
 
 ### 3.4 Ancaman validitas & mitigasinya
 
@@ -313,7 +319,7 @@ erDiagram
 |---|---|---|
 | Dasbor Petakan/Prioritaskan | Peta 38 prov + tipe celah + kab/kota Jateng (posterior Bayes) dari `exports/tb_kasus_hilang.json` | 3 |
 | Jadwalkan | Penggeser jumlah unit/hari → alokasi *greedy* dan biaya per kasus | 1,5 |
-| Baca | Unggah citra → skor CAD demo (bila TBX11K diunduh) atau mock berlabel `[PROTOTIPE]` | 2–3 |
+| Baca | Unggah citra → skor CAD dari bobot `data/raw_tb_cad/resnet18_tbx11k.pt` (sudah dilatih) + peta panas Grad-CAM, berlabel `[PROTOTIPE]` | 1–1,5 |
 | Lacak | Tampilan kaskade dari data simulasi | 1 |
 | Diagram arsitektur untuk kanvas | Turunan §4.2–4.3 | 0,5 |
 
@@ -545,7 +551,7 @@ Keputusan tim tetap: wawancara dikesampingkan. Panduan G5 di dokumen 13 §5 teta
 
 | Item | Prioritas | Catatan |
 |---|---|---|
-| Unduh TBX11K dan jalankan Seksi 12a + 20 pada data nyata | Tinggi untuk demo | Beberapa GB; perlu persetujuan unduh |
+| ~~Unduh TBX11K dan jalankan Seksi 12a + 20~~ | Selesai 19 Des | AUC demo 0,998 pada split val; berikutnya validasi eksternal (Shenzhen/Montgomery setelah lisensi dicek) dan integrasi ke demo modul Baca |
 | Estimasi insidensi provinsi 2024/2025 (Profil Kesehatan lengkap) | Tinggi | URL pola lama 404 |
 | Proksi keterpencilan (PODES) untuk DAG | Sedang | Memungkinkan identifikasi efek kemiskinan |
 | Data kab/kota provinsi pilot lain (Kepri, Sumut) | Sedang | Untuk segmen A dan C |

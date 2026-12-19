@@ -261,6 +261,7 @@ Pilihan isi baru dari Bagian II notebook. Proporsi ruang poster tidak diubah; us
 | Dampak CDR 90% pada 2027 | ±670 rb kematian dicegah 2025–2035 (580–720 rb); insidensi 2030 ±198/100.000 | `[SIMULASI]` | Seksi 18 |
 | Biaya-efektivitas rontgen + CAD | ±Rp27 jt/kasus; ICER ±0,08× PDB/kapita per DALY; Jateng optimal Rp16 jt vs proporsional Rp38 jt per kasus | `[SIMULASI]` | Seksi 19 |
 | Beban kasus hilang 2024 | ±1,2 juta DALY ≈ Rp93 triliun (45–150) | `[SIMULASI]` | Seksi 19 |
+| CAD demo tim (TBX11K, split val resmi) | AUC 0,998 (0,996–0,999); Se 90,5% / Sp 99,7% pada ambang TPP; n = 1.800 | `[PROTOTIPE]` | Seksi 12a & 20 |
 
 **Larangan klaim wajib ditaati**: jangan menyebut akurasi CAD dari model tim atau dataset luar sebagai kinerja di Indonesia; jangan mengklaim platform "menurunkan kematian"; jangan menulis korelasi provinsi sebagai hubungan sebab-akibat; jangan mencampur angka WHO dari edisi laporan berbeda atau data 2022 dengan 2025; jangan menyajikan parameter akurasi simulasi CAD sebagai fakta klinis lapangan; jangan menyebut rasio diagnosis/notifikasi sebagai angka *under-reporting* resmi; jangan menulis "kemiskinan tidak berpengaruh" (yang benar: tidak ada asosiasi yang terdeteksi di tingkat provinsi); sajikan angka model transmisi dan CEA selalu dengan rentang dan kata "simulasi".
 

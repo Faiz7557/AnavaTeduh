@@ -25,3 +25,7 @@ Thumbs.db
 # Large source PDFs (re-download via analysis/data/raw_gonogo/lansia/SUMBER.md)
 analysis/data/raw_gonogo/lansia/*.pdf
 analysis/data/raw_si1/bps/*.pdf
+
+# Dataset rontgen TBX11K (3,3 GB; unduh ulang via analysis/data/raw_gonogo/tb/SUMBER.md)
+analysis/data/raw_tb_cad/
+analysis/data/raw_tb_cad_src/

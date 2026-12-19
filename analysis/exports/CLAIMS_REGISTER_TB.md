@@ -46,5 +46,6 @@ Setiap angka di kanvas wajib ada di tabel ini. Dihasilkan otomatis oleh `03_TB_K
 | Beban ekonomi kasus hilang 2024 | Rp93 triliun (P5-P95 45-150) | `[SIMULASI]` | Seksi 19 |
 | Sampel validasi CAD lokal (prev 1%, +-5%) | 13,830 orang disaring | `[HASIL HITUNG TIM]` | Seksi 20 |
 | Uji lolos FDR q<0,10 | 2 dari 16 | `[HASIL HITUNG TIM]` | Seksi 22 |
+| CAD demo tim di TBX11K (split val resmi) | AUC 0.998 (0.996-0.999); Se 90.5% / Sp 99.7% pada ambang TPP; n=1,800 | `[PROTOTIPE]` | Seksi 12a & 20 |
 
 **Tidak boleh diklaim (lanjutan):** angka CEA dan model transmisi sebagai hasil terukur (semuanya [SIMULASI]); rasio diagnosis/notifikasi sebagai angka under-reporting resmi; kinerja CAD dari kohort sintetis Seksi 20.
