@@ -143,3 +143,5 @@ Pertanyaan inti (validasi **masalah**):
 3. Ekstrak dari PDF SKI 2023 yang sudah ada di `raw_gonogo/lansia/`: **Tabel 6.14 (hal. 214 PDF) prevalensi TBC paru berdasarkan diagnosis dokter per provinsi, dengan 95% CI**. Tabel ini memberi pembanding independen untuk penyebut Kemenkes. Tabel DM berbasis gula darah per provinsi belum ditemukan lewat pemindaian judul halaman, jadi perlu dicari manual.
 4. Ambil notifikasi TB per kab/kota untuk 1–2 provinsi pilot (kandidat: Kepulauan Riau untuk cluster "kaya-tapi-hilang", Sumatera Utara untuk kasus hilang absolut terbesar).
 5. Cari Profil Kesehatan 2024/2025 versi lengkap untuk estimasi absolut terbaru.
+
+6. **Selesai 19 Des 2026:** kurasi lanjutan (proyeksi 2030, SAE, PAF, model transmisi, CEA, validasi CAD, DAG, register hipotesis, arsitektur, user, stakeholder, implementasi) ada di [14_KURASI_LANJUTAN_TB.md](14_KURASI_LANJUTAN_TB.md).

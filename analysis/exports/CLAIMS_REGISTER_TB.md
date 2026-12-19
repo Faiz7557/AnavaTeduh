@@ -26,3 +26,25 @@ Setiap angka di kanvas wajib ada di tabel ini. Dihasilkan otomatis oleh `03_TB_K
 | Tambahan kasus ke TC 90% (2022) | 213,153 | `[HASIL HITUNG TIM]` | Seksi 13 |
 
 **Tidak boleh diklaim:** akurasi CAD model tim sebagai kinerja di Indonesia; penurunan kematian akibat platform; kausalitas dari korelasi provinsi; angka WHO edisi berbeda dicampur; parameter akurasi Seksi 12b sebagai fakta.
+
+## Klaim lanjutan (Seksi 15-22)
+
+| Klaim | Nilai | Label | Sumber/Seksi |
+|---|---|---|---|
+| Insidensi 2030 bila tren berlanjut | 365/100k (P5-P95 276-502) vs target 65 | `[SIMULASI]` | Seksi 15 |
+| Laju penurunan insidensi yang dibutuhkan | -25.6%/th (historis 2015-2024 +1.8%/th) | `[HASIL HITUNG TIM]` | Seksi 15 |
+| Kematian 2030 bila tren berlanjut | 43.2/100k vs target 6 | `[SIMULASI]` | Seksi 15 |
+| Provinsi TC>=90% pada 2030 (laju nasional) | 11 dari 38 | `[SIMULASI]` | Seksi 15 |
+| Rasio diagnosis SKI / notifikasi nasional | 1.06 | `[HASIL HITUNG TIM]` | Seksi 16a |
+| Provinsi tipe celah pelaporan | Aceh, Bengkulu, DI Yogyakarta, Nusa Tenggara Barat, Nusa Tenggara Timur, Kalimantan Selatan, Sulawesi Barat, Papua | `[HASIL HITUNG TIM]` | Seksi 16a |
+| Kab/kota Jateng P(TC<70%)>=0,9 | Kab. Banjarnegara, Kab. Purworejo, Kab. Magelang, Kab. Boyolali, Kab. Klaten, Kab. Wonogiri, Kab. Semarang | `[HASIL HITUNG TIM]` | Seksi 16b |
+| Kasus TB terkait merokok 2024 | 152,000 | `[DATA RESMI]` | WHO / Seksi 17 |
+| Kasus TB terkait diabetes 2024 | 77,000 | `[DATA RESMI]` | WHO / Seksi 17 |
+| Insidensi 2030, CDR 90% pada 2027 (model) | 195/100k | `[SIMULASI]` | Seksi 18 |
+| Kematian dicegah 2025-2035, CDR 90% pada 2027 | 669,432 (P5-P95 583,727-723,073) | `[SIMULASI]` | Seksi 18 |
+| ICER rontgen+CAD vs pasif | 0.07x PDB/kapita; P(<1x PDB) 100% | `[SIMULASI]` | Seksi 19 |
+| Beban ekonomi kasus hilang 2024 | Rp93 triliun (P5-P95 45-150) | `[SIMULASI]` | Seksi 19 |
+| Sampel validasi CAD lokal (prev 1%, +-5%) | 13,830 orang disaring | `[HASIL HITUNG TIM]` | Seksi 20 |
+| Uji lolos FDR q<0,10 | 2 dari 16 | `[HASIL HITUNG TIM]` | Seksi 22 |
+
+**Tidak boleh diklaim (lanjutan):** angka CEA dan model transmisi sebagai hasil terukur (semuanya [SIMULASI]); rasio diagnosis/notifikasi sebagai angka under-reporting resmi; kinerja CAD dari kohort sintetis Seksi 20.
