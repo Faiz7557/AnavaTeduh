@@ -1,0 +1,17 @@
+{
+  "name": "TEMU·TB — Yang Tak Terhitung Menjadi Terlihat",
+  "short_name": "TEMU·TB",
+  "description": "Dasbor keputusan Dinkes dan alat lapangan untuk menemukan kasus TB hilang, optimasi rute rontgen keliling, dan triase CAD lokal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7FAF9",
+  "theme_color": "#063B4D",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

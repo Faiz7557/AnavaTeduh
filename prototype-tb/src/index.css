@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Token warna dasar (dari design system Teduh — tidak diubah) */
+  --color-lagoon: #063b4d;
+  --color-tropical-teal: #0a8f9d;
+  --color-turquoise: #4cc6c3;
+  --color-seafoam: #a6e3e0;
+  --color-blush-sand: #f6b7b4;
+  --color-terracotta: #e38f7a;
+  --color-coral-heat: #c65a4b;
+  --color-bougainvillea: #b8227b;
+  --color-mango: #d98a3a;
+  --color-canopy: #6b8f3d;
+}
+
+:root {
+  --background: #f7faf9;
+  --foreground: #063b4d;
+  --card: #ffffff;
+  --card-foreground: #063b4d;
+  --popover: #ffffff;
+  --popover-foreground: #063b4d;
+  --primary: #0a8f9d;
+  --primary-foreground: #ffffff;
+  --secondary: #ecf5f4;
+  --secondary-foreground: #063b4d;
+  --muted: #eef6f5;
+  --muted-foreground: #466873;
+  --accent: #a6e3e0;
+  --accent-foreground: #063b4d;
+  --destructive: #b8227b;
+  --destructive-foreground: #ffffff;
+  --border: #d5e6e5;
+  --input: #cfe2e1;
+  --ring: #0a8f9d;
+  --radius: 0.9rem;
+
+  /* Skala semantik khusus TEMU-TB (Design Brief §3.2) */
+  --tb-hilang-1: #f6b7b4;
+  --tb-hilang-2: #e38f7a;
+  --tb-hilang-3: #c65a4b;
+  --tb-hilang-4: #a8324a;
+  --tb-hilang-5: #b8227b;
+  --tb-celah-penemuan: #c65a4b;
+  --tb-celah-pelaporan: #d98a3a;
+  --tb-memadai: #0a8f9d;
+  --tb-tuntas: #6b8f3d;
+  --tb-interval: rgba(166, 227, 224, 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid #0a8f9d;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Latar halus hanya dipakai di beranda (Design Brief §3.4) */
+.bg-tropical-mist {
+  background-image:
+    radial-gradient(60% 50% at 8% 0%, rgba(166, 227, 224, 0.28), transparent 65%),
+    radial-gradient(45% 45% at 96% 12%, rgba(246, 183, 180, 0.22), transparent 65%),
+    radial-gradient(50% 40% at 50% 100%, rgba(76, 198, 195, 0.12), transparent 70%);
+}
+
+@keyframes temu-scan-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(460%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes temu-reveal-figure {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.temu-scan-beam {
+  animation: temu-scan-sweep 1.2s ease-out 1 forwards;
+}
+
+.temu-reveal-figure {
+  animation: temu-reveal-figure 1.2s ease-out 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temu-scan-beam {
+    display: none;
+  }
+  .temu-reveal-figure {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Cetak Ringkasan Kebijakan 1 Halaman A4 (D-13) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #063b4d !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

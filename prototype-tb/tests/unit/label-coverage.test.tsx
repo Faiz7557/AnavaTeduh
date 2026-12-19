@@ -1,0 +1,96 @@
+import fs from "node:fs";
+import path from "node:path";
+import { render } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { BerandaView } from "@/features/beranda/BerandaView";
+import { JadwalkanModule } from "@/features/dinkes/jadwalkan/JadwalkanModule";
+import { PetakanModule } from "@/features/dinkes/petakan/PetakanModule";
+import { PrioritaskanModule } from "@/features/dinkes/prioritaskan/PrioritaskanModule";
+import { ValidasiCadTab } from "@/features/lab/validasi/ValidasiCadTab";
+import { BacaModule } from "@/features/lapangan/baca/BacaModule";
+import type { IndoGeoCollection, TemuTB } from "@/types/temu";
+
+const ROOT = path.resolve(__dirname, "../..");
+const temuData = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/temu_tb.json"), "utf-8")) as TemuTB;
+const geoData = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "public/data/indo_38_simple.geojson"), "utf-8"),
+) as IndoGeoCollection;
+
+function assertAllAngkaHaveLabels(container: HTMLElement, viewName: string): number {
+  const nodes = Array.from(container.querySelectorAll("[data-angka]"));
+  expect(nodes.length, `${viewName} harus memiliki minimal 1 [data-angka]`).toBeGreaterThan(0);
+  for (const el of nodes) {
+    const lbl = el.querySelector("[data-label]");
+    expect(lbl, `Elemen [data-angka] tanpa [data-label] ditemukan di ${viewName}: ${el.textContent}`).not.toBeNull();
+  }
+  return nodes.length;
+}
+
+describe("Integritas LabelAsal & privasi worker (TRD §6, §7 & PRD §9)", () => {
+  it("semua elemen [data-angka] di Beranda memiliki [data-label]", () => {
+    const { container } = render(
+      <BerandaView
+        data={temuData}
+        onSelectPeran={vi.fn()}
+        onOpenTentangData={vi.fn()}
+        onStartTour={vi.fn()}
+      />,
+    );
+    const n = assertAllAngkaHaveLabels(container, "BerandaView");
+    expect(n).toBeGreaterThanOrEqual(6);
+  });
+
+  it("semua elemen [data-angka] di Petakan, Prioritaskan, Jadwalkan, dan Lab Validasi memiliki [data-label]", () => {
+    const rPetakan = render(
+      <PetakanModule
+        data={temuData}
+        geojson={geoData}
+        lapisan="hilang"
+        selectedProv="Kepulauan Riau"
+        onChangeLapisan={vi.fn()}
+        onSelectProv={vi.fn()}
+        onGoPrioritaskan={vi.fn()}
+        onGoLapor={vi.fn()}
+      />,
+    );
+    assertAllAngkaHaveLabels(rPetakan.container, "PetakanModule");
+
+    const rPrio = render(
+      <PrioritaskanModule
+        data={temuData}
+        selectedKab="Kab. Klaten"
+        onSelectKab={vi.fn()}
+        onGoJadwalkan={vi.fn()}
+      />,
+    );
+    assertAllAngkaHaveLabels(rPrio.container, "PrioritaskanModule");
+
+    const rJadwal = render(
+      <JadwalkanModule
+        data={temuData}
+        sessionId="00000000-0000-4000-8000-000000000001"
+        initialParams={temuData.alokasi_default}
+        onParamsChange={vi.fn()}
+        onGoLapanganJadwal={vi.fn()}
+      />,
+    );
+    assertAllAngkaHaveLabels(rJadwal.container, "JadwalkanModule");
+
+    const rLab = render(<ValidasiCadTab data={temuData} />);
+    assertAllAngkaHaveLabels(rLab.container, "ValidasiCadTab");
+  });
+
+  it("BacaModule selalu menampilkan disclaimer [PROTOTIPE] dan worker tidak melakukan fetch keluar", () => {
+    const { container } = render(<BacaModule />);
+    const disc = container.querySelector("[data-cad-disclaimer]");
+    expect(disc).not.toBeNull();
+    expect(disc?.textContent).toContain("PROTOTIPE");
+    expect(disc?.textContent).toContain("TBX11K");
+
+    // Verifikasi statis sumber cad.worker.ts tidak mengandung URL eksternal (TRD §7)
+    const workerSrc = fs.readFileSync(path.join(ROOT, "src/workers/cad.worker.ts"), "utf-8");
+    expect(workerSrc).not.toMatch(/https?:\/\//i);
+    expect(workerSrc).toContain('wasmPaths = "/ort/"');
+    expect(workerSrc).toContain('credentials: "same-origin"');
+  });
+});

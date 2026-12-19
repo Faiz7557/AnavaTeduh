@@ -1,0 +1,49 @@
+# TEMU·TB — Prototipe Web Demo & Alat Lapangan
+
+> Implementasi rancangan `TEMU-TB/06_Dokumen_Perancangan/01_PRD.md` – `06_Implementation_Plan.md`.
+> Satu sumber kebenaran dari notebook `analysis/03_TB_KASUS_HILANG_EndToEnd.ipynb` dan `CLAIMS_REGISTER_TB.md`.
+
+## Perintah Utama
+
+```bash
+# 1. Instal dependensi
+npm install
+
+# 2. Regenerasi data & verifikasi register klaim (I-2)
+npm run export-data
+
+# 3. Ekspor model ONNX FP16 + uji paritas 1.800 citra val (I-3) & 40 PNG Grad-CAM (I-4)
+npm run export-onnx
+npm run export-gradcam
+
+# 4. Bangkitkan seed Supabase deterministik & fallback statis (I-5)
+npm run seed-sintetis
+
+# 5. Uji unit, paritas algoritma/pra-proses, & cakupan label asal
+npm run test
+
+# 6. Bangun produksi (salin WASM lokal ke public/ort/ + tsc + vite build)
+npm run build
+
+# 7. Uji E2E Playwright + audit WCAG 2.2 AA (axe-core)
+npm run test:e2e
+```
+
+## Setup Supabase Demo (Opsional — Otomatis Mode Cadangan Jika Kosong)
+
+1. Buat proyek Supabase free tier dan salin `.env.example` menjadi `.env.local` berisi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
+2. Jalankan migrasi secara berurutan di SQL Editor atau via Supabase CLI (`supabase db push`):
+   - `supabase/migrations/0001_skema_demo.sql`
+   - `supabase/migrations/0002_rpc.sql`
+   - `supabase/migrations/0003_rls.sql` (aktifkan ekstensi `pg_cron` untuk pembersihan otomatis 24 jam)
+3. Muat data sintetis deterministik: `supabase/seed.sql` (12.000 peserta fiktif, 80 jadwal, 30 fasilitas swasta fiktif; tanpa PII).
+4. Verifikasi RLS & validasi RPC: jalankan `supabase/tests/rls_and_rpc.sql`.
+5. Tanpa kredensial Supabase, modul **Lacak** otomatis beralih ke `public/data/lacak_cadangan.json` dengan banner mode cadangan.
+
+## Deploy Vercel
+
+- **Root Directory**: `prototype-tb`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- Header CSP, cache `/cad/`, `/ort/`, `/data/` sudah dikonfigurasi di `vercel.json`.
+- Penjaga free tier Supabase tersedia di `.github/workflows/ping-supabase.yml` (memanggil `ping_demo()` dua kali seminggu).
