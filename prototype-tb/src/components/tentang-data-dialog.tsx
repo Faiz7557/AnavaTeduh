@@ -49,26 +49,28 @@ export function TentangDataDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88vh] max-w-2xl overflow-y-auto bg-white">
+      <DialogContent className="max-h-[88vh] max-w-2xl overflow-y-auto bg-[#FFFDFC]">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl font-bold text-[#063B4D]">
-            Tentang Data & Kejujuran Metodologi TEMU·TB
+          <DialogTitle className="font-display text-xl font-bold text-[#3B1B22]">
+            Tentang Data &amp; Kejujuran Metodologi TEMU·TB
           </DialogTitle>
-          <DialogDescription className="text-xs text-[#466873]">
+          <DialogDescription className="text-xs text-[#6B484E]">
             Satu sumber kebenaran dari notebook{" "}
-            <code className="font-mono text-[#063B4D]">03_TB_KASUS_HILANG_EndToEnd.ipynb</code>{" "}
+            <code className="font-mono text-[#3B1B22]">03_TB_KASUS_HILANG_EndToEnd.ipynb</code>{" "}
             (SHA-256: <code className="font-mono">{data.meta.notebook_sha.slice(0, 12)}</code>) · Register Klaim (
             <code className="font-mono">{data.meta.klaim_sha.slice(0, 12)}</code>).
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-5 text-xs text-[#063B4D]">
+        <div className="split-accent-bar w-28" aria-hidden="true" />
+
+        <div className="space-y-5 text-xs text-[#3B1B22]">
           {/* Panduan 5 label asal */}
           <section>
-            <h3 className="font-display text-sm font-semibold text-[#063B4D]">
+            <h3 className="font-display text-sm font-bold text-[#3B1B22]">
               1. Makna Label Asal pada Setiap Angka
             </h3>
-            <p className="mt-1 text-[#466873]">
+            <p className="mt-1 text-[#6B484E]">
               Setiap angka di layar menyertakan label asal agar pembedaan antara data resmi, hasil olahan statistik,
               simulasi model, dan prototipe AI selalu transparan.
             </p>
@@ -76,12 +78,12 @@ export function TentangDataDialog({
               {LABELS_ORDER.map((lbl) => (
                 <div
                   key={lbl}
-                  className="flex flex-col gap-1 rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-2.5 sm:flex-row sm:items-start sm:gap-3"
+                  className="flex flex-col gap-1 rounded-2xl border border-[#E3D0CA] bg-[#F4E9E5]/65 p-2.5 sm:flex-row sm:items-start sm:gap-3"
                 >
                   <div className="shrink-0">
                     <LabelAsal label={lbl} compact />
                   </div>
-                  <p className="text-[11px] leading-relaxed text-[#466873]">{LABEL_META[lbl].desc}</p>
+                  <p className="text-[11px] leading-relaxed text-[#6B484E]">{LABEL_META[lbl].desc}</p>
                 </div>
               ))}
             </div>
@@ -89,39 +91,39 @@ export function TentangDataDialog({
 
           {/* Sumber data resmi */}
           <section>
-            <h3 className="font-display text-sm font-semibold text-[#063B4D]">2. Sumber Data Resmi</h3>
-            <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-[#466873]">
+            <h3 className="font-display text-sm font-bold text-[#3B1B22]">2. Sumber Data Resmi</h3>
+            <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-[#6B484E]">
               <li>
-                <strong className="text-[#063B4D]">WHO Global Tuberculosis Report (GTB)</strong>: estimasi insidensi,
+                <strong className="text-[#3B1B22]">WHO Global Tuberculosis Report (GTB)</strong>: estimasi insidensi,
                 notifikasi, kematian, dan faktor risiko Indonesia 2000–2024.
               </li>
               <li>
-                <strong className="text-[#063B4D]">BPS (2024–2025)</strong>: Treatment Coverage (TC), Treatment Success
+                <strong className="text-[#3B1B22]">BPS (2024–2025)</strong>: Treatment Coverage (TC), Treatment Success
                 Rate (TSR), IPM, kemiskinan (P0), kepadatan 38 provinsi, serta penduduk 35 kab/kota Jawa Tengah.
               </li>
               <li>
-                <strong className="text-[#063B4D]">Kemenkes RI &amp; SKI 2023</strong>: Profil Kesehatan Indonesia
+                <strong className="text-[#3B1B22]">Kemenkes RI &amp; SKI 2023</strong>: Profil Kesehatan Indonesia
                 (notifikasi &amp; estimasi 34 provinsi) dan Survei Kesehatan Indonesia 2023 (prevalensi TB terdiagnosis,
                 diabetes, merokok).
               </li>
               <li>
-                <strong className="text-[#063B4D]">Portal Data Jawa Tengah (2024)</strong>: estimasi, penemuan kasus,
+                <strong className="text-[#3B1B22]">Portal Data Jawa Tengah (2024)</strong>: estimasi, penemuan kasus,
                 dan TSR 35 kabupaten/kota.
               </li>
               <li>
-                <strong className="text-[#063B4D]">TBX11K (Liu dkk., CVPR 2020, CC BY 4.0)</strong>: dataset rontgen
+                <strong className="text-[#3B1B22]">TBX11K (Liu dkk., CVPR 2020, CC BY 4.0)</strong>: dataset rontgen
                 dada publik untuk model demo CAD ResNet-18. <em>Tidak ada data pasien nyata Indonesia.</em>
               </li>
             </ul>
           </section>
 
           {/* Batasan jujur / larangan klaim */}
-          <section className="rounded-xl border border-[#B8227B]/25 bg-[#FBF0F7]/70 p-3.5">
-            <h3 className="flex items-center gap-1.5 font-display text-sm font-semibold text-[#8A1A5C]">
+          <section className="rounded-2xl border border-[#862B62]/28 bg-[#F8EAF3]/85 p-3.5">
+            <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#6B1F4D]">
               <ShieldAlert className="size-4" aria-hidden="true" />
               3. Hal yang Tidak Boleh Diklaim (Batasan Jujur)
             </h3>
-            <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-[#5C1A42]">
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-[11px] leading-relaxed text-[#52183B]">
               {data.larangan_klaim.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
@@ -129,7 +131,7 @@ export function TentangDataDialog({
           </section>
 
           {/* Tautan deep-link & Register Klaim */}
-          <section className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E3EEED] pt-3">
+          <section className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE2DD] pt-3">
             <Button
               type="button"
               variant="default"
@@ -144,7 +146,7 @@ export function TentangDataDialog({
             </Button>
 
             <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
-              {copied ? <Check className="size-3.5 text-[#0A8F9D]" /> : <Copy className="size-3.5" />}
+              {copied ? <Check className="size-3.5 text-[#286B5A]" /> : <Copy className="size-3.5" />}
               <span>{copied ? "Tautan disalin" : "Salin tautan tampilan ini"}</span>
             </Button>
           </section>

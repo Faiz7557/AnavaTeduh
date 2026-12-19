@@ -41,12 +41,12 @@ interface LacakModuleProps {
 }
 
 const TAHAP_META: Record<KaskadeStep["tahap"], { label: string; color: string }> = {
-  disaring: { label: "Disaring", color: TEMU_COLORS.lagoon },
+  disaring: { label: "Disaring", color: TEMU_COLORS.oxblood },
   abnormal: { label: "Abnormal CAD", color: TEMU_COLORS.coral },
-  dites_tcm: { label: "Dites TCM", color: TEMU_COLORS.mango },
-  tcm_positif: { label: "TCM+", color: TEMU_COLORS.bougainvillea },
-  mulai_oat: { label: "Mulai OAT", color: TEMU_COLORS.teal },
-  tuntas: { label: "Tuntas", color: TEMU_COLORS.canopy },
+  dites_tcm: { label: "Dites TCM", color: TEMU_COLORS.ochre },
+  tcm_positif: { label: "TCM+", color: TEMU_COLORS.plum },
+  mulai_oat: { label: "Mulai OAT", color: TEMU_COLORS.sage },
+  tuntas: { label: "Tuntas", color: TEMU_COLORS.olive },
 };
 
 const RISIKO_LABEL: Record<string, string> = {
@@ -137,7 +137,7 @@ export function LacakModule({
             value: k.jumlah,
             itemStyle: { color: TAHAP_META[k.tahap].color, borderRadius: [6, 6, 0, 0] },
           })),
-          label: { show: true, position: "top", fontSize: 11, fontWeight: "bold", color: TEMU_COLORS.lagoon },
+          label: { show: true, position: "top", fontSize: 11, fontWeight: "bold", color: TEMU_COLORS.oxbloodDeep },
         },
       ],
     };
@@ -179,7 +179,7 @@ export function LacakModule({
   return (
     <div className="space-y-5">
       {/* Pita simulasi & banner cadangan */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#D98A3A]/35 bg-[#FCF6EC] px-4 py-3 text-xs text-[#7A4A14]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[#C97F2E]/35 bg-[#FBF2E3] px-4 py-3 text-xs text-[#7A4610]">
         <div className="flex flex-wrap items-center gap-2">
           <PitaSimulasi />
           <span>
@@ -192,16 +192,16 @@ export function LacakModule({
       {mode === "cadangan" ? <BannerCadangan /> : null}
 
       {/* Kontrol kab/kota + sub-tab Lacak */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5E6E5] bg-white p-3.5 min-w-0">
+      <div className="warm-surface flex flex-wrap items-center justify-between gap-3 rounded-[20px] p-3.5 min-w-0">
         <div className="flex w-full sm:w-auto flex-wrap items-center gap-2 min-w-0">
-          <label htmlFor="lacak-kab-select" className="text-xs font-semibold text-[#063B4D]">
+          <label htmlFor="lacak-kab-select" className="text-xs font-semibold text-[#3B1B22]">
             Wilayah kerja (Jateng):
           </label>
           <select
             id="lacak-kab-select"
             value={activeKab.kab_kota}
             onChange={(e) => onSelectKab(e.target.value)}
-            className="min-h-[44px] w-full sm:w-auto max-w-full rounded-xl border border-[#CFE2E1] bg-[#F7FAF9] px-3 py-2 text-xs font-semibold text-[#063B4D]"
+            className="min-h-[44px] w-full sm:w-auto max-w-full rounded-xl border border-[#967270] bg-[#F4E9E5]/60 px-3 py-2 text-base sm:text-xs font-semibold text-[#3B1B22]"
           >
             {data.jateng.map((k) => (
               <option key={k.kode_bps} value={k.kab_kota}>
@@ -223,10 +223,10 @@ export function LacakModule({
               key={id}
               type="button"
               onClick={() => onChangeSubTab(id)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] cursor-pointer ${
                 subTab === id
-                  ? "bg-[#063B4D] text-white"
-                  : "bg-[#EEF6F5] text-[#466873] hover:text-[#063B4D]"
+                  ? "bg-[#5A3137] text-white shadow-xs"
+                  : "bg-[#EFE2DD] text-[#6B484E] hover:text-[#3B1B22]"
               }`}
             >
               <Icon className="size-3.5" aria-hidden="true" />
@@ -239,14 +239,14 @@ export function LacakModule({
       {feedback ? (
         <div
           role="status"
-          className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs ${
+          className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs ${
             feedback.ok
-              ? "border-[#0A8F9D]/35 bg-[#ECF8F7] text-[#063B4D]"
-              : "border-[#C65A4B]/35 bg-[#FDF2F0] text-[#8E2F23]"
+              ? "border-[#286B5A]/35 bg-[#EBF5F1] text-[#1D5245]"
+              : "border-[#C94D54]/35 bg-[#FEF3F3] text-[#84363C]"
           }`}
         >
           <span className="flex items-center gap-1.5">
-            {feedback.ok ? <CheckCircle2 className="size-4 text-[#0A8F9D]" /> : null}
+            {feedback.ok ? <CheckCircle2 className="size-4 text-[#286B5A]" /> : null}
             {feedback.msg}
           </span>
           {feedback.kuota ? (
@@ -258,17 +258,17 @@ export function LacakModule({
         </div>
       ) : null}
 
-      {/* SUB-TAB 1: Kaskade 6 Tahap & Daftar Tertunda > 7 Hari (L-5 & L-6) */}
+      {/* SUB-TAB 1: Kaskade 6 Tahap & Daftar Tertunda > 7 Hari */}
       {subTab === "kaskade" ? (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <Card className="min-w-0 overflow-hidden border-[#D5E6E5] bg-white lg:col-span-6">
+          <Card className="min-w-0 overflow-hidden lg:col-span-6">
             <CardHeader className="pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+                  <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                     Kaskade Skrining → Tuntas OAT ({activeKab.kab_kota})
                   </CardTitle>
-                  <CardDescription className="text-xs text-[#466873]">
+                  <CardDescription className="text-xs text-[#6B484E]">
                     Konversi antartahap pada kohort skrining fiktif (acuan 6 Jan 2027).
                   </CardDescription>
                 </div>
@@ -277,7 +277,7 @@ export function LacakModule({
             </CardHeader>
             <CardContent className="space-y-3">
               {loading ? (
-                <div className="py-12 text-center text-xs text-[#466873]">Memuat kaskade...</div>
+                <div className="py-12 text-center text-xs text-[#6B484E]">Memuat kaskade...</div>
               ) : (
                 <>
                   <EChartBox
@@ -293,11 +293,11 @@ export function LacakModule({
                       const prev = kaskade[i];
                       const pct = prev && prev.jumlah > 0 ? Math.round((100 * step.jumlah) / prev.jumlah) : 0;
                       return (
-                        <div key={step.tahap} className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-2">
-                          <div className="text-[10px] text-[#466873]">
+                        <div key={step.tahap} className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-2">
+                          <div className="text-[10px] text-[#6B484E]">
                             {TAHAP_META[prev.tahap].label} → {TAHAP_META[step.tahap].label}
                           </div>
-                          <div className="mt-0.5 font-mono text-sm font-bold text-[#063B4D]">{pct}%</div>
+                          <div className="mt-0.5 font-mono text-sm font-bold text-[#3B1B22]">{pct}%</div>
                         </div>
                       );
                     })}
@@ -308,15 +308,15 @@ export function LacakModule({
           </Card>
 
           {/* L-6: Daftar peserta tertunda > 7 hari */}
-          <Card className="min-w-0 overflow-hidden border-[#D5E6E5] bg-white lg:col-span-6">
-            <CardHeader className="border-b border-[#E3EEED] pb-3">
+          <Card className="min-w-0 overflow-hidden lg:col-span-6">
+            <CardHeader className="border-b border-[#EFE2DD] pb-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#063B4D]">
-                    <Clock className="size-4 text-[#C65A4B]" aria-hidden="true" />
+                  <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#3B1B22]">
+                    <Clock className="size-4 text-[#C94D54]" aria-hidden="true" />
                     <span>Peserta Tertunda &gt; 7 Hari ({tertunda.length})</span>
                   </CardTitle>
-                  <CardDescription className="text-xs text-[#466873]">
+                  <CardDescription className="text-xs text-[#6B484E]">
                     Diurutkan dari keterlambatan terlama. Tekan &ldquo;Catat&rdquo; untuk merekam tindak lanjut.
                   </CardDescription>
                 </div>
@@ -325,37 +325,37 @@ export function LacakModule({
             </CardHeader>
             <CardContent className="pt-3">
               {loading ? (
-                <div className="py-10 text-center text-xs text-[#466873]">Memuat daftar tertunda...</div>
+                <div className="py-10 text-center text-xs text-[#6B484E]">Memuat daftar tertunda...</div>
               ) : tertunda.length === 0 ? (
-                <div className="rounded-xl bg-[#EEF6F5] p-6 text-center text-xs text-[#466873]">
+                <div className="rounded-2xl bg-[#EFE2DD]/70 p-6 text-center text-xs text-[#6B484E]">
                   Belum ada peserta tertunda di kab/kota ini.
                 </div>
               ) : (
-                <div className="max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
+                <div className="max-h-[420px] space-y-2.5 overflow-y-auto overscroll-contain pr-1">
                   {tertunda.map((p) => {
                     const isEditing = editingId === p.peserta_id;
                     const actions = allowedActionsFor(p.status);
                     return (
                       <div
                         key={p.peserta_id}
-                        className="rounded-xl border border-[#D5E6E5] bg-[#F7FAF9] p-3 text-xs"
+                        className="rounded-2xl border border-[#E3D0CA] bg-[#F4E9E5]/60 p-3 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-sm font-bold text-[#063B4D]">{p.kode}</span>
+                              <span className="font-mono text-sm font-bold text-[#3B1B22]">{p.kode}</span>
                               <span
                                 className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                   p.status === "tertunda_oat"
-                                    ? "bg-[#B8227B]/12 text-[#8A1A5C]"
-                                    : "bg-[#C65A4B]/15 text-[#8E2F23]"
+                                    ? "bg-[#F8EAF3] text-[#6B1F4D] ring-1 ring-[#862B62]/25"
+                                    : "bg-[#FEF3F3] text-[#84363C] ring-1 ring-[#C94D54]/28"
                                 }`}
                               >
                                 {p.status === "tertunda_oat" ? "Tertunda OAT" : "Tertunda TCM"}
                               </span>
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#466873]">
-                              Tertunda <strong className="text-[#063B4D]">{p.hari_tertunda} hari</strong>
+                            <div className="mt-0.5 text-[11px] text-[#6B484E]">
+                              Tertunda <strong className="text-[#3B1B22]">{p.hari_tertunda} hari</strong>
                               {p.kelompok_risiko ? ` · ${RISIKO_LABEL[p.kelompok_risiko] ?? p.kelompok_risiko}` : ""}
                               {p.kelompok_umur ? ` · ${p.kelompok_umur} th` : ""}
                             </div>
@@ -375,14 +375,14 @@ export function LacakModule({
                         </div>
 
                         {isEditing ? (
-                          <div className="mt-3 space-y-2 border-t border-[#D5E6E5] pt-3">
+                          <div className="mt-3 space-y-2 border-t border-[#E3D0CA] pt-3">
                             <input
                               type="text"
                               maxLength={200}
                               value={catatan}
                               onChange={(e) => setCatatan(e.target.value)}
                               placeholder="Catatan singkat kader/petugas (opsional, maks 200 karakter)"
-                              className="w-full rounded-lg border border-[#CFE2E1] bg-white px-3 py-2 text-xs text-[#063B4D]"
+                              className="w-full rounded-xl border border-[#967270] bg-[#FFFDFC] px-3 py-2 text-base sm:text-xs text-[#3B1B22]"
                             />
                             <div className="flex flex-wrap gap-2">
                               {actions.map((act) => (
@@ -411,15 +411,15 @@ export function LacakModule({
         </div>
       ) : null}
 
-      {/* SUB-TAB 2: L-7 Tampilan Kader Mobile-First (satu kartu keputusan per peserta) */}
+      {/* SUB-TAB 2: L-7 Tampilan Kader Mobile-First */}
       {subTab === "kader" ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-display text-base font-bold text-[#063B4D]">
+              <h3 className="font-display text-base font-bold text-[#3B1B22]">
                 Daftar Kunjungan Kader Minggu Ini — {activeKab.kab_kota}
               </h3>
-              <p className="text-xs text-[#466873]">
+              <p className="text-xs text-[#6B484E]">
                 Dirancang untuk layar ponsel (target sentuh ≥ 44 px, satu keputusan per kartu).
               </p>
             </div>
@@ -427,7 +427,7 @@ export function LacakModule({
           </div>
 
           {tertunda.length === 0 ? (
-            <div className="rounded-2xl border border-[#D5E6E5] bg-white p-8 text-center text-xs text-[#466873]">
+            <div className="warm-surface rounded-[20px] p-8 text-center text-xs text-[#6B484E]">
               Belum ada peserta tertunda di kab/kota ini.
             </div>
           ) : (
@@ -435,21 +435,21 @@ export function LacakModule({
               {tertunda.slice(0, 12).map((p) => {
                 const primaryAct = allowedActionsFor(p.status)[0];
                 return (
-                  <Card key={p.peserta_id} className="border-[#D5E6E5] bg-white">
+                  <Card key={p.peserta_id}>
                     <CardContent className="space-y-3 p-4 text-xs">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-mono text-base font-bold text-[#063B4D]">{p.kode}</div>
-                          <div className="text-[11px] text-[#466873]">
+                          <div className="font-mono text-base font-bold text-[#3B1B22]">{p.kode}</div>
+                          <div className="text-[11px] text-[#6B484E]">
                             {p.kelompok_risiko ? RISIKO_LABEL[p.kelompok_risiko] : "Risiko"} · Usia {p.kelompok_umur ?? "—"} th
                           </div>
                         </div>
-                        <span className="rounded-full bg-[#C65A4B]/15 px-2.5 py-1 font-mono text-xs font-bold text-[#8E2F23]">
+                        <span className="rounded-full bg-[#FEF3F3] px-2.5 py-1 font-mono text-xs font-bold text-[#84363C] ring-1 ring-[#C94D54]/28">
                           {p.hari_tertunda} hr
                         </span>
                       </div>
 
-                      <div className="rounded-xl bg-[#F7FAF9] p-2.5 text-[11px] text-[#063B4D]">
+                      <div className="rounded-2xl bg-[#F4E9E5]/75 p-2.5 text-[11px] text-[#3B1B22]">
                         <strong>Aksi prioritas:</strong>{" "}
                         {p.status === "tertunda_oat"
                           ? "Pastikan pasien mulai minum OAT hari ini di puskesmas."
@@ -476,14 +476,14 @@ export function LacakModule({
         </div>
       ) : null}
 
-      {/* SUB-TAB 3: L-8 / F-10 Jadwal Unit Minggu Ini (gabungan jadwal_dasar + jadwal_sesi dari Dinkes) */}
+      {/* SUB-TAB 3: L-8 Jadwal Unit Minggu Ini */}
       {subTab === "jadwal" ? (
         <div className="space-y-5">
           {jadwalSesi.length > 0 ? (
-            <Card className="border-[#0A8F9D]/40 bg-[#ECF8F7]/60">
+            <Card className="border-[#286B5A]/35 bg-[#EBF5F1]/70">
               <CardHeader className="pb-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+                  <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                     Jadwal Tersimpan dari Dinkes (Sesi Perangkat Ini)
                   </CardTitle>
                   <LabelAsal label="SIMULASI" sumber="Disimpan dari modul Jadwalkan" compact />
@@ -491,8 +491,8 @@ export function LacakModule({
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
                 {jadwalSesi.map((js) => (
-                  <div key={js.id} className="rounded-xl border border-[#D5E6E5] bg-white p-3.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#466873]">
+                  <div key={js.id} className="rounded-2xl border border-[#E3D0CA] bg-[#FFFDFC] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#6B484E]">
                       <span>
                         Parameter: {js.parameter.unit} unit × {js.parameter.hari} hr · c={js.parameter.c} · ε={js.parameter.eps}
                       </span>
@@ -502,7 +502,7 @@ export function LacakModule({
                       {js.alokasi.slice(0, 8).map((a) => (
                         <span
                           key={a.kab_kode}
-                          className="rounded-full bg-[#ECF8F7] px-2.5 py-1 text-[11px] font-medium text-[#063B4D]"
+                          className="rounded-full bg-[#EBF5F1] px-2.5 py-1 text-[11px] font-medium text-[#1D5245]"
                         >
                           {a.kab_kota ?? kabByCode.get(a.kab_kode) ?? a.kab_kode}: <strong>{a.hari} hr</strong>
                         </span>
@@ -514,14 +514,14 @@ export function LacakModule({
             </Card>
           ) : null}
 
-          <Card className="border-[#D5E6E5] bg-white">
+          <Card>
             <CardHeader className="pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+                  <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                     Jadwal Dasar 4 Unit Rontgen Keliling (Januari 2027)
                   </CardTitle>
-                  <CardDescription className="text-xs text-[#466873]">
+                  <CardDescription className="text-xs text-[#6B484E]">
                     80 hari-unit disusun proporsional terhadap hasil optimasi <em>greedy</em> Jawa Tengah.
                   </CardDescription>
                 </div>
@@ -529,21 +529,21 @@ export function LacakModule({
               </div>
             </CardHeader>
             <CardContent>
-              <div className="overflow-auto rounded-xl border border-[#E3EEED]">
+              <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
                 <table className="w-full border-collapse text-left text-xs">
-                  <thead className="bg-[#EEF6F5] text-[#063B4D]">
+                  <thead className="bg-[#EFE2DD] text-[#3B1B22]">
                     <tr>
                       <th className="px-3 py-2 font-semibold">Tanggal</th>
                       <th className="px-3 py-2 font-semibold">Unit</th>
                       <th className="px-3 py-2 font-semibold">Kab/Kota Tujuan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E3EEED]">
+                  <tbody className="divide-y divide-[#EFE2DD]">
                     {jadwalMingguIni.map((row, idx) => (
-                      <tr key={row.id ?? idx} className="hover:bg-[#F7FAF9]">
-                        <td className="px-3 py-2 font-mono tabular-nums text-[#063B4D]">{row.tanggal}</td>
-                        <td className="px-3 py-2 font-medium text-[#075E68]">Unit Keliling {row.unit_id}</td>
-                        <td className="px-3 py-2 font-semibold text-[#063B4D]">
+                      <tr key={row.id ?? idx} className="hover:bg-[#FEF3F3]">
+                        <td className="px-3 py-2 font-mono tabular-nums text-[#3B1B22]">{row.tanggal}</td>
+                        <td className="px-3 py-2 font-semibold text-[#84363C]">Unit Keliling {row.unit_id}</td>
+                        <td className="px-3 py-2 font-semibold text-[#3B1B22]">
                           {kabByCode.get(row.kab_kode) ?? row.kab_kode}
                         </td>
                       </tr>

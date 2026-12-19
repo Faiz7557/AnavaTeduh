@@ -2,7 +2,7 @@ import { AlertTriangle, WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Pita sudut untuk kartu/layar yang memuat data individu sintetis (Design Brief §4, PRD §6).
+ * Pita sudut untuk kartu/layar yang memuat data individu sintetis (Design Brief 2.0, PRD §6).
  */
 export function PitaSimulasi({
   text = "SIMULASI — data fiktif",
@@ -15,7 +15,7 @@ export function PitaSimulasi({
     <div
       data-pita-simulasi="true"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[#D98A3A]/40 bg-[#D98A3A]/16 px-2.5 py-1 text-[11px] font-semibold text-[#7A4A14]",
+        "inline-flex items-center gap-1.5 rounded-full border border-[#C97F2E]/40 bg-[#FBF2E3] px-2.5 py-1 text-[11px] font-semibold text-[#7A4610]",
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function BannerCadangan({ className }: { className?: string }) {
       role="status"
       data-banner-cadangan="true"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D98A3A]/40 bg-[#FCF6EC] px-4 py-2.5 text-xs text-[#7A4A14]",
+        "flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#C97F2E]/40 bg-[#FBF2E3] px-4 py-2.5 text-xs text-[#7A4610]",
         className,
       )}
     >

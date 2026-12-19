@@ -25,52 +25,95 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Token warna dasar (dari design system Teduh — tidak diubah) */
-  --color-lagoon: #063b4d;
-  --color-tropical-teal: #0a8f9d;
-  --color-turquoise: #4cc6c3;
-  --color-seafoam: #a6e3e0;
-  --color-blush-sand: #f6b7b4;
-  --color-terracotta: #e38f7a;
-  --color-coral-heat: #c65a4b;
-  --color-bougainvillea: #b8227b;
-  --color-mango: #d98a3a;
-  --color-canopy: #6b8f3d;
+  /* Brand & Clinical Harmony Primitives (TEMU-TB 2.0) */
+  --color-alabaster: #f4e9e5;
+  --color-cream-pill: #f2e8e2;
+  --color-warm-card: #fffdfc;
+  --color-blush-soft: #fef3f3;
+  --color-blush-left: #fdb3b6;
+  --color-coral-mid: #f4a0a7;
+  --color-dusty-rose: #d1838e;
+  --color-rose-clay: #da9592;
+  --color-coral-vital: #e16f6e;
+  --color-coral-bell: #eb5252;
+  --color-wine: #964848;
+  --color-wine-hover: #84363c;
+  --color-burgundy: #975356;
+  --color-oxblood: #5a3137;
+  --color-oxblood-deep: #3b1b22;
+  --color-mauve-muted: #6b484e;
+  --color-sage: #286b5a;
+  --color-sage-deep: #1d5245;
+  --color-sage-soft: #ebf5f1;
+  --color-ochre: #c97f2e;
+  --color-ochre-deep: #7a4610;
+  --color-plum: #862b62;
+  --color-plum-deep: #6b1f4d;
+  --color-olive: #567832;
 }
 
 :root {
-  --background: #f7faf9;
-  --foreground: #063b4d;
-  --card: #ffffff;
-  --card-foreground: #063b4d;
-  --popover: #ffffff;
-  --popover-foreground: #063b4d;
-  --primary: #0a8f9d;
-  --primary-foreground: #ffffff;
-  --secondary: #ecf5f4;
-  --secondary-foreground: #063b4d;
-  --muted: #eef6f5;
-  --muted-foreground: #466873;
-  --accent: #a6e3e0;
-  --accent-foreground: #063b4d;
-  --destructive: #b8227b;
-  --destructive-foreground: #ffffff;
-  --border: #d5e6e5;
-  --input: #cfe2e1;
-  --ring: #0a8f9d;
-  --radius: 0.9rem;
+  /* Lapisan permukaan & tinta (Warm Alabaster -> Deep Oxblood) */
+  --background: #f4e9e5;
+  --foreground: #3b1b22;
+  --card: #fffdfc;
+  --card-foreground: #3b1b22;
+  --popover: #fffdfc;
+  --popover-foreground: #3b1b22;
 
-  /* Skala semantik khusus TEMU-TB (Design Brief §3.2) */
-  --tb-hilang-1: #f6b7b4;
-  --tb-hilang-2: #e38f7a;
-  --tb-hilang-3: #c65a4b;
-  --tb-hilang-4: #a8324a;
-  --tb-hilang-5: #b8227b;
-  --tb-celah-penemuan: #c65a4b;
-  --tb-celah-pelaporan: #d98a3a;
-  --tb-memadai: #0a8f9d;
-  --tb-tuntas: #6b8f3d;
-  --tb-interval: rgba(166, 227, 224, 0.4);
+  /* Lapisan aksi utama (Warm Wine, kontras 6.33:1 AA dengan #FFFFFF) */
+  --primary: #964848;
+  --primary-hover: #84363c;
+  --primary-foreground: #ffffff;
+
+  /* Permukaan sekunder & pil */
+  --secondary: #efe2dd;
+  --secondary-foreground: #3b1b22;
+  --surface-pill: #f2e8e2;
+  --muted: #efe2dd;
+  --muted-foreground: #6b484e;
+  --ink-oxblood: #5a3137;
+
+  /* Aksen & status */
+  --accent: #fdb3b6;
+  --accent-foreground: #3b1b22;
+  --destructive: #862b62;
+  --destructive-foreground: #ffffff;
+
+  /* Border & fokus (border input >= 3.57:1 lulus WCAG 1.4.11) */
+  --border: #e3d0ca;
+  --input: #967270;
+  --ring: #84363c;
+  --radius: 1.25rem;
+
+  /* Elevasi hangat (Oxblood-Rose layered shadows) */
+  --shadow-card:
+    0 0 0 1px rgba(90, 49, 55, 0.07),
+    0 2px 6px -2px rgba(90, 49, 55, 0.06),
+    0 12px 26px -12px rgba(150, 72, 72, 0.11);
+  --shadow-card-hover:
+    0 0 0 1px rgba(150, 72, 72, 0.18),
+    0 6px 16px -6px rgba(90, 49, 55, 0.1),
+    0 18px 34px -14px rgba(150, 72, 72, 0.16);
+  --shadow-hero:
+    0 24px 52px -18px rgba(150, 72, 72, 0.3),
+    0 8px 22px -10px rgba(90, 49, 55, 0.14);
+
+  /* Kurva gerak kustom (Design Engineering) */
+  --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Skala semantik khusus TEMU-TB 2.0 (Warm Clinical Harmony) */
+  --tb-hilang-1: #f7c6c4;
+  --tb-hilang-2: #ec989c;
+  --tb-hilang-3: #d6636b;
+  --tb-hilang-4: #a63846;
+  --tb-hilang-5: #661e2e;
+  --tb-celah-penemuan: #c94d54;
+  --tb-celah-pelaporan: #c97f2e;
+  --tb-memadai: #286b5a;
+  --tb-tuntas: #567832;
+  --tb-prototipe: #862b62;
+  --tb-interval: rgba(218, 149, 146, 0.34);
 }
 
 @layer base {
@@ -80,19 +123,28 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     background-color: var(--background);
     color: var(--foreground);
+    background-image:
+      radial-gradient(75% 40% at 10% 0%, rgba(253, 179, 182, 0.18), transparent 60%),
+      radial-gradient(55% 35% at 92% 4%, rgba(209, 131, 142, 0.12), transparent 60%);
+    background-attachment: fixed;
   }
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid #0a8f9d;
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }
@@ -101,12 +153,49 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Latar halus hanya dipakai di beranda (Design Brief §3.4) */
-.bg-tropical-mist {
-  background-image:
-    radial-gradient(60% 50% at 8% 0%, rgba(166, 227, 224, 0.28), transparent 65%),
-    radial-gradient(45% 45% at 96% 12%, rgba(246, 183, 180, 0.22), transparent 65%),
-    radial-gradient(50% 40% at 50% 100%, rgba(76, 198, 195, 0.12), transparent 70%);
+/* Signature Hero Card: Faithful Blush -> Coral -> Dusty Rose Gradient */
+.hero-blush-card {
+  background: linear-gradient(112deg, #fdb3b6 0%, #f4a0a7 52%, #d1838e 100%);
+  box-shadow: var(--shadow-hero);
+}
+
+/* Subtle architectural editorial texture inside the hero card */
+.hero-blush-watermark {
+  background-image: radial-gradient(rgba(90, 49, 55, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Signature Dual-Tone Split Bar (#DA9592 left + #5A3137 right) */
+.split-accent-bar {
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #da9592 0%, #da9592 44%, #5a3137 44%, #5a3137 100%);
+}
+
+/* Warm elevated surface */
+.warm-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms var(--ease-out-snappy), border-color 180ms var(--ease-out-snappy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .warm-surface-interactive:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(150, 72, 72, 0.34);
+  }
+}
+
+/* Subtle organic breathing for 3D anatomical hero (prefers-reduced-motion safe) */
+@keyframes temu-lung-breathe {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.018);
+  }
 }
 
 @keyframes temu-scan-sweep {
@@ -115,10 +204,10 @@
     opacity: 0;
   }
   25% {
-    opacity: 0.85;
+    opacity: 0.82;
   }
   75% {
-    opacity: 0.85;
+    opacity: 0.82;
   }
   100% {
     transform: translateX(460%) skewX(-12deg);
@@ -136,15 +225,23 @@
   }
 }
 
-.temu-scan-beam {
-  animation: temu-scan-sweep 1.2s ease-out 1 forwards;
-}
-
-.temu-reveal-figure {
-  animation: temu-reveal-figure 1.2s ease-out 1 forwards;
+@media (prefers-reduced-motion: no-preference) {
+  .temu-lung-breathe {
+    animation: temu-lung-breathe 5.8s ease-in-out infinite;
+    will-change: transform;
+  }
+  .temu-scan-beam {
+    animation: temu-scan-sweep 1.2s var(--ease-out-snappy) 1 forwards;
+  }
+  .temu-reveal-figure {
+    animation: temu-reveal-figure 1.2s var(--ease-out-snappy) 1 forwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .temu-lung-breathe {
+    animation: none;
+  }
   .temu-scan-beam {
     display: none;
   }
@@ -162,7 +259,8 @@
   }
   body {
     background: #ffffff !important;
-    color: #063b4d !important;
+    background-image: none !important;
+    color: #3b1b22 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

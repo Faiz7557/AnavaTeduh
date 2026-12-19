@@ -1,22 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="Simbol TEMU-TB">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" role="img" aria-label="Simbol TEMU-TB">
   <defs>
-    <linearGradient id="temu-beam" x1="6" y1="34" x2="34" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0A8F9D" stop-opacity="0.12"/>
-      <stop offset="48%" stop-color="#4CC6C3" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#0A8F9D" stop-opacity="0.95"/>
+    <linearGradient id="temu-rose-card" x1="4" y1="6" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDB3B6"/>
+      <stop offset="55%" stop-color="#F4A0A7"/>
+      <stop offset="100%" stop-color="#D1838E"/>
     </linearGradient>
-    <clipPath id="temu-circle">
-      <circle cx="20" cy="20" r="16"/>
+    <linearGradient id="temu-scan-wine" x1="8" y1="36" x2="36" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#964848" stop-opacity="0.16"/>
+      <stop offset="52%" stop-color="#E16F6E" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#964848" stop-opacity="0.96"/>
+    </linearGradient>
+    <clipPath id="temu-squircle">
+      <rect x="4" y="4" width="36" height="36" rx="11"/>
     </clipPath>
   </defs>
-  <circle cx="20" cy="20" r="16" fill="#ECF5F4" stroke="#063B4D" stroke-width="2"/>
-  <g clip-path="url(#temu-circle)">
-    <path d="M4 28 L28 4 L38 14 L14 38 Z" fill="url(#temu-beam)"/>
-    <circle cx="19" cy="14" r="4.2" fill="#063B4D" fill-opacity="0.28"/>
-    <path d="M11.5 31 C11.5 24.5 14.8 21 19 21 C23.2 21 26.5 24.5 26.5 31" fill="#063B4D" fill-opacity="0.28"/>
-    <path d="M19 9.8 A4.2 4.2 0 0 1 23.2 14 A4.2 4.2 0 0 1 19 18.2 Z" fill="#063B4D"/>
-    <path d="M19 21 C23.2 21 26.5 24.5 26.5 31 L19 31 Z" fill="#063B4D"/>
-    <line x1="9" y1="31" x2="31" y2="9" stroke="#0A8F9D" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="4" y="4" width="36" height="36" rx="11" fill="#F4E9E5" stroke="#5A3137" stroke-width="1.8"/>
+  <g clip-path="url(#temu-squircle)">
+    <path d="M2 32 L32 2 L42 12 L12 42 Z" fill="url(#temu-scan-wine)"/>
+    <!-- Paru kiri (siluet lembut) -->
+    <path d="M20.5 14.5 C16.5 15 12.2 18.8 11.4 25.2 C10.8 29.8 12.8 32.8 16.4 32.8 C18.8 32.8 20.5 31.2 20.5 29.2 Z" fill="#5A3137" fill-opacity="0.28"/>
+    <!-- Paru kanan (terungkap oleh pancaran pemindai) -->
+    <path d="M23.5 14.5 C27.5 15 31.8 18.8 32.6 25.2 C33.2 29.8 31.2 32.8 27.6 32.8 C25.2 32.8 23.5 31.2 23.5 29.2 Z" fill="#5A3137"/>
+    <!-- Trakea & cabang bronkus -->
+    <path d="M22 10.5 V18.5 M22 16.5 L16.8 22.8 M22 16.5 L27.2 22.8" stroke="#FFFDFC" stroke-width="2" stroke-linecap="round"/>
+    <path d="M22 10.5 V18.5" stroke="#5A3137" stroke-width="1.35" stroke-linecap="round"/>
+    <!-- Garis pancaran rontgen diagonal -->
+    <line x1="9" y1="35" x2="35" y2="9" stroke="#964848" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <circle cx="29" cy="11" r="2.8" fill="#0A8F9D" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="33.5" cy="10.5" r="3.4" fill="#EB5252" stroke="#FFFDFC" stroke-width="1.6"/>
 </svg>

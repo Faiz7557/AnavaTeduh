@@ -15,8 +15,8 @@ export interface EChartBoxProps {
 }
 
 /**
- * Pembungkus Apache ECharts modular bertema `temu` dengan dukungan aria-label
- * dan tabel alternatif yang dapat diakses pembaca layar & pengguna (Design Brief §5).
+ * Pembungkus Apache ECharts modular bertema `temu` (Warm Clinical Harmony)
+ * dengan dukungan aria-label dan tabel alternatif aksesibilitas.
  */
 export function EChartBox({
   option,
@@ -35,7 +35,6 @@ export function EChartBox({
     ensureTemuTheme();
     const el = containerRef.current;
     if (!el) return;
-    // Skip canvas init in JSDOM tests where clientWidth === 0
     if (el.clientWidth === 0 && typeof window !== "undefined" && navigator.userAgent.includes("jsdom")) {
       return;
     }
@@ -88,15 +87,15 @@ export function EChartBox({
           <button
             type="button"
             onClick={() => setShowTable((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#466873] hover:text-[#063B4D] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-[#6B484E] transition-colors hover:bg-[#EFE2DD]/70 hover:text-[#3B1B22] cursor-pointer"
           >
             <Table className="size-3.5" aria-hidden="true" />
             <span>{showTable ? "Sembunyikan tabel data" : "Lihat tabel data (aksesibilitas)"}</span>
           </button>
           {showTable ? (
-            <div className="mt-2 max-h-60 overflow-auto rounded-lg border border-[#D5E6E5] bg-white">
+            <div className="mt-2 max-h-60 overflow-auto overscroll-contain rounded-xl border border-[#E3D0CA] bg-[#FFFDFC]">
               <table className="w-full border-collapse text-left text-xs">
-                <thead className="sticky top-0 bg-[#EEF6F5] text-[#063B4D]">
+                <thead className="sticky top-0 bg-[#EFE2DD] text-[#3B1B22]">
                   <tr>
                     {tableHeaders.map((h) => (
                       <th key={h} className="px-2.5 py-1.5 font-semibold">
@@ -105,11 +104,11 @@ export function EChartBox({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3EEED]">
+                <tbody className="divide-y divide-[#EFE2DD]">
                   {tableRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#F7FAF9]">
+                    <tr key={idx} className="hover:bg-[#FEF3F3]">
                       {row.map((cell, ci) => (
-                        <td key={ci} className="px-2.5 py-1.5 font-mono tabular-nums text-[#063B4D]">
+                        <td key={ci} className="px-2.5 py-1.5 font-mono tabular-nums text-[#3B1B22]">
                           {cell}
                         </td>
                       ))}

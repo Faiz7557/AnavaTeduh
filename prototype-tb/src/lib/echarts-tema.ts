@@ -27,20 +27,32 @@ echarts.use([
   CanvasRenderer,
 ]);
 
+/**
+ * Palet Warm Clinical Harmony — Brand Guideline & Design Brief 2.0.
+ * Selaras antara brand Rose/Wine/Oxblood dan aksen klinis colorblind-safe (Sage, Ochre, Plum, Olive).
+ */
 export const TEMU_COLORS = {
-  lagoon: "#063B4D",
-  teal: "#0A8F9D",
-  turquoise: "#4CC6C3",
-  seafoam: "#A6E3E0",
-  blush: "#F6B7B4",
-  terracotta: "#E38F7A",
-  coral: "#C65A4B",
-  bougainvillea: "#B8227B",
-  mango: "#D98A3A",
-  canopy: "#6B8F3D",
-  muted: "#466873",
-  grid: "#E3EEED",
-  bg: "#F7FAF9",
+  oxbloodDeep: "#3B1B22",
+  oxblood: "#5A3137",
+  wine: "#964848",
+  wineHover: "#84363C",
+  coral: "#C94D54",
+  coralVital: "#E16F6E",
+  blushLeft: "#FDB3B6",
+  blushMid: "#F4A0A7",
+  dustyRose: "#D1838E",
+  roseClay: "#DA9592",
+  sage: "#286B5A",
+  sageLight: "#62A391",
+  sageSoft: "#EBF5F1",
+  ochre: "#C97F2E",
+  plum: "#862B62",
+  olive: "#567832",
+  muted: "#6B484E",
+  border: "#E3D0CA",
+  grid: "#EFE2DD",
+  bg: "#F4E9E5",
+  card: "#FFFDFC",
 } as const;
 
 let registered = false;
@@ -49,26 +61,26 @@ export function ensureTemuTheme(): void {
   if (registered) return;
   echarts.registerTheme("temu", {
     color: [
-      TEMU_COLORS.teal,
-      TEMU_COLORS.coral,
-      TEMU_COLORS.mango,
-      TEMU_COLORS.bougainvillea,
-      TEMU_COLORS.canopy,
-      TEMU_COLORS.lagoon,
-      TEMU_COLORS.turquoise,
+      TEMU_COLORS.wine,
+      TEMU_COLORS.sage,
+      TEMU_COLORS.ochre,
+      TEMU_COLORS.plum,
+      TEMU_COLORS.olive,
+      TEMU_COLORS.oxblood,
+      TEMU_COLORS.coralVital,
     ],
     backgroundColor: "transparent",
     textStyle: {
       fontFamily: '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif',
-      color: TEMU_COLORS.lagoon,
+      color: TEMU_COLORS.oxbloodDeep,
       fontSize: 12,
     },
     title: {
       textStyle: {
         fontFamily: '"Outfit", "Plus Jakarta Sans", sans-serif',
-        color: TEMU_COLORS.lagoon,
+        color: TEMU_COLORS.oxbloodDeep,
         fontSize: 15,
-        fontWeight: 600,
+        fontWeight: 700,
       },
       subtextStyle: {
         color: TEMU_COLORS.muted,
@@ -76,17 +88,18 @@ export function ensureTemuTheme(): void {
       },
     },
     tooltip: {
-      backgroundColor: "rgba(255, 255, 255, 0.97)",
-      borderColor: "#D5E6E5",
+      backgroundColor: "rgba(255, 253, 252, 0.98)",
+      borderColor: TEMU_COLORS.border,
       borderWidth: 1,
-      textStyle: { color: TEMU_COLORS.lagoon, fontSize: 12 },
-      extraCssText: "box-shadow: 0 6px 20px rgba(6,59,77,0.10); border-radius: 10px;",
+      textStyle: { color: TEMU_COLORS.oxbloodDeep, fontSize: 12 },
+      extraCssText:
+        "box-shadow: 0 10px 26px -8px rgba(90, 49, 55, 0.18), 0 0 0 1px rgba(90, 49, 55, 0.06); border-radius: 12px;",
     },
     legend: {
       textStyle: { color: TEMU_COLORS.muted, fontSize: 11 },
     },
     categoryAxis: {
-      axisLine: { lineStyle: { color: "#CFE2E1" } },
+      axisLine: { lineStyle: { color: TEMU_COLORS.border } },
       axisTick: { show: false },
       axisLabel: { color: TEMU_COLORS.muted, fontSize: 11 },
       splitLine: { show: false },

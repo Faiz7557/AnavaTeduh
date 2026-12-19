@@ -39,7 +39,10 @@ export function PetakanModule({
   onGoLapor,
 }: PetakanModuleProps) {
   const prov = useMemo(
-    () => data.provinsi.find((p) => p.provinsi === selectedProv) ?? data.provinsi.find((p) => p.provinsi === "Kepulauan Riau") ?? data.provinsi[0],
+    () =>
+      data.provinsi.find((p) => p.provinsi === selectedProv) ??
+      data.provinsi.find((p) => p.provinsi === "Kepulauan Riau") ??
+      data.provinsi[0],
     [data.provinsi, selectedProv],
   );
 
@@ -95,17 +98,17 @@ export function PetakanModule({
                   type: "line",
                   shape: { x1: lo[0], y1: lo[1], x2: hi[0], y2: hi[1] },
                   style: {
-                    stroke: isTop5 ? TEMU_COLORS.coral : TEMU_COLORS.turquoise,
+                    stroke: isTop5 ? TEMU_COLORS.coral : TEMU_COLORS.roseClay,
                     lineWidth: 4,
-                    opacity: 0.65,
+                    opacity: 0.72,
                   },
                 },
                 {
                   type: "circle",
                   shape: { cx: med[0], cy: med[1], r: isTop5 ? 5.5 : 4 },
                   style: {
-                    fill: isTop5 ? TEMU_COLORS.coral : TEMU_COLORS.lagoon,
-                    stroke: "#FFFFFF",
+                    fill: isTop5 ? TEMU_COLORS.coral : TEMU_COLORS.oxblood,
+                    stroke: "#FFFDFC",
                     lineWidth: 1.5,
                   },
                 },
@@ -125,14 +128,14 @@ export function PetakanModule({
     <div className="space-y-6">
       {/* D-1 & D-2: Peta 38 Provinsi (8/12) + Panel Provinsi (4/12) */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <Card className="border-[#D5E6E5] bg-white lg:col-span-8">
+        <Card className="lg:col-span-8">
           <CardHeader className="pb-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <CardTitle className="font-display text-lg font-bold text-[#063B4D]">
+                <CardTitle className="font-display text-lg font-bold text-[#3B1B22]">
                   Kasus Hilang Tidak Mengikuti Kemiskinan — Bedakan Celah Penemuan &amp; Pelaporan
                 </CardTitle>
-                <CardDescription className="mt-0.5 text-xs text-[#466873]">
+                <CardDescription className="mt-0.5 text-xs text-[#6B484E]">
                   Korelasi TC 2025 vs kemiskinan P0: ρ ={" "}
                   <AngkaBerlabel
                     nilai={fmtDec(data.nasional.tambahan.rho_tc_kemiskinan.v, 2)}
@@ -164,9 +167,9 @@ export function PetakanModule({
             />
 
             {/* Sorotan cepat juri */}
-            <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E3EEED] pt-3">
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#466873] mr-1">
-                <MapPin className="size-3.5" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-[#EFE2DD] pt-3">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6B484E] mr-1">
+                <MapPin className="size-3.5 text-[#964848]" aria-hidden="true" />
                 Sorotan cepat:
               </span>
               {SOROTAN_CEPAT.map((s) => (
@@ -174,10 +177,10 @@ export function PetakanModule({
                   key={s.prov}
                   type="button"
                   onClick={() => onSelectProv(s.prov)}
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] cursor-pointer ${
                     prov.provinsi === s.prov
-                      ? "bg-[#0A8F9D] text-white"
-                      : "bg-[#ECF5F4] text-[#063B4D] hover:bg-[#A6E3E0]/55"
+                      ? "bg-[#964848] text-white shadow-xs"
+                      : "bg-[#EFE2DD] text-[#3B1B22] hover:bg-[#FDE3E4]"
                   }`}
                 >
                   {s.prov} · <span className="font-normal opacity-90">{s.tag}</span>
@@ -188,23 +191,23 @@ export function PetakanModule({
         </Card>
 
         {/* D-2: Panel Provinsi */}
-        <Card className="flex flex-col justify-between border-[#D5E6E5] bg-white lg:col-span-4">
-          <CardHeader className="border-b border-[#E3EEED] pb-3">
+        <Card className="flex flex-col justify-between lg:col-span-4">
+          <CardHeader className="border-b border-[#EFE2DD] pb-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#466873]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#6B484E]">
                 Panel Provinsi · BPS {prov.kode_bps}
               </span>
-              <span className="rounded-full bg-[#EEF6F5] px-2.5 py-0.5 text-[11px] font-medium text-[#063B4D]">
+              <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 text-[11px] font-semibold text-[#3B1B22]">
                 {prov.wilayah}
               </span>
             </div>
-            <CardTitle className="mt-1 font-display text-2xl font-bold text-[#063B4D]">
+            <CardTitle className="mt-1 font-display text-2xl font-extrabold text-[#3B1B22]">
               {prov.provinsi}
             </CardTitle>
-            <CardDescription className="text-xs text-[#466873]">
-              Tipologi K-Means: <strong className="text-[#063B4D]">{prov.tipologi}</strong>
+            <CardDescription className="text-xs text-[#6B484E]">
+              Tipologi K-Means: <strong className="text-[#3B1B22]">{prov.tipologi}</strong>
               {prov.kaya_tapi_hilang ? (
-                <span className="ml-1.5 inline-block rounded-full bg-[#D98A3A]/18 px-2 py-0.5 text-[10px] font-semibold text-[#7A4A14]">
+                <span className="ml-1.5 inline-block rounded-full bg-[#FBF2E3] px-2 py-0.5 text-[10px] font-semibold text-[#7A4610] ring-1 ring-[#C97F2E]/30">
                   Kaya tapi hilang
                 </span>
               ) : null}
@@ -214,62 +217,62 @@ export function PetakanModule({
           <CardContent className="flex-1 space-y-3.5 pt-4 text-xs">
             {/* Grid angka inti provinsi */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">TC 2024 → 2025</span>
+                  <span className="text-[11px] text-[#6B484E]">TC 2024 → 2025</span>
                   <LabelAsal label="DATA RESMI" sumber="BPS 2024–2025" compact />
                 </div>
-                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#3B1B22]">
                   {prov.tc_2024}% → {prov.tc_2025}%
                 </div>
               </div>
 
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">
+                  <span className="text-[11px] text-[#6B484E]">
                     <abbr title="Treatment Success Rate — keberhasilan pengobatan">TSR</abbr> 2025
                   </span>
                   <LabelAsal label="DATA RESMI" sumber="BPS 2025" compact />
                 </div>
-                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#3B1B22]">
                   {prov.tsr_2025}%
                 </div>
               </div>
 
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">IPM &amp; Kemiskinan P0</span>
+                  <span className="text-[11px] text-[#6B484E]">IPM &amp; Kemiskinan P0</span>
                   <LabelAsal label="DATA RESMI" sumber="BPS" compact />
                 </div>
-                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#3B1B22]">
                   IPM {fmtDec(prov.ipm, 1)} · P0 {fmtDec(prov.p0, 1)}%
                 </div>
               </div>
 
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">Rasio Dx ÷ Notif</span>
+                  <span className="text-[11px] text-[#6B484E]">Rasio Dx ÷ Notif</span>
                   <LabelAsal label="HASIL HITUNG TIM" sumber="SKI 2023 ÷ Notif proksi" seksi="Seksi 16a" compact />
                 </div>
-                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#3B1B22]">
                   {prov.rasio_dx_notif != null ? `${fmtDec(prov.rasio_dx_notif, 2)}×` : "—"}
                 </div>
               </div>
             </div>
 
             {/* Tipe celah */}
-            <div className="rounded-xl border border-[#E3EEED] p-3">
+            <div className="rounded-2xl border border-[#EFE2DD] bg-[#FFFDFC] p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#466873]">Jenis celah (indikatif)</span>
+                <span className="text-[11px] font-semibold text-[#6B484E]">Jenis celah (indikatif)</span>
                 <LabelAsal label="HASIL HITUNG TIM" sumber="Triangulasi SKI 2023" seksi="Seksi 16a" compact />
               </div>
-              <p className="mt-1 font-semibold text-[#063B4D]">{prov.tipe_celah ?? "Tidak tersedia"}</p>
+              <p className="mt-1 font-semibold text-[#3B1B22]">{prov.tipe_celah ?? "Tidak tersedia"}</p>
             </div>
 
             {/* PAF DM & Rokok */}
-            <div data-angka="true" className="rounded-xl border border-[#E3EEED] p-3">
+            <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#FFFDFC] p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#466873]">
+                <span className="text-[11px] font-semibold text-[#6B484E]">
                   <abbr title="Population Attributable Fraction — fraksi insidensi TB yang dapat diatribusikan pada faktor risiko">
                     PAF
                   </abbr>{" "}
@@ -277,7 +280,7 @@ export function PetakanModule({
                 </span>
                 <LabelAsal label="HASIL HITUNG TIM" sumber="SKI 2023 + RR WHO" seksi="Seksi 17" compact />
               </div>
-              <div className="mt-1.5 flex items-center justify-between font-mono text-xs tabular-nums text-[#063B4D]">
+              <div className="mt-1.5 flex items-center justify-between font-mono text-xs tabular-nums text-[#3B1B22]">
                 <span>DM: <strong>{fmtDec(prov.paf_dm, 1)}%</strong></span>
                 <span>Rokok: <strong>{fmtDec(prov.paf_rokok, 1)}%</strong></span>
                 <span>Gabungan: <strong>{fmtDec(prov.paf_gabungan, 1)}%</strong></span>
@@ -285,28 +288,28 @@ export function PetakanModule({
             </div>
 
             {/* Proyeksi tahun capai TC 90% */}
-            <div data-angka="true" className="rounded-xl border border-[#E3EEED] p-3">
+            <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#FFFDFC] p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#466873]">Proyeksi tahun capai TC 90%</span>
+                <span className="text-[11px] font-semibold text-[#6B484E]">Proyeksi tahun capai TC 90%</span>
                 <LabelAsal label="SIMULASI" sumber="Model logit TC 2024–2025" seksi="Seksi 15" compact />
               </div>
               <div className="mt-1.5 space-y-1 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#466873]">Laju nasional (Skenario A):</span>
-                  <span className="font-mono font-semibold text-[#063B4D]">
+                  <span className="text-[#6B484E]">Laju nasional (Skenario A):</span>
+                  <span className="font-mono font-semibold text-[#3B1B22]">
                     {prov.tahun_tc90_A != null ? Math.round(prov.tahun_tc90_A) : "Tidak tercapai dengan laju saat ini"}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#466873]">Laju campuran (Skenario B):</span>
-                  <span className="font-mono font-semibold text-[#063B4D]">
+                  <span className="text-[#6B484E]">Laju campuran (Skenario B):</span>
+                  <span className="font-mono font-semibold text-[#3B1B22]">
                     {prov.tahun_tc90_B != null ? Math.round(prov.tahun_tc90_B) : "Tidak tercapai dengan laju saat ini"}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Aksi kontekstual sesuai App Flow §4.2 */}
+            {/* Aksi kontekstual */}
             <div className="pt-1">
               {isJateng ? (
                 <Button className="w-full" onClick={onGoPrioritaskan}>
@@ -317,25 +320,25 @@ export function PetakanModule({
               ) : isCelahPelaporan ? (
                 <div className="space-y-2">
                   <Button className="w-full" variant="outline" onClick={onGoLapor}>
-                    <FileCheck className="size-4" aria-hidden="true" />
+                    <FileCheck className="size-4 text-[#964848]" aria-hidden="true" />
                     <span>Lihat jalur bridging di Lapor</span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Button>
-                  <p className="flex items-start gap-1.5 text-[11px] text-[#466873]">
+                  <p className="flex items-start gap-1.5 text-[11px] text-[#6B484E]">
                     <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                     <span>Data kab/kota baru tersedia untuk Jawa Tengah di demo.</span>
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2 rounded-xl bg-[#EEF6F5] p-3 text-[11px] text-[#466873]">
+                <div className="space-y-2 rounded-2xl bg-[#EFE2DD]/75 p-3 text-[11px] text-[#6B484E]">
                   <p className="flex items-start gap-1.5">
-                    <Info className="mt-0.5 size-3.5 shrink-0 text-[#063B4D]" aria-hidden="true" />
+                    <Info className="mt-0.5 size-3.5 shrink-0 text-[#3B1B22]" aria-hidden="true" />
                     <span>Data kab/kota baru tersedia untuk Jawa Tengah di demo ini.</span>
                   </p>
                   <button
                     type="button"
                     onClick={onGoPrioritaskan}
-                    className="font-semibold text-[#075E68] underline underline-offset-2 hover:text-[#063B4D] cursor-pointer"
+                    className="font-semibold text-[#84363C] underline underline-offset-2 hover:text-[#3B1B22] cursor-pointer"
                   >
                     Buka studi kasus 35 kab/kota Jawa Tengah →
                   </button>
@@ -347,15 +350,15 @@ export function PetakanModule({
       </div>
 
       {/* D-3: Interval Monte Carlo Kasus Hilang 2022 (Top 20) */}
-      <Card className="border-[#D5E6E5] bg-white">
+      <Card>
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                 Jawa Timur &amp; Jawa Tengah Konsisten di Top-5 Kasus Hilang Meski Penyebut Berubah (Monte Carlo 2022)
               </CardTitle>
-              <CardDescription className="text-xs text-[#466873]">
-                20 provinsi teratas menurut median realokasi estimasi WHO 2022 (interval P5–P95). Titik merah = peluang
+              <CardDescription className="text-xs text-[#6B484E]">
+                20 provinsi teratas menurut median realokasi estimasi WHO 2022 (interval P5–P95). Titik koral-merah = peluang
                 top-5 nasional ≥ 80% (Jawa Timur 100%, Jawa Tengah 99%).
               </CardDescription>
             </div>

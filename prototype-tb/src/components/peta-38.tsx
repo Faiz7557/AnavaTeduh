@@ -17,7 +17,7 @@ function ringSignedArea(ring: GeoRing): number {
 
 /**
  * d3-geo mengharapkan ring luar searah jarum jam (luas planar negatif),
- * kebalikan dari RFC 7946 GeoJSON — sama seperti TeduhMap.
+ * kebalikan dari RFC 7946 GeoJSON.
  */
 function rewindGeoJsonForD3(fc: IndoGeoCollection): IndoGeoCollection {
   const fixPolygon = (rings: GeoRing[]): GeoRing[] =>
@@ -46,33 +46,33 @@ function rewindGeoJsonForD3(fc: IndoGeoCollection): IndoGeoCollection {
 }
 
 function colorHilang(pct: number): string {
-  // Skala 5 kelas Design Brief §3.2
-  if (pct <= 10) return "#F6B7B4";
-  if (pct <= 20) return "#E38F7A";
-  if (pct <= 35) return "#C65A4B";
-  if (pct <= 50) return "#A8324A";
-  return "#B8227B";
+  // Skala 5 kelas monotonik Blush -> Oxblood (colorblind-safe, Design Brief 2.0)
+  if (pct <= 10) return "#F7C6C4";
+  if (pct <= 20) return "#EC989C";
+  if (pct <= 35) return "#D6636B";
+  if (pct <= 50) return "#A63846";
+  return "#661E2E";
 }
 
 function colorCelah(tipe: string | null): string {
-  if (!tipe) return "#DCE7E6";
-  if (tipe.startsWith("Celah pelaporan")) return "#D98A3A";
-  if (tipe.startsWith("Celah penemuan")) return "#C65A4B";
-  return "#0A8F9D";
+  if (!tipe) return "#E9DDD8";
+  if (tipe.startsWith("Celah pelaporan")) return "#C97F2E";
+  if (tipe.startsWith("Celah penemuan")) return "#C94D54";
+  return "#286B5A";
 }
 
 const TIPOLOGI_COLORS: Record<string, string> = {
-  "Penemuan tinggi": "#0A8F9D",
-  "Penemuan rendah, pengobatan baik": "#D98A3A",
-  "Terpencil-miskin": "#C65A4B",
-  "Dua celah ekstrem": "#B8227B",
+  "Penemuan tinggi": "#286B5A",
+  "Penemuan rendah, pengobatan baik": "#C97F2E",
+  "Terpencil-miskin": "#C94D54",
+  "Dua celah ekstrem": "#862B62",
 };
 
 function colorLisaFdr(p: ProvinsiTB): string {
-  if (!p.lisa_fdr) return "#E6EFEF";
-  if (p.lisa.startsWith("LL")) return "#0A8F9D";
-  if (p.lisa.startsWith("HH")) return "#C65A4B";
-  return "#D98A3A";
+  if (!p.lisa_fdr) return "#EAE0DC";
+  if (p.lisa.startsWith("LL")) return "#286B5A";
+  if (p.lisa.startsWith("HH")) return "#C94D54";
+  return "#C97F2E";
 }
 
 const LAYERS: { id: PetaLapisan; label: string; badge: "DATA RESMI" | "HASIL HITUNG TIM"; deskripsi: string }[] = [
@@ -142,10 +142,10 @@ export function Peta38({
   }, [geojson]);
 
   const getFill = (p: ProvinsiTB | undefined): string => {
-    if (!p) return "#E6EFEF";
+    if (!p) return "#EAE0DC";
     if (lapisan === "hilang") return colorHilang(p.hilang_pct_2025);
     if (lapisan === "celah") return colorCelah(p.tipe_celah);
-    if (lapisan === "tipologi") return TIPOLOGI_COLORS[p.tipologi] ?? "#466873";
+    if (lapisan === "tipologi") return TIPOLOGI_COLORS[p.tipologi] ?? "#6B484E";
     return colorLisaFdr(p);
   };
 
@@ -158,14 +158,14 @@ export function Peta38({
   );
 
   const renderSvgMap = () => (
-    <div className="relative rounded-xl border border-[#D5E6E5] bg-[#EFF7F7] p-2.5 sm:p-3.5">
+    <div className="relative rounded-2xl border border-[#E3D0CA] bg-[#F7EFEA] p-2.5 sm:p-3.5">
       <svg
         viewBox="0 0 920 385"
         className="h-auto w-full select-none"
         role="group"
         aria-label={`Peta 38 provinsi Indonesia lapisan ${activeLayerMeta.label}. Gunakan tombol Tab dan Enter untuk memilih provinsi.`}
       >
-        <rect x="0" y="0" width="920" height="385" rx="12" fill="#E6F3F3" />
+        <rect x="0" y="0" width="920" height="385" rx="14" fill="#FBF5F2" />
         <g>
           {fixedGeojson.features.map((feat) => {
             const name = feat.properties.provinsi;
@@ -186,9 +186,9 @@ export function Peta38({
                 aria-label={ariaDesc}
                 aria-pressed={isSelected}
                 fill={getFill(p)}
-                stroke={isSelected ? "#063B4D" : isHovered ? "#0A8F9D" : "#FFFFFF"}
-                strokeWidth={isSelected ? 2.2 : isHovered ? 1.5 : 0.75}
-                className="cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:stroke-[#063B4D] focus-visible:stroke-[2.5px]"
+                stroke={isSelected ? "#3B1B22" : isHovered ? "#964848" : "#FFFDFC"}
+                strokeWidth={isSelected ? 2.2 : isHovered ? 1.5 : 0.8}
+                className="cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:stroke-[#3B1B22] focus-visible:stroke-[2.5px]"
                 onMouseEnter={() => setHoveredProv(name)}
                 onMouseLeave={() => setHoveredProv(null)}
                 onFocus={() => setHoveredProv(name)}
@@ -210,16 +210,16 @@ export function Peta38({
       {previewProv ? (
         <div
           aria-live="polite"
-          className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/95 px-3 py-2 text-xs ring-1 ring-[#063B4D]/10"
+          className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FFFDFC]/96 px-3.5 py-2 text-xs ring-1 ring-[#5A3137]/12"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display font-semibold text-[#063B4D]">{previewProv.provinsi}</span>
-            <span className="font-mono text-[11px] text-[#466873]">
-              TC 2025: <strong className="text-[#063B4D]">{previewProv.tc_2025}%</strong> · Hilang:{" "}
-              <strong className="text-[#063B4D]">{previewProv.hilang_pct_2025}%</strong>
+            <span className="font-display font-bold text-[#3B1B22]">{previewProv.provinsi}</span>
+            <span className="font-mono text-[11px] text-[#6B484E]">
+              TC 2025: <strong className="text-[#3B1B22]">{previewProv.tc_2025}%</strong> · Hilang:{" "}
+              <strong className="text-[#3B1B22]">{previewProv.hilang_pct_2025}%</strong>
             </span>
           </div>
-          <span className="text-[11px] font-medium text-[#466873]">
+          <span className="text-[11px] font-medium text-[#6B484E]">
             {lapisan === "celah"
               ? (previewProv.tipe_celah ?? "Tidak tersedia")
               : lapisan === "tipologi"
@@ -236,56 +236,56 @@ export function Peta38({
       ) : null}
 
       {/* Legenda lapisan */}
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1 text-[11px] text-[#466873]">
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1 text-[11px] text-[#6B484E]">
         {lapisan === "hilang" ? (
           <>
-            <span className="font-semibold text-[#063B4D]">Porsi hilang 2025:</span>
+            <span className="font-semibold text-[#3B1B22]">Porsi hilang 2025:</span>
             {[
-              ["0–10%", "#F6B7B4"],
-              ["10–20%", "#E38F7A"],
-              ["20–35%", "#C65A4B"],
-              ["35–50%", "#A8324A"],
-              ["> 50%", "#B8227B"],
+              ["0–10%", "#F7C6C4"],
+              ["10–20%", "#EC989C"],
+              ["20–35%", "#D6636B"],
+              ["35–50%", "#A63846"],
+              ["> 50%", "#661E2E"],
             ].map(([lbl, col]) => (
               <span key={lbl} className="inline-flex items-center gap-1">
-                <span className="inline-block size-3 rounded-xs border border-[#063B4D]/20" style={{ background: col }} />
+                <span className="inline-block size-3 rounded-xs border border-[#5A3137]/20" style={{ background: col }} />
                 {lbl}
               </span>
             ))}
           </>
         ) : lapisan === "celah" ? (
           <>
-            <span className="font-semibold text-[#063B4D]">Tipe celah:</span>
+            <span className="font-semibold text-[#3B1B22]">Tipe celah:</span>
             {[
-              ["Celah penemuan (belum terdiagnosis)", "#C65A4B"],
-              ["Celah pelaporan (tak tercatat SITB)", "#D98A3A"],
-              ["Penemuan memadai (TC ≥ 90%)", "#0A8F9D"],
+              ["Celah penemuan (belum terdiagnosis)", "#C94D54"],
+              ["Celah pelaporan (tak tercatat SITB)", "#C97F2E"],
+              ["Penemuan memadai (TC ≥ 90%)", "#286B5A"],
             ].map(([lbl, col]) => (
               <span key={lbl} className="inline-flex items-center gap-1">
-                <span className="inline-block size-3 rounded-xs border border-[#063B4D]/20" style={{ background: col }} />
+                <span className="inline-block size-3 rounded-xs border border-[#5A3137]/20" style={{ background: col }} />
                 {lbl}
               </span>
             ))}
           </>
         ) : lapisan === "tipologi" ? (
           <>
-            <span className="font-semibold text-[#063B4D]">Klaster K-Means:</span>
+            <span className="font-semibold text-[#3B1B22]">Klaster K-Means:</span>
             {Object.entries(TIPOLOGI_COLORS).map(([lbl, col]) => (
               <span key={lbl} className="inline-flex items-center gap-1">
-                <span className="inline-block size-3 rounded-xs border border-[#063B4D]/20" style={{ background: col }} />
+                <span className="inline-block size-3 rounded-xs border border-[#5A3137]/20" style={{ background: col }} />
                 {lbl}
               </span>
             ))}
           </>
         ) : (
           <>
-            <span className="font-semibold text-[#063B4D]">LISA (lolos BH-FDR q &lt; 0,10):</span>
+            <span className="font-semibold text-[#3B1B22]">LISA (lolos BH-FDR q &lt; 0,10):</span>
             <span className="inline-flex items-center gap-1">
-              <span className="inline-block size-3 rounded-xs border border-[#063B4D]/20 bg-[#0A8F9D]" />
+              <span className="inline-block size-3 rounded-xs border border-[#5A3137]/20 bg-[#286B5A]" />
               LL (hilang rendah berdekatan: DKI, Jabar, Jateng, DIY)
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="inline-block size-3 rounded-xs border border-[#063B4D]/20 bg-[#E6EFEF]" />
+              <span className="inline-block size-3 rounded-xs border border-[#5A3137]/20 bg-[#EAE0DC]" />
               Tidak lolos FDR (termasuk HH/LH mentah)
             </span>
           </>
@@ -295,9 +295,9 @@ export function Peta38({
   );
 
   const renderAltTable = () => (
-    <div className="max-h-[420px] overflow-auto rounded-xl border border-[#D5E6E5] bg-white">
+    <div className="max-h-[420px] overflow-auto overscroll-contain rounded-2xl border border-[#E3D0CA] bg-[#FFFDFC]">
       <table className="w-full border-collapse text-left text-xs">
-        <thead className="sticky top-0 bg-[#EEF6F5] text-[#063B4D]">
+        <thead className="sticky top-0 bg-[#EFE2DD] text-[#3B1B22]">
           <tr>
             <th className="px-3 py-2 font-semibold">Provinsi</th>
             <th className="px-2.5 py-2 font-semibold">TC 2025</th>
@@ -306,7 +306,7 @@ export function Peta38({
             <th className="px-2.5 py-2 font-semibold">IPM</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#E3EEED]">
+        <tbody className="divide-y divide-[#EFE2DD]">
           {sortedProv.map((p) => {
             const active = p.provinsi === selectedProv;
             return (
@@ -321,17 +321,17 @@ export function Peta38({
                 }}
                 tabIndex={0}
                 className={cn(
-                  "cursor-pointer transition-colors hover:bg-[#EEF6F5]",
-                  active ? "bg-[#A6E3E0]/35 font-semibold" : "",
+                  "cursor-pointer transition-colors hover:bg-[#FEF3F3]",
+                  active ? "bg-[#FDE3E4]/75 font-semibold" : "",
                 )}
               >
-                <td className="px-3 py-2 text-[#063B4D]">{p.provinsi}</td>
-                <td className="px-2.5 py-2 font-mono tabular-nums text-[#063B4D]">{p.tc_2025}%</td>
-                <td className="px-2.5 py-2 font-mono tabular-nums text-[#063B4D]">{p.hilang_pct_2025}%</td>
-                <td className="px-2.5 py-2 text-[11px] text-[#466873]">
+                <td className="px-3 py-2 text-[#3B1B22]">{p.provinsi}</td>
+                <td className="px-2.5 py-2 font-mono tabular-nums text-[#3B1B22]">{p.tc_2025}%</td>
+                <td className="px-2.5 py-2 font-mono tabular-nums text-[#3B1B22]">{p.hilang_pct_2025}%</td>
+                <td className="px-2.5 py-2 text-[11px] text-[#6B484E]">
                   {p.tipe_celah?.split(" (")[0] ?? p.tipologi}
                 </td>
-                <td className="px-2.5 py-2 font-mono tabular-nums text-[#466873]">{p.ipm.toFixed(1)}</td>
+                <td className="px-2.5 py-2 font-mono tabular-nums text-[#6B484E]">{p.ipm.toFixed(1)}</td>
               </tr>
             );
           })}
@@ -342,12 +342,12 @@ export function Peta38({
 
   return (
     <div className="space-y-3">
-      {/* Pemilih 4 lapisan (radiogroup aksesibel — Design Brief §9) */}
+      {/* Pemilih 4 lapisan (radiogroup aksesibel) */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
           role="radiogroup"
           aria-label="Lapisan peta 38 provinsi"
-          className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10"
+          className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-[#EFE2DD] p-1 ring-1 ring-[#5A3137]/10"
         >
           {LAYERS.map((l) => {
             const active = lapisan === l.id;
@@ -359,10 +359,10 @@ export function Peta38({
                 aria-checked={active}
                 onClick={() => onChangeLapisan(l.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] cursor-pointer",
                   active
-                    ? "bg-[#063B4D] text-white shadow-xs"
-                    : "text-[#466873] hover:text-[#063B4D]",
+                    ? "bg-[#5A3137] text-white shadow-xs"
+                    : "text-[#6B484E] hover:text-[#3B1B22]",
                 )}
               >
                 <Layers className="size-3.5" aria-hidden="true" />
@@ -382,30 +382,30 @@ export function Peta38({
           <button
             type="button"
             onClick={() => setShowTableDesktop((v) => !v)}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#D5E6E5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#063B4D] hover:bg-[#EEF6F5] cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#E3D0CA] bg-[#FFFDFC] px-2.5 py-1.5 text-xs font-semibold text-[#3B1B22] hover:bg-[#EFE2DD] cursor-pointer"
           >
-            {showTableDesktop ? <MapIcon className="size-3.5" /> : <Table className="size-3.5" />}
+            {showTableDesktop ? <MapIcon className="size-3.5 text-[#964848]" /> : <Table className="size-3.5 text-[#964848]" />}
             <span>{showTableDesktop ? "Lihat peta" : "Tabel 38 provinsi"}</span>
           </button>
         </div>
       </div>
 
-      <p className="text-xs leading-relaxed text-[#466873]">{activeLayerMeta.deskripsi}</p>
+      <p className="text-xs leading-relaxed text-[#6B484E]">{activeLayerMeta.deskripsi}</p>
 
-      {/* Desktop: peta utama + opsi toggle tabel; Ponsel (< 640px): tabel dulu + tombol Lihat peta (App Flow §6) */}
+      {/* Desktop: peta utama + opsi toggle tabel; Ponsel (< 640px): tabel dulu + tombol Lihat peta */}
       <div className="hidden sm:block">{showTableDesktop ? renderAltTable() : renderSvgMap()}</div>
 
       <div className="sm:hidden space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-[#466873]">
+          <span className="text-[11px] font-medium text-[#6B484E]">
             {showMapMobile ? "Peta 38 provinsi" : "Tabel terurut (layar sempit)"}
           </span>
           <button
             type="button"
             onClick={() => setShowMapMobile((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5E6E5] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#063B4D]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3D0CA] bg-[#FFFDFC] px-2.5 py-1.5 text-xs font-semibold text-[#3B1B22]"
           >
-            {showMapMobile ? <Table className="size-3.5" /> : <MapIcon className="size-3.5" />}
+            {showMapMobile ? <Table className="size-3.5 text-[#964848]" /> : <MapIcon className="size-3.5 text-[#964848]" />}
             <span>{showMapMobile ? "Lihat tabel" : "Lihat peta"}</span>
           </button>
         </div>

@@ -6,12 +6,12 @@ import type { Label } from "@/types/temu";
 export type MetricTileTone = "primary" | "canopy" | "danger" | "stop" | "caution" | "neutral";
 
 const TONE_ICON: Record<MetricTileTone, string> = {
-  primary: "bg-[#ECF8F7] text-[#075E68] ring-1 ring-[#0A8F9D]/20",
-  canopy: "bg-[#F3F7ED] text-[#3F581F] ring-1 ring-[#6B8F3D]/25",
-  danger: "bg-[#FDF2F0] text-[#9B3B2E] ring-1 ring-[#C65A4B]/22",
-  stop: "bg-[#FBF0F7] text-[#8A1A5C] ring-1 ring-[#B8227B]/20",
-  caution: "bg-[#FCF6EC] text-[#7A4A14] ring-1 ring-[#D98A3A]/25",
-  neutral: "bg-[#EEF6F5] text-[#063B4D] ring-1 ring-[#063B4D]/12",
+  primary: "bg-[#FCEAEB] text-[#84363C] ring-1 ring-[#964848]/22",
+  canopy: "bg-[#EBF5F1] text-[#1D5245] ring-1 ring-[#286B5A]/24",
+  danger: "bg-[#FEF3F3] text-[#84363C] ring-1 ring-[#C94D54]/26",
+  stop: "bg-[#F8EAF3] text-[#6B1F4D] ring-1 ring-[#862B62]/24",
+  caution: "bg-[#FBF2E3] text-[#7A4610] ring-1 ring-[#C97F2E]/28",
+  neutral: "bg-[#EFE2DD] text-[#3B1B22] ring-1 ring-[#5A3137]/16",
 };
 
 export interface MetricTileProps {
@@ -30,8 +30,8 @@ export interface MetricTileProps {
 }
 
 /**
- * Kartu KPI dengan slot wajib LabelAsal dan rentang ketidakpastian (Design Brief §4).
- * Teks angka selalu lagoon (#063B4D) demi kontras WCAG 2.2 AA >= 4.5:1.
+ * Kartu KPI dengan slot wajib LabelAsal dan rentang ketidakpastian (Design Brief 2.0).
+ * Teks angka selalu Deep Oxblood (#3B1B22) demi kontras WCAG 2.2 AAA (15.16:1 di atas #FFFDFC).
  */
 export function MetricTile({
   icon: Icon,
@@ -51,18 +51,18 @@ export function MetricTile({
     <div
       data-angka="true"
       className={cn(
-        "flex flex-col justify-between gap-2 rounded-[0.9rem] border border-[#D5E6E5] bg-white p-4 transition-shadow hover:shadow-sm",
+        "warm-surface warm-surface-interactive flex flex-col justify-between gap-2.5 rounded-[20px] p-4 sm:p-4.5",
         className,
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           {Icon ? (
-            <span className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-xl", TONE_ICON[tone])}>
+            <span className={cn("inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl", TONE_ICON[tone])}>
               <Icon className="size-4" aria-hidden="true" />
             </span>
           ) : null}
-          <span className="text-xs font-medium text-[#466873] leading-snug">{judul}</span>
+          <span className="text-xs font-semibold text-[#6B484E] leading-snug">{judul}</span>
         </div>
         <LabelAsal label={label} sumber={sumber} seksi={seksi} klaimId={klaimId} compact />
       </div>
@@ -70,16 +70,16 @@ export function MetricTile({
       <div>
         <div
           className={cn(
-            "font-display font-bold tracking-tight tabular-nums text-[#063B4D]",
+            "font-display font-extrabold tracking-[-0.025em] tabular-nums text-[#3B1B22]",
             large ? "text-3xl sm:text-4xl" : "text-2xl",
           )}
         >
           {nilai}
         </div>
         {rentang ? (
-          <p className="mt-0.5 font-mono text-[11px] tabular-nums text-[#466873]">Rentang: {rentang}</p>
+          <p className="mt-1 font-mono text-[11px] tabular-nums text-[#6B484E]">Rentang: {rentang}</p>
         ) : null}
-        {keterangan ? <p className="mt-1 text-xs leading-relaxed text-[#466873]">{keterangan}</p> : null}
+        {keterangan ? <p className="mt-1.5 text-xs leading-relaxed text-[#6B484E]">{keterangan}</p> : null}
       </div>
     </div>
   );

@@ -91,39 +91,39 @@ export function TurDuaMenit({ stepIndex, onSelectStep, onClose }: TurDuaMenitPro
     <aside
       role="region"
       aria-label="Panduan Tur 2 Menit TEMU-TB"
-      className="no-print fixed bottom-4 right-4 z-50 w-[min(92vw,390px)] rounded-2xl border-2 border-[#0A8F9D] bg-white p-4 shadow-xl"
+      className="no-print fixed bottom-4 right-4 z-50 w-[min(92vw,396px)] rounded-[22px] border-2 border-[#964848] bg-[#FFFDFC] p-4 shadow-[0_20px_48px_-14px_rgba(90,49,55,0.28)]"
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#0A8F9D] text-white">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#964848] text-white shadow-xs">
             <Compass className="size-4" aria-hidden="true" />
           </span>
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#075E68]">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#84363C]">
               Tur 2 Menit · {step.peranLabel} · {step.durasi}
             </p>
-            <h4 className="font-display text-sm font-bold text-[#063B4D]">{step.judul}</h4>
+            <h4 className="font-display text-sm font-bold text-[#3B1B22]">{step.judul}</h4>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Tutup tur 2 menit"
-          className="rounded-lg p-1 text-[#466873] hover:bg-[#EEF6F5] hover:text-[#063B4D] cursor-pointer"
+          className="rounded-lg p-1 text-[#6B484E] transition-colors hover:bg-[#EFE2DD] hover:text-[#3B1B22] cursor-pointer"
         >
           <X className="size-4" />
         </button>
       </div>
 
-      <p className="mt-2.5 text-xs leading-relaxed text-[#254B57]">{step.narasi}</p>
+      <p className="mt-2.5 text-xs leading-relaxed text-[#5A3137]">{step.narasi}</p>
 
-      {/* Progress dots */}
+      {/* Progress bars */}
       <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
         {TOUR_STEPS.map((_, idx) => (
           <span
             key={idx}
             className={`h-1.5 flex-1 rounded-full transition-colors ${
-              idx <= stepIndex ? "bg-[#0A8F9D]" : "bg-[#D5E6E5]"
+              idx <= stepIndex ? "bg-[#964848]" : "bg-[#E3D0CA]"
             }`}
           />
         ))}
@@ -141,7 +141,7 @@ export function TurDuaMenit({ stepIndex, onSelectStep, onClose }: TurDuaMenitPro
           <span>Sebelumnya</span>
         </Button>
 
-        <span className="font-mono text-[11px] text-[#466873]">
+        <span className="font-mono text-[11px] font-medium text-[#6B484E]">
           {stepIndex + 1} / {TOUR_STEPS.length}
         </span>
 

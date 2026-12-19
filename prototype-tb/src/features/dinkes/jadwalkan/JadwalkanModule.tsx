@@ -48,7 +48,7 @@ export function JadwalkanModule({
     };
   }, []);
 
-  // Debounce 100ms sinkronisasi query URL (TRD §5.1)
+  // Debounce 100ms sinkronisasi query URL
   useEffect(() => {
     const t = window.setTimeout(() => {
       onParamsChange(params);
@@ -90,8 +90,8 @@ export function JadwalkanModule({
           name: "Hari-unit optimal",
           type: "bar",
           data: rev.map((r) => r.hari_optimal),
-          itemStyle: { color: TEMU_COLORS.teal, borderRadius: [0, 6, 6, 0] },
-          label: { show: true, position: "right", fontSize: 10.5, color: TEMU_COLORS.lagoon },
+          itemStyle: { color: TEMU_COLORS.wine, borderRadius: [0, 6, 6, 0] },
+          label: { show: true, position: "right", fontSize: 10.5, color: TEMU_COLORS.oxbloodDeep },
         },
       ],
     };
@@ -126,11 +126,11 @@ export function JadwalkanModule({
           type: "bar",
           barMaxWidth: 34,
           data: [
-            { value: kasusVals[0], itemStyle: { color: TEMU_COLORS.teal } },
-            { value: kasusVals[1], itemStyle: { color: TEMU_COLORS.muted } },
-            { value: kasusVals[2], itemStyle: { color: "#B8CECD" } },
+            { value: kasusVals[0], itemStyle: { color: TEMU_COLORS.sage, borderRadius: [6, 6, 0, 0] } },
+            { value: kasusVals[1], itemStyle: { color: TEMU_COLORS.muted, borderRadius: [6, 6, 0, 0] } },
+            { value: kasusVals[2], itemStyle: { color: "#D6C0B9", borderRadius: [6, 6, 0, 0] } },
           ],
-          label: { show: true, position: "top", fontSize: 11, fontWeight: "bold", color: TEMU_COLORS.lagoon },
+          label: { show: true, position: "top", fontSize: 11, fontWeight: "bold", color: TEMU_COLORS.oxbloodDeep },
         },
         {
           name: "Biaya/kasus (Rp jt)",
@@ -140,7 +140,7 @@ export function JadwalkanModule({
           lineStyle: { width: 2.5, color: TEMU_COLORS.coral },
           itemStyle: { color: TEMU_COLORS.coral },
           data: biayaVals,
-          label: { show: true, position: "top", formatter: "Rp{c}jt", fontSize: 10.5, color: "#8E2F23" },
+          label: { show: true, position: "top", formatter: "Rp{c}jt", fontSize: 10.5, color: TEMU_COLORS.wineHover },
         },
       ],
     };
@@ -173,15 +173,15 @@ export function JadwalkanModule({
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Kiri 4/12: Penggeser parameter [ASUMSI] */}
-        <Card className="border-[#D5E6E5] bg-white lg:col-span-4">
-          <CardHeader className="border-b border-[#E3EEED] pb-3">
+        <Card className="lg:col-span-4">
+          <CardHeader className="border-b border-[#EFE2DD] pb-3">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                 Parameter Armada Keliling
               </CardTitle>
               <LabelAsal label="ASUMSI" sumber="Parameter operasional simulasi" seksi="Seksi 11" compact />
             </div>
-            <CardDescription className="text-xs text-[#466873]">
+            <CardDescription className="text-xs text-[#6B484E]">
               Geser parameter untuk menghitung ulang alokasi optimal secara langsung di perangkat Anda (&lt; 100 ms).
             </CardDescription>
           </CardHeader>
@@ -190,10 +190,10 @@ export function JadwalkanModule({
             {/* Unit */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label htmlFor="slider-unit" className="font-semibold text-[#063B4D]">
+                <label htmlFor="slider-unit" className="font-semibold text-[#3B1B22]">
                   Jumlah unit rontgen keliling
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#075E68]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#84363C]">
                   {params.unit} unit
                 </span>
               </div>
@@ -206,7 +206,7 @@ export function JadwalkanModule({
                 value={[params.unit]}
                 onValueChange={([v]) => setParams((p) => ({ ...p, unit: v }))}
               />
-              <div className="flex justify-between font-mono text-[10px] text-[#466873]">
+              <div className="flex justify-between font-mono text-[10px] text-[#6B484E]">
                 <span>1 unit</span>
                 <span>Bawaan: 4</span>
                 <span>8 unit</span>
@@ -216,10 +216,10 @@ export function JadwalkanModule({
             {/* Hari per unit */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label htmlFor="slider-hari" className="font-semibold text-[#063B4D]">
+                <label htmlFor="slider-hari" className="font-semibold text-[#3B1B22]">
                   Hari operasional per unit/tahun
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#075E68]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#84363C]">
                   {params.hari} hari
                 </span>
               </div>
@@ -232,7 +232,7 @@ export function JadwalkanModule({
                 value={[params.hari]}
                 onValueChange={([v]) => setParams((p) => ({ ...p, hari: v }))}
               />
-              <div className="flex justify-between font-mono text-[10px] text-[#466873]">
+              <div className="flex justify-between font-mono text-[10px] text-[#6B484E]">
                 <span>100 hr</span>
                 <span>Bawaan: 220</span>
                 <span>240 hr</span>
@@ -242,10 +242,10 @@ export function JadwalkanModule({
             {/* Kapasitas per hari */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label htmlFor="slider-c" className="font-semibold text-[#063B4D]">
+                <label htmlFor="slider-c" className="font-semibold text-[#3B1B22]">
                   Kapasitas skrining (c)
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#075E68]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#84363C]">
                   {params.c} org/hr
                 </span>
               </div>
@@ -258,7 +258,7 @@ export function JadwalkanModule({
                 value={[params.c]}
                 onValueChange={([v]) => setParams((p) => ({ ...p, c: v }))}
               />
-              <div className="flex justify-between font-mono text-[10px] text-[#466873]">
+              <div className="flex justify-between font-mono text-[10px] text-[#6B484E]">
                 <span>80</span>
                 <span>Bawaan: 150</span>
                 <span>250 org/hr</span>
@@ -268,10 +268,10 @@ export function JadwalkanModule({
             {/* Faktor pengayaan epsilon */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label htmlFor="slider-eps" className="font-semibold text-[#063B4D]">
+                <label htmlFor="slider-eps" className="font-semibold text-[#3B1B22]">
                   Faktor pengayaan risiko (ε)
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#075E68]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#84363C]">
                   {params.eps}×
                 </span>
               </div>
@@ -284,13 +284,13 @@ export function JadwalkanModule({
                 value={[params.eps]}
                 onValueChange={([v]) => setParams((p) => ({ ...p, eps: v }))}
               />
-              <p className="text-[11px] leading-relaxed text-[#466873]">
+              <p className="text-[11px] leading-relaxed text-[#6B484E]">
                 Menggambarkan seberapa efektif penargetan kelompok risiko (kontak serumah, DM, lansia, padat) dibanding
                 acak populasi.
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 border-t border-[#E3EEED] pt-3">
+            <div className="flex flex-col gap-2 border-t border-[#EFE2DD] pt-3">
               <Button
                 type="button"
                 variant="outline"
@@ -320,21 +320,21 @@ export function JadwalkanModule({
 
               {saveFeedback ? (
                 <div
-                  className={`rounded-xl p-2.5 text-[11px] ${
+                  className={`rounded-2xl p-2.5 text-[11px] ${
                     saveFeedback.ok
-                      ? "border border-[#0A8F9D]/30 bg-[#ECF8F7] text-[#063B4D]"
-                      : "border border-[#C65A4B]/30 bg-[#FDF2F0] text-[#8E2F23]"
+                      ? "border border-[#286B5A]/30 bg-[#EBF5F1] text-[#1D5245]"
+                      : "border border-[#C94D54]/30 bg-[#FEF3F3] text-[#84363C]"
                   }`}
                 >
                   <p className="flex items-start gap-1.5">
-                    {saveFeedback.ok ? <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-[#0A8F9D]" /> : null}
+                    {saveFeedback.ok ? <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-[#286B5A]" /> : null}
                     <span>{saveFeedback.msg}</span>
                   </p>
                   {saveFeedback.ok ? (
                     <button
                       type="button"
                       onClick={onGoLapanganJadwal}
-                      className="mt-1.5 inline-flex items-center gap-1 font-semibold text-[#075E68] underline cursor-pointer"
+                      className="mt-1.5 inline-flex items-center gap-1 font-semibold text-[#1D5245] underline cursor-pointer"
                     >
                       <span>Buka jadwal minggu ini di Lapangan</span>
                       <ArrowRight className="size-3" />
@@ -343,7 +343,7 @@ export function JadwalkanModule({
                 </div>
               ) : null}
 
-              <p className="text-[10.5px] leading-relaxed text-[#466873]">
+              <p className="text-[10.5px] leading-relaxed text-[#6B484E]">
                 Perubahan sesi demo hanya terlihat di perangkat ini dan dihapus otomatis setelah 24 jam.
               </p>
             </div>
@@ -352,8 +352,8 @@ export function JadwalkanModule({
 
         {/* Kanan 8/12: Ringkasan hasil + 2 grafik ECharts */}
         <div className="space-y-5 lg:col-span-8">
-          {/* Kalimat temuan dinamis (Design Brief §7) */}
-          <div className="rounded-2xl border border-[#0A8F9D]/30 bg-[#ECF8F7] p-4 text-sm text-[#063B4D]">
+          {/* Kalimat temuan dinamis */}
+          <div className="rounded-[20px] border border-[#286B5A]/28 bg-[#EBF5F1] p-4.5 text-sm text-[#3B1B22]">
             <p className="leading-relaxed">
               Dengan{" "}
               <strong>
@@ -411,10 +411,10 @@ export function JadwalkanModule({
           </div>
 
           <div className="grid gap-5 xl:grid-cols-2">
-            <Card className="border-[#D5E6E5] bg-white">
+            <Card>
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="font-display text-sm font-bold text-[#063B4D]">
+                  <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
                     Alokasi Hari-Unit ke {penerima.length} Kab/Kota Prioritas
                   </CardTitle>
                   <LabelAsal label="SIMULASI" sumber="Greedy max-heap" seksi="Seksi 11" compact />
@@ -436,10 +436,10 @@ export function JadwalkanModule({
               </CardContent>
             </Card>
 
-            <Card className="border-[#D5E6E5] bg-white">
+            <Card>
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="font-display text-sm font-bold text-[#063B4D]">
+                  <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
                     Optimal vs Proporsional Penduduk vs Rata
                   </CardTitle>
                   <LabelAsal label="SIMULASI" sumber="Seksi 11 & 19" compact />

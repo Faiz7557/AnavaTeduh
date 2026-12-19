@@ -9,7 +9,7 @@ import type { TemuTB } from "@/types/temu";
 export function CeaTab({ data }: { data: TemuTB }) {
   const ceacOption = useMemo(() => {
     const names = Object.keys(data.cea.ceac.seri);
-    const cols = [TEMU_COLORS.muted, TEMU_COLORS.mango, TEMU_COLORS.coral, TEMU_COLORS.teal];
+    const cols = [TEMU_COLORS.muted, TEMU_COLORS.ochre, TEMU_COLORS.coral, TEMU_COLORS.sage];
     return {
       grid: { top: 38, right: 18, bottom: 36, left: 48 },
       tooltip: { trigger: "axis" },
@@ -69,7 +69,7 @@ export function CeaTab({ data }: { data: TemuTB }) {
                     width: Math.max(1, Math.abs(b[0] - lo[0])),
                     height: 14,
                   },
-                  style: { fill: TEMU_COLORS.teal, opacity: 0.85 },
+                  style: { fill: TEMU_COLORS.sage, opacity: 0.88 },
                 },
                 {
                   type: "rect",
@@ -79,7 +79,7 @@ export function CeaTab({ data }: { data: TemuTB }) {
                     width: Math.max(1, Math.abs(hi[0] - b[0])),
                     height: 14,
                   },
-                  style: { fill: TEMU_COLORS.coral, opacity: 0.85 },
+                  style: { fill: TEMU_COLORS.coral, opacity: 0.88 },
                 },
               ],
             };
@@ -88,7 +88,7 @@ export function CeaTab({ data }: { data: TemuTB }) {
           markLine: {
             silent: true,
             symbol: "none",
-            data: [{ xAxis: base, lineStyle: { color: TEMU_COLORS.lagoon, width: 1.5 }, label: { formatter: `Dasar ${base.toFixed(2)}×` } }],
+            data: [{ xAxis: base, lineStyle: { color: TEMU_COLORS.oxbloodDeep, width: 1.5 }, label: { formatter: `Dasar ${base.toFixed(2)}×` } }],
           },
         },
       ],
@@ -97,14 +97,14 @@ export function CeaTab({ data }: { data: TemuTB }) {
 
   return (
     <div className="space-y-5">
-      <Card className="border-[#D5E6E5] bg-white">
+      <Card>
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                 Analisis Biaya-Efektivitas (CEA) per 10.000 Orang Disaring
               </CardTitle>
-              <CardDescription className="text-xs text-[#466873]">
+              <CardDescription className="text-xs text-[#6B484E]">
                 Rontgen + CAD → TCM memiliki ICER ±0,07–0,08× PDB/kapita per DALY dicegah (100% di bawah 1× PDB/kapita
                 pada 5.000 simulasi PSA). Beban ekonomi kasus hilang 2024: Rp93 triliun (P5–P95: 45–150 T).
               </CardDescription>
@@ -113,9 +113,9 @@ export function CeaTab({ data }: { data: TemuTB }) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-auto rounded-xl border border-[#E3EEED]">
+          <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="bg-[#EEF6F5] text-[#063B4D]">
+              <thead className="bg-[#EFE2DD] text-[#3B1B22]">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Strategi</th>
                   <th className="px-3 py-2 font-semibold text-right">Kasus ditemukan</th>
@@ -125,15 +125,15 @@ export function CeaTab({ data }: { data: TemuTB }) {
                   <th className="px-3 py-2 font-semibold text-right">ICER (× PDB/kapita)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EEED]">
+              <tbody className="divide-y divide-[#EFE2DD]">
                 {data.cea.tabel.map((r) => (
-                  <tr key={r.strategi} className="hover:bg-[#F7FAF9]">
-                    <td className="px-3 py-2 font-semibold text-[#063B4D]">{r.strategi}</td>
+                  <tr key={r.strategi} className="hover:bg-[#FEF3F3]">
+                    <td className="px-3 py-2 font-semibold text-[#3B1B22]">{r.strategi}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtDec(r.kasus, 1)}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtInt(r.tes)}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtRpJuta(r.biaya_per_kasus)}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtDec(r.daly, 1)}</td>
-                    <td className="px-3 py-2 text-right font-mono font-bold text-[#075E68]">
+                    <td className="px-3 py-2 text-right font-mono font-bold text-[#1D5245]">
                       {r.icer_xpdb.toFixed(3)}×
                     </td>
                   </tr>
@@ -145,10 +145,10 @@ export function CeaTab({ data }: { data: TemuTB }) {
       </Card>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <Card className="border-[#D5E6E5] bg-white">
+        <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
                 Kurva Penerimaan Biaya-Efektivitas (CEAC)
               </CardTitle>
               <LabelAsal label="SIMULASI" sumber="Seksi 19" compact />
@@ -159,10 +159,10 @@ export function CeaTab({ data }: { data: TemuTB }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[#D5E6E5] bg-white">
+        <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
                 Diagram Tornado: 10 Parameter Penggerak ICER Rontgen+CAD
               </CardTitle>
               <LabelAsal label="SIMULASI" sumber="Seksi 19" compact />

@@ -22,25 +22,25 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
       .sort((a, b) => 1 - a.sp - (1 - b.sp))
       .map((r) => [Number((1 - r.sp).toFixed(4)), Number(r.se.toFixed(4))]);
     return {
-      grid: { top: 24, right: 20, bottom: 38, left: 48 },
+      grid: { top: 34, right: 20, bottom: 38, left: 48 },
       tooltip: {
         trigger: "item",
         formatter: (p: { value?: [number, number] }) =>
           p.value ? `1 − Sp: ${(p.value[0] * 100).toFixed(1)}%<br/>Se: ${(p.value[1] * 100).toFixed(1)}%` : "",
       },
       xAxis: { type: "value", name: "1 − Spesifisitas", min: 0, max: 1, nameLocation: "middle", nameGap: 24 },
-      yAxis: { type: "value", name: "Sensitivitas", min: 0, max: 1 },
+      yAxis: { type: "value", name: "Sensitivitas", min: 0, max: 1, nameGap: 12 },
       series: [
         {
           name: "ROC TBX11K val",
           type: "line",
           showSymbol: false,
-          lineStyle: { width: 2.5, color: TEMU_COLORS.teal },
+          lineStyle: { width: 2.5, color: TEMU_COLORS.wine },
           data: pts,
           markArea: {
             silent: true,
-            itemStyle: { color: "rgba(10, 143, 157, 0.14)" },
-            label: { show: true, position: "inside", color: TEMU_COLORS.lagoon, fontSize: 10 },
+            itemStyle: { color: "rgba(40, 107, 90, 0.14)" },
+            label: { show: true, position: "inside", color: TEMU_COLORS.oxbloodDeep, fontSize: 10 },
             data: [[{ name: "Zona TPP WHO\n(Se≥90%, Sp≥70%)", xAxis: 0, yAxis: 0.9 }, { xAxis: 0.3, yAxis: 1 }]],
           },
         },
@@ -49,7 +49,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           type: "line",
           showSymbol: false,
           silent: true,
-          lineStyle: { width: 1, type: "dashed", color: "#B8CECD" },
+          lineStyle: { width: 1, type: "dashed", color: "#D6C0B9" },
           data: [
             [0, 0],
             [1, 1],
@@ -61,11 +61,11 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
 
   const kalOption = useMemo(
     () => ({
-      grid: { top: 26, right: 16, bottom: 36, left: 46 },
+      grid: { top: 62, right: 16, bottom: 36, left: 46 },
       tooltip: { trigger: "item" },
-      legend: { top: 0, right: 0 },
+      legend: { top: 0, left: "center", itemWidth: 14, itemGap: 8, textStyle: { fontSize: 10 } },
       xAxis: { type: "value", name: "Prediksi rata-rata", min: 0, max: 1, nameLocation: "middle", nameGap: 22 },
-      yAxis: { type: "value", name: "Proporsi TB", min: 0, max: 1 },
+      yAxis: { type: "value", name: "Proporsi TB", min: 0, max: 1, nameGap: 12 },
       series: [
         {
           name: "Skor mentah",
@@ -79,8 +79,8 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           name: "Setelah Platt",
           type: "line",
           symbolSize: 6,
-          lineStyle: { color: TEMU_COLORS.teal, width: 2 },
-          itemStyle: { color: TEMU_COLORS.teal },
+          lineStyle: { color: TEMU_COLORS.sage, width: 2.2 },
+          itemStyle: { color: TEMU_COLORS.sage },
           data: data.validasi_cad.kalibrasi.map((k) => [k.pred_platt, k.obs_platt]),
         },
         {
@@ -88,7 +88,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           type: "line",
           showSymbol: false,
           silent: true,
-          lineStyle: { type: "dashed", color: "#B8CECD", width: 1 },
+          lineStyle: { type: "dashed", color: "#D6C0B9", width: 1 },
           data: [
             [0, 0],
             [1, 1],
@@ -101,9 +101,9 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
 
   const dcaOption = useMemo(
     () => ({
-      grid: { top: 26, right: 16, bottom: 36, left: 50 },
+      grid: { top: 48, right: 16, bottom: 36, left: 50 },
       tooltip: { trigger: "axis" },
-      legend: { top: 0, right: 0 },
+      legend: { top: 0, left: "center", itemGap: 10, textStyle: { fontSize: 10.5 } },
       xAxis: {
         type: "category",
         name: "Ambang prob.",
@@ -111,20 +111,20 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         nameGap: 22,
         data: data.validasi_cad.dca.map((d) => d.pt.toFixed(2)),
       },
-      yAxis: { type: "value", name: "Net benefit", min: -0.02 },
+      yAxis: { type: "value", name: "Net benefit", min: -0.02, nameGap: 10 },
       series: [
         {
           name: "Model (Platt)",
           type: "line",
           showSymbol: false,
-          lineStyle: { color: TEMU_COLORS.teal, width: 2.4 },
+          lineStyle: { color: TEMU_COLORS.sage, width: 2.4 },
           data: data.validasi_cad.dca.map((d) => Number(d.nb_model.toFixed(4))),
         },
         {
           name: "Rujuk semua",
           type: "line",
           showSymbol: false,
-          lineStyle: { color: TEMU_COLORS.mango, width: 1.8, type: "dashed" },
+          lineStyle: { color: TEMU_COLORS.ochre, width: 1.8, type: "dashed" },
           data: data.validasi_cad.dca.map((d) => Number(d.nb_semua.toFixed(4))),
         },
       ],
@@ -174,10 +174,10 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">
-        <Card className="border-[#D5E6E5] bg-white">
+        <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#063B4D]">Kurva ROC &amp; Zona TPP WHO</CardTitle>
+              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">Kurva ROC &amp; Zona TPP WHO</CardTitle>
               <LabelAsal label="PROTOTIPE" sumber="TBX11K val" compact />
             </div>
           </CardHeader>
@@ -186,10 +186,10 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[#D5E6E5] bg-white">
+        <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#063B4D]">Kalibrasi Desil (Mentah vs Platt)</CardTitle>
+              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">Kalibrasi Desil (Mentah vs Platt)</CardTitle>
               <LabelAsal label="PROTOTIPE" sumber="Seksi 20" compact />
             </div>
           </CardHeader>
@@ -198,10 +198,10 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[#D5E6E5] bg-white">
+        <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#063B4D]">Decision Curve Analysis (DCA)</CardTitle>
+              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">Decision Curve Analysis (DCA)</CardTitle>
               <LabelAsal label="PROTOTIPE" sumber="Seksi 20" compact />
             </div>
           </CardHeader>
@@ -212,14 +212,14 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
       </div>
 
       {/* Tabel ukuran sampel studi validasi lokal (Buderer 1996) */}
-      <Card className="border-[#D5E6E5] bg-white">
+      <Card>
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                 Ukuran Sampel Studi Validasi Lokal Sebelum Pilot (Buderer 1996)
               </CardTitle>
-              <CardDescription className="text-xs text-[#466873]">
+              <CardDescription className="text-xs text-[#6B484E]">
                 Pada prevalensi skrining komunitas 1% dan presisi ±5%, dibutuhkan <strong>139 kasus TB</strong> (≥{" "}
                 <strong>13.830 orang disaring</strong>) untuk memvalidasi sensitivitas 90% di Indonesia.
               </CardDescription>
@@ -228,9 +228,9 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-auto rounded-xl border border-[#E3EEED]">
+          <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="bg-[#EEF6F5] text-[#063B4D]">
+              <thead className="bg-[#EFE2DD] text-[#3B1B22]">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Prevalensi TB</th>
                   <th className="px-3 py-2 font-semibold">Presisi (±)</th>
@@ -239,11 +239,11 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
                   <th className="px-3 py-2 font-semibold text-right">Total disaring (untuk Sp 70%)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EEED]">
+              <tbody className="divide-y divide-[#EFE2DD]">
                 {data.validasi_cad.ukuran_sampel.map((row, idx) => {
                   const highlight = row.prevalensi === 0.01 && row.presisi === 0.05;
                   return (
-                    <tr key={idx} className={highlight ? "bg-[#ECF8F7] font-semibold" : "hover:bg-[#F7FAF9]"}>
+                    <tr key={idx} className={highlight ? "bg-[#EBF5F1] font-semibold" : "hover:bg-[#FEF3F3]"}>
                       <td className="px-3 py-2 font-mono">{(row.prevalensi * 100).toFixed(1)}%</td>
                       <td className="px-3 py-2 font-mono">±{(row.presisi * 100).toFixed(0)}%</td>
                       <td className="px-3 py-2 text-right font-mono">{fmtInt(row.n_tb)}</td>

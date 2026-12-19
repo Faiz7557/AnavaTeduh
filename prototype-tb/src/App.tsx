@@ -141,10 +141,10 @@ export default function App() {
   // Layar galat penuh bila temu_tb.json gagal dimuat (App Flow §6)
   if (loadError) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F7FAF9] p-6">
-        <div className="max-w-md rounded-2xl border border-[#C65A4B]/30 bg-white p-6 text-center shadow-xs">
-          <h1 className="font-display text-xl font-bold text-[#063B4D]">Data Inti Tidak Dapat Dimuat</h1>
-          <p className="mt-2 text-xs leading-relaxed text-[#466873]">{loadError}</p>
+      <main className="flex min-h-screen items-center justify-center bg-[#F4E9E5] p-6">
+        <div className="max-w-md rounded-[22px] border border-[#C94D54]/30 bg-[#FFFDFC] p-6 text-center shadow-[0_12px_32px_-12px_rgba(90,49,55,0.16)]">
+          <h1 className="font-display text-xl font-bold text-[#3B1B22]">Data Inti Tidak Dapat Dimuat</h1>
+          <p className="mt-2 text-xs leading-relaxed text-[#6B484E]">{loadError}</p>
           <Button type="button" className="mt-4" onClick={() => setReloadTick((t) => t + 1)}>
             <RefreshCw className="size-4" aria-hidden="true" />
             <span>Coba lagi</span>
@@ -156,10 +156,10 @@ export default function App() {
 
   if (!data) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F7FAF9] p-6">
-        <div className="space-y-2 text-center">
+      <main className="flex min-h-screen items-center justify-center bg-[#F4E9E5] p-6">
+        <div className="space-y-2.5 text-center">
           <img src="/brand/temu-tb-symbol.svg" alt="" className="mx-auto size-12 animate-pulse" />
-          <p className="font-display text-sm font-semibold text-[#063B4D]">Memuat data TEMU·TB...</p>
+          <p className="font-display text-sm font-bold text-[#3B1B22]">Memuat data TEMU·TB...</p>
         </div>
       </main>
     );
@@ -173,27 +173,30 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAF9] text-[#063B4D]">
-      {/* Bilah atas tetap (App Flow §7) */}
-      <header className="no-print sticky top-0 z-40 border-b border-[#D5E6E5] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <div className="min-h-screen text-[#3B1B22]">
+      {/* Bilah atas tetap bergaya editorial hangat (Design Brief 2.0) */}
+      <header className="no-print sticky top-0 z-40 border-b border-[#E3D0CA] bg-[#F4E9E5]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 sm:py-2.5">
           {/* Logo Wordmark TEMU·TB -> beranda */}
           <button
             type="button"
             onClick={() => handleSelectPeran("beranda")}
-            className="flex items-center gap-2 rounded-lg focus-visible:outline-2 cursor-pointer"
+            className="flex items-center gap-2 rounded-xl py-0.5 transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 cursor-pointer"
             aria-label="Kembali ke Beranda TEMU-TB"
           >
-            <img src="/brand/temu-tb-symbol.svg" alt="" className="size-8" />
-            <span className="font-display text-lg font-bold tracking-tight text-[#063B4D]">
-              TEMU<span className="mx-0.5 inline-block size-1.5 rounded-full bg-[#0A8F9D] align-middle" />TB
-            </span>
+            <img src="/brand/temu-tb-symbol.svg" alt="" className="size-8 sm:size-9" />
+            <div className="flex flex-col items-start">
+              <span className="font-display text-base sm:text-lg font-extrabold leading-none tracking-[-0.02em] text-[#3B1B22]">
+                TEMU<span className="mx-0.5 inline-block size-1.5 rounded-full bg-[#964848] align-middle" />TB
+              </span>
+              <span className="mt-1 split-accent-bar w-12 sm:w-14" aria-hidden="true" />
+            </div>
           </button>
 
-          {/* Pemilih peran (segmented control) */}
+          {/* Pemilih peran (segmented control hangat — penuh 1 baris di ponsel) */}
           <nav
             aria-label="Pemilih peran utama"
-            className="flex max-w-full flex-wrap items-center gap-1 rounded-2xl sm:rounded-full bg-[#ECF5F4] p-1 ring-1 ring-[#063B4D]/10"
+            className="order-3 sm:order-none flex w-full sm:w-auto items-center justify-between sm:justify-start gap-1 rounded-full bg-[#EFE2DD] p-1 ring-1 ring-[#5A3137]/12"
           >
             {ROLE_OPTIONS.map((r) => {
               const active = route.peran === r.id;
@@ -204,8 +207,10 @@ export default function App() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => handleSelectPeran(r.id)}
                   className={cn(
-                    "rounded-full px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-                    active ? "bg-[#063B4D] text-white shadow-xs" : "text-[#466873] hover:text-[#063B4D]",
+                    "flex-1 sm:flex-none rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
+                    active
+                      ? "bg-[#5A3137] text-white shadow-[0_4px_12px_-4px_rgba(90,49,55,0.45)]"
+                      : "text-[#6B484E] hover:text-[#3B1B22]",
                   )}
                 >
                   {r.label}
@@ -222,9 +227,9 @@ export default function App() {
               size="sm"
               aria-label="Mulai Tur 2 Menit"
               onClick={() => handleTourSelect(0)}
-              className="text-xs text-[#063B4D]"
+              className="text-xs text-[#3B1B22]"
             >
-              <Compass className="size-3.5 text-[#0A8F9D]" aria-hidden="true" />
+              <Compass className="size-3.5 text-[#964848]" aria-hidden="true" />
               <span className="hidden md:inline">Tur 2 menit</span>
             </Button>
             <Button
@@ -234,7 +239,7 @@ export default function App() {
               onClick={() => setTentangOpen(true)}
               className="text-xs"
             >
-              <Info className="size-3.5 text-[#0A8F9D]" aria-hidden="true" />
+              <Info className="size-3.5 text-[#964848]" aria-hidden="true" />
               <span>Tentang data</span>
             </Button>
           </div>
@@ -254,7 +259,7 @@ export default function App() {
 
         <Suspense
           fallback={
-            <div className="rounded-2xl border border-[#D5E6E5] bg-white p-12 text-center text-xs text-[#466873]">
+            <div className="rounded-[20px] border border-[#E3D0CA] bg-[#FFFDFC] p-12 text-center text-xs text-[#6B484E]">
               Memuat modul...
             </div>
           }

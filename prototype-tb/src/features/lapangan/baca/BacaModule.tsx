@@ -272,7 +272,7 @@ export function BacaModule() {
 
   if (loadErr) {
     return (
-      <div className="rounded-xl border border-[#C65A4B]/30 bg-[#FDF2F0] p-4 text-xs text-[#8E2F23]">{loadErr}</div>
+      <div className="rounded-2xl border border-[#C94D54]/30 bg-[#FEF3F3] p-4 text-xs text-[#84363C]">{loadErr}</div>
     );
   }
 
@@ -282,10 +282,10 @@ export function BacaModule() {
       <div
         role="note"
         data-cad-disclaimer="true"
-        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#B8227B]/30 bg-[#FBF0F7] px-4 py-3 text-xs text-[#5C1A42]"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[#862B62]/30 bg-[#F8EAF3] px-4 py-3 text-xs text-[#52183B]"
       >
         <div className="flex items-center gap-2">
-          <AlertTriangle className="size-4 shrink-0 text-[#B8227B]" aria-hidden="true" />
+          <AlertTriangle className="size-4 shrink-0 text-[#862B62]" aria-hidden="true" />
           <span>
             <strong>[PROTOTIPE]</strong> Model dilatih pada dataset TBX11K. Ini prototipe, bukan alat diagnosis. AI
             hanya membantu memilih siapa yang dites <abbr title="Tes Cepat Molekuler (GeneXpert MTB/RIF)">TCM</abbr>.
@@ -303,12 +303,12 @@ export function BacaModule() {
       {/* Panel utama 2 kolom: kiri PenampilCAD + unggah, kanan Penggeser ambang + Galeri 20 citra */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Kiri 7/12: PenampilCAD & Unggah Lokal */}
-        <Card className="border-[#D5E6E5] bg-white lg:col-span-7">
-          <CardHeader className="border-b border-[#E3EEED] pb-3">
+        <Card className="lg:col-span-7">
+          <CardHeader className="border-b border-[#EFE2DD] pb-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#063B4D]">
-                  <ScanLine className="size-4 text-[#0A8F9D]" aria-hidden="true" />
+                <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#3B1B22]">
+                  <ScanLine className="size-4 text-[#964848]" aria-hidden="true" />
                   <span>
                     {isViewingUpload
                       ? `Citra Unggahan Lokal: ${uploaded?.name}`
@@ -317,7 +317,7 @@ export function BacaModule() {
                         : "Penampil CAD"}
                   </span>
                 </CardTitle>
-                <CardDescription className="text-xs text-[#466873]">
+                <CardDescription className="text-xs text-[#6B484E]">
                   {isViewingUpload
                     ? "Citra Anda diproses di perangkat ini dan tidak dikirim ke server."
                     : activeSample?.catatan}
@@ -340,10 +340,10 @@ export function BacaModule() {
           </CardHeader>
 
           <CardContent className="space-y-4 pt-4">
-            {/* Viewport citra + overlay Grad-CAM */}
+            {/* Viewport citra + overlay Grad-CAM (latar gelap netral radiologi) */}
             <div className="grid items-start gap-4 sm:grid-cols-12">
               <div className="sm:col-span-7">
-                <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-2xl border border-[#063B4D]/15 bg-[#061820]">
+                <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-2xl bg-[#141112] outline outline-1 -outline-offset-1 outline-black/10">
                   {isViewingUpload && uploaded?.previewUrl ? (
                     <img
                       src={uploaded.previewUrl}
@@ -367,16 +367,16 @@ export function BacaModule() {
                   ) : null}
                 </div>
 
-                {/* Atribusi wajib (Design Brief §3.6) + kontrol opasitas peta panas */}
+                {/* Atribusi wajib + kontrol opasitas peta panas */}
                 <div className="mt-2.5 space-y-2">
                   {!isViewingUpload && activeSample ? (
                     <>
                       <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="inline-flex items-center gap-1 font-medium text-[#063B4D]">
-                          <Eye className="size-3.5 text-[#0A8F9D]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 font-medium text-[#3B1B22]">
+                          <Eye className="size-3.5 text-[#964848]" aria-hidden="true" />
                           Opasitas peta panas Grad-CAM
                         </span>
-                        <span className="font-mono font-semibold text-[#075E68]">{camOpacity}%</span>
+                        <span className="font-mono font-semibold text-[#84363C]">{camOpacity}%</span>
                       </div>
                       <Slider
                         aria-label="Opasitas peta panas Grad-CAM"
@@ -386,12 +386,12 @@ export function BacaModule() {
                         value={[camOpacity]}
                         onValueChange={([v]) => setCamOpacity(v)}
                       />
-                      <p className="text-[10.5px] text-[#466873]">
+                      <p className="text-[10.5px] text-[#6B484E]">
                         Atribusi citra: <strong>{activeSample.atribusi}</strong> · Grad-CAM <code className="font-mono">layer4</code>
                       </p>
                     </>
                   ) : (
-                    <p className="text-[10.5px] text-[#466873]">
+                    <p className="text-[10.5px] text-[#6B484E]">
                       Peta panas Grad-CAM hanya diprakomputasi untuk galeri contoh di demo ini.
                     </p>
                   )}
@@ -404,17 +404,17 @@ export function BacaModule() {
                   data-angka="true"
                   className={`rounded-2xl border p-4 ${
                     decisionRujuk
-                      ? "border-[#C65A4B]/40 bg-[#FDF2F0]"
-                      : "border-[#0A8F9D]/35 bg-[#ECF8F7]"
+                      ? "border-[#C94D54]/38 bg-[#FEF3F3]"
+                      : "border-[#286B5A]/30 bg-[#EBF5F1]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#466873]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B484E]">
                       Keputusan Triase
                     </span>
                     <LabelAsal label="PROTOTIPE" sumber="Skor sigmoid ResNet-18 ONNX" compact />
                   </div>
-                  <div className="mt-1.5 font-display text-xl font-bold text-[#063B4D]">
+                  <div className="mt-1.5 font-display text-xl font-extrabold text-[#3B1B22]">
                     {inferring
                       ? "Menghitung..."
                       : activeScore == null
@@ -423,7 +423,7 @@ export function BacaModule() {
                           ? "RUJUK TES TCM"
                           : "TIDAK RUJUK TCM"}
                   </div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[#466873]">
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#6B484E]">
                     {decisionRujuk
                       ? `Skor ≥ ambang (${fmtDec(ambang, 3)}). Prioritaskan pengambilan dahak TCM hari ini.`
                       : `Skor < ambang (${fmtDec(ambang, 3)}). Tetap konfirmasi gejala klinis.`}
@@ -432,22 +432,22 @@ export function BacaModule() {
                   {/* Skor bar */}
                   <div className="mt-3">
                     <div className="flex items-baseline justify-between text-xs">
-                      <span className="text-[#466873]">Skor CAD</span>
-                      <span className="font-mono text-lg font-bold tabular-nums text-[#063B4D]">
+                      <span className="text-[#6B484E]">Skor CAD</span>
+                      <span className="font-mono text-lg font-bold tabular-nums text-[#3B1B22]">
                         {activeScore != null ? activeScore.toFixed(4) : "—"}
                       </span>
                     </div>
-                    <div className="relative mt-1.5 h-3 w-full overflow-hidden rounded-full bg-white ring-1 ring-[#063B4D]/15">
+                    <div className="relative mt-1.5 h-3 w-full overflow-hidden rounded-full bg-[#FFFDFC] ring-1 ring-[#5A3137]/15">
                       <div
                         className="h-full rounded-full transition-all duration-200"
                         style={{
                           width: `${Math.min(100, Math.max(2, (activeScore ?? 0) * 100))}%`,
-                          backgroundColor: decisionRujuk ? "#C65A4B" : "#0A8F9D",
+                          backgroundColor: decisionRujuk ? "#C94D54" : "#286B5A",
                         }}
                       />
                       <div
                         title={`Ambang ${ambang.toFixed(3)}`}
-                        className="absolute inset-y-0 w-0.5 bg-[#063B4D]"
+                        className="absolute inset-y-0 w-0.5 bg-[#3B1B22]"
                         style={{ left: `${Math.min(99, Math.max(1, ambang * 100))}%` }}
                       />
                     </div>
@@ -456,8 +456,8 @@ export function BacaModule() {
 
                 {/* Metadata inferensi & verifikasi langsung */}
                 {liveSampleRun && liveSampleRun.id === activeSample?.id ? (
-                  <div className="rounded-xl border border-[#0A8F9D]/30 bg-[#ECF8F7] p-3 text-[11px] text-[#063B4D]">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#075E68]">
+                  <div className="rounded-2xl border border-[#286B5A]/30 bg-[#EBF5F1] p-3 text-[11px] text-[#3B1B22]">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#1D5245]">
                       <CheckCircle2 className="size-3.5" />
                       <span>Dijalankan langsung di browser ({backend})</span>
                     </div>
@@ -467,17 +467,17 @@ export function BacaModule() {
                     </p>
                   </div>
                 ) : isViewingUpload && uploaded?.inferMs != null ? (
-                  <div className="rounded-xl border border-[#0A8F9D]/30 bg-[#ECF8F7] p-3 text-[11px] text-[#063B4D]">
-                    <div className="font-semibold text-[#075E68]">Inferensi lokal ({backend})</div>
+                  <div className="rounded-2xl border border-[#286B5A]/30 bg-[#EBF5F1] p-3 text-[11px] text-[#3B1B22]">
+                    <div className="font-semibold text-[#1D5245]">Inferensi lokal ({backend})</div>
                     <div className="mt-0.5 font-mono">Waktu: {uploaded.inferMs} ms</div>
                   </div>
                 ) : null}
 
                 {!isViewingUpload && activeSample ? (
-                  <div className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3 text-[11px] space-y-1.5">
+                  <div className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3 text-[11px] space-y-1.5">
                     <div className="flex justify-between">
-                      <span className="text-[#466873]">Label TBX11K:</span>
-                      <strong className="text-[#063B4D]">
+                      <span className="text-[#6B484E]">Label TBX11K:</span>
+                      <strong className="text-[#3B1B22]">
                         {activeSample.ground_truth === "tb"
                           ? "TB aktif"
                           : activeSample.subkategori === "sakit_non_tb"
@@ -486,7 +486,7 @@ export function BacaModule() {
                       </strong>
                     </div>
                     {activeSample.salah_klasifikasi ? (
-                      <div className="rounded-lg bg-[#D98A3A]/16 px-2 py-1 font-semibold text-[#7A4A14]">
+                      <div className="rounded-xl bg-[#FBF2E3] px-2.5 py-1 font-semibold text-[#7A4610] ring-1 ring-[#C97F2E]/30">
                         Contoh salah klasifikasi pada ambang TPP
                       </div>
                     ) : null}
@@ -509,25 +509,25 @@ export function BacaModule() {
             </div>
 
             {/* L-2: Status model ONNX + zona unggah citra sendiri */}
-            <div className="rounded-2xl border border-[#D5E6E5] bg-[#F7FAF9] p-4 space-y-3">
+            <div className="rounded-2xl border border-[#E3D0CA] bg-[#F4E9E5]/60 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#063B4D]">
-                  <Cpu className="size-4 text-[#0A8F9D]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#3B1B22]">
+                  <Cpu className="size-4 text-[#964848]" aria-hidden="true" />
                   <span>Inferensi ONNX Lokal di Browser (Web Worker · WASM SIMD)</span>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#075E68] ring-1 ring-[#0A8F9D]/20">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFDFC] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#1D5245] ring-1 ring-[#286B5A]/25">
                   <Lock className="size-3" aria-hidden="true" />
                   Tidak ada unggahan ke server
                 </span>
               </div>
 
               {modelStatus === "unsupported" ? (
-                <p className="text-xs text-[#8E2F23]">
+                <p className="text-xs text-[#84363C]">
                   Peramban tidak mendukung AI lokal (WebAssembly); gunakan galeri 20 citra contoh di samping.
                 </p>
               ) : modelStatus === "idle" ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs text-[#466873]">
+                  <p className="text-xs text-[#6B484E]">
                     Galeri contoh sudah siap dipakai. Muat bobot ResNet-18 FP16 ({meta?.ukuran_mb ?? 21.3} MB) untuk
                     mengunggah citra rontgen Anda sendiri secara lokal.
                   </p>
@@ -538,7 +538,7 @@ export function BacaModule() {
                 </div>
               ) : modelStatus === "loading" ? (
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs text-[#063B4D]">
+                  <div className="flex justify-between text-xs text-[#3B1B22]">
                     <span>{dlProgress.cached ? "Memuat dari cache perangkat..." : "Mengunduh model FP16..."}</span>
                     <span className="font-mono">
                       {dlProgress.total > 0
@@ -546,20 +546,20 @@ export function BacaModule() {
                         : "Menyiapkan..."}
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#D5E6E5]">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#E3D0CA]">
                     <div
-                      className="h-full bg-[#0A8F9D] transition-all"
+                      className="h-full bg-[#964848] transition-all"
                       style={{
                         width: `${dlProgress.total > 0 ? Math.min(100, (100 * dlProgress.loaded) / dlProgress.total) : 25}%`,
                       }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#466873]">
+                  <p className="text-[11px] text-[#6B484E]">
                     Model disimpan di perangkat untuk kunjungan berikutnya.
                   </p>
                 </div>
               ) : modelStatus === "error" ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E2F23]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#84363C]">
                   <span>{workerError ?? "Gagal memuat model AI lokal."}</span>
                   <Button type="button" size="sm" variant="outline" onClick={handleLoadModel}>
                     Coba lagi
@@ -567,12 +567,12 @@ export function BacaModule() {
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-xs text-[#063B4D]">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#075E68]">
+                  <div className="text-xs text-[#3B1B22]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#1D5245]">
                       <CheckCircle2 className="size-4" />
                       Model siap ({backend})
                     </span>
-                    <p className="mt-0.5 text-[11px] text-[#466873]">
+                    <p className="mt-0.5 text-[11px] text-[#6B484E]">
                       Citra Anda diproses di perangkat ini dan tidak dikirim ke server (PNG/JPEG/WebP ≤ 10 MB, ≥ 256 px).
                     </p>
                   </div>
@@ -599,7 +599,7 @@ export function BacaModule() {
               )}
 
               {uploaded?.error ? (
-                <p role="alert" className="rounded-lg bg-[#FDF2F0] px-3 py-2 text-xs font-medium text-[#8E2F23]">
+                <p role="alert" className="rounded-xl bg-[#FEF3F3] px-3 py-2 text-xs font-medium text-[#84363C]">
                   {uploaded.error}
                 </p>
               ) : null}
@@ -610,31 +610,31 @@ export function BacaModule() {
         {/* Kanan 5/12: L-3 Penggeser Ambang + Kapasitas TCM & L-1 Galeri 20 Citra */}
         <div className="space-y-5 lg:col-span-5">
           {/* L-3: Penggeser ambang & kapasitas TCM */}
-          <Card className="border-[#D5E6E5] bg-white">
+          <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between gap-2">
-                <CardTitle className="font-display text-sm font-bold text-[#063B4D]">
+                <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
                   Ambang Triase &amp; Kapasitas TCM Hari Ini
                 </CardTitle>
                 <LabelAsal label="PROTOTIPE" sumber="Kurva ROC ONNX (n=1.800 val)" compact />
               </div>
-              <CardDescription className="text-xs text-[#466873]">
+              <CardDescription className="text-xs text-[#6B484E]">
                 Sesuaikan ambang skor dengan ketersediaan kartrid TCM puskesmas.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-xs">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="slider-ambang" className="font-semibold text-[#063B4D]">
+                  <label htmlFor="slider-ambang" className="font-semibold text-[#3B1B22]">
                     Ambang rujuk TCM
                   </label>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-sm font-bold text-[#075E68]">{ambang.toFixed(3)}</span>
+                    <span className="font-mono text-sm font-bold text-[#84363C]">{ambang.toFixed(3)}</span>
                     {meta ? (
                       <button
                         type="button"
                         onClick={() => setAmbang(meta.ambang_tpp)}
-                        className="inline-flex items-center gap-1 rounded-md bg-[#EEF6F5] px-2 py-0.5 text-[10.5px] font-medium text-[#063B4D] hover:bg-[#A6E3E0]/50 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#EFE2DD] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#3B1B22] hover:bg-[#FDE3E4] cursor-pointer"
                         title="Kembalikan ke ambang TPP WHO (Se >= 90%)"
                       >
                         <RotateCcw className="size-3" />
@@ -655,42 +655,42 @@ export function BacaModule() {
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-2.5">
-                  <div className="text-[10.5px] text-[#466873]">Perkiraan Se</div>
-                  <div className="mt-0.5 font-mono text-base font-bold text-[#063B4D]">
+                <div className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-2.5">
+                  <div className="text-[10.5px] text-[#6B484E]">Perkiraan Se</div>
+                  <div className="mt-0.5 font-mono text-base font-bold text-[#3B1B22]">
                     {(seSp.se * 100).toFixed(1)}%
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-2.5">
-                  <div className="text-[10.5px] text-[#466873]">Perkiraan Sp</div>
-                  <div className="mt-0.5 font-mono text-base font-bold text-[#063B4D]">
+                <div className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-2.5">
+                  <div className="text-[10.5px] text-[#6B484E]">Perkiraan Sp</div>
+                  <div className="mt-0.5 font-mono text-base font-bold text-[#3B1B22]">
                     {(seSp.sp * 100).toFixed(1)}%
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-2.5">
-                  <div className="text-[10.5px] text-[#466873]">Rujuk galeri</div>
-                  <div className="mt-0.5 font-mono text-base font-bold text-[#063B4D]">
+                <div className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-2.5">
+                  <div className="text-[10.5px] text-[#6B484E]">Rujuk galeri</div>
+                  <div className="mt-0.5 font-mono text-base font-bold text-[#3B1B22]">
                     {rujukanGaleri}/20
                   </div>
                 </div>
               </div>
 
               {/* Indikator kapasitas TCM hari ini */}
-              <div className="rounded-xl border border-[#E3EEED] p-3 space-y-2">
+              <div className="rounded-2xl border border-[#EFE2DD] p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#063B4D]">Kapasitas TCM hari ini (per 150 disaring)</span>
+                  <span className="font-semibold text-[#3B1B22]">Kapasitas TCM hari ini (per 150 disaring)</span>
                   <select
                     aria-label="Kapasitas kartrid TCM hari ini"
                     value={kapasitasTcm}
                     onChange={(e) => setKapasitasTcm(Number(e.target.value))}
-                    className="rounded-md border border-[#CFE2E1] bg-[#F7FAF9] px-2 py-1 font-mono text-[11px] font-semibold text-[#063B4D]"
+                    className="rounded-xl border border-[#967270] bg-[#F4E9E5]/60 px-2.5 py-1 font-mono text-base sm:text-[11px] font-semibold text-[#3B1B22]"
                   >
                     <option value={10}>10 tes/hari</option>
                     <option value={20}>20 tes/hari</option>
                     <option value={35}>35 tes/hari</option>
                   </select>
                 </div>
-                <p className="text-[11px] text-[#466873]">
+                <p className="text-[11px] text-[#6B484E]">
                   Perkiraan beban rujukan:{" "}
                   <AngkaBerlabel
                     nilai={`±${rujukanHarian} tes/hari`}
@@ -698,7 +698,7 @@ export function BacaModule() {
                     sumber="Prevalensi 0,86% × 150 orang disaring + Se/Sp ROC"
                   />{" "}
                   —{" "}
-                  <strong className={rujukanHarian > kapasitasTcm ? "text-[#8E2F23]" : "text-[#075E68]"}>
+                  <strong className={rujukanHarian > kapasitasTcm ? "text-[#84363C]" : "text-[#1D5245]"}>
                     {rujukanHarian > kapasitasTcm ? "Melebihi kapasitas kartrid" : "Dalam kapasitas harian"}
                   </strong>
                 </p>
@@ -707,13 +707,13 @@ export function BacaModule() {
           </Card>
 
           {/* L-1: Galeri 20 citra contoh TBX11K */}
-          <Card className="border-[#D5E6E5] bg-white">
+          <Card>
             <CardHeader className="pb-2.5">
               <div className="flex items-center justify-between gap-2">
-                <CardTitle className="font-display text-sm font-bold text-[#063B4D]">
+                <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
                   Galeri 20 Citra Contoh TBX11K (Prakomputasi)
                 </CardTitle>
-                <span className="font-mono text-[10.5px] text-[#466873]">10 TB · 10 Non-TB</span>
+                <span className="font-mono text-[10.5px] text-[#6B484E]">10 TB · 10 Non-TB</span>
               </div>
               <div className="flex flex-wrap gap-1 pt-1">
                 {(
@@ -728,10 +728,10 @@ export function BacaModule() {
                     key={id}
                     type="button"
                     onClick={() => setFilter(id)}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                       filter === id
-                        ? "bg-[#063B4D] text-white"
-                        : "bg-[#EEF6F5] text-[#466873] hover:text-[#063B4D]"
+                        ? "bg-[#5A3137] text-white"
+                        : "bg-[#EFE2DD] text-[#6B484E] hover:text-[#3B1B22]"
                     }`}
                   >
                     {lbl}
@@ -740,7 +740,7 @@ export function BacaModule() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="grid max-h-[360px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
+              <div className="grid max-h-[360px] grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-3">
                 {filteredSamples.map((s) => {
                   const rujuk = s.skor_onnx >= ambang;
                   const active = !isViewingUpload && s.id === activeSample?.id;
@@ -754,31 +754,31 @@ export function BacaModule() {
                         if (uploaded?.previewUrl) URL.revokeObjectURL(uploaded.previewUrl);
                         setUploaded(null);
                       }}
-                      className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition-[transform,border-color,box-shadow] duration-150 active:scale-[0.98] cursor-pointer ${
                         active
-                          ? "border-[#0A8F9D] ring-2 ring-[#0A8F9D]/30 bg-[#ECF8F7]"
-                          : "border-[#D5E6E5] bg-white hover:border-[#0A8F9D]"
+                          ? "border-[#964848] ring-2 ring-[#964848]/30 bg-[#FEF3F3]"
+                          : "border-[#E3D0CA] bg-[#FFFDFC] hover:border-[#964848]/60"
                       }`}
                     >
-                      <div className="relative aspect-square w-full bg-[#061820]">
+                      <div className="relative aspect-square w-full bg-[#141112]">
                         <img src={s.orig} alt={s.kode} loading="lazy" className="size-full object-cover" />
                         <span
                           className={`absolute right-1.5 top-1.5 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold ${
-                            rujuk ? "bg-[#C65A4B] text-white" : "bg-[#063B4D]/85 text-[#A6E3E0]"
+                            rujuk ? "bg-[#C94D54] text-white" : "bg-[#286B5A] text-white"
                           }`}
                         >
                           {s.skor_onnx.toFixed(2)}
                         </span>
                         {s.salah_klasifikasi ? (
-                          <span className="absolute bottom-1 left-1 rounded bg-[#D98A3A] px-1 py-0.5 text-[9px] font-bold text-white">
+                          <span className="absolute bottom-1 left-1 rounded-md bg-[#C97F2E] px-1.5 py-0.5 text-[9px] font-bold text-white">
                             Salah
                           </span>
                         ) : null}
                       </div>
                       <div className="px-2 py-1.5">
                         <div className="flex items-center justify-between text-[10.5px]">
-                          <span className="font-mono font-bold text-[#063B4D]">{s.kode}</span>
-                          <span className={s.ground_truth === "tb" ? "font-semibold text-[#8E2F23]" : "text-[#466873]"}>
+                          <span className="font-mono font-bold text-[#3B1B22]">{s.kode}</span>
+                          <span className={s.ground_truth === "tb" ? "font-semibold text-[#84363C]" : "text-[#6B484E]"}>
                             {s.ground_truth === "tb" ? "TB" : "Non-TB"}
                           </span>
                         </div>

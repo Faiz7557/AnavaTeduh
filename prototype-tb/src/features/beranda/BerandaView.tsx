@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo } from "react";
 import {
   Activity,
+  ArrowDownRight,
   ArrowRight,
   Compass,
   FlaskConical,
@@ -16,6 +17,7 @@ import { AngkaBerlabel, LabelAsal } from "@/components/label-asal";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { TEMU_COLORS } from "@/lib/echarts-tema";
 import { fmtDec, fmtInt } from "@/lib/label";
 import type { PeranId, TemuTB } from "@/types/temu";
 
@@ -65,58 +67,62 @@ const TEMU_STEPS = [
   },
 ];
 
-function HeroSiluetScan() {
+/**
+ * Kartu mikro proporsi 4-dari-5 kasus TB (tercatat vs terungkap pancaran rontgen)
+ * dipadukan dengan visual 3D paru kaca-koral pada Hero (Design Brief 2.0).
+ */
+function ProporsiSiluetMini() {
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-[#D5E6E5] bg-white/90 p-5 shadow-xs"
+      className="relative overflow-hidden rounded-[20px] border border-[#E3D0CA] bg-[#FFFDFC]/96 p-3.5 shadow-[0_12px_30px_-14px_rgba(90,49,55,0.22)] backdrop-blur-sm"
       aria-label="Ilustrasi 4 dari 5 kasus TB tercatat dan 1 kasus tak terhitung yang terungkap oleh pancaran pemindai rontgen"
     >
-      <div className="flex items-center justify-between text-[11px] font-medium text-[#466873]">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-medium text-[#6B484E]">
         <span>Proporsi 2024: ~4 dari 5 tercatat · ~1 tak terhitung</span>
         <LabelAsal label="HASIL HITUNG TIM" sumber="WHO GTB 2024 (839.018 / 1.080.000)" seksi="Seksi 2" compact />
       </div>
 
-      <div className="relative mt-4 flex items-end justify-around py-4">
+      <div className="relative mt-2.5 flex items-end justify-around py-2">
         {[0, 1, 2, 3, 4].map((idx) => {
           const isMissing = idx === 4;
           return (
-            <div key={idx} className="relative flex flex-col items-center gap-1.5">
-              <svg viewBox="0 0 48 86" className="h-24 w-12 sm:h-28 sm:w-14" aria-hidden="true">
+            <div key={idx} className="relative flex flex-col items-center gap-1">
+              <svg viewBox="0 0 48 86" className="h-16 w-9 sm:h-18 sm:w-10" aria-hidden="true">
                 {isMissing ? (
                   <>
                     <circle
                       cx="24"
                       cy="16"
                       r="9.5"
-                      fill="#C65A4B"
+                      fill="#C94D54"
                       fillOpacity="0.18"
-                      stroke="#C65A4B"
+                      stroke="#C94D54"
                       strokeWidth="2"
                       strokeDasharray="3 3"
                     />
                     <path
                       d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z"
-                      fill="#C65A4B"
+                      fill="#C94D54"
                       fillOpacity="0.15"
-                      stroke="#C65A4B"
+                      stroke="#C94D54"
                       strokeWidth="2"
                       strokeDasharray="4 3"
                     />
                     <g className="temu-reveal-figure">
-                      <circle cx="24" cy="16" r="9.5" fill="#0A8F9D" fillOpacity="0.88" />
-                      <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" fill="#0A8F9D" fillOpacity="0.88" />
+                      <circle cx="24" cy="16" r="9.5" fill="#286B5A" fillOpacity="0.92" />
+                      <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" fill="#286B5A" fillOpacity="0.92" />
                     </g>
                   </>
                 ) : (
                   <>
-                    <circle cx="24" cy="16" r="9.5" fill="#063B4D" />
-                    <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" fill="#063B4D" />
+                    <circle cx="24" cy="16" r="9.5" fill="#5A3137" />
+                    <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" fill="#5A3137" />
                   </>
                 )}
               </svg>
               <span
                 className={`font-mono text-[10px] font-semibold ${
-                  isMissing ? "text-[#075E68]" : "text-[#466873]"
+                  isMissing ? "text-[#1D5245]" : "text-[#6B484E]"
                 }`}
               >
                 {isMissing ? "Ditemukan" : "Tercatat"}
@@ -125,14 +131,14 @@ function HeroSiluetScan() {
           );
         })}
 
-        {/* Pancaran teal pemindai rontgen (1x saat muat, nonaktif bila prefers-reduced-motion) */}
+        {/* Pancaran koral pemindai rontgen (1x saat muat, nonaktif bila prefers-reduced-motion) */}
         <div
           aria-hidden="true"
-          className="temu-scan-beam pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-[#4CC6C3]/45 to-transparent"
+          className="temu-scan-beam pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-[#E16F6E]/40 to-transparent"
         />
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#E3EEED] pt-3 text-[11px] text-[#466873]">
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE2DD] pt-2 text-[11px] text-[#6B484E]">
         <span>
           Akumulasi 2015–2024:{" "}
           <AngkaBerlabel
@@ -143,7 +149,7 @@ function HeroSiluetScan() {
             klaimId="K-05"
           />
         </span>
-        <span>Tanpa foto pasien · Siluet netral</span>
+        <span className="text-[10.5px]">Siluet netral · Tanpa foto pasien</span>
       </div>
     </div>
   );
@@ -190,28 +196,28 @@ export function BerandaView({
           type: "line",
           data: histVals,
           symbolSize: 5,
-          lineStyle: { width: 2.5, color: "#063B4D" },
-          itemStyle: { color: "#063B4D" },
+          lineStyle: { width: 2.6, color: TEMU_COLORS.oxbloodDeep },
+          itemStyle: { color: TEMU_COLORS.oxbloodDeep },
         },
         {
           name: "Proyeksi tren [SIMULASI]",
           type: "line",
           data: fcVals,
           symbolSize: 5,
-          lineStyle: { width: 2.2, type: "dashed", color: "#C65A4B" },
-          itemStyle: { color: "#C65A4B" },
+          lineStyle: { width: 2.3, type: "dashed", color: TEMU_COLORS.coral },
+          itemStyle: { color: TEMU_COLORS.coral },
         },
         {
           name: "Jalur target Perpres (−25,6%/th)",
           type: "line",
           data: targetPath,
           symbolSize: 5,
-          lineStyle: { width: 2.2, color: "#0A8F9D" },
-          itemStyle: { color: "#0A8F9D" },
+          lineStyle: { width: 2.4, color: TEMU_COLORS.sage },
+          itemStyle: { color: TEMU_COLORS.sage },
           markPoint: {
             symbolSize: 38,
             data: [{ coord: [yearsAll.length - 1, projInc?.target ?? 65], value: "65" }],
-            itemStyle: { color: "#0A8F9D" },
+            itemStyle: { color: TEMU_COLORS.sage },
             label: { color: "#fff", fontSize: 10, fontWeight: "bold" },
           },
         },
@@ -219,79 +225,155 @@ export function BerandaView({
     };
   }, [who_seri, projInc]);
 
+  const scrollToKpi = () => {
+    const el = document.getElementById("kpi-nasional-heading");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="space-y-10 pb-12">
-      {/* B-1: Hero Cerita "Yang Tak Terhitung" */}
-      <section className="bg-tropical-mist rounded-3xl border border-[#D5E6E5] px-5 py-8 sm:px-8 sm:py-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#063B4D] px-3 py-1 font-mono text-[11px] font-semibold text-white">
-                TEMU·TB · KIS ANAVA #21 UGM
-              </span>
-              <LabelAsal
-                label="HASIL HITUNG TIM"
-                sumber="WHO GTB 2024 & BPS 2025"
-                seksi="Seksi 2 & 3"
-                compact
-              />
+    <div className="space-y-11 pb-14">
+      {/* B-1: Hero Editorial Mengambang (Faithful Pastel Blush Card + 3D Pop-Out Lungs + Asymmetric Action Row) */}
+      <section aria-label="Ringkasan utama TEMU-TB" className="pt-2 sm:pt-7">
+        <div className="relative">
+          {/* Lencana mikro sudut kanan atas khas referensi (#964042) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-3.5 right-5 z-20 hidden size-12 items-center justify-center rounded-2xl bg-[#964042] text-white shadow-[0_12px_24px_-8px_rgba(150,64,66,0.55)] ring-4 ring-[#F4E9E5] sm:flex"
+          >
+            <ShieldCheck className="size-6 stroke-[2]" />
+          </div>
+
+          {/* Kartu Hero Blush -> Coral -> Dusty Rose */}
+          <div className="hero-blush-card relative rounded-[28px] sm:rounded-[36px] px-5 py-6 sm:px-9 sm:py-8 lg:py-9">
+            {/* Tekstur dot watermark super halus di dalam bingkai */}
+            <div
+              aria-hidden="true"
+              className="hero-blush-watermark pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] sm:rounded-[36px]"
+            />
+
+            <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12 lg:gap-6">
+              {/* Kolom Kiri: Nested Split-Pill + Chunky Display Headline + Narasi + Proporsi 4-dari-5 */}
+              <div className="space-y-4 lg:col-span-7">
+                {/* Nested Split-Pill Eyebrow khas referensi ([TEMU·TB] KIS ANAVA #21 UGM) */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#F2E8E2] p-1 pr-3.5 shadow-xs">
+                    <span className="rounded-full bg-[#975356] px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-white">
+                      TEMU·TB
+                    </span>
+                    <span className="font-display text-xs font-semibold text-[#3B1B22]">
+                      KIS ANAVA #21 UGM
+                    </span>
+                  </div>
+                  <div className="rounded-full bg-[#FFFDFC]/90 px-1 py-0.5 shadow-xs">
+                    <LabelAsal
+                      label="HASIL HITUNG TIM"
+                      sumber="WHO GTB 2024 & BPS 2025"
+                      seksi="Seksi 2 & 3"
+                      compact
+                    />
+                  </div>
+                </div>
+
+                {/* Judul Chunky Geometric Deep Oxblood (#3B1B22 — kontras 9.01:1 AAA di atas Blush!) */}
+                <h1 className="font-display text-3xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#3B1B22] sm:text-5xl lg:text-[3.35rem]">
+                  Yang Tak Terhitung Menjadi Terlihat.
+                </h1>
+
+                <p className="max-w-xl text-sm leading-relaxed text-[#3B1B22] sm:text-base sm:leading-relaxed">
+                  Setiap tahun,{" "}
+                  <strong className="font-bold text-[#3B1B22] underline decoration-[#964848]/45 decoration-2 underline-offset-4">
+                    ±241 ribu orang dengan TB tidak tercatat
+                  </strong>
+                  . Hanya{" "}
+                  <span className="inline-flex items-center rounded-full bg-[#FFFDFC]/92 px-2 py-0.5 shadow-2xs">
+                    <AngkaBerlabel
+                      nilai={`${tambahan.provinsi_tc90_2025.v} dari 38 provinsi`}
+                      label={tambahan.provinsi_tc90_2025.label}
+                      sumber={tambahan.provinsi_tc90_2025.sumber}
+                      seksi={tambahan.provinsi_tc90_2025.seksi}
+                      klaimId={tambahan.provinsi_tc90_2025.klaim_id}
+                    />
+                  </span>{" "}
+                  mencapai target <abbr title="Treatment Coverage — cakupan penemuan dan pengobatan TB">TC</abbr> 90%.
+                  Temukan mereka di tempat yang tepat.
+                </p>
+
+                {/* Kartu mikro proporsi 4-dari-5 */}
+                <div className="max-w-xl pt-0.5">
+                  <ProporsiSiluetMini />
+                </div>
+              </div>
+
+              {/* Kolom Kanan: Aset 3D Paru-Paru Kaca-Koral + Stetoskop Pop-Out menembus bingkai atas & bawah! */}
+              <div className="relative flex items-center justify-center lg:col-span-5">
+                <div className="relative flex items-center justify-center lg:-my-24">
+                  <picture>
+                    <source srcSet="/brand/hero-lungs-3d.webp" type="image/webp" />
+                    <img
+                      src="/brand/hero-lungs-3d.png"
+                      alt="Ilustrasi 3D paru-paru kaca transparan dengan bronkus koral dan stetoskop medis"
+                      width={628}
+                      height={769}
+                      fetchPriority="high"
+                      className="temu-lung-breathe h-auto w-[230px] sm:w-[300px] lg:w-[440px] xl:w-[468px] max-w-full lg:max-w-none object-contain drop-shadow-[0_26px_38px_rgba(90,49,55,0.3)] select-none"
+                    />
+                  </picture>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#063B4D] sm:text-5xl">
-              Yang Tak Terhitung Menjadi Terlihat.
-            </h1>
+          {/* Baris Aksi Asimetris di bawah Kartu Hero (khas referensi: [↘] Outline Square + Kapsul Wine CTA) */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={scrollToKpi}
+                aria-label="Gulir ke Potret Nasional TB Indonesia"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#5A3137]/50 bg-[#FFFDFC]/90 text-[#3B1B22] transition-[transform,background-color] duration-150 hover:bg-[#EFE2DD] active:scale-[0.96] cursor-pointer"
+              >
+                <ArrowDownRight className="size-5" aria-hidden="true" />
+              </button>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#254B57] sm:text-lg">
-              Setiap tahun,{" "}
-              <strong className="font-semibold text-[#063B4D]">±241 ribu orang dengan TB tidak tercatat</strong>.
-              Hanya{" "}
-              <AngkaBerlabel
-                nilai={`${tambahan.provinsi_tc90_2025.v} dari 38 provinsi`}
-                label={tambahan.provinsi_tc90_2025.label}
-                sumber={tambahan.provinsi_tc90_2025.sumber}
-                seksi={tambahan.provinsi_tc90_2025.seksi}
-                klaimId={tambahan.provinsi_tc90_2025.klaim_id}
-              />{" "}
-              mencapai target <abbr title="Treatment Coverage — cakupan penemuan dan pengobatan TB">TC</abbr> 90%.
-              Temukan mereka di tempat yang tepat.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <Button type="button" size="lg" onClick={() => onSelectPeran("dinkes", "petakan")}>
                 <Map className="size-4" aria-hidden="true" />
                 <span>Mulai sebagai Dinkes</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
+
               <Button
                 type="button"
                 variant="outline"
                 size="lg"
                 onClick={() => onSelectPeran("lapangan", "baca")}
               >
-                <Stethoscope className="size-4" aria-hidden="true" />
+                <Stethoscope className="size-4 text-[#964848]" aria-hidden="true" />
                 <span>Coba Lapangan (CAD)</span>
               </Button>
+
               <Button type="button" variant="secondary" size="lg" onClick={onStartTour}>
-                <Compass className="size-4" aria-hidden="true" />
+                <Compass className="size-4 text-[#964848]" aria-hidden="true" />
                 <span>Tur 2 menit</span>
               </Button>
             </div>
-          </div>
 
-          <div className="lg:col-span-5">
-            <HeroSiluetScan />
+            {/* Pesan kesembuhan editorial dalam kapsul Wine hangat (persis CTA bawah referensi) */}
+            <div className="hidden xl:inline-flex items-center gap-2 rounded-2xl bg-[#964848] px-4 py-2.5 text-xs font-medium text-white shadow-[0_10px_22px_-10px_rgba(150,72,72,0.5)]">
+              <span>Bila ditemukan &amp; diobati tepat waktu, TB dapat disembuhkan.</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* B-2: Empat KPI Nasional Bertanda Label */}
-      <section aria-labelledby="kpi-nasional-heading" className="space-y-3">
+      <section aria-labelledby="kpi-nasional-heading" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="kpi-nasional-heading" className="font-display text-xl font-bold text-[#063B4D]">
+            <div className="split-accent-bar mb-2.5 w-20" aria-hidden="true" />
+            <h2 id="kpi-nasional-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#3B1B22]">
               Potret Nasional TB Indonesia
             </h2>
-            <p className="text-xs text-[#466873]">
+            <p className="mt-0.5 text-xs text-[#6B484E]">
               Klik chip label asal di tiap kartu untuk melihat sumber dan seksi notebook.
             </p>
           </div>
@@ -314,7 +396,7 @@ export function BerandaView({
           <MetricTile
             large
             icon={ShieldCheck}
-            tone="primary"
+            tone="canopy"
             judul="Kasus ternotifikasi 2024"
             nilai={fmtInt(kpi.notifikasi_2024.v)}
             rentang={`Celah tak tercatat: ${fmtInt(kpi.celah_2024.v)} (${fmtInt(kpi.celah_2024.lo ?? 0)}–${fmtInt(kpi.celah_2024.hi ?? 0)})`}
@@ -355,18 +437,20 @@ export function BerandaView({
 
       {/* B-4: Strip "Jalan ke 2030" */}
       <section aria-labelledby="jalan-2030-heading">
-        <Card className="border-[#D5E6E5] bg-white">
+        <Card className="border-[#E3D0CA] bg-[#FFFDFC]">
           <CardHeader className="pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <TrendingDown className="size-5 text-[#C65A4B]" aria-hidden="true" />
-                <CardTitle id="jalan-2030-heading" className="font-display text-lg font-bold text-[#063B4D]">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#FEF3F3] text-[#84363C] ring-1 ring-[#C94D54]/25">
+                  <TrendingDown className="size-4.5" aria-hidden="true" />
+                </span>
+                <CardTitle id="jalan-2030-heading" className="font-display text-lg font-bold text-[#3B1B22]">
                   Jalan ke Eliminasi 2030: Butuh −25,6%/tahun, Tren Historis Masih +1,8%/tahun
                 </CardTitle>
               </div>
               <LabelAsal label="SIMULASI" sumber="Holt damped trend vs Perpres 67/2021" seksi="Seksi 15" klaimId="K-21" />
             </div>
-            <CardDescription className="text-xs text-[#466873]">
+            <CardDescription className="text-xs text-[#6B484E]">
               Bila tren berlanjut, insidensi 2030 diproyeksikan{" "}
               <AngkaBerlabel
                 nilai={`${fmtInt(tambahan.insidensi_2030_proj.v)}/100k`}
@@ -405,7 +489,7 @@ export function BerandaView({
             <div className="lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="flex h-[230px] items-center justify-center rounded-xl bg-[#F7FAF9] text-xs text-[#466873]">
+                  <div className="flex h-[230px] items-center justify-center rounded-2xl bg-[#F4E9E5] text-xs text-[#6B484E]">
                     Memuat grafik tren 2030...
                   </div>
                 }
@@ -429,36 +513,39 @@ export function BerandaView({
       </section>
 
       {/* B-3: Kartu Tiga Peran */}
-      <section aria-labelledby="pilih-peran-heading" className="space-y-3">
+      <section aria-labelledby="pilih-peran-heading" className="space-y-4">
         <div>
-          <h2 id="pilih-peran-heading" className="font-display text-xl font-bold text-[#063B4D]">
+          <div className="split-accent-bar mb-2.5 w-20" aria-hidden="true" />
+          <h2 id="pilih-peran-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#3B1B22]">
             Pilih Peran Kerja (Tanpa Login)
           </h2>
-          <p className="text-xs text-[#466873]">
+          <p className="mt-0.5 text-xs text-[#6B484E]">
             Setiap peran menjawab satu keputusan nyata — dari peta provinsi hingga triase rontgen di unit keliling.
           </p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <Card className="flex flex-col justify-between border-[#D5E6E5] bg-white transition-shadow hover:shadow-md">
+          <Card className="warm-surface-interactive flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-[#ECF8F7] text-[#075E68]">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#FCEAEB] text-[#84363C] ring-1 ring-[#964848]/22">
                   <Map className="size-5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#466873]">4 modul</span>
+                <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3137]">
+                  4 modul
+                </span>
               </div>
-              <CardTitle className="mt-2 font-display text-lg font-bold text-[#063B4D]">
+              <CardTitle className="mt-3 font-display text-lg font-bold text-[#3B1B22]">
                 Dinkes · Pengambil Keputusan
               </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-[#466873]">
+              <CardDescription className="text-xs leading-relaxed text-[#6B484E]">
                 &ldquo;Saat anggaran skrining aktif terbatas, ke mana unit rontgen dikirim agar kasus per rupiah maksimal?&rdquo;
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="space-y-3.5">
               <div className="flex flex-wrap gap-1.5 text-[11px]">
                 {["Petakan", "Prioritaskan", "Jadwalkan", "Lapor"].map((m) => (
-                  <span key={m} className="rounded-full bg-[#EEF6F5] px-2.5 py-0.5 font-medium text-[#063B4D]">
+                  <span key={m} className="rounded-full bg-[#F4E9E5] px-2.5 py-0.5 font-medium text-[#3B1B22]">
                     {m}
                   </span>
                 ))}
@@ -470,25 +557,27 @@ export function BerandaView({
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col justify-between border-[#D5E6E5] bg-white transition-shadow hover:shadow-md">
+          <Card className="warm-surface-interactive flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-[#FCF6EC] text-[#7A4A14]">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#EBF5F1] text-[#1D5245] ring-1 ring-[#286B5A]/24">
                   <Stethoscope className="size-5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#466873]">2 modul · AI lokal</span>
+                <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3137]">
+                  2 modul · AI lokal
+                </span>
               </div>
-              <CardTitle className="mt-2 font-display text-lg font-bold text-[#063B4D]">
+              <CardTitle className="mt-3 font-display text-lg font-bold text-[#3B1B22]">
                 Lapangan · Puskesmas, Radiografer &amp; Kader
               </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-[#466873]">
+              <CardDescription className="text-xs leading-relaxed text-[#6B484E]">
                 &ldquo;Saat skrining berlangsung, siapa yang harus dites TCM hari ini, dan siapa yang tertunda tindak lanjut?&rdquo;
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="space-y-3.5">
               <div className="flex flex-wrap gap-1.5 text-[11px]">
                 {["Baca (CAD ONNX)", "Lacak (Kaskade & Kader)"].map((m) => (
-                  <span key={m} className="rounded-full bg-[#EEF6F5] px-2.5 py-0.5 font-medium text-[#063B4D]">
+                  <span key={m} className="rounded-full bg-[#F4E9E5] px-2.5 py-0.5 font-medium text-[#3B1B22]">
                     {m}
                   </span>
                 ))}
@@ -500,25 +589,27 @@ export function BerandaView({
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col justify-between border-[#D5E6E5] bg-white transition-shadow hover:shadow-md">
+          <Card className="warm-surface-interactive flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-[#FBF0F7] text-[#8A1A5C]">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#F8EAF3] text-[#6B1F4D] ring-1 ring-[#862B62]/24">
                   <FlaskConical className="size-5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#466873]">7 tab audit</span>
+                <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3137]">
+                  7 tab audit
+                </span>
               </div>
-              <CardTitle className="mt-2 font-display text-lg font-bold text-[#063B4D]">
+              <CardTitle className="mt-3 font-display text-lg font-bold text-[#3B1B22]">
                 Lab Riset &amp; Audit
               </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-[#466873]">
+              <CardDescription className="text-xs leading-relaxed text-[#6B484E]">
                 &ldquo;Apakah angka, model transmisi, CEA, dan prototipe AI di aplikasi ini transparan dan bisa diverifikasi?&rdquo;
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="space-y-3.5">
               <div className="flex flex-wrap gap-1.5 text-[11px]">
                 {["Validasi CAD", "Register Klaim", "55 Parameter", "CEA & DAG"].map((m) => (
-                  <span key={m} className="rounded-full bg-[#EEF6F5] px-2.5 py-0.5 font-medium text-[#063B4D]">
+                  <span key={m} className="rounded-full bg-[#F4E9E5] px-2.5 py-0.5 font-medium text-[#3B1B22]">
                     {m}
                   </span>
                 ))}
@@ -532,51 +623,54 @@ export function BerandaView({
         </div>
       </section>
 
-      {/* Akrostik T·E·M·U (Design Brief §3.5 — selaras poster A3) */}
-      <section aria-labelledby="temu-stepper-heading" className="space-y-3">
-        <h2 id="temu-stepper-heading" className="font-display text-xl font-bold text-[#063B4D]">
-          Alur Kerja T·E·M·U (Selaras Poster A3)
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Akrostik T·E·M·U (Selaras Poster A3) */}
+      <section aria-labelledby="temu-stepper-heading" className="space-y-4">
+        <div>
+          <div className="split-accent-bar mb-2.5 w-20" aria-hidden="true" />
+          <h2 id="temu-stepper-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#3B1B22]">
+            Alur Kerja T·E·M·U (Selaras Poster A3)
+          </h2>
+        </div>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {TEMU_STEPS.map((st) => (
             <button
               key={st.huruf}
               type="button"
               onClick={() => onSelectPeran(st.peran, st.modul)}
-              className="group rounded-2xl border border-[#D5E6E5] bg-white p-4 text-left transition-all hover:border-[#0A8F9D] hover:shadow-xs cursor-pointer"
+              className="warm-surface warm-surface-interactive group rounded-[20px] p-4.5 text-left transition-[transform,box-shadow,border-color] duration-150 active:scale-[0.98] cursor-pointer"
             >
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#063B4D] font-display text-lg font-bold text-white group-hover:bg-[#0A8F9D] transition-colors">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#5A3137] font-display text-lg font-extrabold text-white transition-colors group-hover:bg-[#964848]">
                   {st.huruf}
                 </span>
                 <div>
-                  <div className="font-display text-sm font-bold text-[#063B4D]">{st.judul}</div>
-                  <div className="text-[11px] font-medium text-[#075E68]">{st.sub}</div>
+                  <div className="font-display text-sm font-bold text-[#3B1B22]">{st.judul}</div>
+                  <div className="text-[11px] font-semibold text-[#84363C]">{st.sub}</div>
                 </div>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#466873]">{st.desc}</p>
+              <p className="mt-3 text-xs leading-relaxed text-[#6B484E]">{st.desc}</p>
             </button>
           ))}
         </div>
       </section>
 
-      {/* B-5: Panel Ringkas "Tentang Data" & Batasan Jujur */}
+      {/* B-5: Panel Ringkas "Tentang Data" & Batasan Jujur + Signature Footer Bar */}
       <section
         aria-labelledby="tentang-data-ringkas"
-        className="rounded-2xl border border-[#D5E6E5] bg-white p-5"
+        className="warm-surface rounded-[22px] p-5 sm:p-6"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
-            <h2 id="tentang-data-ringkas" className="flex items-center gap-2 font-display text-base font-bold text-[#063B4D]">
-              <Info className="size-4 text-[#0A8F9D]" aria-hidden="true" />
+            <h2 id="tentang-data-ringkas" className="flex items-center gap-2 font-display text-base font-bold text-[#3B1B22]">
+              <Info className="size-4 text-[#964848]" aria-hidden="true" />
               <span>Tentang Data, Sumber Resmi &amp; Batasan Jujur</span>
             </h2>
-            <p className="max-w-3xl text-xs leading-relaxed text-[#466873]">
+            <p className="max-w-3xl text-xs leading-relaxed text-[#6B484E]">
               Seluruh angka agregat disinkronkan dari{" "}
-              <code className="font-mono text-[#063B4D]">CLAIMS_REGISTER_TB.md</code> ({data.klaim.length} klaim
+              <code className="font-mono text-[#3B1B22]">CLAIMS_REGISTER_TB.md</code> ({data.klaim.length} klaim
               terverifikasi otomatis saat build). Data individu pada modul Lacak bersifat{" "}
-              <strong>sintetis tanpa PII</strong>, dan model CAD dilatih pada dataset publik{" "}
-              <strong>TBX11K (CC BY 4.0)</strong> sebagai prototipe, bukan alat diagnosis klinis.
+              <strong className="text-[#3B1B22]">sintetis tanpa PII</strong>, dan model CAD dilatih pada dataset publik{" "}
+              <strong className="text-[#3B1B22]">TBX11K (CC BY 4.0)</strong> sebagai prototipe, bukan alat diagnosis klinis.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
@@ -587,6 +681,12 @@ export function BerandaView({
               Register Klaim
             </Button>
           </div>
+        </div>
+        <div className="mt-5 flex flex-col items-center gap-2 pt-3 border-t border-[#EFE2DD]">
+          <div className="split-accent-bar w-48" aria-hidden="true" />
+          <p className="font-mono text-[10.5px] text-[#6B484E]">
+            TEMU·TB · KIS ANAVA #21 UGM · Palet Editorial Pulmonologi
+          </p>
         </div>
       </section>
     </div>

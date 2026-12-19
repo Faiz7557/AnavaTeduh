@@ -14,7 +14,7 @@ export interface LabelAsalProps {
 }
 
 /**
- * Chip penanda asal data wajib di samping setiap angka (PRD §6, Design Brief §4, TRD §6).
+ * Chip penanda asal data wajib di samping setiap angka (PRD §6, Design Brief 2.0).
  * Klik untuk membuka popover berisi sumber, seksi notebook, dan makna label.
  */
 export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, className }: LabelAsalProps) {
@@ -52,31 +52,31 @@ export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, clas
           setOpen((v) => !v);
         }}
         className={cn(
-          "inline-flex items-center gap-1 rounded-full border font-mono font-semibold tracking-tight transition-colors cursor-pointer",
+          "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border font-mono font-semibold tracking-tight transition-[transform,background-color] duration-150 active:scale-[0.97] cursor-pointer",
           compact ? "px-1.5 py-0.5 text-[10px] leading-none" : "px-2 py-0.5 text-[11px] leading-tight",
           meta.badgeClass,
         )}
         title={`${meta.title}${sumber ? ` — ${sumber}` : ""}`}
       >
         <span>{meta.short}</span>
-        <Info className={compact ? "size-2.5 opacity-75" : "size-3 opacity-75"} aria-hidden="true" />
+        <Info className={compact ? "size-2.5 opacity-80" : "size-3 opacity-80"} aria-hidden="true" />
       </button>
 
       {open ? (
         <span
           role="dialog"
           aria-label={`Sumber label ${meta.title}`}
-          className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-[#D5E6E5] bg-white p-3 text-left text-xs text-[#063B4D] shadow-lg"
+          className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-2xl border border-[#E3D0CA] bg-[#FFFDFC] p-3 text-left text-xs text-[#3B1B22] shadow-[0_14px_34px_-10px_rgba(59,27,34,0.22)]"
         >
-          <span className="block font-display text-xs font-semibold text-[#063B4D]">{meta.title}</span>
-          <span className="mt-1 block text-[11px] leading-relaxed text-[#466873]">{meta.desc}</span>
+          <span className="block font-display text-xs font-bold text-[#3B1B22]">{meta.title}</span>
+          <span className="mt-1 block text-[11px] leading-relaxed text-[#6B484E]">{meta.desc}</span>
           {sumber ? (
-            <span className="mt-2 block border-t border-[#E3EEED] pt-1.5 text-[11px] text-[#063B4D]">
+            <span className="mt-2 block border-t border-[#EFE2DD] pt-1.5 text-[11px] text-[#3B1B22]">
               <strong>Sumber:</strong> {sumber}
             </span>
           ) : null}
           {seksi || klaimId ? (
-            <span className="mt-1 block font-mono text-[10px] text-[#466873]">
+            <span className="mt-1 block font-mono text-[10px] text-[#6B484E]">
               {seksi ? `Notebook: ${seksi}` : ""}
               {seksi && klaimId ? " · " : ""}
               {klaimId ? `Klaim ${klaimId}` : ""}

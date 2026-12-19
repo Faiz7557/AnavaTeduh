@@ -89,17 +89,17 @@ export function LaporModule({ data }: LaporModuleProps) {
             value: r.rasio_dx_notif,
             itemStyle: {
               color: r.tipe_celah.startsWith("Celah pelaporan")
-                ? TEMU_COLORS.mango
+                ? TEMU_COLORS.ochre
                 : r.tipe_celah.startsWith("Penemuan memadai")
-                  ? TEMU_COLORS.teal
+                  ? TEMU_COLORS.sage
                   : TEMU_COLORS.coral,
-              borderRadius: [0, 4, 4, 0],
+              borderRadius: [0, 5, 5, 0],
             },
           })),
           markLine: {
             silent: true,
             symbol: "none",
-            data: [{ xAxis: 1.2, lineStyle: { color: TEMU_COLORS.lagoon, type: "dashed" }, label: { formatter: "Ambang 1,2×" } }],
+            data: [{ xAxis: 1.2, lineStyle: { color: TEMU_COLORS.oxbloodDeep, type: "dashed" }, label: { formatter: "Ambang 1,2×" } }],
           },
         },
       ],
@@ -113,14 +113,14 @@ export function LaporModule({ data }: LaporModuleProps) {
     <div className="space-y-6">
       {/* D-10: Rasio 34 provinsi + daftar 8 provinsi celah pelaporan */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <Card className="border-[#D5E6E5] bg-white lg:col-span-8">
+        <Card className="lg:col-span-8">
           <CardHeader className="pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+                <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                   8 Provinsi Mengalami Celah Pelaporan: Sudah Terdiagnosis, Belum Tercatat di SITB
                 </CardTitle>
-                <CardDescription className="text-xs text-[#466873]">
+                <CardDescription className="text-xs text-[#6B484E]">
                   Rasio diagnosis dokter (SKI 2023 EBLUP) ÷ notifikasi proksi 2023 untuk 34 provinsi induk (nasional:{" "}
                   <AngkaBerlabel
                     nilai={`${fmtDec(data.nasional.tambahan.rasio_dx_notif_nasional.v, 2)}×`}
@@ -129,7 +129,7 @@ export function LaporModule({ data }: LaporModuleProps) {
                     seksi="Seksi 16a"
                     klaimId="K-25"
                   />
-                  ). Oranye = celah pelaporan (rasio ≥ 1,2× &amp; TC &lt; 90%).
+                  ). Okre = celah pelaporan (rasio ≥ 1,2× &amp; TC &lt; 90%).
                 </CardDescription>
               </div>
               <LabelAsal label="HASIL HITUNG TIM" sumber="Triangulasi SKI 2023 & Profil Kesehatan" seksi="Seksi 16a" compact />
@@ -148,8 +148,8 @@ export function LaporModule({ data }: LaporModuleProps) {
                 r.tipe_celah,
               ])}
             />
-            <p className="flex items-start gap-1.5 rounded-xl bg-[#EEF6F5] p-3 text-[11px] text-[#466873]">
-              <Info className="mt-0.5 size-3.5 shrink-0 text-[#063B4D]" aria-hidden="true" />
+            <p className="flex items-start gap-1.5 rounded-2xl bg-[#EFE2DD]/70 p-3 text-[11px] text-[#6B484E]">
+              <Info className="mt-0.5 size-3.5 shrink-0 text-[#3B1B22]" aria-hidden="true" />
               <span>
                 <strong>Catatan kejujuran:</strong> Rasio diagnosis/notifikasi adalah <em>indikator</em> (SKI mengukur
                 laporan diri diagnosis dokter ≤ 1 tahun), bukan angka <em>under-reporting</em> resmi.
@@ -159,16 +159,16 @@ export function LaporModule({ data }: LaporModuleProps) {
         </Card>
 
         {/* Daftar 8 provinsi celah pelaporan */}
-        <Card className="border-[#D5E6E5] bg-white lg:col-span-4">
-          <CardHeader className="border-b border-[#E3EEED] pb-3">
+        <Card className="lg:col-span-4">
+          <CardHeader className="border-b border-[#EFE2DD] pb-3">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#063B4D]">
-                <FileCheck className="size-4 text-[#D98A3A]" aria-hidden="true" />
+              <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#3B1B22]">
+                <FileCheck className="size-4 text-[#C97F2E]" aria-hidden="true" />
                 <span>8 Provinsi Celah Pelaporan</span>
               </CardTitle>
               <LabelAsal label="HASIL HITUNG TIM" sumber="Seksi 16a" klaimId="K-26" compact />
             </div>
-            <CardDescription className="text-xs text-[#466873]">
+            <CardDescription className="text-xs text-[#6B484E]">
               Prioritas intervensi: wajib lapor RS/klinik swasta (PPM) dan <em>bridging</em> otomatis ke SITB/SATUSEHAT.
             </CardDescription>
           </CardHeader>
@@ -177,14 +177,14 @@ export function LaporModule({ data }: LaporModuleProps) {
               <div
                 key={p.provinsi}
                 data-angka="true"
-                className="flex items-center justify-between rounded-xl border border-[#D98A3A]/30 bg-[#FCF6EC]/70 px-3 py-2.5 text-xs"
+                className="flex items-center justify-between rounded-2xl border border-[#C97F2E]/30 bg-[#FBF2E3]/80 px-3.5 py-2.5 text-xs"
               >
                 <div>
-                  <div className="font-semibold text-[#063B4D]">{p.provinsi}</div>
-                  <div className="text-[11px] text-[#466873]">TC 2022: {fmtDec(p.tc_2022, 1)}%</div>
+                  <div className="font-semibold text-[#3B1B22]">{p.provinsi}</div>
+                  <div className="text-[11px] text-[#6B484E]">TC 2022: {fmtDec(p.tc_2022, 1)}%</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono text-sm font-bold text-[#7A4A14]">{fmtDec(p.rasio_dx_notif, 2)}×</div>
+                  <div className="font-mono text-sm font-bold text-[#7A4610]">{fmtDec(p.rasio_dx_notif, 2)}×</div>
                   <LabelAsal label="HASIL HITUNG TIM" sumber="Seksi 16a" compact />
                 </div>
               </div>
@@ -194,14 +194,14 @@ export function LaporModule({ data }: LaporModuleProps) {
       </div>
 
       {/* D-11: Alur bridging SIMRS/klinik -> SITB + mock FHIR */}
-      <Card className="border-[#D5E6E5] bg-white">
+      <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                 Alur Bridging SIMRS / Klinik Swasta → SATUSEHAT &amp; SITB (Rancangan Pilot)
               </CardTitle>
-              <CardDescription className="text-xs text-[#466873]">
+              <CardDescription className="text-xs text-[#6B484E]">
                 Tidak ada koneksi SITB sungguhan di demo ini; payload di bawah adalah contoh kontrak FHIR R4 untuk fase pilot 2027–2028.
               </CardDescription>
             </div>
@@ -211,25 +211,25 @@ export function LaporModule({ data }: LaporModuleProps) {
         <CardContent className="space-y-4">
           <div className="grid gap-2.5 sm:grid-cols-5">
             {BRIDGING_STEPS.map((st, idx) => (
-              <div key={st.no} className="relative rounded-xl border border-[#D5E6E5] bg-[#F7FAF9] p-3 text-xs">
+              <div key={st.no} className="relative rounded-2xl border border-[#E3D0CA] bg-[#F4E9E5]/65 p-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#063B4D] font-mono text-[11px] font-bold text-white">
+                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#5A3137] font-mono text-[11px] font-bold text-white">
                     {st.no}
                   </span>
                   {idx < BRIDGING_STEPS.length - 1 ? (
-                    <ArrowRight className="hidden size-3.5 text-[#0A8F9D] sm:block" aria-hidden="true" />
+                    <ArrowRight className="hidden size-3.5 text-[#964848] sm:block" aria-hidden="true" />
                   ) : null}
                 </div>
-                <div className="mt-2 font-display font-semibold text-[#063B4D]">{st.judul}</div>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#466873]">{st.desc}</p>
+                <div className="mt-2 font-display font-bold text-[#3B1B22]">{st.judul}</div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#6B484E]">{st.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-xl border border-[#D5E6E5] bg-[#063B4D] p-4 text-white">
+          <div className="rounded-2xl border border-[#5A3137]/40 bg-[#3B1B22] p-4 text-[#FFFDFC] shadow-[0_12px_28px_-12px_rgba(59,27,34,0.35)]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
               <div className="flex items-center gap-2 text-xs font-semibold">
-                <Code2 className="size-4 text-[#4CC6C3]" aria-hidden="true" />
+                <Code2 className="size-4 text-[#FDB3B6]" aria-hidden="true" />
                 <span>Contoh Payload FHIR R4 (Mock)</span>
               </div>
               <div className="flex flex-wrap gap-1">
@@ -238,8 +238,8 @@ export function LaporModule({ data }: LaporModuleProps) {
                     key={res}
                     type="button"
                     onClick={() => setSelectedFhir(res)}
-                    className={`rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
-                      selectedFhir === res ? "bg-[#0A8F9D] text-white" : "bg-white/10 text-[#A6E3E0] hover:bg-white/20"
+                    className={`rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                      selectedFhir === res ? "bg-[#964848] text-white" : "bg-white/10 text-[#FDB3B6] hover:bg-white/20"
                     }`}
                   >
                     {res}
@@ -247,7 +247,7 @@ export function LaporModule({ data }: LaporModuleProps) {
                 ))}
               </div>
             </div>
-            <pre className="mt-3 overflow-x-auto font-mono text-[11px] leading-relaxed text-[#E6F4F4]">
+            <pre className="mt-3 overflow-x-auto font-mono text-[11px] leading-relaxed text-[#F4E9E5]">
               {JSON.stringify(MOCK_FHIR[selectedFhir], null, 2)}
             </pre>
           </div>
@@ -255,15 +255,15 @@ export function LaporModule({ data }: LaporModuleProps) {
       </Card>
 
       {/* D-12: Daftar fasilitas swasta sintetis (1 kab demo: Kab. Klaten 3310) */}
-      <Card className="border-[#D5E6E5] bg-white">
+      <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#063B4D]">
-                <Building2 className="size-4 text-[#0A8F9D]" aria-hidden="true" />
+              <CardTitle className="flex items-center gap-2 font-display text-base font-bold text-[#3B1B22]">
+                <Building2 className="size-4 text-[#964848]" aria-hidden="true" />
                 <span>Simulasi Status Pelaporan Fasilitas Swasta — Kab. Klaten (30 Faskes Fiktif)</span>
               </CardTitle>
-              <CardDescription className="text-xs text-[#466873]">
+              <CardDescription className="text-xs text-[#6B484E]">
                 Ilustrasi dasbor pemantauan PPM kabupaten: dari {fmtInt(totalDxSwasta)} kasus terdiagnosis fiktif,{" "}
                 {fmtInt(totalLapSwasta)} ({totalDxSwasta > 0 ? Math.round((100 * totalLapSwasta) / totalDxSwasta) : 0}%)
                 tercatat di SITB.
@@ -273,9 +273,9 @@ export function LaporModule({ data }: LaporModuleProps) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="max-h-72 overflow-auto rounded-xl border border-[#E3EEED]">
+          <div className="max-h-72 overflow-auto overscroll-contain rounded-2xl border border-[#E3D0CA]">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="sticky top-0 bg-[#EEF6F5] text-[#063B4D]">
+              <thead className="sticky top-0 bg-[#EFE2DD] text-[#3B1B22]">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Nama Fasilitas (Sintetis)</th>
                   <th className="px-2.5 py-2 font-semibold">Jenis</th>
@@ -284,25 +284,25 @@ export function LaporModule({ data }: LaporModuleProps) {
                   <th className="px-2.5 py-2 font-semibold text-right">Cakupan Lapor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EEED]">
+              <tbody className="divide-y divide-[#EFE2DD]">
                 {fasilitas.map((f, i) => {
                   const pct = f.didiagnosis_2024 > 0 ? Math.round((100 * f.dilaporkan_sitb_2024) / f.didiagnosis_2024) : 0;
                   return (
-                    <tr key={i} className="hover:bg-[#F7FAF9]">
-                      <td className="px-3 py-2 font-medium text-[#063B4D]">{f.nama_sintetis}</td>
-                      <td className="px-2.5 py-2 uppercase font-mono text-[11px] text-[#466873]">
+                    <tr key={i} className="hover:bg-[#FEF3F3]">
+                      <td className="px-3 py-2 font-medium text-[#3B1B22]">{f.nama_sintetis}</td>
+                      <td className="px-2.5 py-2 uppercase font-mono text-[11px] text-[#6B484E]">
                         {f.jenis.replace("_", " ")}
                       </td>
-                      <td className="px-2.5 py-2 text-right font-mono tabular-nums">{f.didiagnosis_2024}</td>
-                      <td className="px-2.5 py-2 text-right font-mono tabular-nums">{f.dilaporkan_sitb_2024}</td>
+                      <td className="px-2.5 py-2 text-right font-mono tabular-nums text-[#3B1B22]">{f.didiagnosis_2024}</td>
+                      <td className="px-2.5 py-2 text-right font-mono tabular-nums text-[#3B1B22]">{f.dilaporkan_sitb_2024}</td>
                       <td className="px-2.5 py-2 text-right">
                         <span
                           className={`inline-block rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold ${
                             pct < 50
-                              ? "bg-[#C65A4B]/15 text-[#8E2F23]"
+                              ? "bg-[#FEF3F3] text-[#84363C] ring-1 ring-[#C94D54]/28"
                               : pct < 80
-                                ? "bg-[#D98A3A]/16 text-[#7A4A14]"
-                                : "bg-[#0A8F9D]/14 text-[#075E68]"
+                                ? "bg-[#FBF2E3] text-[#7A4610] ring-1 ring-[#C97F2E]/30"
+                                : "bg-[#EBF5F1] text-[#1D5245] ring-1 ring-[#286B5A]/28"
                           }`}
                         >
                           {pct}%

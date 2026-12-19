@@ -4,8 +4,8 @@
   "description": "Dasbor keputusan Dinkes dan alat lapangan untuk menemukan kasus TB hilang, optimasi rute rontgen keliling, dan triase CAD lokal.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7FAF9",
-  "theme_color": "#063B4D",
+  "background_color": "#F4E9E5",
+  "theme_color": "#3B1B22",
   "lang": "id",
   "icons": [
     {

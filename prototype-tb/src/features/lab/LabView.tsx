@@ -37,7 +37,7 @@ const LAB_TABS: { id: LabModul; label: string; icon: typeof FlaskConical }[] = [
 export default function LabView({ data, modul, onChangeModul }: LabViewProps) {
   return (
     <div className="grid grid-cols-1 gap-5 pb-12 lg:grid-cols-12">
-      {/* Navigasi samping + R-8 Batasan Jujur selalu terlihat (App Flow §4.6) */}
+      {/* Navigasi samping + R-8 Batasan Jujur selalu terlihat */}
       <aside className="space-y-4 lg:col-span-3">
         <nav
           aria-label="Navigasi Lab Riset dan Audit"
@@ -53,10 +53,10 @@ export default function LabView({ data, modul, onChangeModul }: LabViewProps) {
                 aria-current={active ? "page" : undefined}
                 onClick={() => onChangeModul(t.id)}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer",
+                  "inline-flex shrink-0 items-center gap-2 rounded-2xl px-3.5 py-2.5 text-left text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.98] cursor-pointer",
                   active
-                    ? "bg-[#063B4D] text-white shadow-xs"
-                    : "bg-white text-[#466873] ring-1 ring-[#D5E6E5] hover:bg-[#EEF6F5] hover:text-[#063B4D]",
+                    ? "bg-[#5A3137] text-white shadow-[0_6px_16px_-6px_rgba(90,49,55,0.45)]"
+                    : "bg-[#FFFDFC] text-[#6B484E] ring-1 ring-[#E3D0CA] hover:bg-[#EFE2DD] hover:text-[#3B1B22]",
                 )}
               >
                 <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -69,13 +69,13 @@ export default function LabView({ data, modul, onChangeModul }: LabViewProps) {
         {/* R-8: Batasan Jujur selalu terlihat */}
         <section
           aria-label="Batasan jujur — daftar hal yang tidak boleh diklaim"
-          className="rounded-2xl border border-[#B8227B]/30 bg-[#FBF0F7]/75 p-4 text-xs"
+          className="rounded-[20px] border border-[#862B62]/28 bg-[#F8EAF3]/85 p-4 text-xs"
         >
-          <h2 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#8A1A5C]">
+          <h2 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#6B1F4D]">
             <ShieldAlert className="size-4 shrink-0" aria-hidden="true" />
             <span>Batasan Jujur (Tidak Boleh Diklaim)</span>
           </h2>
-          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[11px] leading-relaxed text-[#5C1A42]">
+          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[11px] leading-relaxed text-[#52183B]">
             {data.larangan_klaim.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}

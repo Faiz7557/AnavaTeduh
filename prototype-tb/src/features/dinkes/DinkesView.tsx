@@ -61,7 +61,7 @@ export default function DinkesView({
   return (
     <div className="space-y-5 pb-12">
       {/* Bilah tab modul Dinkes + tombol cetak PDF 1 halaman (D-13) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E6E5] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3D0CA] pb-3.5">
         <nav aria-label="Modul peran Dinkes" className="flex flex-wrap items-center gap-1.5">
           {MODULS.map((m) => {
             const Icon = m.icon;
@@ -73,10 +73,10 @@ export default function DinkesView({
                 aria-current={active ? "page" : undefined}
                 onClick={() => onChangeModul(m.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
                   active
-                    ? "bg-[#063B4D] text-white shadow-xs"
-                    : "bg-white text-[#466873] ring-1 ring-[#D5E6E5] hover:bg-[#EEF6F5] hover:text-[#063B4D]",
+                    ? "bg-[#5A3137] text-white shadow-[0_4px_12px_-4px_rgba(90,49,55,0.45)]"
+                    : "bg-[#FFFDFC] text-[#6B484E] ring-1 ring-[#E3D0CA] hover:bg-[#EFE2DD] hover:text-[#3B1B22]",
                 )}
               >
                 <Icon className="size-3.5" aria-hidden="true" />
@@ -93,14 +93,14 @@ export default function DinkesView({
           className="no-print"
           onClick={() => window.print()}
         >
-          <Printer className="size-3.5" aria-hidden="true" />
+          <Printer className="size-3.5 text-[#964848]" aria-hidden="true" />
           <span>Ringkasan kebijakan (PDF)</span>
         </Button>
       </div>
 
       {modul === "petakan" ? (
         geoErr ? (
-          <div className="rounded-xl border border-[#C65A4B]/30 bg-[#FDF2F0] p-4 text-xs text-[#8E2F23]">
+          <div className="rounded-2xl border border-[#C94D54]/35 bg-[#FEF3F3] p-4 text-xs text-[#84363C]">
             {geoErr}
           </div>
         ) : geojson ? (
@@ -115,7 +115,7 @@ export default function DinkesView({
             onGoLapor={() => onChangeModul("lapor")}
           />
         ) : (
-          <div className="rounded-2xl border border-[#D5E6E5] bg-white p-10 text-center text-xs text-[#466873]">
+          <div className="rounded-[20px] border border-[#E3D0CA] bg-[#FFFDFC] p-10 text-center text-xs text-[#6B484E]">
             Memuat peta 38 provinsi Indonesia...
           </div>
         )

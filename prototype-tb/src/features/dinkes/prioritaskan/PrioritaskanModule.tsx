@@ -140,19 +140,19 @@ export function PrioritaskanModule({
                 {
                   type: "line",
                   shape: { x1: lo[0], y1: lo[1], x2: hi[0], y2: hi[1] },
-                  style: { stroke: TEMU_COLORS.seafoam, lineWidth: 5 },
+                  style: { stroke: TEMU_COLORS.blushLeft, lineWidth: 5 },
                 },
                 {
                   type: "line",
                   shape: { x1: raw[0], y1: raw[1] - 5, x2: raw[0], y2: raw[1] + 5 },
-                  style: { stroke: TEMU_COLORS.lagoon, lineWidth: 1.8 },
+                  style: { stroke: TEMU_COLORS.oxbloodDeep, lineWidth: 1.8 },
                 },
                 {
                   type: "circle",
                   shape: { cx: post[0], cy: post[1], r: 4.5 },
                   style: {
-                    fill: isLow ? TEMU_COLORS.coral : TEMU_COLORS.teal,
-                    stroke: "#FFFFFF",
+                    fill: isLow ? TEMU_COLORS.coral : TEMU_COLORS.sage,
+                    stroke: "#FFFDFC",
                     lineWidth: 1.2,
                   },
                 },
@@ -165,7 +165,7 @@ export function PrioritaskanModule({
             symbol: "none",
             data: [
               { xAxis: 70, lineStyle: { color: TEMU_COLORS.coral, type: "dotted" }, label: { formatter: "70%" } },
-              { xAxis: 90, lineStyle: { color: TEMU_COLORS.lagoon, type: "dashed" }, label: { formatter: "Target 90%" } },
+              { xAxis: 90, lineStyle: { color: TEMU_COLORS.oxbloodDeep, type: "dashed" }, label: { formatter: "Target 90%" } },
             ],
           },
         },
@@ -173,7 +173,7 @@ export function PrioritaskanModule({
     };
   }, [displayRows]);
 
-  // D-5: Funnel plot 35 kab/kota dengan batas kontrol 95% dan 99,8% (identik Cell 22 notebook)
+  // D-5: Funnel plot 35 kab/kota dengan batas kontrol 95% dan 99,8%
   const funnelData = useMemo(() => {
     const E = data.jateng.map((k) => 0.9 * k.estimasi);
     const O = data.jateng.map((k) => k.penemuan);
@@ -232,7 +232,7 @@ export function PrioritaskanModule({
             `<strong>${d.name}</strong>`,
             `Target 90% (E): <b>${fmtInt(d.value?.[0] ?? 0)}</b> kasus`,
             `Rasio Notifikasi ÷ Target: <b>${fmtDec(d.value?.[1] ?? 0, 2)}</b> (TC ${fmtDec(d.tc ?? 0, 1)}%)`,
-            d.artefak ? `<span style="color:#B8227B">Artefak fasilitas kota (TC &gt; 100%)</span>` : "",
+            d.artefak ? `<span style="color:#862B62">Artefak fasilitas kota (TC &gt; 100%)</span>` : "",
           ]
             .filter(Boolean)
             .join("<br/>");
@@ -270,7 +270,7 @@ export function PrioritaskanModule({
           name: "Di atas batas 99,8% (cek artefak kota)",
           type: "scatter",
           symbolSize: 8,
-          itemStyle: { color: TEMU_COLORS.teal },
+          itemStyle: { color: TEMU_COLORS.sage },
           data: highPts,
         },
         {
@@ -278,7 +278,7 @@ export function PrioritaskanModule({
           type: "line",
           showSymbol: false,
           silent: true,
-          lineStyle: { color: TEMU_COLORS.lagoon, width: 1, type: "dashed" },
+          lineStyle: { color: TEMU_COLORS.oxbloodDeep, width: 1, type: "dashed" },
           data: funnelData.curvePts.map((c) => [c.e, c.lo95]),
         },
         {
@@ -287,7 +287,7 @@ export function PrioritaskanModule({
           showSymbol: false,
           silent: true,
           legendHoverLink: false,
-          lineStyle: { color: TEMU_COLORS.lagoon, width: 1, type: "dashed" },
+          lineStyle: { color: TEMU_COLORS.oxbloodDeep, width: 1, type: "dashed" },
           data: funnelData.curvePts.map((c) => [c.e, c.hi95]),
         },
         {
@@ -313,16 +313,16 @@ export function PrioritaskanModule({
   return (
     <div className="space-y-6">
       {/* D-6: Saklar Baca per Kawasan Solo Raya */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5E6E5] bg-white p-4">
+      <div className="warm-surface flex flex-wrap items-center justify-between gap-3 rounded-[20px] p-4 sm:p-5">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Layers className="size-4 text-[#0A8F9D]" aria-hidden="true" />
-            <h2 className="font-display text-base font-bold text-[#063B4D]">
+            <Layers className="size-4 text-[#964848]" aria-hidden="true" />
+            <h2 className="font-display text-base font-bold text-[#3B1B22]">
               7 Kab/Kota Jawa Tengah Nyata Tertinggal (P(TC &lt; 70%) ≥ 0,9), Bukan Noise Acak
             </h2>
             <LabelAsal label="HASIL HITUNG TIM" sumber="Posterior Poisson-Gamma hierarkis" seksi="Seksi 16b" klaimId="K-27" compact />
           </div>
-          <p className="text-xs text-[#466873]">
+          <p className="text-xs text-[#6B484E]">
             Notifikasi TB dicatat menurut lokasi faskes: kota ber-TC &gt; 100% (mis. Kota Surakarta, Kota Magelang, Kota
             Tegal) menerima pasien rujukan dari kabupaten sekitar. Uji dengan saklar kawasan Solo Raya di kanan.
           </p>
@@ -333,10 +333,10 @@ export function PrioritaskanModule({
           role="switch"
           aria-checked={gabungSoloRaya}
           onClick={() => setGabungSoloRaya((v) => !v)}
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] cursor-pointer ${
             gabungSoloRaya
-              ? "border-[#0A8F9D] bg-[#0A8F9D] text-white"
-              : "border-[#D5E6E5] bg-[#ECF5F4] text-[#063B4D] hover:bg-[#A6E3E0]/50"
+              ? "border-[#964848] bg-[#964848] text-white shadow-xs"
+              : "border-[#E3D0CA] bg-[#EFE2DD] text-[#3B1B22] hover:bg-[#FDE3E4]"
           }`}
         >
           <span>Baca per kawasan: Solo Raya (7 wil.)</span>
@@ -345,7 +345,7 @@ export function PrioritaskanModule({
       </div>
 
       {gabungSoloRaya ? (
-        <div className="rounded-xl border border-[#0A8F9D]/30 bg-[#ECF8F7] px-4 py-3 text-xs text-[#063B4D]">
+        <div className="rounded-2xl border border-[#286B5A]/30 bg-[#EBF5F1] px-4 py-3 text-xs text-[#3B1B22]">
           <strong>Efek lintas batas Solo Raya:</strong> Bila 7 wilayah ({soloStats.daftar.join(", ")}) digabung,
           TC kawasan menjadi{" "}
           <AngkaBerlabel
@@ -362,15 +362,15 @@ export function PrioritaskanModule({
 
       {/* D-4: Caterpillar Posterior Bayes + Kartu Detail Kab/Kota */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <Card className="border-[#D5E6E5] bg-white lg:col-span-8">
+        <Card className="lg:col-span-8">
           <CardHeader className="pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+                <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                   Klaten Menemukan 30% Kasus, Terendah di Jawa Tengah — Posterior Bayes 90% CrI
                 </CardTitle>
-                <CardDescription className="text-xs text-[#466873]">
-                  Titik merah = P(TC &lt; 70%) ≥ 90% ({nTertinggal} kab). Garis vertikal kecil = TC mentah (dipotong di
+                <CardDescription className="text-xs text-[#6B484E]">
+                  Titik koral = P(TC &lt; 70%) ≥ 90% ({nTertinggal} kab). Garis vertikal kecil = TC mentah (dipotong di
                   160%). Klik baris mana saja untuk melihat detail.
                 </CardDescription>
               </div>
@@ -402,34 +402,34 @@ export function PrioritaskanModule({
         </Card>
 
         {/* Kartu detail kab/kota */}
-        <Card className="flex flex-col justify-between border-[#D5E6E5] bg-white lg:col-span-4">
-          <CardHeader className="border-b border-[#E3EEED] pb-3">
+        <Card className="flex flex-col justify-between lg:col-span-4">
+          <CardHeader className="border-b border-[#EFE2DD] pb-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold text-[#466873]">
+              <span className="font-mono text-[11px] font-semibold text-[#6B484E]">
                 Kode BPS {activeKab.kode_bps}
               </span>
               {activeKab.artefak_kota ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#B8227B]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#8A1A5C]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F8EAF3] px-2.5 py-0.5 text-[10px] font-semibold text-[#6B1F4D] ring-1 ring-[#862B62]/25">
                   <AlertCircle className="size-3" aria-hidden="true" />
                   Artefak kota (TC &gt; 100%)
                 </span>
               ) : activeKab.p_tc_lt70 >= 0.9 ? (
-                <span className="rounded-full bg-[#C65A4B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#8E2F23]">
+                <span className="rounded-full bg-[#FEF3F3] px-2.5 py-0.5 text-[10px] font-semibold text-[#84363C] ring-1 ring-[#C94D54]/28">
                   Prioritas tinggi · P(TC&lt;70%) ≥ 0,9
                 </span>
               ) : null}
             </div>
-            <CardTitle className="mt-1 font-display text-2xl font-bold text-[#063B4D]">
+            <CardTitle className="mt-1 font-display text-2xl font-extrabold text-[#3B1B22]">
               {activeKab.kab_kota}
             </CardTitle>
-            <CardDescription className="text-xs text-[#466873]">
+            <CardDescription className="text-xs text-[#6B484E]">
               Pilih kab/kota lain:
             </CardDescription>
             <select
               aria-label="Pilih kabupaten atau kota Jawa Tengah"
               value={activeKab.kab_kota}
               onChange={(e) => onSelectKab(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#CFE2E1] bg-[#F7FAF9] px-2.5 py-2 text-xs font-medium text-[#063B4D]"
+              className="mt-1 w-full rounded-xl border border-[#967270] bg-[#F4E9E5]/60 px-3 py-2 text-base sm:text-xs font-semibold text-[#3B1B22]"
             >
               {displayRows.map((k) => (
                 <option key={k.kab_kota} value={k.kab_kota}>
@@ -441,71 +441,71 @@ export function PrioritaskanModule({
 
           <CardContent className="flex-1 space-y-3.5 pt-4 text-xs">
             <div className="grid grid-cols-2 gap-2.5">
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">TC mentah</span>
+                  <span className="text-[11px] text-[#6B484E]">TC mentah</span>
                   <LabelAsal label="DATA RESMI" sumber="Portal Data Jateng 2024" compact />
                 </div>
-                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#3B1B22]">
                   {fmtDec(activeKab.tc_mentah, 1)}%
                 </div>
               </div>
 
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">Posterior Bayes</span>
+                  <span className="text-[11px] text-[#6B484E]">Posterior Bayes</span>
                   <LabelAsal label="HASIL HITUNG TIM" sumber="Poisson-Gamma 90% CrI" seksi="Seksi 16b" compact />
                 </div>
-                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#3B1B22]">
                   {fmtDec(activeKab.tc_post, 1)}%
                 </div>
-                <div className="font-mono text-[10px] text-[#466873]">
+                <div className="font-mono text-[10px] text-[#6B484E]">
                   CrI {fmtDec(activeKab.tc_lo, 1)}–{fmtDec(activeKab.tc_hi, 1)}%
                 </div>
               </div>
 
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">Estimasi / Ditemukan</span>
+                  <span className="text-[11px] text-[#6B484E]">Estimasi / Ditemukan</span>
                   <LabelAsal label="DATA RESMI" sumber="Portal Data Jateng 2024" compact />
                 </div>
-                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#3B1B22]">
                   {fmtInt(activeKab.estimasi)} / {fmtInt(activeKab.penemuan)}
                 </div>
               </div>
 
-              <div data-angka="true" className="rounded-xl border border-[#E3EEED] bg-[#F7FAF9] p-3">
+              <div data-angka="true" className="rounded-2xl border border-[#EFE2DD] bg-[#F4E9E5]/60 p-3">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[11px] text-[#466873]">Kasus hilang</span>
+                  <span className="text-[11px] text-[#6B484E]">Kasus hilang</span>
                   <LabelAsal label="HASIL HITUNG TIM" sumber="max(estimasi − penemuan, 0)" seksi="Seksi 11" compact />
                 </div>
-                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#063B4D]">
+                <div className="mt-1 font-mono text-lg font-bold tabular-nums text-[#3B1B22]">
                   {fmtInt(Math.max(0, activeKab.estimasi - activeKab.penemuan))}
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E3EEED] p-3 space-y-1">
+            <div className="rounded-2xl border border-[#EFE2DD] p-3 space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-[#466873]">P(TC &lt; 70%):</span>
-                <span className="font-mono font-bold text-[#063B4D]">
+                <span className="text-[#6B484E]">P(TC &lt; 70%):</span>
+                <span className="font-mono font-bold text-[#3B1B22]">
                   {(activeKab.p_tc_lt70 * 100).toFixed(1)}%
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#466873]">Penduduk 2024 (BPS):</span>
-                <span className="font-mono font-semibold text-[#063B4D]">{fmtInt(activeKab.penduduk)}</span>
+                <span className="text-[#6B484E]">Penduduk 2024 (BPS):</span>
+                <span className="font-mono font-semibold text-[#3B1B22]">{fmtInt(activeKab.penduduk)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#466873]">Alokasi bawaan (4×220 hr):</span>
-                <span className="font-mono font-semibold text-[#063B4D]">
+                <span className="text-[#6B484E]">Alokasi bawaan (4×220 hr):</span>
+                <span className="font-mono font-semibold text-[#3B1B22]">
                   {activeKab.hari_optimal} hari-unit (±{fmtInt(activeKab.kasus_ditemukan_opt)} kasus)
                 </span>
               </div>
             </div>
 
             {activeKab.artefak_kota ? (
-              <p className="rounded-xl border border-[#B8227B]/25 bg-[#FBF0F7] p-3 text-[11px] leading-relaxed text-[#5C1A42]">
+              <p className="rounded-2xl border border-[#862B62]/28 bg-[#F8EAF3] p-3 text-[11px] leading-relaxed text-[#52183B]">
                 <strong>Catatan artefak pencatatan:</strong> TC &gt; 100% di wilayah kota besar lazim terjadi karena
                 pasien dari kabupaten sekitar berobat di RS rujukan kota, lalu tercatat pada faskes kota.
               </p>
@@ -521,15 +521,15 @@ export function PrioritaskanModule({
       </div>
 
       {/* D-5: Funnel Plot 35 Kab/Kota */}
-      <Card className="border-[#D5E6E5] bg-white">
+      <Card>
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#063B4D]">
+              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
                 Funnel Plot 35 Kab/Kota Jateng: Memisahkan Kinerja Nyata dari Variasi Acak (φ = {fmtDec(funnelData.phi, 1)})
               </CardTitle>
-              <CardDescription className="text-xs text-[#466873]">
-                Batas kontrol 95% (putus-putus) dan 99,8% (titik-titik) disesuaikan dengan overdispersi φ. Titik merah
+              <CardDescription className="text-xs text-[#6B484E]">
+                Batas kontrol 95% (putus-putus) dan 99,8% (titik-titik) disesuaikan dengan overdispersi φ. Titik koral
                 berada nyata di bawah batas 99,8%.
               </CardDescription>
             </div>
