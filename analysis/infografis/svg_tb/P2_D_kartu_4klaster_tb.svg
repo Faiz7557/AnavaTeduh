@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="986.4pt" height="273.6pt" viewBox="0 0 986.4 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T09:22:19.998531</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 273.6 
+L 986.4 273.6 
+L 986.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.36948 70.704 
+L 15.877918 70.704 
+L 15.877918 22.752 
+L 9.36948 22.752 
+z
+" style="fill: #c83e4d; stroke: #c83e4d; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="21.301617" y="29.232" transform="rotate(-0 21.301617 29.232)">Klaster 1 (Prioritas Skrining)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="21.301617" y="49.968" transform="rotate(-0 21.301617 49.968)">Penemuan Rendah, Obat Baik</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="21.301617" y="70.704" transform="rotate(-0 21.301617 70.704)">25 prov · 40,8% penduduk (9 kaya-hilang)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="10.454219" y="113.197875" transform="rotate(-0 10.454219 113.197875)">Porsi hilang</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m1474fe939c" d="M 0 4.062019 
+C 1.07726 4.062019 2.110543 3.634019 2.872281 2.872281 
+C 3.634019 2.110543 4.062019 1.07726 4.062019 0 
+C 4.062019 -1.07726 3.634019 -2.110543 2.872281 -2.872281 
+C 2.110543 -3.634019 1.07726 -4.062019 0 -4.062019 
+C -1.07726 -4.062019 -2.110543 -3.634019 -2.872281 -2.872281 
+C -3.634019 -2.110543 -4.062019 -1.07726 -4.062019 0 
+C -4.062019 1.07726 -3.634019 2.110543 -2.872281 2.872281 
+C -2.110543 3.634019 -1.07726 4.062019 0 4.062019 
+z
+" style="stroke: #c83e4d"/>
+    </defs>
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="127.606117" y="110.88" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="141.056891" y="110.88" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="154.507664" y="110.88" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="m0bdeec5c8d" d="M 0 4.062019 
+C 1.07726 4.062019 2.110543 3.634019 2.872281 2.872281 
+C 3.634019 2.110543 4.062019 1.07726 4.062019 0 
+C 4.062019 -1.07726 3.634019 -2.110543 2.872281 -2.872281 
+C 2.110543 -3.634019 1.07726 -4.062019 0 -4.062019 
+C -1.07726 -4.062019 -2.110543 -3.634019 -2.872281 -2.872281 
+C -3.634019 -2.110543 -4.062019 -1.07726 -4.062019 0 
+C -4.062019 1.07726 -3.634019 2.110543 -2.872281 2.872281 
+C -2.110543 3.634019 -1.07726 4.062019 0 4.062019 
+z
+" style="stroke: #dce3ea"/>
+    </defs>
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="167.958438" y="110.88" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="186.182066" y="113.280656" transform="rotate(-0 186.182066 113.280656)">35%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="10.454219" y="145.597875" transform="rotate(-0 10.454219 145.597875)">TC 2025</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="127.606117" y="143.28" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="141.056891" y="143.28" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="154.507664" y="143.28" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="167.958438" y="143.28" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="186.182066" y="145.680656" transform="rotate(-0 186.182066 145.680656)">65%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="10.454219" y="177.997875" transform="rotate(-0 10.454219 177.997875)">TSR 2025</text>
+   </g>
+   <g id="PathCollection_9">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="127.606117" y="175.68" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_10">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="141.056891" y="175.68" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_11">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="154.507664" y="175.68" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_12">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="167.958438" y="175.68" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="186.182066" y="178.080656" transform="rotate(-0 186.182066 178.080656)">84%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="10.454219" y="210.397875" transform="rotate(-0 10.454219 210.397875)">Sembuh /100</text>
+   </g>
+   <g id="PathCollection_13">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="127.606117" y="208.08" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_14">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="141.056891" y="208.08" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_15">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="154.507664" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="167.958438" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="186.182066" y="210.480656" transform="rotate(-0 186.182066 210.480656)">56</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="10.454219" y="242.797875" transform="rotate(-0 10.454219 242.797875)">IPM 2025</text>
+   </g>
+   <g id="PathCollection_17">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="127.606117" y="240.48" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_18">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="141.056891" y="240.48" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_19">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m1474fe939c" x="154.507664" y="240.48" style="fill: #c83e4d; stroke: #c83e4d"/>
+    </g>
+   </g>
+   <g id="PathCollection_20">
+    <g clip-path="url(#p528e7b5a21)">
+     <use xlink:href="#m0bdeec5c8d" x="167.958438" y="240.48" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="186.182066" y="242.880656" transform="rotate(-0 186.182066 242.880656)">74,9</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_3">
+    <path d="M 257.437694 70.704 
+L 263.946133 70.704 
+L 263.946133 22.752 
+L 257.437694 22.752 
+z
+" style="fill: #0e7c86; stroke: #0e7c86; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="269.369832" y="29.232" transform="rotate(-0 269.369832 29.232)">Klaster 2 (Jawa–Bali)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="269.369832" y="49.968" transform="rotate(-0 269.369832 49.968)">Penemuan Tinggi</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="269.369832" y="70.704" transform="rotate(-0 269.369832 70.704)">7 prov · 57,1% penduduk (volume tinggi)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="258.522434" y="113.197875" transform="rotate(-0 258.522434 113.197875)">Porsi hilang</text>
+   </g>
+   <g id="PathCollection_21">
+    <defs>
+     <path id="m4b025923b0" d="M 0 4.062019 
+C 1.07726 4.062019 2.110543 3.634019 2.872281 2.872281 
+C 3.634019 2.110543 4.062019 1.07726 4.062019 0 
+C 4.062019 -1.07726 3.634019 -2.110543 2.872281 -2.872281 
+C 2.110543 -3.634019 1.07726 -4.062019 0 -4.062019 
+C -1.07726 -4.062019 -2.110543 -3.634019 -2.872281 -2.872281 
+C -3.634019 -2.110543 -4.062019 -1.07726 -4.062019 0 
+C -4.062019 1.07726 -3.634019 2.110543 -2.872281 2.872281 
+C -2.110543 3.634019 -1.07726 4.062019 0 4.062019 
+z
+" style="stroke: #0e7c86"/>
+    </defs>
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="375.674332" y="110.88" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_22">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m0bdeec5c8d" x="389.125105" y="110.88" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_23">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m0bdeec5c8d" x="402.575879" y="110.88" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_24">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m0bdeec5c8d" x="416.026652" y="110.88" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="434.250281" y="113.280656" transform="rotate(-0 434.250281 113.280656)">16%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="258.522434" y="145.597875" transform="rotate(-0 258.522434 145.597875)">TC 2025</text>
+   </g>
+   <g id="PathCollection_25">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="375.674332" y="143.28" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_26">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="389.125105" y="143.28" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_27">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="402.575879" y="143.28" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_28">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="416.026652" y="143.28" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="434.250281" y="145.680656" transform="rotate(-0 434.250281 145.680656)">84%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="258.522434" y="177.997875" transform="rotate(-0 258.522434 177.997875)">TSR 2025</text>
+   </g>
+   <g id="PathCollection_29">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="375.674332" y="175.68" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_30">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="389.125105" y="175.68" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_31">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="402.575879" y="175.68" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_32">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="416.026652" y="175.68" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="434.250281" y="178.080656" transform="rotate(-0 434.250281 178.080656)">86%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="258.522434" y="210.397875" transform="rotate(-0 258.522434 210.397875)">Sembuh /100</text>
+   </g>
+   <g id="PathCollection_33">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="375.674332" y="208.08" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_34">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="389.125105" y="208.08" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_35">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="402.575879" y="208.08" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_36">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="416.026652" y="208.08" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="434.250281" y="210.480656" transform="rotate(-0 434.250281 210.480656)">68</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="258.522434" y="242.797875" transform="rotate(-0 258.522434 242.797875)">IPM 2025</text>
+   </g>
+   <g id="PathCollection_37">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="375.674332" y="240.48" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_38">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="389.125105" y="240.48" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_39">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="402.575879" y="240.48" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="PathCollection_40">
+    <g clip-path="url(#p705d543f44)">
+     <use xlink:href="#m4b025923b0" x="416.026652" y="240.48" style="fill: #0e7c86; stroke: #0e7c86"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="434.250281" y="242.880656" transform="rotate(-0 434.250281 242.880656)">77,3</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_4">
+    <path d="M 505.505908 70.704 
+L 512.014347 70.704 
+L 512.014347 22.752 
+L 505.505908 22.752 
+z
+" style="fill: #d9822b; stroke: #d9822b; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="517.438046" y="29.232" transform="rotate(-0 517.438046 29.232)">Klaster 3 (Tanah Papua)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="517.438046" y="49.968" transform="rotate(-0 517.438046 49.968)">Terpencil–Miskin</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="517.438046" y="70.704" transform="rotate(-0 517.438046 70.704)">5 prov · 1,5% penduduk (fokus retensi)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="506.590648" y="113.197875" transform="rotate(-0 506.590648 113.197875)">Porsi hilang</text>
+   </g>
+   <g id="PathCollection_41">
+    <defs>
+     <path id="ma22c2e2a3a" d="M 0 4.062019 
+C 1.07726 4.062019 2.110543 3.634019 2.872281 2.872281 
+C 3.634019 2.110543 4.062019 1.07726 4.062019 0 
+C 4.062019 -1.07726 3.634019 -2.110543 2.872281 -2.872281 
+C 2.110543 -3.634019 1.07726 -4.062019 0 -4.062019 
+C -1.07726 -4.062019 -2.110543 -3.634019 -2.872281 -2.872281 
+C -3.634019 -2.110543 -4.062019 -1.07726 -4.062019 0 
+C -4.062019 1.07726 -3.634019 2.110543 -2.872281 2.872281 
+C -2.110543 3.634019 -1.07726 4.062019 0 4.062019 
+z
+" style="stroke: #d9822b"/>
+    </defs>
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="623.742546" y="110.88" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_42">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="637.193319" y="110.88" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_43">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="650.644093" y="110.88" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_44">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="664.094866" y="110.88" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="682.318495" y="113.280656" transform="rotate(-0 682.318495 113.280656)">19%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="506.590648" y="145.597875" transform="rotate(-0 506.590648 145.597875)">TC 2025</text>
+   </g>
+   <g id="PathCollection_45">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="623.742546" y="143.28" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_46">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="637.193319" y="143.28" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_47">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="650.644093" y="143.28" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_48">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="664.094866" y="143.28" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="682.318495" y="145.680656" transform="rotate(-0 682.318495 145.680656)">81%</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="506.590648" y="177.997875" transform="rotate(-0 506.590648 177.997875)">TSR 2025</text>
+   </g>
+   <g id="PathCollection_49">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="623.742546" y="175.68" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_50">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="637.193319" y="175.68" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_51">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="650.644093" y="175.68" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_52">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="664.094866" y="175.68" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="682.318495" y="178.080656" transform="rotate(-0 682.318495 178.080656)">75%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="506.590648" y="210.397875" transform="rotate(-0 506.590648 210.397875)">Sembuh /100</text>
+   </g>
+   <g id="PathCollection_53">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="623.742546" y="208.08" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_54">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="637.193319" y="208.08" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_55">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="650.644093" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_56">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="664.094866" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="682.318495" y="210.480656" transform="rotate(-0 682.318495 210.480656)">55</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="506.590648" y="242.797875" transform="rotate(-0 506.590648 242.797875)">IPM 2025</text>
+   </g>
+   <g id="PathCollection_57">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="623.742546" y="240.48" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_58">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#ma22c2e2a3a" x="637.193319" y="240.48" style="fill: #d9822b; stroke: #d9822b"/>
+    </g>
+   </g>
+   <g id="PathCollection_59">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="650.644093" y="240.48" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_60">
+    <g clip-path="url(#p85cdcccaf5)">
+     <use xlink:href="#m0bdeec5c8d" x="664.094866" y="240.48" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="682.318495" y="242.880656" transform="rotate(-0 682.318495 242.880656)">69,5</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_5">
+    <path d="M 753.574122 70.704 
+L 760.082561 70.704 
+L 760.082561 22.752 
+L 753.574122 22.752 
+z
+" style="fill: #7f1d1d; stroke: #7f1d1d; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="765.50626" y="29.232" transform="rotate(-0 765.50626 29.232)">Klaster 4 (Paket Ganda)</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="765.50626" y="49.968" transform="rotate(-0 765.50626 49.968)">Dua Celah Ekstrem</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="765.50626" y="70.704" transform="rotate(-0 765.50626 70.704)">1 prov (Papua Peg.) · 0,5% penduduk</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="754.658862" y="113.197875" transform="rotate(-0 754.658862 113.197875)">Porsi hilang</text>
+   </g>
+   <g id="PathCollection_61">
+    <defs>
+     <path id="m6a09421a1a" d="M 0 4.062019 
+C 1.07726 4.062019 2.110543 3.634019 2.872281 2.872281 
+C 3.634019 2.110543 4.062019 1.07726 4.062019 0 
+C 4.062019 -1.07726 3.634019 -2.110543 2.872281 -2.872281 
+C 2.110543 -3.634019 1.07726 -4.062019 0 -4.062019 
+C -1.07726 -4.062019 -2.110543 -3.634019 -2.872281 -2.872281 
+C -3.634019 -2.110543 -4.062019 -1.07726 -4.062019 0 
+C -4.062019 1.07726 -3.634019 2.110543 -2.872281 2.872281 
+C -2.110543 3.634019 -1.07726 4.062019 0 4.062019 
+z
+" style="stroke: #7f1d1d"/>
+    </defs>
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="871.81076" y="110.88" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_62">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="885.261534" y="110.88" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_63">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="898.712307" y="110.88" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_64">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="912.163081" y="110.88" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="930.386709" y="113.280656" transform="rotate(-0 930.386709 113.280656)">59%</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="754.658862" y="145.597875" transform="rotate(-0 754.658862 145.597875)">TC 2025</text>
+   </g>
+   <g id="PathCollection_65">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="871.81076" y="143.28" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_66">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="885.261534" y="143.28" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_67">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="898.712307" y="143.28" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_68">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="912.163081" y="143.28" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="930.386709" y="145.680656" transform="rotate(-0 930.386709 145.680656)">41%</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="754.658862" y="177.997875" transform="rotate(-0 754.658862 177.997875)">TSR 2025</text>
+   </g>
+   <g id="PathCollection_69">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="871.81076" y="175.68" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_70">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="885.261534" y="175.68" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_71">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="898.712307" y="175.68" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_72">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="912.163081" y="175.68" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="930.386709" y="178.080656" transform="rotate(-0 930.386709 178.080656)">56%</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="754.658862" y="210.397875" transform="rotate(-0 754.658862 210.397875)">Sembuh /100</text>
+   </g>
+   <g id="PathCollection_73">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="871.81076" y="208.08" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_74">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="885.261534" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_75">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="898.712307" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_76">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="912.163081" y="208.08" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="930.386709" y="210.480656" transform="rotate(-0 930.386709 210.480656)">23</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="754.658862" y="242.797875" transform="rotate(-0 754.658862 242.797875)">IPM 2025</text>
+   </g>
+   <g id="PathCollection_77">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m6a09421a1a" x="871.81076" y="240.48" style="fill: #7f1d1d; stroke: #7f1d1d"/>
+    </g>
+   </g>
+   <g id="PathCollection_78">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="885.261534" y="240.48" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_79">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="898.712307" y="240.48" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="PathCollection_80">
+    <g clip-path="url(#p616a469b9d)">
+     <use xlink:href="#m0bdeec5c8d" x="912.163081" y="240.48" style="fill: #dce3ea; stroke: #dce3ea"/>
+    </g>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="930.386709" y="242.880656" transform="rotate(-0 930.386709 242.880656)">54,9</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p528e7b5a21">
+   <rect x="7.2" y="7.2" width="227.795357" height="259.2"/>
+  </clipPath>
+  <clipPath id="p705d543f44">
+   <rect x="255.268214" y="7.2" width="227.795357" height="259.2"/>
+  </clipPath>
+  <clipPath id="p85cdcccaf5">
+   <rect x="503.336429" y="7.2" width="227.795357" height="259.2"/>
+  </clipPath>
+  <clipPath id="p616a469b9d">
+   <rect x="751.404643" y="7.2" width="227.795357" height="259.2"/>
+  </clipPath>
+ </defs>
+</svg>

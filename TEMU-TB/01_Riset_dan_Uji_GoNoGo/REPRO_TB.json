@@ -1,0 +1,29 @@
+{
+ "seed_rng": 20261219,
+ "python": "3.13.7",
+ "pustaka": {
+  "numpy": "2.2.6",
+  "pandas": "2.3.2",
+  "scipy": "1.16.2",
+  "statsmodels": "0.14.5",
+  "sklearn": "1.7.1",
+  "geopandas": "1.1.1",
+  "esda": "2.7.1",
+  "networkx": "3.5"
+ },
+ "sha256_16": {
+  "data/processed/tb_jateng_kabkota_2024.csv": "eaf8d40fed380825",
+  "data/processed/tb_ski2023_prov_38.csv": "1c74a3fabb240b76",
+  "data/processed/tb_who_idn_2000_2024.csv": "b135d0451ce81d49",
+  "data/raw_gonogo/tb/bps_jateng_penduduk_kabkota_2024.csv": "79c0b8ca18352422",
+  "data/raw_gonogo/tb/bps_tbc_prov_2024_2025.csv": "ce377be344f76086",
+  "data/raw_gonogo/tb/jateng_tbc_kabkota_2024.csv": "9ed9581d6cdd5de5",
+  "data/raw_gonogo/tb/parameter_literatur_tb.csv": "81e0c249ed305c78",
+  "data/raw_gonogo/tb/profil2022_tb_prov_34.csv": "ab4cbfc00fd724a2",
+  "data/raw_gonogo/tb/who_tb_age_sex_rf.csv": "fe1c3728bbad5d25",
+  "data/raw_gonogo/tb/who_tb_estimates.csv": "6849d50d91579eae",
+  "data/raw_gonogo/tb/who_tb_notifications.csv": "edd2e53898d078e1",
+  "data/shared/bps_provinsi_38_indicators.csv": "6794c079fd3bbad5",
+  "data/shared/master_wilayah_38.csv": "dd60397293cbacf4"
+ }
+}

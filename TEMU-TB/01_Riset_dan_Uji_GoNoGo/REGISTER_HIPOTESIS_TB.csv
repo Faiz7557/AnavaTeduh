@@ -1,0 +1,17 @@
+id,hipotesis,uji,p,status,q_BH_semua,p_Holm_konfirmatori,signifikan_q<0.10
+H1,TC berbeda antarwilayah (Jawa/luar Jawa/Papua),Kruskal-Wallis,0.008568401212362804,pra-spesifikasi,0.06854720969890243,0.03427360484945122,True
+H2a,TC berkorelasi dengan kemiskinan,Spearman,0.5004951751954754,pra-spesifikasi,0.6673269002606338,1.0,False
+H2b,TC berkorelasi dengan IPM,Spearman,0.8523460614968671,pra-spesifikasi,0.9097832213417882,1.0,False
+H3,TC berkorelasi dengan TSR,Spearman,0.9097832213417882,pra-spesifikasi,0.9097832213417882,1.0,False
+H4,Peringkat TC stabil 2024-2025,Spearman,1.64881409796818e-20,pra-spesifikasi,2.638102556749088e-19,8.244070489840901e-20,True
+E1,TC vs log kepadatan,Spearman,0.33934532747490376,eksploratori,0.6032805821776067,,False
+E2,TC vs DM terdiagnosis,Spearman,0.10373388395236463,eksploratori,0.27662369053963903,,False
+E3,TC vs merokok,Spearman,0.2874998223464276,eksploratori,0.5749996446928552,,False
+E4,TC vs prevalensi TBC dx SKI,Spearman,0.08609957614673662,eksploratori,0.27662369053963903,,False
+E5,Autokorelasi spasial porsi hilang,Moran's I (permutasi),0.044,eksploratori,0.23466666666666666,,False
+E6,TC 2022 vs rasio diagnosis/notifikasi,Spearman,0.5674463314541192,eksploratori,0.6983954848666082,,False
+E7,TC vs PAF diabetes,Spearman,0.10373388395236463,eksploratori,0.27662369053963903,,False
+G1,Fractional logit: p0,GLM HC1,0.8641547972593526,eksploratori,0.9097832213417882,,False
+G2,Fractional logit: log_kepadatan,GLM HC1,0.459476108611362,eksploratori,0.6673269002606338,,False
+G3,Fractional logit: dm_dx15_pct,GLM HC1,0.4092621611365712,eksploratori,0.6548194578185139,,False
+G4,Fractional logit: rokok_saat_ini_pct,GLM HC1,0.22058816633733502,eksploratori,0.5042015230567658,,False

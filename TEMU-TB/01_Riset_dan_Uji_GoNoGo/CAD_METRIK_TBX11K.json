@@ -1,0 +1,39 @@
+{
+ "dataset": "TBX11K (CC BY 4.0, Liu dkk. CVPR 2020)",
+ "model": "ResNet-18 ImageNet, fine-tune penuh",
+ "ukuran": 224,
+ "epoch": 4,
+ "seed": 20261219,
+ "n_train": 6600,
+ "n_uji_val": 1800,
+ "tb_uji": 200,
+ "auc_val": 0.997875,
+ "riwayat": [
+  {
+   "epoch": 1,
+   "loss": 0.5879007064934932,
+   "auc_val": 0.994446875,
+   "menit": 7.192729131380717
+  },
+  {
+   "epoch": 2,
+   "loss": 0.3007310192128926,
+   "auc_val": 0.9864375,
+   "menit": 12.829304162661234
+  },
+  {
+   "epoch": 3,
+   "loss": 0.1429770643365654,
+   "auc_val": 0.997221875,
+   "menit": 18.1661793311437
+  },
+  {
+   "epoch": 4,
+   "loss": 0.051235962909448776,
+   "auc_val": 0.997875,
+   "menit": 23.66448074579239
+  }
+ ],
+ "menit_total": 24.091594660282134,
+ "label": "[PROTOTIPE] bukan bukti kinerja di Indonesia"
+}
