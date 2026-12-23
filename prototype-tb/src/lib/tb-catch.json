@@ -1,0 +1,100 @@
+{
+  "nasional": 79,
+  "ambang": 2,
+  "rho": {
+    "tc_2025": -0.189,
+    "tsr_2025": -0.559
+  },
+  "sama": 19,
+  "lebar": 5,
+  "biaya": 19.2,
+  "model": [
+    {
+      "sasaran": "umum",
+      "minimum": 35,
+      "kasus": 1407.99,
+      "juta": 13.64,
+      "jangkauan": 8,
+      "prioritas": 7,
+      "terendah": 35
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 0,
+      "kasus": 2643.12,
+      "juta": 7.27,
+      "jangkauan": 9,
+      "prioritas": 6,
+      "terendah": 0
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 10,
+      "kasus": 2631.91,
+      "juta": 7.3,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 10
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 20,
+      "kasus": 2620.69,
+      "juta": 7.33,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 20
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 35,
+      "kasus": 2602.42,
+      "juta": 7.38,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 35
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 50,
+      "kasus": 2578.77,
+      "juta": 7.45,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 50
+    }
+  ],
+  "contoh": [
+    {
+      "provinsi": "Bengkulu",
+      "tc_2025": 48,
+      "tsr_2025": 76,
+      "ipm": 75.68,
+      "indeks_keterpencilan": -0.0584704953,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.2985528309
+    },
+    {
+      "provinsi": "Kepulauan Riau",
+      "tc_2025": 50,
+      "tsr_2025": 82,
+      "ipm": 80.53,
+      "indeks_keterpencilan": -0.3589615476,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.4676234341
+    }
+  ],
+  "kontras": {
+    "tahun": 2025,
+    "a": "Sulawesi Barat",
+    "b": "Maluku Utara",
+    "tc_a": 80,
+    "tc_b": 80,
+    "beda_tc": 0,
+    "tsr_a": 87,
+    "tsr_b": 75,
+    "beda_tsr": 12
+  }
+}

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import { Table } from "lucide-react";
-import { echarts, ensureTemuTheme } from "@/lib/echarts-tema";
+import { echarts, ensureTemuTheme, warnaGrafik } from "@/lib/echarts-tema";
+import { useGelap } from "@/lib/tema";
 import { cn } from "@/lib/utils";
 
 export interface EChartBoxProps {
@@ -15,7 +16,7 @@ export interface EChartBoxProps {
 }
 
 /**
- * Pembungkus Apache ECharts modular bertema `temu` (Warm Clinical Harmony)
+ * Pembungkus Apache ECharts modular bertema terang/gelap
  * dengan dukungan aria-label dan tabel alternatif aksesibilitas.
  */
 export function EChartBox({
@@ -30,6 +31,7 @@ export function EChartBox({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<ReturnType<typeof echarts.init> | null>(null);
   const [showTable, setShowTable] = useState(false);
+  const gelap = useGelap();
 
   useEffect(() => {
     ensureTemuTheme();
@@ -39,7 +41,7 @@ export function EChartBox({
       return;
     }
 
-    const chart = echarts.init(el, "temu", { renderer: "canvas" });
+    const chart = echarts.init(el, gelap ? "gelap" : "terang", { renderer: "canvas" });
     instanceRef.current = chart;
 
     const ro =
@@ -55,13 +57,13 @@ export function EChartBox({
       chart.dispose();
       instanceRef.current = null;
     };
-  }, []);
+  }, [gelap]);
 
   useEffect(() => {
     const chart = instanceRef.current;
     if (!chart) return;
-    chart.setOption(option, { notMerge: true });
-  }, [option]);
+    chart.setOption(warnaGrafik(option, gelap), { notMerge: true });
+  }, [option, gelap]);
 
   useEffect(() => {
     const chart = instanceRef.current;
@@ -71,7 +73,7 @@ export function EChartBox({
     return () => {
       chart.off("click", handler);
     };
-  }, [onChartClick]);
+  }, [onChartClick, gelap]);
 
   return (
     <div className={cn("w-full min-w-0 overflow-x-hidden", className)}>
@@ -87,15 +89,15 @@ export function EChartBox({
           <button
             type="button"
             onClick={() => setShowTable((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-[#6B484E] transition-colors hover:bg-[#EFE2DD]/70 hover:text-[#3B1B22] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-ink-soft transition-colors hover:bg-fill/70 hover:text-ink cursor-pointer"
           >
             <Table className="size-3.5" aria-hidden="true" />
             <span>{showTable ? "Sembunyikan tabel data" : "Lihat tabel data (aksesibilitas)"}</span>
           </button>
           {showTable ? (
-            <div className="mt-2 max-h-60 overflow-auto overscroll-contain rounded-xl border border-[#E3D0CA] bg-[#FFFDFC]">
+            <div className="mt-2 max-h-60 overflow-auto overscroll-contain rounded-xl border border-line bg-card">
               <table className="w-full border-collapse text-left text-xs">
-                <thead className="sticky top-0 bg-[#EFE2DD] text-[#3B1B22]">
+                <thead className="sticky top-0 bg-fill text-ink">
                   <tr>
                     {tableHeaders.map((h) => (
                       <th key={h} className="px-2.5 py-1.5 font-semibold">
@@ -104,11 +106,11 @@ export function EChartBox({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFE2DD]">
+                <tbody className="divide-y divide-line">
                   {tableRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#FEF3F3]">
+                    <tr key={idx} className="hover:bg-wine-soft">
                       {row.map((cell, ci) => (
-                        <td key={ci} className="px-2.5 py-1.5 font-mono tabular-nums text-[#3B1B22]">
+                        <td key={ci} className="px-2.5 py-1.5 font-mono tabular-nums text-ink">
                           {cell}
                         </td>
                       ))}

@@ -13,6 +13,7 @@
     "export-data": "python -X utf8 scripts/export_temu_tb.py",
     "export-onnx": "python -X utf8 scripts/export_onnx.py",
     "export-gradcam": "python -X utf8 scripts/gradcam_sampel.py",
+    "export-lungs-3d": "python -X utf8 scripts/bangun_paru_glb.py",
     "seed-sintetis": "python -X utf8 scripts/seed_sintetis.py"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "@radix-ui/react-tabs": "^1.1.12",
     "@radix-ui/react-tooltip": "^1.2.7",
     "@supabase/supabase-js": "^2.49.4",
+    "@types/three": "^0.187.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "d3-geo": "^3.1.1",
@@ -31,7 +33,8 @@
     "onnxruntime-web": "^1.20.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwind-merge": "^3.2.0"
+    "tailwind-merge": "^3.2.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",

@@ -15,7 +15,7 @@ export function PitaSimulasi({
     <div
       data-pita-simulasi="true"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[#C97F2E]/40 bg-[#FBF2E3] px-2.5 py-1 text-[11px] font-semibold text-[#7A4610]",
+        "inline-flex items-center gap-1.5 rounded-full border border-ochre/40 bg-ochre-soft px-2.5 py-1 text-[11px] font-semibold text-ochre-ink",
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function BannerCadangan({ className }: { className?: string }) {
       role="status"
       data-banner-cadangan="true"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#C97F2E]/40 bg-[#FBF2E3] px-4 py-2.5 text-xs text-[#7A4610]",
+        "flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-ochre/40 bg-ochre-soft px-4 py-2.5 text-xs text-ochre-ink",
         className,
       )}
     >

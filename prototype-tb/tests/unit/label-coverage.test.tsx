@@ -2,11 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import LampiranAuditView from "@/features/audit/LampiranAuditView";
 import { BerandaView } from "@/features/beranda/BerandaView";
 import { JadwalkanModule } from "@/features/dinkes/jadwalkan/JadwalkanModule";
+import { LaporModule } from "@/features/dinkes/lapor/LaporModule";
 import { PetakanModule } from "@/features/dinkes/petakan/PetakanModule";
 import { PrioritaskanModule } from "@/features/dinkes/prioritaskan/PrioritaskanModule";
-import { ValidasiCadTab } from "@/features/lab/validasi/ValidasiCadTab";
 import { BacaModule } from "@/features/lapangan/baca/BacaModule";
 import type { IndoGeoCollection, TemuTB } from "@/types/temu";
 
@@ -26,7 +27,7 @@ function assertAllAngkaHaveLabels(container: HTMLElement, viewName: string): num
   return nodes.length;
 }
 
-describe("Integritas LabelAsal & privasi worker (TRD §6, §7 & PRD §9)", () => {
+describe("Integritas LabelAsal & privasi worker v2 (TRD §6, §7 & PRD v2)", () => {
   it("semua elemen [data-angka] di Beranda memiliki [data-label]", () => {
     const { container } = render(
       <BerandaView
@@ -40,17 +41,18 @@ describe("Integritas LabelAsal & privasi worker (TRD §6, §7 & PRD §9)", () =>
     expect(n).toBeGreaterThanOrEqual(6);
   });
 
-  it("semua elemen [data-angka] di Petakan, Prioritaskan, Jadwalkan, dan Lab Validasi memiliki [data-label]", () => {
+  it("semua elemen [data-angka] di Dinkes (Petakan, Prioritaskan, Jadwalkan, Lapor) & Lampiran Audit memiliki [data-label]", () => {
     const rPetakan = render(
       <PetakanModule
         data={temuData}
         geojson={geoData}
-        lapisan="hilang"
-        selectedProv="Kepulauan Riau"
+        lapisan="match"
+        selectedProv="Papua Pegunungan"
         onChangeLapisan={vi.fn()}
         onSelectProv={vi.fn()}
         onGoPrioritaskan={vi.fn()}
         onGoLapor={vi.fn()}
+        onGoLacakPapua={vi.fn()}
       />,
     );
     assertAllAngkaHaveLabels(rPetakan.container, "PetakanModule");
@@ -76,18 +78,25 @@ describe("Integritas LabelAsal & privasi worker (TRD §6, §7 & PRD §9)", () =>
     );
     assertAllAngkaHaveLabels(rJadwal.container, "JadwalkanModule");
 
-    const rLab = render(<ValidasiCadTab data={temuData} />);
-    assertAllAngkaHaveLabels(rLab.container, "ValidasiCadTab");
+    const rLapor = render(<LaporModule data={temuData} />);
+    assertAllAngkaHaveLabels(rLapor.container, "LaporModule");
+
+    const rAudit = render(
+      <LampiranAuditView data={temuData} onBackOperasional={vi.fn()} />,
+    );
+    assertAllAngkaHaveLabels(rAudit.container, "LampiranAuditView");
   });
 
-  it("BacaModule selalu menampilkan disclaimer [PROTOTIPE] dan worker tidak melakukan fetch keluar", () => {
-    const { container } = render(<BacaModule />);
+  it("BacaModule selalu menampilkan disclaimer [PROTOTIPE], gerbang klinis WHO, dan worker tidak melakukan fetch keluar", () => {
+    const { container } = render(
+      <BacaModule data={temuData} selectedKab="Kab. Klaten" onGoLacak={vi.fn()} />,
+    );
     const disc = container.querySelector("[data-cad-disclaimer]");
     expect(disc).not.toBeNull();
     expect(disc?.textContent).toContain("PROTOTIPE");
     expect(disc?.textContent).toContain("TBX11K");
+    assertAllAngkaHaveLabels(container, "BacaModule");
 
-    // Verifikasi statis sumber cad.worker.ts tidak mengandung URL eksternal (TRD §7)
     const workerSrc = fs.readFileSync(path.join(ROOT, "src/workers/cad.worker.ts"), "utf-8");
     expect(workerSrc).not.toMatch(/https?:\/\//i);
     expect(workerSrc).toContain('wasmPaths = "/ort/"');

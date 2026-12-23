@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#3B1B22" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1D0C11" />
+    <script src="/tema.js"></script>
     <meta
       name="description"
-      content="TEMU-TB — Dasbor keputusan dan alat lapangan untuk memetakan kasus TB hilang, mengoptimalkan rute rontgen keliling, dan triase CAD lokal."
+      content="TB Catch: dasbor keputusan dan alat lapangan untuk memetakan kasus TB hilang, mengoptimalkan rute rontgen keliling, dan triase CAD lokal."
     />
-    <title>TEMU·TB — Yang Tak Terhitung Menjadi Terlihat</title>
+    <title>TB Catch: Angka Sama, Jalan Berbeda</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +21,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F4E9E5] text-[#3B1B22] antialiased selection:bg-[#FDB3B6]/65 selection:text-[#3B1B22]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

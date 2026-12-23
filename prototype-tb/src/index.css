@@ -1,125 +1,117 @@
 @import "tailwindcss";
 
+/* TB Catch, Design Brief v3.0. Satu sumber warna untuk dua tema:
+   terang (S3 putih) dan gelap (S1 oxblood). Tema mengikuti perangkat,
+   kecuali pengguna memilih sendiri lewat atribut data-tema di <html>. */
 @theme inline {
   --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-fill: var(--fill);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-soft: var(--ink-soft);
+  --color-on-fill: var(--on-fill);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-primary-hover: var(--primary-hover);
+  --color-wine: var(--wine);
+  --color-wine-ink: var(--wine-ink);
+  --color-wine-soft: var(--wine-soft);
+  --color-coral: var(--coral);
+  --color-sage: var(--sage);
+  --color-sage-hover: var(--sage-hover);
+  --color-sage-ink: var(--sage-ink);
+  --color-sage-soft: var(--sage-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-ink: var(--ochre-ink);
+  --color-ochre-soft: var(--ochre-soft);
+  --color-plum: var(--plum);
+  --color-plum-hover: var(--plum-hover);
+  --color-plum-ink: var(--plum-ink);
+  --color-plum-soft: var(--plum-soft);
+  --color-olive: var(--olive);
+  --color-olive-ink: var(--olive-ink);
+  --color-olive-soft: var(--olive-soft);
+  --color-hilang-1: var(--hilang-1);
+  --color-hilang-2: var(--hilang-2);
+  --color-hilang-3: var(--hilang-3);
+  --color-hilang-4: var(--hilang-4);
+  --color-hilang-5: var(--hilang-5);
+  --color-segmen-a: var(--segmen-a);
 
-  /* Brand & Clinical Harmony Primitives (TEMU-TB 2.0) */
-  --color-alabaster: #f4e9e5;
-  --color-cream-pill: #f2e8e2;
-  --color-warm-card: #fffdfc;
-  --color-blush-soft: #fef3f3;
-  --color-blush-left: #fdb3b6;
-  --color-coral-mid: #f4a0a7;
-  --color-dusty-rose: #d1838e;
-  --color-rose-clay: #da9592;
-  --color-coral-vital: #e16f6e;
-  --color-coral-bell: #eb5252;
-  --color-wine: #964848;
-  --color-wine-hover: #84363c;
-  --color-burgundy: #975356;
-  --color-oxblood: #5a3137;
-  --color-oxblood-deep: #3b1b22;
-  --color-mauve-muted: #6b484e;
-  --color-sage: #286b5a;
-  --color-sage-deep: #1d5245;
-  --color-sage-soft: #ebf5f1;
-  --color-ochre: #c97f2e;
-  --color-ochre-deep: #7a4610;
-  --color-plum: #862b62;
-  --color-plum-deep: #6b1f4d;
-  --color-olive: #567832;
+  --shadow-kartu: var(--bayang-kartu);
 }
 
 :root {
-  color-scheme: light;
-  /* Lapisan permukaan & tinta (Warm Alabaster -> Deep Oxblood) */
-  --background: #f4e9e5;
-  --foreground: #3b1b22;
-  --card: #fffdfc;
-  --card-foreground: #3b1b22;
-  --popover: #fffdfc;
-  --popover-foreground: #3b1b22;
+  color-scheme: light dark;
+  --canvas: light-dark(#ffffff, #1d0c11);
+  --panel: light-dark(#f8f5f5, #241017);
+  --card: light-dark(#ffffff, #2b151c);
+  --fill: light-dark(#f1ebeb, #3d222a);
+  --line: light-dark(#e6dad9, #553540);
+  --line-strong: light-dark(#8a6a69, #a98284);
+  --ink: light-dark(#3b1b22, #f8e7e1);
+  --ink-strong: light-dark(#5a3137, #f1d3cc);
+  --ink-soft: light-dark(#6b484e, #d3afa9);
+  --on-fill: light-dark(#ffffff, #1d0c11);
+  --primary: light-dark(#3b1b22, #f8e7e1);
+  --primary-hover: light-dark(#5a3137, #ffffff);
+  --wine: light-dark(#964848, #e08f90);
+  --wine-ink: light-dark(#84363c, #f3aeb0);
+  --wine-soft: light-dark(#fcedee, #47212a);
+  --coral: light-dark(#c2444c, #f08088);
+  --sage: light-dark(#286b5a, #6fc2a8);
+  --sage-hover: light-dark(#1d5245, #94d6c0);
+  --sage-ink: light-dark(#1d5245, #94d6c0);
+  --sage-soft: light-dark(#ebf5f1, #18362e);
+  --ochre: light-dark(#a5621b, #e3a353);
+  --ochre-ink: light-dark(#7a4610, #f0be7c);
+  --ochre-soft: light-dark(#fbf2e3, #402c12);
+  --plum: light-dark(#862b62, #dd86bd);
+  --plum-hover: light-dark(#6b1f4d, #efadd6);
+  --plum-ink: light-dark(#6b1f4d, #efadd6);
+  --plum-soft: light-dark(#f8eaf3, #431d35);
+  --olive: light-dark(#567832, #9dbc72);
+  --olive-ink: light-dark(#3b5420, #bcd596);
+  --olive-soft: light-dark(#eff4e8, #2c3a1b);
+  --hilang-1: light-dark(#f7c6c4, #4a2229);
+  --hilang-2: light-dark(#ec989c, #7a3540);
+  --hilang-3: light-dark(#d6636b, #b34e5b);
+  --hilang-4: light-dark(#a63846, #e58088);
+  --hilang-5: light-dark(#661e2e, #ffc9c8);
+  --segmen-a: light-dark(#7b3440, #d99aa0);
 
-  /* Lapisan aksi utama (Warm Wine, kontras 6.33:1 AA dengan #FFFFFF) */
-  --primary: #964848;
-  --primary-hover: #84363c;
-  --primary-foreground: #ffffff;
-
-  /* Permukaan sekunder & pil */
-  --secondary: #efe2dd;
-  --secondary-foreground: #3b1b22;
-  --surface-pill: #f2e8e2;
-  --muted: #efe2dd;
-  --muted-foreground: #6b484e;
-  --ink-oxblood: #5a3137;
-
-  /* Aksen & status */
-  --accent: #fdb3b6;
-  --accent-foreground: #3b1b22;
-  --destructive: #862b62;
-  --destructive-foreground: #ffffff;
-
-  /* Border & fokus (border input >= 3.57:1 lulus WCAG 1.4.11) */
-  --border: #e3d0ca;
-  --input: #967270;
-  --ring: #84363c;
-  --radius: 1.25rem;
-
-  /* Elevasi hangat (Oxblood-Rose layered shadows) */
-  --shadow-card:
-    0 0 0 1px rgba(90, 49, 55, 0.07),
-    0 2px 6px -2px rgba(90, 49, 55, 0.06),
-    0 12px 26px -12px rgba(150, 72, 72, 0.11);
-  --shadow-card-hover:
-    0 0 0 1px rgba(150, 72, 72, 0.18),
-    0 6px 16px -6px rgba(90, 49, 55, 0.1),
-    0 18px 34px -14px rgba(150, 72, 72, 0.16);
-  --shadow-hero:
-    0 24px 52px -18px rgba(150, 72, 72, 0.3),
-    0 8px 22px -10px rgba(90, 49, 55, 0.14);
-
-  /* Kurva gerak kustom (Design Engineering) */
+  --huruf-raksasa-1: light-dark(#964848, #fdd3d0);
+  --huruf-raksasa-2: light-dark(#964848, #d1838e);
+  --hero-tengah: light-dark(#ffffff, #4a222b);
+  --hero-tepi: light-dark(#ffffff, #2a1218);
+  --dok: light-dark(rgb(255 255 255 / 0.72), rgb(255 240 236 / 0.1));
+  --bayang-paru: light-dark(rgb(90 30 40 / 0.26), rgb(0 0 0 / 0.55));
+  --bayang-kartu: 0 1px 2px light-dark(rgb(59 27 34 / 0.05), rgb(0 0 0 / 0.3)), 0 10px 24px -14px light-dark(rgb(59 27 34 / 0.16), rgb(0 0 0 / 0.6));
   --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
-
-  /* Skala semantik khusus TEMU-TB 2.0 (Warm Clinical Harmony) */
-  --tb-hilang-1: #f7c6c4;
-  --tb-hilang-2: #ec989c;
-  --tb-hilang-3: #d6636b;
-  --tb-hilang-4: #a63846;
-  --tb-hilang-5: #661e2e;
-  --tb-celah-penemuan: #c94d54;
-  --tb-celah-pelaporan: #c97f2e;
-  --tb-memadai: #286b5a;
-  --tb-tuntas: #567832;
-  --tb-prototipe: #862b62;
-  --tb-interval: rgba(218, 149, 146, 0.34);
+}
+:root[data-tema="terang"] {
+  color-scheme: light;
+}
+:root[data-tema="gelap"] {
+  color-scheme: dark;
+}
+@media print {
+  :root,
+  :root[data-tema] {
+    color-scheme: light;
+  }
 }
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--line);
   }
   html {
     scroll-behavior: smooth;
@@ -127,12 +119,12 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    background-image:
-      radial-gradient(75% 40% at 10% 0%, rgba(253, 179, 182, 0.18), transparent 60%),
-      radial-gradient(55% 35% at 92% 4%, rgba(209, 131, 142, 0.12), transparent 60%);
-    background-attachment: fixed;
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--wine) 38%, transparent);
   }
   h1,
   h2,
@@ -145,7 +137,7 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--wine-ink);
     outline-offset: 2px;
   }
 }
@@ -154,101 +146,35 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature Hero Card: Faithful Blush -> Coral -> Dusty Rose Gradient */
-.hero-blush-card {
-  background: linear-gradient(112deg, #fdb3b6 0%, #f4a0a7 52%, #d1838e 100%);
-  box-shadow: var(--shadow-hero);
+/* Hero: objek menimpa huruf raksasa, satu arah cahaya, tanpa kartu */
+.hero-panggung {
+  background: radial-gradient(60% 70% at 50% 42%, var(--hero-tengah) 0%, var(--hero-tepi) 58%, var(--canvas) 100%);
+}
+.hero-raksasa {
+  font: 800 clamp(4.5rem, 20.2vw, 21rem) / 0.8 var(--font-display);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, var(--huruf-raksasa-1), var(--huruf-raksasa-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.hero-bayangan {
+  background: radial-gradient(50% 50% at 50% 50%, var(--bayang-paru), transparent);
+}
+.hero-dok {
+  background: var(--dok);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
-/* Subtle architectural editorial texture inside the hero card */
-.hero-blush-watermark {
-  background-image: radial-gradient(rgba(90, 49, 55, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Signature Dual-Tone Split Bar (#DA9592 left + #5A3137 right) */
-.split-accent-bar {
-  height: 3px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #da9592 0%, #da9592 44%, #5a3137 44%, #5a3137 100%);
-}
-
-/* Warm elevated surface */
 .warm-surface {
   background-color: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 180ms var(--ease-out-snappy), border-color 180ms var(--ease-out-snappy);
+  border: 1px solid var(--line);
 }
-
 @media (hover: hover) and (pointer: fine) {
   .warm-surface-interactive:hover {
-    box-shadow: var(--shadow-card-hover);
-    border-color: rgba(150, 72, 72, 0.34);
-  }
-}
-
-/* Subtle organic breathing for 3D anatomical hero (prefers-reduced-motion safe) */
-@keyframes temu-lung-breathe {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-4px) scale(1.018);
-  }
-}
-
-@keyframes temu-scan-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-12deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.82;
-  }
-  75% {
-    opacity: 0.82;
-  }
-  100% {
-    transform: translateX(460%) skewX(-12deg);
-    opacity: 0;
-  }
-}
-
-@keyframes temu-reveal-figure {
-  0%,
-  40% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .temu-lung-breathe {
-    animation: temu-lung-breathe 5.8s ease-in-out infinite;
-    will-change: transform;
-  }
-  .temu-scan-beam {
-    animation: temu-scan-sweep 1.2s var(--ease-out-snappy) 1 forwards;
-  }
-  .temu-reveal-figure {
-    animation: temu-reveal-figure 1.2s var(--ease-out-snappy) 1 forwards;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .temu-lung-breathe {
-    animation: none;
-  }
-  .temu-scan-beam {
-    display: none;
-  }
-  .temu-reveal-figure {
-    animation: none;
-    opacity: 1;
+    border-color: var(--wine);
   }
 }
 

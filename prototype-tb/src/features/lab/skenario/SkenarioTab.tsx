@@ -113,7 +113,7 @@ export function SkenarioTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-sm font-bold text-ink">
                 Insidensi TB per 100.000 (Model Kompartemen S–E–L–I–T–R)
               </CardTitle>
               <LabelAsal label="SIMULASI" sumber="Kalibrasi WHO 2024" seksi="Seksi 18" compact />
@@ -127,7 +127,7 @@ export function SkenarioTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-sm font-bold text-ink">
                 Kematian TB per 100.000 (SQ–S4 vs Target 6)
               </CardTitle>
               <LabelAsal label="SIMULASI" sumber="Seksi 18" compact />
@@ -143,10 +143,10 @@ export function SkenarioTab({ data }: { data: TemuTB }) {
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-base font-bold text-ink">
                 Sapuan CDR: Penemuan Kasus Saja Tidak Cukup Mencapai Target 65/100k pada 2030
               </CardTitle>
-              <CardDescription className="text-xs text-[#6B484E]">
+              <CardDescription className="text-xs text-ink-soft">
                 Bahkan pada CDR 99% di tahun 2027, insidensi 2030 hanya turun ke ~96/100k — menandakan perlunya
                 kombinasi penemuan aktif, keberhasilan terapi, dan TPT kontak.
               </CardDescription>
@@ -162,16 +162,16 @@ export function SkenarioTab({ data }: { data: TemuTB }) {
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between gap-2">
-            <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+            <CardTitle className="font-display text-base font-bold text-ink">
               Ringkasan Dampak 5 Skenario (2025–2035)
             </CardTitle>
             <LabelAsal label="SIMULASI" sumber="Seksi 18" klaimId="K-31" compact />
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
+          <div className="overflow-auto rounded-2xl border border-line">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="bg-[#EFE2DD] text-[#3B1B22]">
+              <thead className="bg-fill text-ink">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Skenario</th>
                   <th className="px-3 py-2 font-semibold text-right">Insidensi 2030</th>
@@ -180,14 +180,14 @@ export function SkenarioTab({ data }: { data: TemuTB }) {
                   <th className="px-3 py-2 font-semibold text-right">Kematian dicegah (2025–35)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE2DD]">
+              <tbody className="divide-y divide-line">
                 {data.skenario_ringkasan.map((r) => (
-                  <tr key={r.skenario} className="hover:bg-[#FEF3F3]">
-                    <td className="px-3 py-2 font-semibold text-[#3B1B22]">{r.skenario}</td>
+                  <tr key={r.skenario} className="hover:bg-wine-soft">
+                    <td className="px-3 py-2 font-semibold text-ink">{r.skenario}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtDec(r.insidensi_2030, 1)}/100k</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtDec(r.kematian_2030, 1)}/100k</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtInt(r.kasus_dicegah_2025_35)}</td>
-                    <td className="px-3 py-2 text-right font-mono font-semibold text-[#1D5245]">
+                    <td className="px-3 py-2 text-right font-mono font-semibold text-sage-ink">
                       {fmtInt(r.kematian_dicegah_2025_35)}
                     </td>
                   </tr>

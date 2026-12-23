@@ -33,7 +33,7 @@ export default function LapanganView({
       {/* Tab desktop */}
       <nav
         aria-label="Modul peran Lapangan"
-        className="hidden sm:flex items-center gap-1.5 border-b border-[#E3D0CA] pb-3.5"
+        className="hidden sm:flex items-center gap-1.5 border-b border-line pb-3.5"
       >
         <button
           type="button"
@@ -42,12 +42,12 @@ export default function LapanganView({
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
             modul === "baca"
-              ? "bg-[#5A3137] text-white shadow-[0_4px_12px_-4px_rgba(90,49,55,0.45)]"
-              : "bg-[#FFFDFC] text-[#6B484E] ring-1 ring-[#E3D0CA] hover:bg-[#EFE2DD] hover:text-[#3B1B22]",
+              ? "bg-primary text-on-fill shadow-kartu"
+              : "bg-card text-ink-soft ring-1 ring-line hover:bg-fill hover:text-ink",
           )}
         >
           <ScanLine className="size-3.5" aria-hidden="true" />
-          <span>Baca (Triase CAD Lokal)</span>
+          <span>Baca (CAD-Agnostic, WHO Gates &amp; OOD)</span>
         </button>
         <button
           type="button"
@@ -56,17 +56,24 @@ export default function LapanganView({
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
             modul === "lacak"
-              ? "bg-[#5A3137] text-white shadow-[0_4px_12px_-4px_rgba(90,49,55,0.45)]"
-              : "bg-[#FFFDFC] text-[#6B484E] ring-1 ring-[#E3D0CA] hover:bg-[#EFE2DD] hover:text-[#3B1B22]",
+              ? "bg-primary text-on-fill shadow-kartu"
+              : "bg-card text-ink-soft ring-1 ring-line hover:bg-fill hover:text-ink",
           )}
         >
           <Route className="size-3.5" aria-hidden="true" />
-          <span>Lacak (Kaskade, Kader &amp; Jadwal)</span>
+          <span>Lacak (OAT 6 Bln, LTFU, TPT &amp; Papua 3T)</span>
         </button>
       </nav>
 
       {modul === "baca" ? (
-        <BacaModule />
+        <BacaModule
+          data={data}
+          selectedKab={selectedKab}
+          onGoLacak={() => {
+            setLacakTab("kaskade");
+            onChangeModul("lacak");
+          }}
+        />
       ) : (
         <LacakModule
           data={data}
@@ -82,14 +89,14 @@ export default function LapanganView({
       {/* Bilah tab bawah ponsel (target sentuh >= 56px) */}
       <nav
         aria-label="Navigasi bawah Lapangan"
-        className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-[#E3D0CA] bg-[#F4E9E5]/95 backdrop-blur-md sm:hidden"
+        className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-line bg-panel/95 backdrop-blur-md sm:hidden"
       >
         <button
           type="button"
           onClick={() => onChangeModul("baca")}
           className={cn(
             "flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors",
-            modul === "baca" ? "text-[#84363C]" : "text-[#6B484E]",
+            modul === "baca" ? "text-wine-ink" : "text-ink-soft",
           )}
         >
           <ScanLine className="size-5" aria-hidden="true" />
@@ -103,7 +110,7 @@ export default function LapanganView({
           }}
           className={cn(
             "flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors",
-            modul === "lacak" && lacakTab !== "jadwal" ? "text-[#84363C]" : "text-[#6B484E]",
+            modul === "lacak" && lacakTab !== "jadwal" ? "text-wine-ink" : "text-ink-soft",
           )}
         >
           <Route className="size-5" aria-hidden="true" />
@@ -117,7 +124,7 @@ export default function LapanganView({
           }}
           className={cn(
             "flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors",
-            modul === "lacak" && lacakTab === "jadwal" ? "text-[#84363C]" : "text-[#6B484E]",
+            modul === "lacak" && lacakTab === "jadwal" ? "text-wine-ink" : "text-ink-soft",
           )}
         >
           <Calendar className="size-5" aria-hidden="true" />

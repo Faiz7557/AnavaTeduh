@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 44" fill="none" role="img" aria-label="Wordmark TEMU-TB">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 44" fill="none" role="img" aria-label="Wordmark TB Catch">
   <rect x="4" y="4" width="36" height="36" rx="11" fill="#F4E9E5" stroke="#5A3137" stroke-width="1.8"/>
   <path d="M20.5 14.5 C16.5 15 12.2 18.8 11.4 25.2 C10.8 29.8 12.8 32.8 16.4 32.8 C18.8 32.8 20.5 31.2 20.5 29.2 Z" fill="#5A3137" fill-opacity="0.32"/>
   <path d="M23.5 14.5 C27.5 15 31.8 18.8 32.6 25.2 C33.2 29.8 31.2 32.8 27.6 32.8 C25.2 32.8 23.5 31.2 23.5 29.2 Z" fill="#5A3137"/>
   <path d="M22 10.5 V18.5 M22 16.5 L16.8 22.8 M22 16.5 L27.2 22.8" stroke="#FFFDFC" stroke-width="1.8" stroke-linecap="round"/>
   <line x1="10" y1="34" x2="34" y2="10" stroke="#964848" stroke-width="2" stroke-linecap="round"/>
   <circle cx="33.5" cy="10.5" r="3.2" fill="#EB5252" stroke="#FFFDFC" stroke-width="1.5"/>
-  <text x="50" y="29" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.02em" fill="#3B1B22">TEMU</text>
-  <circle cx="122" cy="22" r="3.4" fill="#964848"/>
-  <text x="131" y="29" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.02em" fill="#3B1B22">TB</text>
+  <text x="50" y="29" font-family="Arial,sans-serif" font-weight="800" font-size="22" fill="#3B1B22">TB Catch</text>
   <rect x="50" y="34" width="44" height="2.5" rx="1.25" fill="#DA9592"/>
   <rect x="94" y="34" width="66" height="2.5" rx="1.25" fill="#5A3137"/>
 </svg>

@@ -67,17 +67,42 @@ def main() -> None:
         errors.append(f"Jumlah kab/kota Jateng {len(data['jateng'])} != 35")
     if len(data["triangulasi"]) != 34:
         errors.append(f"Jumlah triangulasi {len(data['triangulasi'])} != 34")
-    if len(data["parameter"]) != 55:
-        errors.append(f"Jumlah parameter {len(data['parameter'])} != 55")
+    if len(data["parameter"]) != 68:
+        errors.append(f"Jumlah parameter {len(data['parameter'])} != 68")
     if len(data["hipotesis"]) != 16:
         errors.append(f"Jumlah hipotesis {len(data['hipotesis'])} != 16")
+    if len(claims_by_id) != 50:
+        errors.append(f"Jumlah klaim {len(claims_by_id)} != 50")
 
-    # Verify Papua Pegunungan TC 41% & Kepulauan Riau IPM 80.5 / TC 50%
+    # Verify Papua Pegunungan TC 41%, Segmen E & DOB 2022 fix (tidak lagi Celah pelaporan)
     pmap = {p["provinsi"]: p for p in data["provinsi"]}
     if pmap["Papua Pegunungan"]["tc_2025"] != 41:
         errors.append(f"Papua Pegunungan TC 2025 = {pmap['Papua Pegunungan']['tc_2025']} != 41")
+    if pmap["Papua Pegunungan"].get("segmen_match") != "E" or not pmap["Papua Pegunungan"].get("dob_2022"):
+        errors.append("Papua Pegunungan harus Segmen E & dob_2022=True")
+    if str(pmap["Papua Pegunungan"].get("tipe_celah", "")).startswith("Celah pelaporan"):
+        errors.append("Papua Pegunungan tidak boleh berlabel Celah pelaporan warisan induk")
     if pmap["Kepulauan Riau"]["tc_2025"] != 50:
         errors.append(f"Kepulauan Riau TC 2025 = {pmap['Kepulauan Riau']['tc_2025']} != 50")
+
+    # Verify v2 4-layer modeling invariants
+    mv2 = data.get("modeling_v2")
+    if not mv2:
+        errors.append("Bagian modeling_v2 tidak ditemukan di temu_tb.json")
+    else:
+        lat24 = mv2["transmisi"]["meta"]["kalibrasi_2024"]["prevalensi_laten_pct"]
+        if not (25.0 <= lat24 <= 35.0):
+            errors.append(f"Prevalensi laten v2 ({lat24}%) di luar rentang realistis 25-35%")
+        ext_rows = mv2["cad_eksternal_ood"]["validasi_multi_pusat"]
+        ext_pool = [r for r in ext_rows if "Gabungan Eksternal" in r["kohort"]]
+        if not ext_pool or ext_pool[0]["n"] != 576:
+            errors.append("Validasi eksternal multi-pusat n=576 tidak valid")
+        prof_std = [p for p in mv2["cad_eksternal_ood"]["profil_lapangan_cad_agnostic"] if p["id"] == "lapangan_standar"]
+        if not prof_std or not (40.0 <= prof_std[0]["rujukan_tcm_per150_tpp"] <= 50.0):
+            errors.append("Profil lapangan AUC 0.90 harus menghasilkan ~45 tes TCM per 150 orang")
+        strat_v2b = [s for s in mv2["alokasi_milp"]["perbandingan_strategi"] if "v2b" in s["strategi"]]
+        if not strat_v2b or strat_v2b[0]["lagging7_terjangkau"] != 7:
+            errors.append("MILP Adil v2b wajib menjangkau 7/7 kab tertinggal Bayes")
 
     # Verify 8 celah pelaporan provinces
     celah_pel = [t["provinsi"] for t in data["triangulasi"] if t["tipe_celah"].startswith("Celah pelaporan")]

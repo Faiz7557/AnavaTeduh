@@ -1,9 +1,11 @@
-import type { DinkesModul, LabModul, LapanganModul, PeranId, PetaLapisan } from "@/types/temu";
+import type { AuditSeksi, DinkesModul, HandoffBacaItem, LapanganModul, PeranId, PetaLapisan } from "@/types/temu";
 
 const KEY_SESSION = "temu_tb_session_id";
 const KEY_LAYER = "temu_tb_peta_lapisan";
 const KEY_TOUR = "temu_tb_tur_selesai";
 const KEY_LOCAL_JADWAL = "temu_tb_jadwal_lokal";
+const KEY_PRIORITAS_BRIDGE = "temu_tb_prioritas_bridge";
+const KEY_BACA_HANDOFF = "temu_tb_baca_handoff_v2";
 
 function generateUuidV4(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -46,11 +48,11 @@ export function resetSessionId(): string {
 export function loadSavedLayer(): PetaLapisan {
   try {
     const v = window.localStorage.getItem(KEY_LAYER);
-    if (v === "hilang" || v === "celah" || v === "tipologi" || v === "lisa") return v;
+    if (v === "match" || v === "hilang" || v === "celah" || v === "tipologi" || v === "lisa") return v;
   } catch {
     // ignore
   }
-  return "hilang";
+  return "match";
 }
 
 export function saveLayerPref(lapisan: PetaLapisan): void {
@@ -81,6 +83,67 @@ export function getLocalSavedJadwalKey(): string {
   return KEY_LOCAL_JADWAL;
 }
 
+export interface PrioritasBridgePref {
+  koreksiLintasBatas: boolean;
+  hanyaSoloRaya: boolean;
+}
+
+export function savePrioritasBridge(pref: PrioritasBridgePref): void {
+  try {
+    window.localStorage.setItem(KEY_PRIORITAS_BRIDGE, JSON.stringify(pref));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadPrioritasBridge(): PrioritasBridgePref {
+  try {
+    const raw = window.localStorage.getItem(KEY_PRIORITAS_BRIDGE);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<PrioritasBridgePref>;
+      return {
+        koreksiLintasBatas: parsed.koreksiLintasBatas ?? true,
+        hanyaSoloRaya: parsed.hanyaSoloRaya ?? false,
+      };
+    }
+  } catch {
+    // ignore
+  }
+  return { koreksiLintasBatas: true, hanyaSoloRaya: false };
+}
+
+export function loadBacaHandoffs(): HandoffBacaItem[] {
+  try {
+    const raw = window.localStorage.getItem(KEY_BACA_HANDOFF);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? (arr as HandoffBacaItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function appendBacaHandoff(item: HandoffBacaItem): HandoffBacaItem[] {
+  const cur = loadBacaHandoffs();
+  const next = [item, ...cur.filter((x) => x.peserta_id !== item.peserta_id)].slice(0, 20);
+  try {
+    window.localStorage.setItem(KEY_BACA_HANDOFF, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+  return next;
+}
+
+export function removeBacaHandoff(pesertaId: string): HandoffBacaItem[] {
+  const next = loadBacaHandoffs().filter((x) => x.peserta_id !== pesertaId);
+  try {
+    window.localStorage.setItem(KEY_BACA_HANDOFF, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+  return next;
+}
+
 export interface RouteState {
   peran: PeranId;
   modul: string;
@@ -93,16 +156,25 @@ export interface RouteState {
   e: number | null;
 }
 
-const VALID_PERAN = new Set<PeranId>(["beranda", "dinkes", "lapangan", "lab"]);
+const VALID_PERAN = new Set<PeranId>(["beranda", "dinkes", "lapangan", "audit"]);
 const VALID_DINKES = new Set<DinkesModul>(["petakan", "prioritaskan", "jadwalkan", "lapor"]);
 const VALID_LAPANGAN = new Set<LapanganModul>(["baca", "lacak"]);
-const VALID_LAB = new Set<LabModul>(["validasi", "klaim", "parameter", "skenario", "cea", "kausal", "unduh"]);
-const VALID_LAPISAN = new Set<PetaLapisan>(["hilang", "celah", "tipologi", "lisa"]);
+const VALID_AUDIT = new Set<AuditSeksi>([
+  "validasi",
+  "skenario",
+  "cea",
+  "kausal",
+  "milp_ltfu",
+  "klaim",
+  "parameter",
+  "unduh",
+]);
+const VALID_LAPISAN = new Set<PetaLapisan>(["match", "hilang", "celah", "tipologi", "lisa"]);
 
 export function defaultModulFor(peran: PeranId): string {
   if (peran === "dinkes") return "petakan";
   if (peran === "lapangan") return "baca";
-  if (peran === "lab") return "validasi";
+  if (peran === "audit") return "validasi";
   return "";
 }
 
@@ -117,14 +189,16 @@ function parseIntClamp(raw: string | null, min: number, max: number): number | n
 
 export function parseRouteFromSearch(search: string): RouteState {
   const sp = new URLSearchParams(search);
-  const rawPeran = sp.get("peran") as PeranId | null;
-  const peran: PeranId = rawPeran && VALID_PERAN.has(rawPeran) ? rawPeran : "beranda";
+  const rawPeranParam = sp.get("peran");
+  // Kompatibilitas tautan lama ?peran=lab -> audit
+  const normalizedPeran = (rawPeranParam === "lab" ? "audit" : rawPeranParam) as PeranId | null;
+  const peran: PeranId = normalizedPeran && VALID_PERAN.has(normalizedPeran) ? normalizedPeran : "beranda";
 
   const rawModul = sp.get("modul") ?? "";
   let modul = defaultModulFor(peran);
   if (peran === "dinkes" && VALID_DINKES.has(rawModul as DinkesModul)) modul = rawModul;
   if (peran === "lapangan" && VALID_LAPANGAN.has(rawModul as LapanganModul)) modul = rawModul;
-  if (peran === "lab" && VALID_LAB.has(rawModul as LabModul)) modul = rawModul;
+  if (peran === "audit" && VALID_AUDIT.has(rawModul as AuditSeksi)) modul = rawModul;
 
   const rawLapisan = sp.get("lapisan") as PetaLapisan | null;
   const lapisan: PetaLapisan =
@@ -150,7 +224,7 @@ export function buildSearchFromRoute(state: RouteState): string {
     if (state.modul) sp.set("modul", state.modul);
   }
   if (state.peran === "dinkes" && state.modul === "petakan") {
-    if (state.lapisan && state.lapisan !== "hilang") sp.set("lapisan", state.lapisan);
+    if (state.lapisan && state.lapisan !== "match") sp.set("lapisan", state.lapisan);
     if (state.prov) sp.set("prov", state.prov);
   }
   if (state.kab && (state.modul === "prioritaskan" || state.modul === "lacak")) {

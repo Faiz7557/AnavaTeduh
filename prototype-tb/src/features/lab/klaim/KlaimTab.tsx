@@ -41,31 +41,31 @@ export function KlaimTab({ data }: { data: TemuTB }) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+        <CardTitle className="font-display text-base font-bold text-ink">
           Register Klaim Terverifikasi ({filtered.length} / {data.klaim.length} klaim)
         </CardTitle>
-        <CardDescription className="text-xs text-[#6B484E]">
-          Disinkronkan dari <code className="font-mono text-[#3B1B22]">CLAIMS_REGISTER_TB.md</code> dan diperiksa otomatis oleh{" "}
-          <code className="font-mono text-[#3B1B22]">cek_klaim.py</code> saat build.
+        <CardDescription className="text-xs text-ink-soft">
+          Disinkronkan dari <code className="font-mono text-ink">CLAIMS_REGISTER_TB.md</code> dan diperiksa otomatis oleh{" "}
+          <code className="font-mono text-ink">cek_klaim.py</code> saat build.
         </CardDescription>
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-[#6B484E]" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-ink-soft" />
             <input
               type="search"
               aria-label="Cari klaim"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari klaim, angka, atau seksi..."
-              className="w-full rounded-xl border border-[#967270] bg-[#F4E9E5]/60 py-1.5 pl-8.5 pr-3 text-base sm:text-xs text-[#3B1B22]"
+              className="w-full rounded-xl border border-line-strong bg-panel/60 py-1.5 pl-8.5 pr-3 text-base sm:text-xs text-ink"
             />
           </div>
           <select
             aria-label="Filter menurut label asal"
             value={labelFilter}
             onChange={(e) => setLabelFilter(e.target.value)}
-            className="rounded-xl border border-[#967270] bg-[#F4E9E5]/60 px-2.5 py-1.5 text-base sm:text-xs text-[#3B1B22]"
+            className="rounded-xl border border-line-strong bg-panel/60 px-2.5 py-1.5 text-base sm:text-xs text-ink"
           >
             {labels.map((l) => (
               <option key={l} value={l}>
@@ -77,7 +77,7 @@ export function KlaimTab({ data }: { data: TemuTB }) {
             aria-label="Filter menurut seksi notebook"
             value={seksiFilter}
             onChange={(e) => setSeksiFilter(e.target.value)}
-            className="rounded-xl border border-[#967270] bg-[#F4E9E5]/60 px-2.5 py-1.5 text-base sm:text-xs text-[#3B1B22]"
+            className="rounded-xl border border-line-strong bg-panel/60 px-2.5 py-1.5 text-base sm:text-xs text-ink"
           >
             {seksis.map((s) => (
               <option key={s} value={s}>
@@ -89,9 +89,9 @@ export function KlaimTab({ data }: { data: TemuTB }) {
       </CardHeader>
 
       <CardContent>
-        <div className="max-h-[540px] overflow-auto overscroll-contain rounded-2xl border border-[#E3D0CA]">
+        <div className="max-h-[540px] overflow-auto overscroll-contain rounded-2xl border border-line">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="sticky top-0 bg-[#EFE2DD] text-[#3B1B22]">
+            <thead className="sticky top-0 bg-fill text-ink">
               <tr>
                 <th className="px-3 py-2 font-semibold">ID</th>
                 <th className="px-3 py-2 font-semibold">Klaim</th>
@@ -101,24 +101,24 @@ export function KlaimTab({ data }: { data: TemuTB }) {
                 <th className="px-2 py-2 font-semibold text-center">Salin</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE2DD]">
+            <tbody className="divide-y divide-line">
               {filtered.map((k) => (
-                <tr key={k.id} className="hover:bg-[#FEF3F3]">
-                  <td className="px-3 py-2 font-mono text-[11px] text-[#6B484E]">{k.id}</td>
-                  <td className="px-3 py-2 font-medium text-[#3B1B22]">{k.klaim}</td>
-                  <td className="px-3 py-2 font-mono tabular-nums text-[#3B1B22]">{k.nilai}</td>
+                <tr key={k.id} className="hover:bg-wine-soft">
+                  <td className="px-3 py-2 font-mono text-[11px] text-ink-soft">{k.id}</td>
+                  <td className="px-3 py-2 font-medium text-ink">{k.klaim}</td>
+                  <td className="px-3 py-2 font-mono tabular-nums text-ink">{k.nilai}</td>
                   <td className="px-3 py-2">
                     <LabelAsal label={k.label} sumber={k.seksi} klaimId={k.id} compact />
                   </td>
-                  <td className="px-3 py-2 text-[11px] text-[#6B484E]">{k.seksi}</td>
+                  <td className="px-3 py-2 text-[11px] text-ink-soft">{k.seksi}</td>
                   <td className="px-2 py-2 text-center">
                     <button
                       type="button"
                       aria-label={`Salin klaim ${k.id}`}
                       onClick={() => handleCopy(k.id, `${k.klaim}: ${k.nilai} [${k.label}] (${k.seksi})`)}
-                      className="rounded-lg p-1 text-[#6B484E] hover:bg-[#EFE2DD] hover:text-[#3B1B22] cursor-pointer"
+                      className="rounded-lg p-1 text-ink-soft hover:bg-fill hover:text-ink cursor-pointer"
                     >
-                      {copiedId === k.id ? <Check className="size-3.5 text-[#286B5A]" /> : <Copy className="size-3.5" />}
+                      {copiedId === k.id ? <Check className="size-3.5 text-sage-ink" /> : <Copy className="size-3.5" />}
                     </button>
                   </td>
                 </tr>

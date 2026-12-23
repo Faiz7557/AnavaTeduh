@@ -24,6 +24,7 @@ interface DinkesViewProps {
   onSelectKab: (k: string) => void;
   onParamsChange: (p: ParameterAlokasi) => void;
   onGoLapanganJadwal: () => void;
+  onGoLacakPapua: () => void;
 }
 
 const MODULS: { id: DinkesModul; label: string; icon: typeof Map }[] = [
@@ -47,6 +48,7 @@ export default function DinkesView({
   onSelectKab,
   onParamsChange,
   onGoLapanganJadwal,
+  onGoLacakPapua,
 }: DinkesViewProps) {
   const [geojson, setGeojson] = useState<IndoGeoCollection | null>(null);
   const [geoErr, setGeoErr] = useState<string | null>(null);
@@ -60,8 +62,7 @@ export default function DinkesView({
 
   return (
     <div className="space-y-5 pb-12">
-      {/* Bilah tab modul Dinkes + tombol cetak PDF 1 halaman (D-13) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3D0CA] pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
         <nav aria-label="Modul peran Dinkes" className="flex flex-wrap items-center gap-1.5">
           {MODULS.map((m) => {
             const Icon = m.icon;
@@ -75,8 +76,8 @@ export default function DinkesView({
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
                   active
-                    ? "bg-[#5A3137] text-white shadow-[0_4px_12px_-4px_rgba(90,49,55,0.45)]"
-                    : "bg-[#FFFDFC] text-[#6B484E] ring-1 ring-[#E3D0CA] hover:bg-[#EFE2DD] hover:text-[#3B1B22]",
+                    ? "bg-primary text-on-fill shadow-kartu"
+                    : "bg-card text-ink-soft ring-1 ring-line hover:bg-fill hover:text-ink",
                 )}
               >
                 <Icon className="size-3.5" aria-hidden="true" />
@@ -93,14 +94,14 @@ export default function DinkesView({
           className="no-print"
           onClick={() => window.print()}
         >
-          <Printer className="size-3.5 text-[#964848]" aria-hidden="true" />
+          <Printer className="size-3.5 text-wine-ink" aria-hidden="true" />
           <span>Ringkasan kebijakan (PDF)</span>
         </Button>
       </div>
 
       {modul === "petakan" ? (
         geoErr ? (
-          <div className="rounded-2xl border border-[#C94D54]/35 bg-[#FEF3F3] p-4 text-xs text-[#84363C]">
+          <div className="rounded-2xl border border-coral/35 bg-wine-soft p-4 text-xs text-wine-ink">
             {geoErr}
           </div>
         ) : geojson ? (
@@ -113,9 +114,10 @@ export default function DinkesView({
             onSelectProv={onSelectProv}
             onGoPrioritaskan={() => onChangeModul("prioritaskan")}
             onGoLapor={() => onChangeModul("lapor")}
+            onGoLacakPapua={onGoLacakPapua}
           />
         ) : (
-          <div className="rounded-[20px] border border-[#E3D0CA] bg-[#FFFDFC] p-10 text-center text-xs text-[#6B484E]">
+          <div className="rounded-[20px] border border-line bg-card p-10 text-center text-xs text-ink-soft">
             Memuat peta 38 provinsi Indonesia...
           </div>
         )

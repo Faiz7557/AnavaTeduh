@@ -1,7 +1,7 @@
-# TEMU·TB — Prototipe Web Demo & Alat Lapangan
+# TB Catch — Prototipe Web Demo & Alat Lapangan
 
 > Implementasi rancangan `TEMU-TB/06_Dokumen_Perancangan/01_PRD.md` – `06_Implementation_Plan.md`.
-> Satu sumber kebenaran dari notebook `analysis/03_TB_KASUS_HILANG_EndToEnd.ipynb` dan `CLAIMS_REGISTER_TB.md`.
+> [Naskah dan register TB Catch](../TB-Catch/README.md) mengatur tampilan baru. Jalankan `python -X utf8 ../TB-Catch/analisis.py` untuk memperbarui perbandingan provinsi serta simulasi jatah 0–50 hari di beranda. Hasil ini disimpan pada `src/lib/tb-catch.json`. Data v2 untuk alat riset lain tetap berasal dari notebook dan register awal. Identitas internal, jalur data dan kunci penyimpanan lama dipertahankan agar sesi yang sudah tersimpan tetap terbaca.
 
 ## Perintah Utama
 

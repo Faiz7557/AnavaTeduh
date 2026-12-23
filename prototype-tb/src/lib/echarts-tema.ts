@@ -28,8 +28,8 @@ echarts.use([
 ]);
 
 /**
- * Palet Warm Clinical Harmony — Brand Guideline & Design Brief 2.0.
- * Selaras antara brand Rose/Wine/Oxblood dan aksen klinis colorblind-safe (Sage, Ochre, Plum, Olive).
+ * Palet grafik (tema terang). Di tema gelap, `warnaGrafik` menukar setiap warna
+ * ke padanan gelapnya, jadi modul cukup menulis palet terang.
  */
 export const TEMU_COLORS = {
   oxbloodDeep: "#3B1B22",
@@ -55,11 +55,30 @@ export const TEMU_COLORS = {
   card: "#FFFDFC",
 } as const;
 
+const GELAP: Record<string, string> = {
+  "#3B1B22": "#F8E7E1", "#5A3137": "#F1D3CC", "#964848": "#E08F90", "#84363C": "#F3AEB0", "#7B3440": "#D99AA0",
+  "#C94D54": "#F08088", "#E16F6E": "#F3AEB0", "#286B5A": "#6FC2A8", "#1D5245": "#94D6C0", "#62A391": "#94D6C0",
+  "#EBF5F1": "#18362E", "#D7ECE4": "#1F4A3E", "#C97F2E": "#E3A353", "#7A4610": "#F0BE7C", "#F9E4C4": "#55390F",
+  "#862B62": "#DD86BD", "#6B1F4D": "#EFADD6", "#567832": "#9DBC72", "#6B484E": "#D3AFA9", "#9C7A7E": "#A98284",
+  "#E3D0CA": "#553540", "#EFE2DD": "#3D222A", "#D6C0B9": "#6B4650", "#F4E9E5": "#241017", "#FFFDFC": "#2B151C",
+  "#FDB3B6": "#7A3540", "#DA9592": "#B8686F", "#D1838E": "#E08F90",
+};
+
+/** Tukar warna dalam opsi ECharts secara rekursif. Fungsi (formatter) dan rgba dibiarkan. */
+export function warnaGrafik<T>(nilai: T, gelap: boolean): T {
+  if (!gelap) return nilai;
+  if (typeof nilai === "string") return (GELAP[nilai.toUpperCase()] ?? nilai) as T;
+  if (Array.isArray(nilai)) return nilai.map((v) => warnaGrafik(v, gelap)) as T;
+  if (nilai && typeof nilai === "object" && Object.getPrototypeOf(nilai) === Object.prototype)
+    return Object.fromEntries(Object.entries(nilai).map(([k, v]) => [k, warnaGrafik(v, gelap)])) as T;
+  return nilai;
+}
+
 let registered = false;
 
 export function ensureTemuTheme(): void {
   if (registered) return;
-  echarts.registerTheme("temu", {
+  const tema = {
     color: [
       TEMU_COLORS.wine,
       TEMU_COLORS.sage,
@@ -116,6 +135,12 @@ export function ensureTemuTheme(): void {
       axisLabel: { color: TEMU_COLORS.muted, fontSize: 11 },
       splitLine: { lineStyle: { color: TEMU_COLORS.grid, type: "dashed" } },
     },
+  };
+  echarts.registerTheme("terang", tema);
+  echarts.registerTheme("gelap", {
+    darkMode: true,
+    ...warnaGrafik(tema, true),
+    tooltip: { ...warnaGrafik(tema.tooltip, true), backgroundColor: "rgba(43, 21, 28, 0.98)" },
   });
   registered = true;
 }

@@ -29,30 +29,30 @@ export function ParameterTab({ data }: { data: TemuTB }) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+        <CardTitle className="font-display text-base font-bold text-ink">
           Tabel Parameter Literatur &amp; Asumsi ({rows.length} / {data.parameter.length} baris)
         </CardTitle>
-        <CardDescription className="text-xs text-[#6B484E]">
+        <CardDescription className="text-xs text-ink-soft">
           Seluruh model transmisi, CEA, validasi CAD, dan pembangkitan data sintetis membaca langsung dari{" "}
-          <code className="font-mono text-[#3B1B22]">parameter_literatur_tb.csv</code>.
+          <code className="font-mono text-ink">parameter_literatur_tb.csv</code>.
         </CardDescription>
         <div className="mt-2 flex flex-wrap gap-2">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-[#6B484E]" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 size-3.5 text-ink-soft" />
             <input
               type="search"
               aria-label="Cari parameter literatur"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Cari kode parameter atau sumber..."
-              className="w-full rounded-xl border border-[#967270] bg-[#F4E9E5]/60 py-1.5 pl-8.5 pr-3 text-base sm:text-xs text-[#3B1B22]"
+              className="w-full rounded-xl border border-line-strong bg-panel/60 py-1.5 pl-8.5 pr-3 text-base sm:text-xs text-ink"
             />
           </div>
           <select
             aria-label="Filter label parameter"
             value={lbl}
             onChange={(e) => setLbl(e.target.value)}
-            className="rounded-xl border border-[#967270] bg-[#F4E9E5]/60 px-2.5 py-1.5 text-base sm:text-xs text-[#3B1B22]"
+            className="rounded-xl border border-line-strong bg-panel/60 px-2.5 py-1.5 text-base sm:text-xs text-ink"
           >
             {labelOpts.map((o) => (
               <option key={o} value={o}>
@@ -63,9 +63,9 @@ export function ParameterTab({ data }: { data: TemuTB }) {
         </div>
       </CardHeader>
       <CardContent>
-        <div className="max-h-[540px] overflow-auto overscroll-contain rounded-2xl border border-[#E3D0CA]">
+        <div className="max-h-[540px] overflow-auto overscroll-contain rounded-2xl border border-line">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="sticky top-0 bg-[#EFE2DD] text-[#3B1B22]">
+            <thead className="sticky top-0 bg-fill text-ink">
               <tr>
                 <th className="px-3 py-2 font-semibold">Kode</th>
                 <th className="px-3 py-2 font-semibold text-right">Nilai</th>
@@ -75,19 +75,19 @@ export function ParameterTab({ data }: { data: TemuTB }) {
                 <th className="px-3 py-2 font-semibold">Sumber</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE2DD]">
+            <tbody className="divide-y divide-line">
               {rows.map((p) => (
-                <tr key={p.kode} className="hover:bg-[#FEF3F3]">
-                  <td className="px-3 py-2 font-mono font-semibold text-[#3B1B22]">{p.kode}</td>
-                  <td className="px-3 py-2 text-right font-mono tabular-nums text-[#3B1B22]">{p.nilai}</td>
-                  <td className="px-3 py-2 text-right font-mono tabular-nums text-[#6B484E]">
+                <tr key={p.kode} className="hover:bg-wine-soft">
+                  <td className="px-3 py-2 font-mono font-semibold text-ink">{p.kode}</td>
+                  <td className="px-3 py-2 text-right font-mono tabular-nums text-ink">{p.nilai}</td>
+                  <td className="px-3 py-2 text-right font-mono tabular-nums text-ink-soft">
                     {p.lo === p.hi ? "tetap" : `${p.lo} – ${p.hi}`}
                   </td>
-                  <td className="px-3 py-2 text-[#6B484E]">{p.satuan}</td>
+                  <td className="px-3 py-2 text-ink-soft">{p.satuan}</td>
                   <td className="px-3 py-2">
                     <LabelAsal label={p.label} sumber={p.sumber} compact />
                   </td>
-                  <td className="px-3 py-2 text-[11px] text-[#6B484E]">{p.sumber}</td>
+                  <td className="px-3 py-2 text-[11px] text-ink-soft">{p.sumber}</td>
                 </tr>
               ))}
             </tbody>

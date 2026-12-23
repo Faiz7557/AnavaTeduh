@@ -1,18 +1,7 @@
+import { PerbandinganCatch } from "./PerbandinganCatch";
 import { lazy, Suspense, useMemo } from "react";
-import {
-  Activity,
-  ArrowDownRight,
-  ArrowRight,
-  Compass,
-  FlaskConical,
-  HeartPulse,
-  Info,
-  Map,
-  ShieldCheck,
-  Stethoscope,
-  TrendingDown,
-  Users,
-} from "lucide-react";
+import { ArrowRight, FileSearch, Info } from "lucide-react";
+import { HeroCatch } from "./HeroCatch";
 import { AngkaBerlabel, LabelAsal } from "@/components/label-asal";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
@@ -32,132 +21,69 @@ interface BerandaViewProps {
   onStartTour: () => void;
 }
 
-const TEMU_STEPS = [
+const CATCH_STEPS = [
   {
-    huruf: "T",
     judul: "Telusuri",
-    sub: "Petakan 38 provinsi",
-    desc: "Bedakan celah penemuan (22 prov) vs celah pelaporan (8 prov), dan temukan paradoks wilayah kaya namun rendah TC.",
+    sub: "6 Segmen MATCH (38 Prov)",
+    desc: "Uji dugaan celah penemuan, celah pelaporan DPPM, kawasan industri, hingga dua celah ekstrem 3T Papua Pegunungan (koreksi DOB 2022).",
     peran: "dinkes" as PeranId,
     modul: "petakan",
   },
   {
-    huruf: "E",
     judul: "Evaluasi",
-    sub: "Prioritaskan berbasis Bayes",
-    desc: "Pisahkan kab/kota yang benar-benar tertinggal (7 kab Jateng P(TC<70%) ≥ 0,9) dari artefak rujukan kota >100%.",
+    sub: "Bayes & Lintas Batas",
+    desc: "Periksa apakah rujukan lintas daerah mengubah prioritas layanan dalam simulasi Jawa Tengah.",
     peran: "dinkes" as PeranId,
     modul: "prioritaskan",
   },
   {
-    huruf: "M",
     judul: "Mobilisasi",
-    sub: "Jadwalkan & Baca CAD",
-    desc: "Kirim unit rontgen keliling lewat optimasi greedy (2,4× kasus vs proporsional) dan triase cepat dengan CAD lokal.",
+    sub: "MILP Adil + CAD-Agnostic",
+    desc: "Uji jadwal mobil rontgen dengan mempertimbangkan kelompok sasaran, akses kabupaten prioritas dan kapasitas tes.",
     peran: "dinkes" as PeranId,
     modul: "jadwalkan",
   },
   {
-    huruf: "U",
-    judul: "Ukur",
-    sub: "Lacak, Lapor & Audit",
-    desc: "Tutup kebocoran tindak lanjut TCM/OAT, jembatan pelaporan swasta–SITB, dan audit semua klaim secara terbuka.",
+    judul: "Ukur & Tuntaskan",
+    sub: "Retensi 6 Bln, TPT & DPPM",
+    desc: "Pantau risiko putus obat LTFU (Jateng & Papua 3T), picu TPT 3HP kontak serumah, dan rekonsiliasi klaim BPJS/OAT vs SITB swasta.",
     peran: "lapangan" as PeranId,
     modul: "lacak",
   },
 ];
 
-/**
- * Kartu mikro proporsi 4-dari-5 kasus TB (tercatat vs terungkap pancaran rontgen)
- * dipadukan dengan visual 3D paru kaca-koral pada Hero (Design Brief 2.0).
- */
-function ProporsiSiluetMini() {
+function ProporsiSiluet() {
   return (
-    <div
-      className="relative overflow-hidden rounded-[20px] border border-[#E3D0CA] bg-[#FFFDFC]/96 p-3.5 shadow-[0_12px_30px_-14px_rgba(90,49,55,0.22)] backdrop-blur-sm"
-      aria-label="Ilustrasi 4 dari 5 kasus TB tercatat dan 1 kasus tak terhitung yang terungkap oleh pancaran pemindai rontgen"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-medium text-[#6B484E]">
-        <span>Proporsi 2024: ~4 dari 5 tercatat · ~1 tak terhitung</span>
-        <LabelAsal label="HASIL HITUNG TIM" sumber="WHO GTB 2024 (839.018 / 1.080.000)" seksi="Seksi 2" compact />
+    <section aria-labelledby="proporsi-heading" className="grid items-center gap-8 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        <h2 id="proporsi-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+          Notifikasi 2024 setara sekitar 4 dari 5 estimasi kasus
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+          Satu siluet putus-putus menandai selisihnya. Selisih ini mencakup ketidakpastian estimasi.
+        </p>
+        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
+          <LabelAsal label="HASIL HITUNG TIM" sumber="WHO GTB 2024 (839.018 / 1.080.000)" seksi="Seksi 2" compact />
+          <span>Akumulasi 2015–2024:</span>
+          <AngkaBerlabel nilai="3.797.628 kasus" label="HASIL HITUNG TIM" sumber="WHO GTB 2015–2024" seksi="Seksi 2" klaimId="K-05" />
+        </p>
       </div>
-
-      <div className="relative mt-2.5 flex items-end justify-around py-2">
-        {[0, 1, 2, 3, 4].map((idx) => {
-          const isMissing = idx === 4;
-          return (
-            <div key={idx} className="relative flex flex-col items-center gap-1">
-              <svg
-                viewBox="0 0 48 86"
-                width="40"
-                height="72"
-                className="h-16 w-9 sm:h-18 sm:w-10"
-                aria-hidden="true"
-              >
-                {isMissing ? (
-                  <>
-                    <circle
-                      cx="24"
-                      cy="16"
-                      r="9.5"
-                      fill="#C94D54"
-                      fillOpacity="0.18"
-                      stroke="#C94D54"
-                      strokeWidth="2"
-                      strokeDasharray="3 3"
-                    />
-                    <path
-                      d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z"
-                      fill="#C94D54"
-                      fillOpacity="0.15"
-                      stroke="#C94D54"
-                      strokeWidth="2"
-                      strokeDasharray="4 3"
-                    />
-                    <g className="temu-reveal-figure">
-                      <circle cx="24" cy="16" r="9.5" fill="#286B5A" fillOpacity="0.92" />
-                      <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" fill="#286B5A" fillOpacity="0.92" />
-                    </g>
-                  </>
-                ) : (
-                  <>
-                    <circle cx="24" cy="16" r="9.5" fill="#5A3137" />
-                    <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" fill="#5A3137" />
-                  </>
-                )}
-              </svg>
-              <span
-                className={`font-mono text-[10px] font-semibold ${
-                  isMissing ? "text-[#1D5245]" : "text-[#6B484E]"
-                }`}
-              >
-                {isMissing ? "Ditemukan" : "Tercatat"}
-              </span>
-            </div>
-          );
-        })}
-
-        {/* Pancaran koral pemindai rontgen (1x saat muat, nonaktif bila prefers-reduced-motion) */}
-        <div
-          aria-hidden="true"
-          className="temu-scan-beam pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-[#E16F6E]/40 to-transparent"
-        />
+      <div role="img" aria-label="Empat siluet penuh dan satu siluet putus-putus" className="flex justify-between gap-3 lg:col-span-7">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <svg key={i} viewBox="0 0 48 82" aria-hidden="true" className="h-24 w-auto sm:h-40">
+            <g
+              fill={i === 4 ? "none" : "var(--ink-strong)"}
+              stroke={i === 4 ? "var(--wine)" : "none"}
+              strokeWidth="2"
+              strokeDasharray="4 3"
+            >
+              <circle cx="24" cy="16" r="9.5" />
+              <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" />
+            </g>
+          </svg>
+        ))}
       </div>
-
-      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE2DD] pt-2 text-[11px] text-[#6B484E]">
-        <span>
-          Akumulasi 2015–2024:{" "}
-          <AngkaBerlabel
-            nilai="3.797.628 kasus"
-            label="HASIL HITUNG TIM"
-            sumber="WHO GTB 2015–2024"
-            seksi="Seksi 2"
-            klaimId="K-05"
-          />
-        </span>
-        <span className="text-[10.5px]">Siluet netral · Tanpa foto pasien</span>
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -169,6 +95,7 @@ export function BerandaView({
 }: BerandaViewProps) {
   const { kpi, tambahan, who_seri, proyeksi } = data.nasional;
   const projInc = proyeksi.find((p) => p.indikator === "Insidensi");
+  const mv2 = data.modeling_v2;
 
   const trendOption = useMemo(() => {
     const hist = who_seri.filter((w) => w.tahun >= 2015);
@@ -231,165 +158,30 @@ export function BerandaView({
     };
   }, [who_seri, projInc]);
 
-  const scrollToKpi = () => {
-    const el = document.getElementById("kpi-nasional-heading");
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
-    <div className="space-y-11 pb-14">
-      {/* B-1: Hero Editorial Mengambang (Faithful Pastel Blush Card + 3D Pop-Out Lungs + Asymmetric Action Row) */}
-      <section aria-label="Ringkasan utama TEMU-TB" className="pt-2 sm:pt-7">
-        <div className="relative">
-          {/* Lencana mikro sudut kanan atas khas referensi (#964042) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-3.5 right-5 z-20 hidden size-12 items-center justify-center rounded-2xl bg-[#964042] text-white shadow-[0_12px_24px_-8px_rgba(150,64,66,0.55)] ring-4 ring-[#F4E9E5] sm:flex"
-          >
-            <ShieldCheck className="size-6 stroke-[2]" />
-          </div>
+    <div className="space-y-20 pb-20">
+      <HeroCatch onSelectPeran={onSelectPeran} />
 
-          {/* Kartu Hero Blush -> Coral -> Dusty Rose */}
-          <div className="hero-blush-card relative rounded-[28px] sm:rounded-[36px] px-5 py-6 sm:px-9 sm:py-8 lg:py-9">
-            {/* Tekstur dot watermark super halus di dalam bingkai */}
-            <div
-              aria-hidden="true"
-              className="hero-blush-watermark pointer-events-none absolute inset-0 overflow-hidden rounded-[28px] sm:rounded-[36px]"
-            />
+      <ProporsiSiluet />
 
-            <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12 lg:gap-6">
-              {/* Kolom Kiri: Nested Split-Pill + Chunky Display Headline + Narasi + Proporsi 4-dari-5 */}
-              <div className="space-y-4 lg:col-span-7">
-                {/* Nested Split-Pill Eyebrow khas referensi ([TEMU·TB] KIS ANAVA #21 UGM) */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#F2E8E2] p-1 pr-3.5 shadow-xs">
-                    <span className="rounded-full bg-[#975356] px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-white">
-                      TEMU·TB
-                    </span>
-                    <span className="font-display text-xs font-semibold text-[#3B1B22]">
-                      KIS ANAVA #21 UGM
-                    </span>
-                  </div>
-                  <div className="rounded-full bg-[#FFFDFC]/90 px-1 py-0.5 shadow-xs">
-                    <LabelAsal
-                      label="HASIL HITUNG TIM"
-                      sumber="WHO GTB 2024 & BPS 2025"
-                      seksi="Seksi 2 & 3"
-                      compact
-                    />
-                  </div>
-                </div>
-
-                {/* Judul Chunky Geometric Deep Oxblood (#3B1B22 — kontras 9.01:1 AAA di atas Blush!) */}
-                <h1 className="font-display text-3xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#3B1B22] sm:text-5xl lg:text-[3.35rem]">
-                  Yang Tak Terhitung Menjadi Terlihat.
-                </h1>
-
-                <p className="max-w-xl text-sm leading-relaxed text-[#3B1B22] sm:text-base sm:leading-relaxed">
-                  Setiap tahun,{" "}
-                  <strong className="font-bold text-[#3B1B22] underline decoration-[#964848]/45 decoration-2 underline-offset-4">
-                    ±241 ribu orang dengan TB tidak tercatat
-                  </strong>
-                  . Hanya{" "}
-                  <span className="inline-flex items-center rounded-full bg-[#FFFDFC]/92 px-2 py-0.5 shadow-2xs">
-                    <AngkaBerlabel
-                      nilai={`${tambahan.provinsi_tc90_2025.v} dari 38 provinsi`}
-                      label={tambahan.provinsi_tc90_2025.label}
-                      sumber={tambahan.provinsi_tc90_2025.sumber}
-                      seksi={tambahan.provinsi_tc90_2025.seksi}
-                      klaimId={tambahan.provinsi_tc90_2025.klaim_id}
-                    />
-                  </span>{" "}
-                  mencapai target <abbr title="Treatment Coverage — cakupan penemuan dan pengobatan TB">TC</abbr> 90%.
-                  Temukan mereka di tempat yang tepat.
-                </p>
-
-                {/* Kartu mikro proporsi 4-dari-5 */}
-                <div className="max-w-xl pt-0.5">
-                  <ProporsiSiluetMini />
-                </div>
-              </div>
-
-              {/* Kolom Kanan: Aset 3D Paru-Paru Kaca-Koral + Stetoskop Pop-Out menembus bingkai atas & bawah! */}
-              <div className="relative flex items-center justify-center lg:col-span-5">
-                <div className="relative flex items-center justify-center lg:-my-24">
-                  <picture>
-                    <source srcSet="/brand/hero-lungs-3d.webp" type="image/webp" />
-                    <img
-                      src="/brand/hero-lungs-3d.png"
-                      alt="Ilustrasi 3D paru-paru kaca transparan dengan bronkus koral dan stetoskop medis"
-                      width={628}
-                      height={769}
-                      fetchPriority="high"
-                      className="temu-lung-breathe h-auto w-[230px] sm:w-[300px] lg:w-[440px] xl:w-[468px] max-w-full lg:max-w-none object-contain drop-shadow-[0_26px_38px_rgba(90,49,55,0.3)] select-none"
-                    />
-                  </picture>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Baris Aksi Asimetris di bawah Kartu Hero (khas referensi: [↘] Outline Square + Kapsul Wine CTA) */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-1">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={scrollToKpi}
-                aria-label="Gulir ke Potret Nasional TB Indonesia"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#5A3137]/50 bg-[#FFFDFC]/90 text-[#3B1B22] transition-[transform,background-color] duration-150 hover:bg-[#EFE2DD] active:scale-[0.96] cursor-pointer"
-              >
-                <ArrowDownRight className="size-5" aria-hidden="true" />
-              </button>
-
-              <Button type="button" size="lg" onClick={() => onSelectPeran("dinkes", "petakan")}>
-                <Map className="size-4" aria-hidden="true" />
-                <span>Mulai sebagai Dinkes</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                onClick={() => onSelectPeran("lapangan", "baca")}
-              >
-                <Stethoscope className="size-4 text-[#964848]" aria-hidden="true" />
-                <span>Coba Lapangan (CAD)</span>
-              </Button>
-
-              <Button type="button" variant="secondary" size="lg" onClick={onStartTour}>
-                <Compass className="size-4 text-[#964848]" aria-hidden="true" />
-                <span>Tur 2 menit</span>
-              </Button>
-            </div>
-
-            {/* Pesan kesembuhan editorial dalam kapsul Wine hangat (persis CTA bawah referensi) */}
-            <div className="hidden xl:inline-flex items-center gap-2 rounded-2xl bg-[#964848] px-4 py-2.5 text-xs font-medium text-white shadow-[0_10px_22px_-10px_rgba(150,72,72,0.5)]">
-              <span>Bila ditemukan &amp; diobati tepat waktu, TB dapat disembuhkan.</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <PerbandinganCatch />
       {/* B-2: Empat KPI Nasional Bertanda Label */}
       <section aria-labelledby="kpi-nasional-heading" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div className="split-accent-bar mb-2.5 w-20" aria-hidden="true" />
-            <h2 id="kpi-nasional-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#3B1B22]">
-              Potret Nasional TB Indonesia
+            <h2 id="kpi-nasional-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Potret Nasional TB Indonesia, seri historis
             </h2>
-            <p className="mt-0.5 text-xs text-[#6B484E]">
-              Klik chip label asal di tiap kartu untuk melihat sumber dan seksi notebook.
+            <p className="mt-0.5 text-xs text-ink-soft">
+              Data WHO tahun 2024 dan BPS tahun 2025. Register model v2 memuat {data.klaim.length} Klaim &amp; {data.parameter.length} Parameter.
             </p>
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-8 gap-y-9 border-t border-line pt-7 sm:grid-cols-2 lg:grid-cols-4">
           <MetricTile
             large
-            icon={Users}
-            tone="neutral"
+            polos
             judul="Estimasi insidensi 2024"
             nilai={fmtInt(kpi.estimasi_2024.v)}
             rentang={`${fmtInt(kpi.estimasi_2024.lo ?? 0)} – ${fmtInt(kpi.estimasi_2024.hi ?? 0)}`}
@@ -401,11 +193,10 @@ export function BerandaView({
           />
           <MetricTile
             large
-            icon={ShieldCheck}
-            tone="canopy"
+            polos
             judul="Kasus ternotifikasi 2024"
             nilai={fmtInt(kpi.notifikasi_2024.v)}
-            rentang={`Celah tak tercatat: ${fmtInt(kpi.celah_2024.v)} (${fmtInt(kpi.celah_2024.lo ?? 0)}–${fmtInt(kpi.celah_2024.hi ?? 0)})`}
+            rentang={`Selisih estimasi dan notifikasi 2024: ${fmtInt(kpi.celah_2024.v)} (${fmtInt(kpi.celah_2024.lo ?? 0)}–${fmtInt(kpi.celah_2024.hi ?? 0)})`}
             keterangan="Tercatat resmi di sistem surveilans nasional."
             label={kpi.notifikasi_2024.label}
             sumber={kpi.notifikasi_2024.sumber}
@@ -414,12 +205,11 @@ export function BerandaView({
           />
           <MetricTile
             large
-            icon={Activity}
-            tone="caution"
+            polos
             judul="Treatment Coverage (TC) 2025"
             nilai={`${kpi.tc_2025.v}%`}
             rentang={`Hanya ${tambahan.provinsi_tc90_2025.v}/38 provinsi ≥ 90%`}
-            keterangan="Terendah: Papua Pegunungan (41%). Kep. Riau IPM 80,5 namun TC 50%."
+            keterangan="Terendah: Papua Pegunungan (TC 41%, TSR 56%). Kep. Riau IPM 80,5 namun TC 50%."
             label={kpi.tc_2025.label}
             sumber={kpi.tc_2025.sumber}
             seksi={kpi.tc_2025.seksi}
@@ -427,12 +217,11 @@ export function BerandaView({
           />
           <MetricTile
             large
-            icon={HeartPulse}
-            tone="danger"
+            polos
             judul="Kematian TB 2024"
             nilai={fmtInt(kpi.kematian_2024.v)}
             rentang={`${fmtInt(kpi.kematian_2024.lo ?? 0)} – ${fmtInt(kpi.kematian_2024.hi ?? 0)}`}
-            keterangan="Setara ±345 jiwa meninggal setiap hari akibat TB."
+            keterangan="Menutup celah TSR 90% menyelamatkan +194 ribu jiwa ekstra hingga 2035."
             label={kpi.kematian_2024.label}
             sumber={kpi.kematian_2024.sumber}
             seksi={kpi.kematian_2024.seksi}
@@ -443,30 +232,40 @@ export function BerandaView({
 
       {/* B-4: Strip "Jalan ke 2030" */}
       <section aria-labelledby="jalan-2030-heading">
-        <Card className="border-[#E3D0CA] bg-[#FFFDFC]">
+        <Card className="border-line bg-card">
           <CardHeader className="pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#FEF3F3] text-[#84363C] ring-1 ring-[#C94D54]/25">
-                  <TrendingDown className="size-4.5" aria-hidden="true" />
-                </span>
-                <CardTitle id="jalan-2030-heading" className="font-display text-lg font-bold text-[#3B1B22]">
-                  Jalan ke Eliminasi 2030: Butuh −25,6%/tahun, Tren Historis Masih +1,8%/tahun
+                <CardTitle id="jalan-2030-heading" className="font-display text-lg font-bold text-ink">
+                  Jalan ke Eliminasi 2030: Penemuan Saja Tidak Cukup Tanpa Retensi OAT &amp; TPT 3HP
                 </CardTitle>
               </div>
-              <LabelAsal label="SIMULASI" sumber="Holt damped trend vs Perpres 67/2021" seksi="Seksi 15" klaimId="K-21" />
+              <LabelAsal label="SIMULASI" sumber="Holt damped trend & Model Transmisi v2" seksi="Seksi 15 & Model 1 v2" klaimId="K-41" />
             </div>
-            <CardDescription className="text-xs text-[#6B484E]">
-              Bila tren berlanjut, insidensi 2030 diproyeksikan{" "}
+            <CardDescription className="text-xs text-ink-soft">
+              Tren historis memproyeksikan insidensi 2030{" "}
               <AngkaBerlabel
                 nilai={`${fmtInt(tambahan.insidensi_2030_proj.v)}/100k`}
                 label={tambahan.insidensi_2030_proj.label}
                 sumber={tambahan.insidensi_2030_proj.sumber}
                 seksi="Seksi 15"
                 klaimId="K-21"
+              />
+              . Model transmisi v2 berstruktur risiko (prevalensi laten realistis{" "}
+              <AngkaBerlabel
+                nilai={`${fmtDec(mv2.transmisi.meta.kalibrasi_2024.prevalensi_laten_pct, 0)}%`}
+                label="SIMULASI"
+                sumber="Model 1 v2 kalibrasi Houben & Dodd 2016"
+                klaimId="K-40"
+              />
+              ) menunjukkan paket terpadu CDR 90% + TSR 90% + TPT 3HP + kendali DM/rokok memperkirakan selisih hingga{" "}
+              <AngkaBerlabel
+                nilai="883 rb kematian"
+                label="SIMULASI"
+                sumber="Model 1 v2 Skenario S4 (2025–2035)"
+                klaimId="K-42"
               />{" "}
-              (P5–P95: {fmtInt(tambahan.insidensi_2030_proj.lo ?? 0)}–{fmtInt(tambahan.insidensi_2030_proj.hi ?? 0)})
-              jauh di atas target Perpres 67/2021 sebesar 65/100k.
+              (2025–2035).
             </CardDescription>
           </CardHeader>
           <CardContent className="grid items-center gap-5 pt-2 lg:grid-cols-12">
@@ -474,7 +273,7 @@ export function BerandaView({
               <MetricTile
                 judul="Laju penurunan dibutuhkan (2024–2030)"
                 nilai={`${fmtDec(tambahan.laju_dibutuhkan_insidensi.v, 1)}%/th`}
-                keterangan="Untuk mencapai target insidensi 65/100.000 pada 2030."
+                keterangan="Untuk mencapai target Perpres 67/2021 sebesar 65/100.000 pada 2030."
                 label={tambahan.laju_dibutuhkan_insidensi.label}
                 sumber={tambahan.laju_dibutuhkan_insidensi.sumber}
                 seksi="Seksi 15"
@@ -484,18 +283,18 @@ export function BerandaView({
               <MetricTile
                 judul="Laju historis (2015–2024)"
                 nilai={`+${fmtDec(tambahan.laju_historis_insidensi.v, 1)}%/th`}
-                keterangan={`Dengan laju nasional, hanya ${tambahan.provinsi_tc90_2030_nas.v}/38 provinsi capai TC 90% pada 2030.`}
+                keterangan={`Keterpencilan berkorelasi lebih kuat dengan TSR (ρ = ${fmtDec(mv2.spasial_kausal.korelasi_tsr_keterpencilan_spearman, 2)}) dibanding TC (ρ = ${fmtDec(mv2.spasial_kausal.korelasi_tc_keterpencilan_spearman, 2)}).`}
                 label={tambahan.laju_historis_insidensi.label}
                 sumber={tambahan.laju_historis_insidensi.sumber}
-                seksi="Seksi 15"
-                klaimId="K-22"
+                seksi="Seksi 15 & Model 1 v2"
+                klaimId="K-37"
                 tone="caution"
               />
             </div>
             <div className="lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="flex h-[230px] items-center justify-center rounded-2xl bg-[#F4E9E5] text-xs text-[#6B484E]">
+                  <div className="flex h-[230px] items-center justify-center rounded-2xl bg-panel text-xs text-ink-soft">
                     Memuat grafik tren 2030...
                   </div>
                 }
@@ -518,180 +317,99 @@ export function BerandaView({
         </Card>
       </section>
 
-      {/* B-3: Kartu Tiga Peran */}
+      {/* B-3: Dua Peran Operasional Utama (Dinkes & Lapangan) */}
       <section aria-labelledby="pilih-peran-heading" className="space-y-4">
         <div>
-          <div className="split-accent-bar mb-2.5 w-20" aria-hidden="true" />
-          <h2 id="pilih-peran-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#3B1B22]">
-            Pilih Peran Kerja (Tanpa Login)
+          <h2 id="pilih-peran-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Pilih Peran Operasional (Tanpa Login)
           </h2>
-          <p className="mt-0.5 text-xs text-[#6B484E]">
-            Setiap peran menjawab satu keputusan nyata — dari peta provinsi hingga triase rontgen di unit keliling.
+          <p className="mt-0.5 text-xs text-ink-soft">
+            Navigasi difokuskan pada dua peran nyata di sistem kesehatan: pengambil keputusan Dinkes dan tim lapangan puskesmas/kader.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card className="warm-surface-interactive flex flex-col justify-between">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#FCEAEB] text-[#84363C] ring-1 ring-[#964848]/22">
-                  <Map className="size-5" aria-hidden="true" />
-                </span>
-                <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3137]">
-                  4 modul
-                </span>
-              </div>
-              <CardTitle className="mt-3 font-display text-lg font-bold text-[#3B1B22]">
-                Dinkes · Pengambil Keputusan
-              </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-[#6B484E]">
-                &ldquo;Saat anggaran skrining aktif terbatas, ke mana unit rontgen dikirim agar kasus per rupiah maksimal?&rdquo;
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3.5">
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
-                {["Petakan", "Prioritaskan", "Jadwalkan", "Lapor"].map((m) => (
-                  <span key={m} className="rounded-full bg-[#F4E9E5] px-2.5 py-0.5 font-medium text-[#3B1B22]">
-                    {m}
-                  </span>
-                ))}
-              </div>
-              <Button className="w-full" onClick={() => onSelectPeran("dinkes", "petakan")}>
-                <span>Masuk ke Dinkes</span>
-                <ArrowRight className="size-4" />
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="warm-surface-interactive flex flex-col justify-between">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#EBF5F1] text-[#1D5245] ring-1 ring-[#286B5A]/24">
-                  <Stethoscope className="size-5" aria-hidden="true" />
-                </span>
-                <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3137]">
-                  2 modul · AI lokal
-                </span>
-              </div>
-              <CardTitle className="mt-3 font-display text-lg font-bold text-[#3B1B22]">
-                Lapangan · Puskesmas, Radiografer &amp; Kader
-              </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-[#6B484E]">
-                &ldquo;Saat skrining berlangsung, siapa yang harus dites TCM hari ini, dan siapa yang tertunda tindak lanjut?&rdquo;
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3.5">
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
-                {["Baca (CAD ONNX)", "Lacak (Kaskade & Kader)"].map((m) => (
-                  <span key={m} className="rounded-full bg-[#F4E9E5] px-2.5 py-0.5 font-medium text-[#3B1B22]">
-                    {m}
-                  </span>
-                ))}
-              </div>
-              <Button className="w-full" variant="outline" onClick={() => onSelectPeran("lapangan", "baca")}>
+        <div className="grid gap-10 border-t border-line pt-7 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
+          <div className="flex flex-col items-start md:pr-10">
+            <h3 className="text-xl font-semibold">Dinkes, pengambil keputusan</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Di mana celah penemuan, retensi, dan pelaporan swasta terjadi, dan ke mana unit rontgen keliling harus dikirim agar adil serta efisien?</p>
+            <p className="mt-3 text-sm text-ink-strong">Petakan, Prioritaskan, Jadwalkan, Lapor</p>
+            <Button size="lg" className="mt-5" onClick={() => onSelectPeran("dinkes", "petakan")}>
+              <span>Masuk ke Dinkes</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="flex flex-col items-start md:pl-10">
+            <h3 className="text-xl font-semibold">Lapangan, puskesmas dan kader</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Siapa yang harus dites TCM hari ini tanpa membuat lab jebol, siapa yang berisiko putus OAT 6 bulan, dan siapa kontak serumah yang layak TPT 3HP?</p>
+            <p className="mt-3 text-sm text-ink-strong">Baca dan Lacak</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button size="lg" variant="outline" onClick={() => onSelectPeran("lapangan", "baca")}>
                 <span>Masuk ke Lapangan</span>
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="warm-surface-interactive flex flex-col justify-between">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#F8EAF3] text-[#6B1F4D] ring-1 ring-[#862B62]/24">
-                  <FlaskConical className="size-5" aria-hidden="true" />
-                </span>
-                <span className="rounded-full bg-[#EFE2DD] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5A3137]">
-                  7 tab audit
-                </span>
-              </div>
-              <CardTitle className="mt-3 font-display text-lg font-bold text-[#3B1B22]">
-                Lab Riset &amp; Audit
-              </CardTitle>
-              <CardDescription className="text-xs leading-relaxed text-[#6B484E]">
-                &ldquo;Apakah angka, model transmisi, CEA, dan prototipe AI di aplikasi ini transparan dan bisa diverifikasi?&rdquo;
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3.5">
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
-                {["Validasi CAD", "Register Klaim", "55 Parameter", "CEA & DAG"].map((m) => (
-                  <span key={m} className="rounded-full bg-[#F4E9E5] px-2.5 py-0.5 font-medium text-[#3B1B22]">
-                    {m}
-                  </span>
-                ))}
-              </div>
-              <Button className="w-full" variant="outline" onClick={() => onSelectPeran("lab", "validasi")}>
-                <span>Masuk ke Lab Audit</span>
-                <ArrowRight className="size-4" />
+              <Button size="lg" variant="ghost" onClick={onStartTour}>
+                Tur 2 menit
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Akrostik T·E·M·U (Selaras Poster A3) */}
-      <section aria-labelledby="temu-stepper-heading" className="space-y-4">
-        <div>
-          <div className="split-accent-bar mb-2.5 w-20" aria-hidden="true" />
-          <h2 id="temu-stepper-heading" className="font-display text-2xl font-extrabold tracking-tight text-[#3B1B22]">
-            Alur Kerja T·E·M·U (Selaras Poster A3)
-          </h2>
-        </div>
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {TEMU_STEPS.map((st) => (
+      {/* Alur TB Catch */}
+      <section aria-labelledby="temu-stepper-heading">
+        <h2 id="temu-stepper-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+          Alur kerja TB Catch
+        </h2>
+        <div className="mt-5 divide-y divide-line border-y border-line">
+          {CATCH_STEPS.map((st) => (
             <button
-              key={st.huruf}
+              key={st.judul}
               type="button"
               onClick={() => onSelectPeran(st.peran, st.modul)}
-              className="warm-surface warm-surface-interactive group rounded-[20px] p-4.5 text-left transition-[transform,box-shadow,border-color] duration-150 active:scale-[0.98] cursor-pointer"
+              className="group grid w-full cursor-pointer gap-1.5 py-5 text-left sm:grid-cols-12 sm:gap-6"
             >
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#5A3137] font-display text-lg font-extrabold text-white transition-colors group-hover:bg-[#964848]">
-                  {st.huruf}
-                </span>
-                <div>
-                  <div className="font-display text-sm font-bold text-[#3B1B22]">{st.judul}</div>
-                  <div className="text-[11px] font-semibold text-[#84363C]">{st.sub}</div>
-                </div>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-[#6B484E]">{st.desc}</p>
+              <span className="font-display text-xl font-semibold group-hover:text-wine-ink sm:col-span-3">{st.judul}</span>
+              <span className="text-sm font-semibold text-ink-strong sm:col-span-3">{st.sub}</span>
+              <span className="text-sm leading-relaxed text-ink-soft sm:col-span-5">{st.desc}</span>
+              <ArrowRight className="hidden size-5 self-center justify-self-end text-ink-soft group-hover:text-wine-ink sm:block" aria-hidden="true" />
             </button>
           ))}
         </div>
       </section>
 
-      {/* B-5: Panel Ringkas "Tentang Data" & Batasan Jujur + Signature Footer Bar */}
+      {/* B-5: Panel Lampiran & Audit Data + Batasan Jujur */}
       <section
         aria-labelledby="tentang-data-ringkas"
         className="warm-surface rounded-[22px] p-5 sm:p-6"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
-            <h2 id="tentang-data-ringkas" className="flex items-center gap-2 font-display text-base font-bold text-[#3B1B22]">
-              <Info className="size-4 text-[#964848]" aria-hidden="true" />
-              <span>Tentang Data, Sumber Resmi &amp; Batasan Jujur</span>
+            <h2 id="tentang-data-ringkas" className="flex items-center gap-2 font-display text-base font-bold text-ink">
+              <Info className="size-4 text-wine-ink" aria-hidden="true" />
+              <span>Lampiran Ilmiah, Audit Data &amp; Batasan Jujur</span>
             </h2>
-            <p className="max-w-3xl text-xs leading-relaxed text-[#6B484E]">
-              Seluruh angka agregat disinkronkan dari{" "}
-              <code className="font-mono text-[#3B1B22]">CLAIMS_REGISTER_TB.md</code> ({data.klaim.length} klaim
-              terverifikasi otomatis saat build). Data individu pada modul Lacak bersifat{" "}
-              <strong className="text-[#3B1B22]">sintetis tanpa PII</strong>, dan model CAD dilatih pada dataset publik{" "}
-              <strong className="text-[#3B1B22]">TBX11K (CC BY 4.0)</strong> sebagai prototipe, bukan alat diagnosis klinis.
+            <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">
+              Seluruh angka terkunci di{" "}
+              <code className="font-mono text-ink">CLAIMS_REGISTER_TB.md</code> ({data.klaim.length} klaim &amp;{" "}
+              {data.parameter.length} parameter terverifikasi otomatis). Validasi eksternal 3 negara (n=576), bukti{" "}
+              <em>shortcut learning</em>, model transmisi v2, CEA, korelasi geografis, dan manifes{" "}
+              <code className="font-mono text-ink">REPRO_TB_V2.json</code> dikonsolidasikan dalam satu halaman
+              audit terbuka.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={onOpenTentangData}>
               Baca sumber &amp; larangan klaim
             </Button>
-            <Button type="button" variant="secondary" size="sm" onClick={() => onSelectPeran("lab", "klaim")}>
-              Register Klaim
+            <Button type="button" variant="secondary" size="sm" onClick={() => onSelectPeran("audit", "validasi")}>
+              <FileSearch className="size-3.5 text-wine-ink" aria-hidden="true" />
+              <span>Buka Lampiran &amp; Audit Data</span>
             </Button>
           </div>
         </div>
-        <div className="mt-5 flex flex-col items-center gap-2 pt-3 border-t border-[#EFE2DD]">
-          <div className="split-accent-bar w-48" aria-hidden="true" />
-          <p className="font-mono text-[10.5px] text-[#6B484E]">
-            TEMU·TB · KIS ANAVA #21 UGM · Palet Editorial Pulmonologi
+        <div className="mt-5 flex flex-col items-center gap-2 pt-3 border-t border-line">
+          <p className="font-mono text-[10.5px] text-ink-soft">
+            TB Catch v{data.meta.versi}, KIS ANAVA #21 UGM. Model paru: HuBMAP HRA v1.4, CC BY 4.0, dimodifikasi.
           </p>
         </div>
       </section>

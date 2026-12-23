@@ -66,19 +66,19 @@ export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, clas
         <span
           role="dialog"
           aria-label={`Sumber label ${meta.title}`}
-          className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-2xl border border-[#E3D0CA] bg-[#FFFDFC] p-3 text-left text-xs text-[#3B1B22] shadow-[0_14px_34px_-10px_rgba(59,27,34,0.22)]"
+          className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-2xl border border-line bg-card p-3 text-left text-xs text-ink shadow-kartu"
         >
-          <span className="block font-display text-xs font-bold text-[#3B1B22]">{meta.title}</span>
-          <span className="mt-1 block text-[11px] leading-relaxed text-[#6B484E]">{meta.desc}</span>
+          <span className="block font-display text-xs font-bold text-ink">{meta.title}</span>
+          <span className="mt-1 block text-[11px] leading-relaxed text-ink-soft">{meta.desc}</span>
           {sumber ? (
-            <span className="mt-2 block border-t border-[#EFE2DD] pt-1.5 text-[11px] text-[#3B1B22]">
+            <span className="mt-2 block border-t border-line pt-1.5 text-[11px] text-ink">
               <strong>Sumber:</strong> {sumber}
             </span>
           ) : null}
           {seksi || klaimId ? (
-            <span className="mt-1 block font-mono text-[10px] text-[#6B484E]">
+            <span className="mt-1 block font-mono text-[10px] text-ink-soft">
               {seksi ? `Notebook: ${seksi}` : ""}
-              {seksi && klaimId ? " · " : ""}
+              {seksi && klaimId ? ", " : ""}
               {klaimId ? `Klaim ${klaimId}` : ""}
             </span>
           ) : null}

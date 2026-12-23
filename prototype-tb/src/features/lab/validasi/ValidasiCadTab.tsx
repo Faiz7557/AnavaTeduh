@@ -148,7 +148,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         <MetricTile
           judul="Se / Sp pada Ambang TPP"
           nilai={`${(ring.sens * 100).toFixed(1)}% / ${(ring.spec * 100).toFixed(1)}%`}
-          rentang={`Ambang ${ring.ambang.toFixed(4)} · Wilson 95% CI`}
+          rentang={`Ambang ${ring.ambang.toFixed(4)}, Wilson 95% CI`}
           label="PROTOTIPE"
           sumber="Target TPP WHO: Se ≥ 90%, Sp ≥ 70%"
           seksi="Seksi 20"
@@ -166,7 +166,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         <MetricTile
           judul="Paritas ONNX FP16 vs PyTorch"
           nilai={cadMeta ? `|ΔAUC| ${cadMeta.paritas.delta_auc.toFixed(4)}` : "Lulus"}
-          rentang={cadMeta ? `r = ${cadMeta.paritas.korelasi_skor.toFixed(5)} · ${cadMeta.ukuran_mb} MB` : "1.800 citra val"}
+          rentang={cadMeta ? `r = ${cadMeta.paritas.korelasi_skor.toFixed(5)}, ${cadMeta.ukuran_mb} MB` : "1.800 citra val"}
           label="HASIL HITUNG TIM"
           sumber="export_onnx.py (opset 17, keep_io_types)"
           tone="canopy"
@@ -177,7 +177,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">Kurva ROC &amp; Zona TPP WHO</CardTitle>
+              <CardTitle className="font-display text-sm font-bold text-ink">Kurva ROC &amp; Zona TPP WHO</CardTitle>
               <LabelAsal label="PROTOTIPE" sumber="TBX11K val" compact />
             </div>
           </CardHeader>
@@ -189,7 +189,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">Kalibrasi Desil (Mentah vs Platt)</CardTitle>
+              <CardTitle className="font-display text-sm font-bold text-ink">Kalibrasi Desil (Mentah vs Platt)</CardTitle>
               <LabelAsal label="PROTOTIPE" sumber="Seksi 20" compact />
             </div>
           </CardHeader>
@@ -201,7 +201,7 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">Decision Curve Analysis (DCA)</CardTitle>
+              <CardTitle className="font-display text-sm font-bold text-ink">Decision Curve Analysis (DCA)</CardTitle>
               <LabelAsal label="PROTOTIPE" sumber="Seksi 20" compact />
             </div>
           </CardHeader>
@@ -216,10 +216,10 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-base font-bold text-ink">
                 Ukuran Sampel Studi Validasi Lokal Sebelum Pilot (Buderer 1996)
               </CardTitle>
-              <CardDescription className="text-xs text-[#6B484E]">
+              <CardDescription className="text-xs text-ink-soft">
                 Pada prevalensi skrining komunitas 1% dan presisi ±5%, dibutuhkan <strong>139 kasus TB</strong> (≥{" "}
                 <strong>13.830 orang disaring</strong>) untuk memvalidasi sensitivitas 90% di Indonesia.
               </CardDescription>
@@ -228,9 +228,9 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
+          <div className="overflow-auto rounded-2xl border border-line">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="bg-[#EFE2DD] text-[#3B1B22]">
+              <thead className="bg-fill text-ink">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Prevalensi TB</th>
                   <th className="px-3 py-2 font-semibold">Presisi (±)</th>
@@ -239,11 +239,11 @@ export function ValidasiCadTab({ data }: { data: TemuTB }) {
                   <th className="px-3 py-2 font-semibold text-right">Total disaring (untuk Sp 70%)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE2DD]">
+              <tbody className="divide-y divide-line">
                 {data.validasi_cad.ukuran_sampel.map((row, idx) => {
                   const highlight = row.prevalensi === 0.01 && row.presisi === 0.05;
                   return (
-                    <tr key={idx} className={highlight ? "bg-[#EBF5F1] font-semibold" : "hover:bg-[#FEF3F3]"}>
+                    <tr key={idx} className={highlight ? "bg-sage-soft font-semibold" : "hover:bg-wine-soft"}>
                       <td className="px-3 py-2 font-mono">{(row.prevalensi * 100).toFixed(1)}%</td>
                       <td className="px-3 py-2 font-mono">±{(row.presisi * 100).toFixed(0)}%</td>
                       <td className="px-3 py-2 text-right font-mono">{fmtInt(row.n_tb)}</td>

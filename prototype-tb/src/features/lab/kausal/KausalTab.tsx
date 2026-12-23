@@ -96,10 +96,10 @@ export function KausalTab({ data }: { data: TemuTB }) {
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-base font-bold text-ink">
                 DAG Asumsi Kausal Kemiskinan → TC &amp; Uji d-Separation
               </CardTitle>
-              <CardDescription className="text-xs text-[#6B484E]">
+              <CardDescription className="text-xs text-ink-soft">
                 Dengan variabel teramati saja (hijau sage), <strong>tidak ada</strong> himpunan penyesuaian pintu
                 belakang yang valid karena keterpencilan geografis tak teramati. Hasil null korelasi (ρ = −0,11) tidak
                 boleh ditafsirkan sebagai &ldquo;kemiskinan tidak berpengaruh&rdquo;.
@@ -117,13 +117,13 @@ export function KausalTab({ data }: { data: TemuTB }) {
 
           <div className="grid gap-4 md:grid-cols-2">
             {/* E-value table */}
-            <div className="rounded-2xl border border-[#EFE2DD] p-3 text-xs">
+            <div className="rounded-2xl border border-line p-3 text-xs">
               <div className="mb-2 flex items-center justify-between">
-                <span className="font-display font-bold text-[#3B1B22]">Sensitivitas E-value (GLM HC1)</span>
+                <span className="font-display font-bold text-ink">Sensitivitas E-value (GLM HC1)</span>
                 <LabelAsal label="HASIL HITUNG TIM" sumber="Seksi 21" compact />
               </div>
               <table className="w-full border-collapse text-left text-[11px]">
-                <thead className="bg-[#EFE2DD] text-[#3B1B22]">
+                <thead className="bg-fill text-ink">
                   <tr>
                     <th className="px-2 py-1.5">Kovariat (per SD)</th>
                     <th className="px-2 py-1.5 text-right">RR≈√OR</th>
@@ -131,7 +131,7 @@ export function KausalTab({ data }: { data: TemuTB }) {
                     <th className="px-2 py-1.5 text-right">E-value CI</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFE2DD]">
+                <tbody className="divide-y divide-line">
                   {data.kausal.evalue.map((r) => (
                     <tr key={r.kovariat}>
                       <td className="px-2 py-1.5 font-mono">{r.kovariat}</td>
@@ -145,23 +145,23 @@ export function KausalTab({ data }: { data: TemuTB }) {
             </div>
 
             {/* Backdoor check */}
-            <div className="rounded-2xl border border-[#EFE2DD] p-3 text-xs">
+            <div className="rounded-2xl border border-line p-3 text-xs">
               <div className="mb-2 flex items-center justify-between">
-                <span className="font-display font-bold text-[#3B1B22]">Uji Himpunan Penyesuaian Teramati</span>
+                <span className="font-display font-bold text-ink">Uji Himpunan Penyesuaian Teramati</span>
                 <LabelAsal label="HASIL HITUNG TIM" sumber="d-separation NetworkX" compact />
               </div>
               <table className="w-full border-collapse text-left text-[11px]">
-                <thead className="bg-[#EFE2DD] text-[#3B1B22]">
+                <thead className="bg-fill text-ink">
                   <tr>
                     <th className="px-2 py-1.5">Himpunan Z</th>
                     <th className="px-2 py-1.5 text-right">Menutup pintu belakang?</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFE2DD]">
+                <tbody className="divide-y divide-line">
                   {data.kausal.penyesuaian.map((r) => (
                     <tr key={r.himpunan}>
                       <td className="px-2 py-1.5 font-mono">{r.himpunan}</td>
-                      <td className="px-2 py-1.5 text-right font-semibold text-[#84363C]">
+                      <td className="px-2 py-1.5 text-right font-semibold text-wine-ink">
                         {r.valid ? "Ya" : "Tidak"}
                       </td>
                     </tr>
@@ -178,10 +178,10 @@ export function KausalTab({ data }: { data: TemuTB }) {
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-base font-bold text-ink">
                 Register Hipotesis &amp; Koreksi Uji Berganda ({nLolos} dari {data.hipotesis.length} Lolos FDR q &lt; 0,10)
               </CardTitle>
-              <CardDescription className="text-xs text-[#6B484E]">
+              <CardDescription className="text-xs text-ink-soft">
                 Hanya H1 (perbedaan antarwilayah) dan H4 (stabilitas peringkat 2024–2025) yang lolos koreksi Holm &amp; BH-FDR.
               </CardDescription>
             </div>
@@ -189,9 +189,9 @@ export function KausalTab({ data }: { data: TemuTB }) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
+          <div className="overflow-auto rounded-2xl border border-line">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="bg-[#EFE2DD] text-[#3B1B22]">
+              <thead className="bg-fill text-ink">
                 <tr>
                   <th className="px-3 py-2 font-semibold">ID</th>
                   <th className="px-3 py-2 font-semibold">Hipotesis</th>
@@ -203,20 +203,20 @@ export function KausalTab({ data }: { data: TemuTB }) {
                   <th className="px-2.5 py-2 font-semibold text-center">Lolos FDR</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE2DD]">
+              <tbody className="divide-y divide-line">
                 {data.hipotesis.map((h) => (
-                  <tr key={h.id} className={h.signifikan ? "bg-[#EBF5F1]/80 font-medium" : "hover:bg-[#FEF3F3]"}>
-                    <td className="px-3 py-2 font-mono font-bold text-[#3B1B22]">{h.id}</td>
-                    <td className="px-3 py-2 text-[#3B1B22]">{h.hipotesis}</td>
-                    <td className="px-2.5 py-2 text-[#6B484E]">{h.uji}</td>
-                    <td className="px-2.5 py-2 text-[11px] text-[#6B484E]">{h.status}</td>
+                  <tr key={h.id} className={h.signifikan ? "bg-sage-soft/80 font-medium" : "hover:bg-wine-soft"}>
+                    <td className="px-3 py-2 font-mono font-bold text-ink">{h.id}</td>
+                    <td className="px-3 py-2 text-ink">{h.hipotesis}</td>
+                    <td className="px-2.5 py-2 text-ink-soft">{h.uji}</td>
+                    <td className="px-2.5 py-2 text-[11px] text-ink-soft">{h.status}</td>
                     <td className="px-2.5 py-2 text-right font-mono">{h.p.toFixed(4)}</td>
                     <td className="px-2.5 py-2 text-right font-mono">{h.p_holm != null ? h.p_holm.toFixed(4) : "—"}</td>
                     <td className="px-2.5 py-2 text-right font-mono">{h.q_bh.toFixed(4)}</td>
                     <td className="px-2.5 py-2 text-center">
                       <span
                         className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
-                          h.signifikan ? "bg-[#EBF5F1] text-[#1D5245] ring-1 ring-[#286B5A]/28" : "bg-[#EFE2DD] text-[#6B484E]"
+                          h.signifikan ? "bg-sage-soft text-sage-ink ring-1 ring-sage/28" : "bg-fill text-ink-soft"
                         }`}
                       >
                         {h.signifikan ? "Ya" : "Tidak"}

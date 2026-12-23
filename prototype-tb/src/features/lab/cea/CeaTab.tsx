@@ -101,10 +101,10 @@ export function CeaTab({ data }: { data: TemuTB }) {
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="font-display text-base font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-base font-bold text-ink">
                 Analisis Biaya-Efektivitas (CEA) per 10.000 Orang Disaring
               </CardTitle>
-              <CardDescription className="text-xs text-[#6B484E]">
+              <CardDescription className="text-xs text-ink-soft">
                 Rontgen + CAD → TCM memiliki ICER ±0,07–0,08× PDB/kapita per DALY dicegah (100% di bawah 1× PDB/kapita
                 pada 5.000 simulasi PSA). Beban ekonomi kasus hilang 2024: Rp93 triliun (P5–P95: 45–150 T).
               </CardDescription>
@@ -113,9 +113,9 @@ export function CeaTab({ data }: { data: TemuTB }) {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-auto rounded-2xl border border-[#E3D0CA]">
+          <div className="overflow-auto rounded-2xl border border-line">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="bg-[#EFE2DD] text-[#3B1B22]">
+              <thead className="bg-fill text-ink">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Strategi</th>
                   <th className="px-3 py-2 font-semibold text-right">Kasus ditemukan</th>
@@ -125,15 +125,15 @@ export function CeaTab({ data }: { data: TemuTB }) {
                   <th className="px-3 py-2 font-semibold text-right">ICER (× PDB/kapita)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE2DD]">
+              <tbody className="divide-y divide-line">
                 {data.cea.tabel.map((r) => (
-                  <tr key={r.strategi} className="hover:bg-[#FEF3F3]">
-                    <td className="px-3 py-2 font-semibold text-[#3B1B22]">{r.strategi}</td>
+                  <tr key={r.strategi} className="hover:bg-wine-soft">
+                    <td className="px-3 py-2 font-semibold text-ink">{r.strategi}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtDec(r.kasus, 1)}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtInt(r.tes)}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtRpJuta(r.biaya_per_kasus)}</td>
                     <td className="px-3 py-2 text-right font-mono">{fmtDec(r.daly, 1)}</td>
-                    <td className="px-3 py-2 text-right font-mono font-bold text-[#1D5245]">
+                    <td className="px-3 py-2 text-right font-mono font-bold text-sage-ink">
                       {r.icer_xpdb.toFixed(3)}×
                     </td>
                   </tr>
@@ -148,7 +148,7 @@ export function CeaTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-sm font-bold text-ink">
                 Kurva Penerimaan Biaya-Efektivitas (CEAC)
               </CardTitle>
               <LabelAsal label="SIMULASI" sumber="Seksi 19" compact />
@@ -162,7 +162,7 @@ export function CeaTab({ data }: { data: TemuTB }) {
         <Card>
           <CardHeader className="pb-1">
             <div className="flex items-center justify-between gap-2">
-              <CardTitle className="font-display text-sm font-bold text-[#3B1B22]">
+              <CardTitle className="font-display text-sm font-bold text-ink">
                 Diagram Tornado: 10 Parameter Penggerak ICER Rontgen+CAD
               </CardTitle>
               <LabelAsal label="SIMULASI" sumber="Seksi 19" compact />

@@ -162,6 +162,25 @@ def build() -> dict:
     hip_df = pd.read_csv(EXP / "REGISTER_HIPOTESIS_TB.csv")
     par_df = pd.read_csv(RAW_TB / "parameter_literatur_tb.csv")
 
+    # V2 4-layer modeling outputs
+    V2 = PROC / "v2"
+    v2_prov_df = pd.read_csv(V2 / "v2_provinsi_38_match.csv")
+    v2_spasial = json.loads((V2 / "v2_spasial_sar_38.json").read_text(encoding="utf-8"))
+    v2_trans_seri = pd.read_csv(V2 / "v2_transmisi_seri.csv")
+    v2_trans_ring = pd.read_csv(V2 / "v2_transmisi_ringkasan.csv")
+    v2_trans_sweep = pd.read_csv(V2 / "v2_transmisi_sweep_cdr.csv")
+    v2_trans_meta = json.loads((V2 / "v2_transmisi_meta.json").read_text(encoding="utf-8"))
+    v2_jt_milp = pd.read_csv(V2 / "v2_jateng_alokasi_milp.csv")
+    v2_alok_meta = json.loads((V2 / "v2_alokasi_meta.json").read_text(encoding="utf-8"))
+    # Gunakan nama publik pada catatan profil tanpa mengubah arsip model atau manifes v2.
+    v2_cad_meta = json.loads(
+        (V2 / "v2_cad_model3_meta.json").read_text(encoding="utf-8").replace("Menunjukkan TEMU-TB", "Menunjukkan TB Catch")
+    )
+    v2_ltfu = json.loads((V2 / "v2_ltfu_tsr_tpt_dppm.json").read_text(encoding="utf-8"))
+
+    v2_prov_map = {str(r.provinsi): r for r in v2_prov_df.itertuples(index=False)}
+    v2_jt_map = {norm_kab(r.kab_norm): r for r in v2_jt_milp.itertuples(index=False)}
+
     claims, forbidden = parse_claims(claims_path)
 
     # Assemble nasional.proyeksi
@@ -222,6 +241,8 @@ def build() -> dict:
 
     provinsi_list = []
     for r in prov_m.itertuples(index=False):
+        v2p = v2_prov_map[str(r.provinsi)]
+        is_dob = bool(v2p.dob_2022)
         provinsi_list.append(
             {
                 "provinsi": str(r.provinsi),
@@ -240,8 +261,15 @@ def build() -> dict:
                 "lisa": str(r.lisa),
                 "lisa_fdr": bool(r.lisa_fdr),
                 "kaya_tapi_hilang": bool(r.kaya_tapi_hilang),
-                "tipe_celah": None if pd.isna(r.tipe_celah) else str(r.tipe_celah),
-                "rasio_dx_notif": clean_num(r.rasio_dx_notif, 3),
+                "dob_2022": is_dob,
+                "tipe_celah": str(v2p.tipe_celah_v2),
+                "rasio_dx_notif": None if is_dob else clean_num(r.rasio_dx_notif, 3),
+                "segmen_match": str(v2p.segmen_match),
+                "segmen_nama": str(v2p.segmen_nama),
+                "paket_intervensi": str(v2p.paket_intervensi),
+                "kanal_utama": str(v2p.kanal_utama),
+                "indeks_keterpencilan": round(float(v2p.indeks_keterpencilan), 2),
+                "jarak_hub_km": round(float(v2p.jarak_hub_km), 0),
                 "paf_dm": round(float(r.paf_dm), 2),
                 "paf_rokok": round(float(r.paf_rokok), 2),
                 "paf_gabungan": round(float(r.paf_gabungan), 2),
@@ -258,6 +286,7 @@ def build() -> dict:
         if not kode:
             raise KeyError(f"Kode BPS tidak ditemukan untuk {name}")
         tc_m = float(r.tc_mentah)
+        v2k = v2_jt_map[name]
         rec = {
             "kode_bps": kode,
             "kab_kota": name,
@@ -266,6 +295,8 @@ def build() -> dict:
             "penduduk": int(round(float(r.penduduk_ribu_2024) * 1000)),
             "success_rate": round(float(r.success_rate), 1),
             "tc_mentah": round(tc_m, 2),
+            "tc_terkoreksi": round(float(v2k.tc_terkoreksi), 2),
+            "hilang_terkoreksi": round(float(v2k.hilang_terkoreksi), 1),
             "tc_post": round(float(r.tc_post), 2),
             "tc_lo": round(float(r.tc_post_lo), 2),
             "tc_hi": round(float(r.tc_post_hi), 2),
@@ -274,6 +305,17 @@ def build() -> dict:
             "hari_optimal": int(round(float(r.hari_optimal))),
             "kasus_ditemukan_opt": round(float(r.kasus_ditemukan_opt), 2),
             "porsi_hari_median": round(float(r.porsi_hari_median), 4),
+            "mesin_tcm_est": int(v2k.mesin_tcm_est),
+            "kapasitas_tcm_acf_hari": int(v2k.kapasitas_tcm_acf_hari),
+            "batas_hari_tcm": int(v2k.batas_hari_tcm),
+            "hari_milp_adil_v2b": int(v2k.hari_milp_adil_v2b),
+            "kasus_milp_adil_v2b": round(float(v2k.kasus_milp_adil_v2b), 2),
+            "orang_kontak_v2b": int(v2k.orang_kontak_v2b),
+            "orang_dm_v2b": int(v2k.orang_dm_v2b),
+            "orang_industri_v2b": int(v2k.orang_industri_v2b),
+            "orang_umum_v2b": int(v2k.orang_umum_v2b),
+            "lat": round(float(v2k.lat), 4),
+            "lon": round(float(v2k.lon), 4),
         }
         if name in SOLO_RAYA:
             rec["kawasan"] = "Solo Raya"
@@ -365,9 +407,23 @@ def build() -> dict:
         for r in val_cad_df.itertuples(index=False)
     ]
 
+    # Assemble v2 transmission series compactly
+    v2_trans_seri_list = []
+    for sk_name, grp in v2_trans_seri.groupby("skenario", sort=False):
+        g = grp.sort_values("tahun")
+        v2_trans_seri_list.append(
+            {
+                "skenario": str(sk_name),
+                "tahun": [int(x) for x in g["tahun"]],
+                "insidensi": [round(float(x), 1) for x in g["inc_100k"]],
+                "kematian": [round(float(x), 2) for x in g["mort_100k"]],
+                "laten_pct": [round(float(x), 1) for x in g["lat_prev_pct"]],
+            }
+        )
+
     out = {
         "meta": {
-            "versi": "1.0.0",
+            "versi": "2.0.0",
             "dibuat": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "notebook_sha": sha256_file(nb_path),
             "klaim_sha": sha256_file(claims_path),
@@ -622,6 +678,18 @@ def build() -> dict:
         "klaim": claims,
         "larangan_klaim": forbidden,
         "repro": repro,
+        "modeling_v2": {
+            "spasial_kausal": v2_spasial,
+            "transmisi": {
+                "meta": v2_trans_meta,
+                "seri": v2_trans_seri_list,
+                "ringkasan": v2_trans_ring.to_dict(orient="records"),
+                "sweep_cdr": v2_trans_sweep.to_dict(orient="records"),
+            },
+            "alokasi_milp": v2_alok_meta,
+            "cad_eksternal_ood": v2_cad_meta,
+            "ltfu_tsr_tpt_dppm": v2_ltfu,
+        },
     }
     return out
 
