@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Calendar, Route, ScanLine } from "lucide-react";
+import { EnamBulan } from "@/components/objek";
+import { Dok, KepalaPita } from "@/components/panggung";
 import { BacaModule } from "@/features/lapangan/baca/BacaModule";
 import { LacakModule } from "@/features/lapangan/lacak/LacakModule";
 import { cn } from "@/lib/utils";
@@ -28,42 +30,48 @@ export default function LapanganView({
 }: LapanganViewProps) {
   const [lacakTab, setLacakTab] = useState<"kaskade" | "kader" | "jadwal">(initialLacakTab);
 
+  const uji = data.modeling_v2.cad_eksternal_ood.validasi_multi_pusat;
+  const { tsr_2025 } = data.nasional.tambahan;
+  const kepala: Omit<React.ComponentProps<typeof KepalaPita>, "id"> =
+    modul === "baca"
+      ? {
+          kata: "BACA",
+          objek: <img src="/brand/paru-hero.webp" alt="Model paru-paru manusia tampak depan" width={1100} height={1056} />,
+          judul: "Siapa yang perlu dites TCM?",
+          ket: "Periksa usia dan gejala, nilai mutu foto, lalu lihat skor. AI membantu memilih, bukan mendiagnosis.",
+          kiri: { nama: "Validasi internal", nilai: uji[0].auc.toLocaleString("id-ID", { minimumFractionDigits: 3 }), ket: "AUC pada TBX11K", label: "PROTOTIPE", sumber: "Model 3 v2, validasi internal n=1.800", klaimId: "K-47" },
+          kanan: { nama: "Validasi eksternal", nilai: uji[uji.length - 1].auc.toLocaleString("id-ID", { minimumFractionDigits: 3, maximumFractionDigits: 3 }), ket: "AUC gabungan 3 negara, turun jauh", label: "PROTOTIPE", sumber: "Model 3 v2, validasi eksternal n=576", klaimId: "K-47" },
+        }
+      : {
+          kata: "LACAK",
+          objek: <EnamBulan />,
+          judul: "Siapa yang berisiko putus obat?",
+          ket: "Ikuti peserta dari skrining sampai enam bulan pengobatan selesai, termasuk kontak serumahnya.",
+          kiri: { nama: "Berhasil diobati 2025", nilai: `${tsr_2025.v}%`, ket: "keberhasilan pengobatan nasional", label: tsr_2025.label, sumber: tsr_2025.sumber, seksi: tsr_2025.seksi, klaimId: tsr_2025.klaim_id },
+          kanan: { nama: "Lama pengobatan", nilai: "6 bulan", ket: "dipantau per bulan di modul ini", label: "LITERATUR", sumber: "Paduan OAT 6 bulan, dasar Model 4 v2" },
+        };
+
   return (
-    <div className="space-y-5 pb-24 sm:pb-12">
-      {/* Tab desktop */}
-      <nav
-        aria-label="Modul peran Lapangan"
-        className="hidden sm:flex items-center gap-1.5 border-b border-line pb-3.5"
-      >
-        <button
-          type="button"
-          aria-current={modul === "baca" ? "page" : undefined}
-          onClick={() => onChangeModul("baca")}
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
-            modul === "baca"
-              ? "bg-primary text-on-fill shadow-kartu"
-              : "bg-card text-ink-soft ring-1 ring-line hover:bg-fill hover:text-ink",
-          )}
-        >
-          <ScanLine className="size-3.5" aria-hidden="true" />
-          <span>Baca (CAD-Agnostic, WHO Gates &amp; OOD)</span>
-        </button>
-        <button
-          type="button"
-          aria-current={modul === "lacak" ? "page" : undefined}
-          onClick={() => onChangeModul("lacak")}
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-[transform,background-color,color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer",
-            modul === "lacak"
-              ? "bg-primary text-on-fill shadow-kartu"
-              : "bg-card text-ink-soft ring-1 ring-line hover:bg-fill hover:text-ink",
-          )}
-        >
-          <Route className="size-3.5" aria-hidden="true" />
-          <span>Lacak (OAT 6 Bln, LTFU, TPT &amp; Papua 3T)</span>
-        </button>
-      </nav>
+    <div className="space-y-6 pb-24 sm:pb-12">
+      <KepalaPita
+        id="judul-modul"
+        {...kepala}
+        balik={modul === "lacak"}
+        dok={
+          <div className="hidden sm:block">
+            <Dok
+              navigasi
+              label="Modul peran Lapangan"
+              pilihan={[
+                { id: "baca", nama: "Baca", ikon: <ScanLine className="size-4" aria-hidden="true" /> },
+                { id: "lacak", nama: "Lacak", ikon: <Route className="size-4" aria-hidden="true" /> },
+              ]}
+              aktif={modul}
+              onPilih={onChangeModul}
+            />
+          </div>
+        }
+      />
 
       {modul === "baca" ? (
         <BacaModule

@@ -162,6 +162,21 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     expect(await latar()).toBe("rgb(255, 255, 255)");
   });
 
+  test("Panggung Beranda: jatah hari mengubah fakta, dan popover sumber tidak terpotong", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 700 });
+    await page.goto("/");
+    const main = page.getByRole("main");
+    await main.getByRole("button", { name: "0 hari", exact: true }).click();
+    await expect(main.getByText("2.643")).toBeVisible();
+    await expect(main.getByText("6 dari 7 prioritas mendapat mobil")).toBeVisible();
+
+    const bagian = main.getByRole("region", { name: "Berapa hari layanan yang perlu dijamin?" });
+    await bagian.locator("[data-label]").last().click();
+    const pop = page.getByRole("dialog", { name: /Sumber label/i });
+    await expect(pop).toBeVisible();
+    await expect(pop).toBeInViewport({ ratio: 1 });
+  });
+
   test("Alur 5: Lampiran & Audit Data tunggal (?peran=audit & alias ?peran=lab) memuat 50 klaim, 68 parameter, validasi eksternal & lulus axe-core", async ({
     page,
   }) => {

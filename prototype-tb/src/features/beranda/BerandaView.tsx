@@ -2,11 +2,12 @@ import { PerbandinganCatch } from "./PerbandinganCatch";
 import { lazy, Suspense, useMemo } from "react";
 import { ArrowRight, FileSearch, Info } from "lucide-react";
 import { HeroCatch } from "./HeroCatch";
-import { AngkaBerlabel, LabelAsal } from "@/components/label-asal";
+import { jalurTarget, opsiJalan } from "./grafik";
+import { AngkaBerlabel } from "@/components/label-asal";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { TEMU_COLORS } from "@/lib/echarts-tema";
+import { Siluet } from "@/components/objek";
+import { Panggung, Raksasa } from "@/components/panggung";
 import { fmtDec, fmtInt } from "@/lib/label";
 import type { PeranId, TemuTB } from "@/types/temu";
 
@@ -44,7 +45,7 @@ const CATCH_STEPS = [
     modul: "jadwalkan",
   },
   {
-    judul: "Ukur & Tuntaskan",
+    judul: "Tuntaskan",
     sub: "Retensi 6 Bln, TPT & DPPM",
     desc: "Pantau risiko putus obat LTFU (Jateng & Papua 3T), picu TPT 3HP kontak serumah, dan rekonsiliasi klaim BPJS/OAT vs SITB swasta.",
     peran: "lapangan" as PeranId,
@@ -52,40 +53,26 @@ const CATCH_STEPS = [
   },
 ];
 
-function ProporsiSiluet() {
-  return (
-    <section aria-labelledby="proporsi-heading" className="grid items-center gap-8 lg:grid-cols-12">
-      <div className="lg:col-span-5">
-        <h2 id="proporsi-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Notifikasi 2024 setara sekitar 4 dari 5 estimasi kasus
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
-          Satu siluet putus-putus menandai selisihnya. Selisih ini mencakup ketidakpastian estimasi.
-        </p>
-        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
-          <LabelAsal label="HASIL HITUNG TIM" sumber="WHO GTB 2024 (839.018 / 1.080.000)" seksi="Seksi 2" compact />
-          <span>Akumulasi 2015–2024:</span>
-          <AngkaBerlabel nilai="3.797.628 kasus" label="HASIL HITUNG TIM" sumber="WHO GTB 2015–2024" seksi="Seksi 2" klaimId="K-05" />
-        </p>
-      </div>
-      <div role="img" aria-label="Empat siluet penuh dan satu siluet putus-putus" className="flex justify-between gap-3 lg:col-span-7">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <svg key={i} viewBox="0 0 48 82" aria-hidden="true" className="h-24 w-auto sm:h-40">
-            <g
-              fill={i === 4 ? "none" : "var(--ink-strong)"}
-              stroke={i === 4 ? "var(--wine)" : "none"}
-              strokeWidth="2"
-              strokeDasharray="4 3"
-            >
-              <circle cx="24" cy="16" r="9.5" />
-              <path d="M9 78 C9 52 14 34 24 34 C34 34 39 52 39 78 Z" />
-            </g>
-          </svg>
-        ))}
-      </div>
-    </section>
-  );
-}
+const PERAN: { kata: string; judul: string; ket: string; modul: string; tombol: string; peran: PeranId; tujuan: string }[] = [
+  {
+    kata: "DINKES",
+    judul: "Pengambil keputusan",
+    ket: "Di mana celah penemuan, retensi, dan pelaporan swasta terjadi, dan ke mana unit rontgen keliling harus dikirim agar adil serta efisien?",
+    modul: "Petakan, Prioritaskan, Jadwalkan, Lapor",
+    tombol: "Masuk ke Dinkes",
+    peran: "dinkes",
+    tujuan: "petakan",
+  },
+  {
+    kata: "LAPANGAN",
+    judul: "Puskesmas dan kader",
+    ket: "Siapa yang harus dites TCM hari ini tanpa membuat lab jebol, siapa yang berisiko putus OAT 6 bulan, dan siapa kontak serumah yang layak TPT 3HP?",
+    modul: "Baca dan Lacak",
+    tombol: "Masuk ke Lapangan",
+    peran: "lapangan",
+    tujuan: "baca",
+  },
+];
 
 export function BerandaView({
   data,
@@ -97,111 +84,51 @@ export function BerandaView({
   const projInc = proyeksi.find((p) => p.indikator === "Insidensi");
   const mv2 = data.modeling_v2;
 
-  const trendOption = useMemo(() => {
-    const hist = who_seri.filter((w) => w.tahun >= 2015);
-    const yearsAll = [...hist.map((h) => h.tahun), ...(projInc?.tahun ?? [])];
-    const histVals = [...hist.map((h) => h.inc_100k), ...(projInc?.tahun.map(() => null) ?? [])];
-    const fcVals = [
-      ...hist.slice(0, -1).map(() => null),
-      hist[hist.length - 1]?.inc_100k ?? null,
-      ...(projInc?.fc ?? []),
+  const who = useMemo(() => who_seri.filter((w) => w.tahun >= 2015), [who_seri]);
+  const opsi2030 = useMemo(() => (projInc ? opsiJalan(who, projInc) : null), [who, projInc]);
+  const barisJalan = useMemo(() => {
+    if (!projInc) return [];
+    const target = jalurTarget(who[who.length - 1].inc_100k, projInc.laju_dibutuhkan, projInc.tahun.length);
+    return [
+      ...who.map((w) => [w.tahun, w.inc_100k, "Estimasi WHO [DATA RESMI]"]),
+      ...projInc.tahun.map((t, i) => [t, projInc.fc[i], `Proyeksi tren [SIMULASI], jalur target ${target[i]}`]),
     ];
-    const lastVal = hist[hist.length - 1]?.inc_100k ?? 382;
-    const reqRate = projInc?.laju_dibutuhkan ?? -0.256;
-    const targetPath = [
-      ...hist.slice(0, -1).map(() => null),
-      lastVal,
-      ...(projInc?.tahun.map((_, i) => Number((lastVal * Math.pow(1 + reqRate, i + 1)).toFixed(1))) ?? []),
-    ];
-
-    return {
-      grid: { top: 26, right: 20, bottom: 26, left: 46 },
-      tooltip: {
-        trigger: "axis",
-        valueFormatter: (v: unknown) => (v == null ? "—" : `${v} / 100k`),
-      },
-      legend: { top: 0, right: 0, itemWidth: 14, itemHeight: 8 },
-      xAxis: { type: "category", data: yearsAll },
-      yAxis: { type: "value", name: "/100k", min: 0, max: 460 },
-      series: [
-        {
-          name: "Estimasi WHO [DATA RESMI]",
-          type: "line",
-          data: histVals,
-          symbolSize: 5,
-          lineStyle: { width: 2.6, color: TEMU_COLORS.oxbloodDeep },
-          itemStyle: { color: TEMU_COLORS.oxbloodDeep },
-        },
-        {
-          name: "Proyeksi tren [SIMULASI]",
-          type: "line",
-          data: fcVals,
-          symbolSize: 5,
-          lineStyle: { width: 2.3, type: "dashed", color: TEMU_COLORS.coral },
-          itemStyle: { color: TEMU_COLORS.coral },
-        },
-        {
-          name: "Jalur target Perpres (−25,6%/th)",
-          type: "line",
-          data: targetPath,
-          symbolSize: 5,
-          lineStyle: { width: 2.4, color: TEMU_COLORS.sage },
-          itemStyle: { color: TEMU_COLORS.sage },
-          markPoint: {
-            symbolSize: 38,
-            data: [{ coord: [yearsAll.length - 1, projInc?.target ?? 65], value: "65" }],
-            itemStyle: { color: TEMU_COLORS.sage },
-            label: { color: "#fff", fontSize: 10, fontWeight: "bold" },
-          },
-        },
-      ],
-    };
-  }, [who_seri, projInc]);
+  }, [who, projInc]);
 
   return (
-    <div className="space-y-20 pb-20">
+    <div className="pb-20">
       <HeroCatch onSelectPeran={onSelectPeran} />
 
-      <ProporsiSiluet />
+      <Panggung
+        id="proporsi-heading"
+        kata="4 DARI 5"
+        objek={<Siluet />}
+        judul="Notifikasi setara 4 dari 5 estimasi kasus"
+        ket="Siluet putus-putus menandai selisihnya, termasuk ketidakpastian estimasi."
+        kiri={{ nama: "Ternotifikasi 2024", nilai: fmtInt(kpi.notifikasi_2024.v), ket: "kasus tercatat resmi", label: kpi.notifikasi_2024.label, sumber: kpi.notifikasi_2024.sumber, seksi: kpi.notifikasi_2024.seksi, klaimId: kpi.notifikasi_2024.klaim_id }}
+        kanan={{ nama: "Estimasi 2024", nilai: fmtInt(kpi.estimasi_2024.v), ket: `rentang ${fmtInt(kpi.estimasi_2024.lo ?? 0)} sampai ${fmtInt(kpi.estimasi_2024.hi ?? 0)}`, label: kpi.estimasi_2024.label, sumber: kpi.estimasi_2024.sumber, seksi: kpi.estimasi_2024.seksi, klaimId: kpi.estimasi_2024.klaim_id }}
+      />
 
-      <PerbandinganCatch />
-      {/* B-2: Empat KPI Nasional Bertanda Label */}
-      <section aria-labelledby="kpi-nasional-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 id="kpi-nasional-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Potret Nasional TB Indonesia, seri historis
-            </h2>
-            <p className="mt-0.5 text-xs text-ink-soft">
-              Data WHO tahun 2024 dan BPS tahun 2025. Register model v2 memuat {data.klaim.length} Klaim &amp; {data.parameter.length} Parameter.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid gap-x-8 gap-y-9 border-t border-line pt-7 sm:grid-cols-2 lg:grid-cols-4">
+      {/* B-2: angka nasional yang belum tampil di panggung */}
+      <section aria-labelledby="kpi-nasional-heading" className="py-14 sm:py-16">
+        <h2 id="kpi-nasional-heading" className="text-2xl font-semibold tracking-[-0.02em] sm:text-[2rem]">
+          Potret nasional TB Indonesia
+        </h2>
+        <p className="mt-1.5 text-sm text-ink-soft">
+          Data WHO tahun 2024 dan BPS tahun 2025. Register model v2 memuat {data.klaim.length} klaim dan {data.parameter.length} parameter.
+        </p>
+        <div className="mt-7 grid gap-x-8 gap-y-9 border-t border-line pt-7 sm:grid-cols-2 lg:grid-cols-4">
           <MetricTile
             large
             polos
-            judul="Estimasi insidensi 2024"
-            nilai={fmtInt(kpi.estimasi_2024.v)}
-            rentang={`${fmtInt(kpi.estimasi_2024.lo ?? 0)} – ${fmtInt(kpi.estimasi_2024.hi ?? 0)}`}
-            keterangan="Perkiraan total kasus baru TB di Indonesia."
-            label={kpi.estimasi_2024.label}
-            sumber={kpi.estimasi_2024.sumber}
-            seksi={kpi.estimasi_2024.seksi}
-            klaimId={kpi.estimasi_2024.klaim_id}
-          />
-          <MetricTile
-            large
-            polos
-            judul="Kasus ternotifikasi 2024"
-            nilai={fmtInt(kpi.notifikasi_2024.v)}
-            rentang={`Selisih estimasi dan notifikasi 2024: ${fmtInt(kpi.celah_2024.v)} (${fmtInt(kpi.celah_2024.lo ?? 0)}–${fmtInt(kpi.celah_2024.hi ?? 0)})`}
-            keterangan="Tercatat resmi di sistem surveilans nasional."
-            label={kpi.notifikasi_2024.label}
-            sumber={kpi.notifikasi_2024.sumber}
-            seksi={kpi.notifikasi_2024.seksi}
-            klaimId={kpi.notifikasi_2024.klaim_id}
+            judul="Selisih estimasi dan notifikasi 2024"
+            nilai={fmtInt(kpi.celah_2024.v)}
+            rentang={`${fmtInt(kpi.celah_2024.lo ?? 0)} – ${fmtInt(kpi.celah_2024.hi ?? 0)}`}
+            keterangan="Bukan jumlah pasti orang yang hilang. Akumulasi 2015–2024 sekitar 3.797.628 (K-05)."
+            label={kpi.celah_2024.label}
+            sumber={kpi.celah_2024.sumber}
+            seksi={kpi.celah_2024.seksi}
+            klaimId={kpi.celah_2024.klaim_id}
           />
           <MetricTile
             large
@@ -218,6 +145,17 @@ export function BerandaView({
           <MetricTile
             large
             polos
+            judul="Keberhasilan pengobatan (TSR) 2025"
+            nilai={`${tambahan.tsr_2025.v}%`}
+            keterangan="Memakai penyebut yang berbeda dari TC, jadi keduanya tidak boleh dikalikan."
+            label={tambahan.tsr_2025.label}
+            sumber={tambahan.tsr_2025.sumber}
+            seksi={tambahan.tsr_2025.seksi}
+            klaimId={tambahan.tsr_2025.klaim_id}
+          />
+          <MetricTile
+            large
+            polos
             judul="Kematian TB 2024"
             nilai={fmtInt(kpi.kematian_2024.v)}
             rentang={`${fmtInt(kpi.kematian_2024.lo ?? 0)} – ${fmtInt(kpi.kematian_2024.hi ?? 0)}`}
@@ -230,134 +168,85 @@ export function BerandaView({
         </div>
       </section>
 
-      {/* B-4: Strip "Jalan ke 2030" */}
-      <section aria-labelledby="jalan-2030-heading">
-        <Card className="border-line bg-card">
-          <CardHeader className="pb-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <CardTitle id="jalan-2030-heading" className="font-display text-lg font-bold text-ink">
-                  Jalan ke Eliminasi 2030: Penemuan Saja Tidak Cukup Tanpa Retensi OAT &amp; TPT 3HP
-                </CardTitle>
-              </div>
-              <LabelAsal label="SIMULASI" sumber="Holt damped trend & Model Transmisi v2" seksi="Seksi 15 & Model 1 v2" klaimId="K-41" />
-            </div>
-            <CardDescription className="text-xs text-ink-soft">
-              Tren historis memproyeksikan insidensi 2030{" "}
-              <AngkaBerlabel
-                nilai={`${fmtInt(tambahan.insidensi_2030_proj.v)}/100k`}
-                label={tambahan.insidensi_2030_proj.label}
-                sumber={tambahan.insidensi_2030_proj.sumber}
-                seksi="Seksi 15"
-                klaimId="K-21"
-              />
-              . Model transmisi v2 berstruktur risiko (prevalensi laten realistis{" "}
-              <AngkaBerlabel
-                nilai={`${fmtDec(mv2.transmisi.meta.kalibrasi_2024.prevalensi_laten_pct, 0)}%`}
-                label="SIMULASI"
-                sumber="Model 1 v2 kalibrasi Houben & Dodd 2016"
-                klaimId="K-40"
-              />
-              ) menunjukkan paket terpadu CDR 90% + TSR 90% + TPT 3HP + kendali DM/rokok memperkirakan selisih hingga{" "}
-              <AngkaBerlabel
-                nilai="883 rb kematian"
-                label="SIMULASI"
-                sumber="Model 1 v2 Skenario S4 (2025–2035)"
-                klaimId="K-42"
-              />{" "}
-              (2025–2035).
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid items-center gap-5 pt-2 lg:grid-cols-12">
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
-              <MetricTile
-                judul="Laju penurunan dibutuhkan (2024–2030)"
-                nilai={`${fmtDec(tambahan.laju_dibutuhkan_insidensi.v, 1)}%/th`}
-                keterangan="Untuk mencapai target Perpres 67/2021 sebesar 65/100.000 pada 2030."
-                label={tambahan.laju_dibutuhkan_insidensi.label}
-                sumber={tambahan.laju_dibutuhkan_insidensi.sumber}
-                seksi="Seksi 15"
-                klaimId="K-22"
-                tone="danger"
-              />
-              <MetricTile
-                judul="Laju historis (2015–2024)"
-                nilai={`+${fmtDec(tambahan.laju_historis_insidensi.v, 1)}%/th`}
-                keterangan={`Keterpencilan berkorelasi lebih kuat dengan TSR (ρ = ${fmtDec(mv2.spasial_kausal.korelasi_tsr_keterpencilan_spearman, 2)}) dibanding TC (ρ = ${fmtDec(mv2.spasial_kausal.korelasi_tc_keterpencilan_spearman, 2)}).`}
-                label={tambahan.laju_historis_insidensi.label}
-                sumber={tambahan.laju_historis_insidensi.sumber}
-                seksi="Seksi 15 & Model 1 v2"
-                klaimId="K-37"
-                tone="caution"
-              />
-            </div>
-            <div className="lg:col-span-8">
-              <Suspense
-                fallback={
-                  <div className="flex h-[230px] items-center justify-center rounded-2xl bg-panel text-xs text-ink-soft">
-                    Memuat grafik tren 2030...
-                  </div>
-                }
-              >
+      <PerbandinganCatch />
+
+      {/* B-4: Jalan ke 2030 */}
+      <Panggung
+        id="jalan-2030-heading"
+        kata="2030"
+        objek={
+          <div className="panggung-grafik">
+            {opsi2030 ? (
+              <Suspense fallback={null}>
                 <LazyEChartBox
-                  height={230}
-                  option={trendOption}
-                  ariaLabel="Grafik tren insidensi TB Indonesia 2015–2024 dan proyeksi 2025–2030 sebesar 365 per 100 ribu dibanding target Perpres 65 per 100 ribu"
-                  tableHeaders={["Tahun", "Insidensi (/100k)", "Keterangan"]}
-                  tableRows={[
-                    ...who_seri
-                      .filter((w) => w.tahun >= 2020)
-                      .map((w) => [w.tahun, w.inc_100k, "Estimasi WHO [DATA RESMI]"]),
-                    ...(projInc?.tahun.map((yr, i) => [yr, projInc.fc[i], "Proyeksi tren [SIMULASI]"]) ?? []),
-                  ]}
+                  height="100%"
+                  className="h-full"
+                  tanpaTombolTabel
+                  option={opsi2030}
+                  ariaLabel="Insidensi TB per 100.000 penduduk: 382 pada 2024, menuju 365 pada 2030 bila tren berlanjut, dibanding target 65"
                 />
               </Suspense>
-            </div>
-          </CardContent>
-        </Card>
-      </section>
+            ) : null}
+          </div>
+        }
+        judul="Menemukan saja tidak cukup"
+        ket={`Tren sekarang menuju ${fmtInt(tambahan.insidensi_2030_proj.v)} kasus per 100.000 penduduk. Targetnya 65.`}
+        kiri={{ nama: "Yang dibutuhkan", nilai: `${fmtDec(tambahan.laju_dibutuhkan_insidensi.v, 1).replace("-", "−")}%`, ket: "per tahun, 2024 sampai 2030", label: tambahan.laju_dibutuhkan_insidensi.label, sumber: tambahan.laju_dibutuhkan_insidensi.sumber, seksi: "Seksi 15", klaimId: "K-22" }}
+        kanan={{ nama: "Yang terjadi", nilai: `+${fmtDec(tambahan.laju_historis_insidensi.v, 1)}%`, ket: "per tahun, 2015 sampai 2024", label: tambahan.laju_historis_insidensi.label, sumber: tambahan.laju_historis_insidensi.sumber, seksi: "Seksi 15", klaimId: "K-37" }}
+      />
+      <div className="grid gap-x-12 gap-y-4 py-12 text-sm leading-relaxed text-ink-soft lg:grid-cols-12">
+        <p className="lg:col-span-7">
+          Tren historis memproyeksikan insidensi 2030{" "}
+          <AngkaBerlabel nilai={`${fmtInt(tambahan.insidensi_2030_proj.v)}/100k`} label={tambahan.insidensi_2030_proj.label} sumber={tambahan.insidensi_2030_proj.sumber} seksi="Seksi 15" klaimId="K-21" />
+          . Model transmisi v2 (prevalensi laten{" "}
+          <AngkaBerlabel nilai={`${fmtDec(mv2.transmisi.meta.kalibrasi_2024.prevalensi_laten_pct, 0)}%`} label="SIMULASI" sumber="Model 1 v2 kalibrasi Houben & Dodd 2016" klaimId="K-40" />
+          ) menunjukkan paket terpadu CDR 90%, TSR 90%, TPT 3HP, dan kendali DM serta rokok memperkirakan selisih hingga{" "}
+          <AngkaBerlabel nilai="883 rb kematian" label="SIMULASI" sumber="Model 1 v2 Skenario S4 (2025–2035)" klaimId="K-42" /> (2025–2035).
+        </p>
+        <div className="space-y-3 lg:col-span-5">
+          <p>
+            Keterpencilan berkorelasi lebih kuat dengan TSR (ρ = {fmtDec(mv2.spasial_kausal.korelasi_tsr_keterpencilan_spearman, 2)}) dibanding TC (ρ ={" "}
+            {fmtDec(mv2.spasial_kausal.korelasi_tc_keterpencilan_spearman, 2)}). Target 65 mengacu pada Perpres 67/2021.
+          </p>
+          <details>
+            <summary className="w-fit cursor-pointer font-semibold text-wine-ink underline-offset-4 hover:underline">Lihat tabel data 2015–2030</summary>
+            <table className="mt-3 w-full text-left text-[13px] tabular-nums">
+              <thead><tr><th scope="col" className="pb-1.5 font-semibold text-ink">Tahun</th><th scope="col" className="pb-1.5 font-semibold text-ink">Per 100.000</th><th scope="col" className="pb-1.5 font-semibold text-ink">Keterangan</th></tr></thead>
+              <tbody className="divide-y divide-line">{barisJalan.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className="py-1.5 pr-3">{c}</td>)}</tr>)}</tbody>
+            </table>
+          </details>
+        </div>
+      </div>
 
       {/* B-3: Dua Peran Operasional Utama (Dinkes & Lapangan) */}
-      <section aria-labelledby="pilih-peran-heading" className="space-y-4">
-        <div>
-          <h2 id="pilih-peran-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Pilih Peran Operasional (Tanpa Login)
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-soft">
-            Navigasi difokuskan pada dua peran nyata di sistem kesehatan: pengambil keputusan Dinkes dan tim lapangan puskesmas/kader.
-          </p>
-        </div>
-
-        <div className="grid gap-10 border-t border-line pt-7 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
-          <div className="flex flex-col items-start md:pr-10">
-            <h3 className="text-xl font-semibold">Dinkes, pengambil keputusan</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Di mana celah penemuan, retensi, dan pelaporan swasta terjadi, dan ke mana unit rontgen keliling harus dikirim agar adil serta efisien?</p>
-            <p className="mt-3 text-sm text-ink-strong">Petakan, Prioritaskan, Jadwalkan, Lapor</p>
-            <Button size="lg" className="mt-5" onClick={() => onSelectPeran("dinkes", "petakan")}>
-              <span>Masuk ke Dinkes</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
-          </div>
-          <div className="flex flex-col items-start md:pl-10">
-            <h3 className="text-xl font-semibold">Lapangan, puskesmas dan kader</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Siapa yang harus dites TCM hari ini tanpa membuat lab jebol, siapa yang berisiko putus OAT 6 bulan, dan siapa kontak serumah yang layak TPT 3HP?</p>
-            <p className="mt-3 text-sm text-ink-strong">Baca dan Lacak</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Button size="lg" variant="outline" onClick={() => onSelectPeran("lapangan", "baca")}>
-                <span>Masuk ke Lapangan</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Button>
-              <Button size="lg" variant="ghost" onClick={onStartTour}>
-                Tur 2 menit
-              </Button>
+      <section aria-labelledby="pilih-peran-heading" className="layar-penuh border-y border-line">
+        <h2 id="pilih-peran-heading" className="sr-only">Pilih peran, tanpa login</h2>
+        <div className="mx-auto grid max-w-[1520px] md:grid-cols-2 md:divide-x md:divide-line max-md:divide-y max-md:divide-line">
+          {PERAN.map((p) => (
+            <div key={p.kata} className="flex min-h-[340px] flex-col items-start justify-end gap-3 overflow-hidden px-4 py-8 sm:min-h-[400px] sm:px-10 sm:py-10">
+              <Raksasa kata={p.kata} className="mb-auto [--lebar:min(86vw,560px)] [--tinggi:11rem] md:[--lebar:min(41vw,600px)]" />
+              <h3 className="mt-8 text-xl font-semibold sm:text-2xl">{p.judul}</h3>
+              <p className="max-w-[52ch] text-sm leading-relaxed text-ink-soft">{p.ket}</p>
+              <p className="text-sm text-ink-strong">{p.modul}</p>
+              <div className="mt-1 flex flex-wrap gap-2">
+                <Button size="lg" variant={p.peran === "dinkes" ? "default" : "outline"} onClick={() => onSelectPeran(p.peran, p.tujuan)}>
+                  <span>{p.tombol}</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Button>
+                {p.peran === "lapangan" ? (
+                  <Button size="lg" variant="ghost" onClick={onStartTour}>
+                    Tur 2 menit
+                  </Button>
+                ) : null}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* Alur TB Catch */}
-      <section aria-labelledby="temu-stepper-heading">
-        <h2 id="temu-stepper-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+      <section aria-labelledby="temu-stepper-heading" className="py-16">
+        <h2 id="temu-stepper-heading" className="text-2xl font-semibold tracking-[-0.02em] sm:text-[2rem]">
           Alur kerja TB Catch
         </h2>
         <div className="mt-5 divide-y divide-line border-y border-line">
@@ -366,12 +255,11 @@ export function BerandaView({
               key={st.judul}
               type="button"
               onClick={() => onSelectPeran(st.peran, st.modul)}
-              className="group grid w-full cursor-pointer gap-1.5 py-5 text-left sm:grid-cols-12 sm:gap-6"
+              className="group grid w-full cursor-pointer items-center gap-1.5 py-4 text-left lg:grid-cols-12 lg:gap-6"
             >
-              <span className="font-display text-xl font-semibold group-hover:text-wine-ink sm:col-span-3">{st.judul}</span>
-              <span className="text-sm font-semibold text-ink-strong sm:col-span-3">{st.sub}</span>
-              <span className="text-sm leading-relaxed text-ink-soft sm:col-span-5">{st.desc}</span>
-              <ArrowRight className="hidden size-5 self-center justify-self-end text-ink-soft group-hover:text-wine-ink sm:block" aria-hidden="true" />
+              <span className="font-display text-[clamp(2.4rem,6vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-ink-strong group-hover:text-wine-ink lg:col-span-6">{st.judul}</span>
+              <span className="text-sm leading-relaxed text-ink-soft lg:col-span-5"><strong className="block font-semibold text-ink">{st.sub}</strong>{st.desc}</span>
+              <ArrowRight className="hidden size-6 justify-self-end text-ink-soft group-hover:text-wine-ink lg:block" aria-hidden="true" />
             </button>
           ))}
         </div>

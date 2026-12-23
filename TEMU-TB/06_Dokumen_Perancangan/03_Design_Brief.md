@@ -92,6 +92,30 @@ Setiap makna punya tiga token: isi (`sage`), teks (`sage-ink`), dan latar lembut
 
 Di ponsel urutannya: huruf dan paru, judul, dua fakta, lalu dok.
 
+### 4.1 Pola yang sama di bagian lain
+
+Susunan hero diulang di seluruh aplikasi dalam dua bentuk. Bagian baru wajib memakai salah satunya.
+
+| Bentuk | Komponen | Dipakai di | Susunan |
+|---|---|---|---|
+| **Panggung** | `Panggung` | Beranda | Satu layar. Kata raksasa, satu objek yang menimpa bagian bawah huruf, judul di kiri, fakta di dua sudut, dok bila ada pilihan |
+| **Pita** | `KepalaPita` | Kepala halaman Dinkes, Lapangan, Audit | Ringkas (±190 px di desktop). Kata dan objek berdampingan, berselang kiri dan kanan. Menu modul menjadi dok |
+
+| Kata | Objek | Kata | Objek |
+|---|---|---|---|
+| 4 DARI 5 | Lima siluet, satu putus-putus | PETAKAN | Peta 38 provinsi |
+| 80% | Grafik dua provinsi | PRIORITASKAN | 35 titik, 7 terisi |
+| 0–50 HARI | 7 kabupaten prioritas | JADWALKAN | 7 kabupaten prioritas |
+| 2030 | Grafik tren dan jalur target | LAPOR | 30 faskes, 23 terisi |
+| DINKES, LAPANGAN | Tanpa objek, dua sisi | BACA / LACAK / AUDIT | Paru / 6 kapsul / 50 titik |
+
+1. Kata raksasa dekoratif (`aria-hidden`); judul sebenarnya `h1` atau `h2`.
+2. Objek harus mewakili data, bukan hiasan. Jika jumlah ikon bisa disalahartikan, tulis artinya ("Tiap ikon = 1 kabupaten prioritas").
+3. Grafik memakai ECharts; piktogram dan peta memakai SVG dengan token warna.
+4. Rincian, catatan metode, dan tabel berada di bawah panggung sebagai kolom terbuka.
+5. Tabel, filter, dan formulir tetap berbentuk panel agar cepat dipakai.
+6. Di ponsel, pita hanya menampilkan kata, judul, dan penjelasan, supaya alat kerja langsung terlihat.
+
 ## 5. Paru 3D
 
 | Hal | Ketentuan |
@@ -177,5 +201,7 @@ Di ponsel urutannya: huruf dan paru, judul, dua fakta, lalu dok.
 | Token dua tema | `prototype-tb/src/index.css` |
 | Tema dan grafik | `src/lib/tema.ts`, `src/lib/echarts-tema.ts` |
 | Hero dan paru | `src/features/beranda/HeroCatch.tsx`, `src/components/hero-3d/` |
+| Panggung, pita, dan objek | `src/components/panggung.tsx`, `src/components/objek.tsx`, `src/components/peta-mini.tsx` |
+| Opsi yang dipertimbangkan | [`opsi_bagian/opsi_bagian.html`](opsi_bagian/opsi_bagian.html) |
 | Logo | `public/brand/temu-tb-symbol.svg`, `temu-tb-wordmark.svg` (nama berkas lama, isi TB Catch) |
 | Key visual dan sketsa | [`key_visual_paru/`](key_visual_paru/) |

@@ -10,6 +10,7 @@ import {
   TooltipComponent,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
+import { TEMU_COLORS } from "./echarts-tema-warna";
 
 echarts.use([
   BarChart,
@@ -27,33 +28,7 @@ echarts.use([
   CanvasRenderer,
 ]);
 
-/**
- * Palet grafik (tema terang). Di tema gelap, `warnaGrafik` menukar setiap warna
- * ke padanan gelapnya, jadi modul cukup menulis palet terang.
- */
-export const TEMU_COLORS = {
-  oxbloodDeep: "#3B1B22",
-  oxblood: "#5A3137",
-  wine: "#964848",
-  wineHover: "#84363C",
-  coral: "#C94D54",
-  coralVital: "#E16F6E",
-  blushLeft: "#FDB3B6",
-  blushMid: "#F4A0A7",
-  dustyRose: "#D1838E",
-  roseClay: "#DA9592",
-  sage: "#286B5A",
-  sageLight: "#62A391",
-  sageSoft: "#EBF5F1",
-  ochre: "#C97F2E",
-  plum: "#862B62",
-  olive: "#567832",
-  muted: "#6B484E",
-  border: "#E3D0CA",
-  grid: "#EFE2DD",
-  bg: "#F4E9E5",
-  card: "#FFFDFC",
-} as const;
+export { TEMU_COLORS };
 
 const GELAP: Record<string, string> = {
   "#3B1B22": "#F8E7E1", "#5A3137": "#F1D3CC", "#964848": "#E08F90", "#84363C": "#F3AEB0", "#7B3440": "#D99AA0",
@@ -61,7 +36,7 @@ const GELAP: Record<string, string> = {
   "#EBF5F1": "#18362E", "#D7ECE4": "#1F4A3E", "#C97F2E": "#E3A353", "#7A4610": "#F0BE7C", "#F9E4C4": "#55390F",
   "#862B62": "#DD86BD", "#6B1F4D": "#EFADD6", "#567832": "#9DBC72", "#6B484E": "#D3AFA9", "#9C7A7E": "#A98284",
   "#E3D0CA": "#553540", "#EFE2DD": "#3D222A", "#D6C0B9": "#6B4650", "#F4E9E5": "#241017", "#FFFDFC": "#2B151C",
-  "#FDB3B6": "#7A3540", "#DA9592": "#B8686F", "#D1838E": "#E08F90",
+  "#FFFFFF": "#1D0C11", "#FDB3B6": "#7A3540", "#DA9592": "#B8686F", "#D1838E": "#E08F90",
 };
 
 /** Tukar warna dalam opsi ECharts secara rekursif. Fungsi (formatter) dan rgba dibiarkan. */

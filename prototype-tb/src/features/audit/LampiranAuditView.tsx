@@ -5,7 +5,6 @@ import {
   BookOpen,
   Coins,
   Download,
-  FileSearch,
   GitBranch,
   HeartPulse,
   ListChecks,
@@ -14,6 +13,8 @@ import {
 } from "lucide-react";
 import { EChartBox } from "@/components/echart-box";
 import { AngkaBerlabel, LabelAsal } from "@/components/label-asal";
+import { KisiTitik } from "@/components/objek";
+import { KepalaPita } from "@/components/panggung";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -111,51 +112,44 @@ export default function LampiranAuditView({
   return (
     <div className="space-y-8 pb-16">
       {/* Header Halaman Tunggal Lampiran & Audit Data */}
-      <section className="warm-surface rounded-[24px] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-fill px-3 py-1 text-[11px] font-semibold text-ink-strong">
-              <FileSearch className="size-3.5 text-wine-ink" aria-hidden="true" />
-              <span>Lampiran Ilmiah &amp; Audit Data Terbuka, TB Catch v{data.meta.versi}</span>
-            </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
-              Lampiran &amp; Audit Data (1 Halaman Terpadu)
-            </h1>
-            <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">
-              Seluruh bukti validasi eksternal CAD 3 negara, pemodelan 4 lapisan v2, analisis efektivitas biaya, korelasi
-              geografi, register <strong>{data.klaim.length} klaim</strong>, <strong>{data.parameter.length} parameter</strong>,
-              dan sidik reproduksibilitas SHA-256 dikonsolidasikan dalam satu halaman agar mudah diaudit oleh juri maupun akademisi.
-            </p>
-          </div>
+      <KepalaPita
+        id="judul-modul"
+        kata="AUDIT"
+        objek={<KisiTitik total={data.klaim.length} isi={data.klaim.length} kolom={13} label={`${data.klaim.length} klaim terverifikasi`} />}
+        judul="Lampiran & Audit Data"
+        ket="Validasi CAD di 3 negara, 4 lapisan model v2, efektivitas biaya, register klaim, dan sidik SHA-256. Semua terbuka untuk diperiksa juri dan akademisi."
+        kiri={{ nama: "Klaim terkunci", nilai: data.klaim.length, ket: "diperiksa otomatis saat rilis", label: "HASIL HITUNG TIM", sumber: "CLAIMS_REGISTER_TB.md" }}
+        kanan={{ nama: "Parameter", nilai: data.parameter.length, ket: "dengan sumber tercatat", label: "LITERATUR", sumber: "parameter_literatur_tb.csv" }}
+        dok={
           <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={() => onBackOperasional("dinkes", "petakan")}>
-              <ArrowLeft className="size-3.5" aria-hidden="true" />
+            <Button type="button" variant="outline" onClick={() => onBackOperasional("dinkes", "petakan")}>
+              <ArrowLeft className="size-4" aria-hidden="true" />
               <span>Kembali ke Dinkes</span>
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={() => onBackOperasional("lapangan", "baca")}>
+            <Button type="button" variant="outline" onClick={() => onBackOperasional("lapangan", "baca")}>
               <span>Ke Lapangan</span>
             </Button>
           </div>
-        </div>
+        }
+      />
 
-        {/* Daftar Isi Lompat-Seksi */}
-        <nav aria-label="Daftar isi Lampiran dan Audit Data" className="flex flex-wrap gap-1.5 border-t border-line pt-3">
-          {TOC_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-[11px] font-semibold text-ink transition-colors hover:bg-wine-soft cursor-pointer"
-              >
-                <Icon className="size-3.5 text-wine-ink" aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </section>
+      {/* Daftar Isi Lompat-Seksi */}
+      <nav aria-label="Daftar isi Lampiran dan Audit Data" className="flex flex-wrap gap-1.5">
+        {TOC_ITEMS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToSection(item.id)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card min-h-10 px-3.5 text-[13px] font-semibold text-ink transition-colors hover:bg-wine-soft cursor-pointer"
+            >
+              <Icon className="size-3.5 text-wine-ink" aria-hidden="true" />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* Batasan Jujur (wajib tampil di puncak audit) */}
       <section

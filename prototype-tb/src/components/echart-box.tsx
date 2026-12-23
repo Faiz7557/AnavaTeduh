@@ -8,11 +8,13 @@ import { cn } from "@/lib/utils";
 export interface EChartBoxProps {
   option: EChartsCoreOption;
   ariaLabel: string;
-  height?: number;
+  height?: number | string;
   className?: string;
   tableHeaders?: string[];
   tableRows?: (string | number)[][];
   onChartClick?: (params: unknown) => void;
+  /** Sembunyikan tombol tabel; tabel tetap ada untuk pembaca layar. */
+  tanpaTombolTabel?: boolean;
 }
 
 /**
@@ -27,6 +29,7 @@ export function EChartBox({
   tableHeaders,
   tableRows,
   onChartClick,
+  tanpaTombolTabel = false,
 }: EChartBoxProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<ReturnType<typeof echarts.init> | null>(null);
@@ -85,7 +88,8 @@ export function EChartBox({
         className="w-full"
       />
       {tableHeaders && tableRows && tableRows.length > 0 ? (
-        <div className="mt-2">
+        <div className={tanpaTombolTabel ? undefined : "mt-2"}>
+          {tanpaTombolTabel ? null : (
           <button
             type="button"
             onClick={() => setShowTable((v) => !v)}
@@ -94,6 +98,7 @@ export function EChartBox({
             <Table className="size-3.5" aria-hidden="true" />
             <span>{showTable ? "Sembunyikan tabel data" : "Lihat tabel data (aksesibilitas)"}</span>
           </button>
+          )}
           {showTable ? (
             <div className="mt-2 max-h-60 overflow-auto overscroll-contain rounded-xl border border-line bg-card">
               <table className="w-full border-collapse text-left text-xs">

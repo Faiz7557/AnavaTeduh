@@ -15,7 +15,7 @@ function ringSignedArea(ring: GeoRing): number {
   return area / 2;
 }
 
-function rewindGeoJsonForD3(fc: IndoGeoCollection): IndoGeoCollection {
+export function rewindGeoJsonForD3(fc: IndoGeoCollection): IndoGeoCollection {
   const fixPolygon = (rings: GeoRing[]): GeoRing[] =>
     rings.map((ring, idx) => {
       const area = ringSignedArea(ring);
@@ -50,7 +50,7 @@ export const MATCH_SEGMENT_COLORS: Record<SegmenMatchKode, { color: string; shor
   F: { color: "var(--sage)", short: "F: Memadai, Audit Klinis & Efisiensi (2)" },
 };
 
-function colorHilang(pct: number): string {
+export function colorHilang(pct: number): string {
   if (pct <= 10) return "var(--hilang-1)";
   if (pct <= 20) return "var(--hilang-2)";
   if (pct <= 35) return "var(--hilang-3)";

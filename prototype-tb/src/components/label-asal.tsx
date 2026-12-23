@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Info } from "lucide-react";
 import { LABEL_META, normalizeLabel } from "@/lib/label";
 import { cn } from "@/lib/utils";
@@ -22,20 +23,27 @@ export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, clas
   const meta = LABEL_META[norm];
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLSpanElement | null>(null);
+  const popRef = useRef<HTMLSpanElement | null>(null);
+  const [pos, setPos] = useState<React.CSSProperties>({});
 
   useEffect(() => {
     if (!open) return;
     const onDocClick = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+      if (!wrapRef.current?.contains(e.target as Node) && !popRef.current?.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    const tutup = () => setOpen(false);
     document.addEventListener("mousedown", onDocClick);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", tutup, { passive: true });
+    window.addEventListener("resize", tutup);
     return () => {
+      window.removeEventListener("scroll", tutup);
+      window.removeEventListener("resize", tutup);
       document.removeEventListener("mousedown", onDocClick);
       document.removeEventListener("keydown", onKey);
     };
@@ -49,6 +57,10 @@ export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, clas
         aria-expanded={open}
         onClick={(e) => {
           e.stopPropagation();
+          // Portal ke body: panggung dan tabel memotong isi yang keluar dari bidangnya
+          const r = e.currentTarget.getBoundingClientRect();
+          const kiri = Math.max(8, Math.min(r.left, window.innerWidth - 264));
+          setPos(r.bottom + 190 > window.innerHeight ? { left: kiri, bottom: window.innerHeight - r.top + 6 } : { left: kiri, top: r.bottom + 6 });
           setOpen((v) => !v);
         }}
         className={cn(
@@ -62,11 +74,13 @@ export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, clas
         <Info className={compact ? "size-2.5 opacity-80" : "size-3 opacity-80"} aria-hidden="true" />
       </button>
 
-      {open ? (
+      {open ? createPortal(
         <span
+          ref={popRef}
+          style={pos}
           role="dialog"
           aria-label={`Sumber label ${meta.title}`}
-          className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-2xl border border-line bg-card p-3 text-left text-xs text-ink shadow-kartu"
+          className="fixed z-[60] w-64 rounded-2xl border border-line bg-card p-3 text-left text-xs text-ink shadow-kartu"
         >
           <span className="block font-display text-xs font-bold text-ink">{meta.title}</span>
           <span className="mt-1 block text-[11px] leading-relaxed text-ink-soft">{meta.desc}</span>
@@ -82,7 +96,8 @@ export function LabelAsal({ label, sumber, seksi, klaimId, compact = false, clas
               {klaimId ? `Klaim ${klaimId}` : ""}
             </span>
           ) : null}
-        </span>
+        </span>,
+        document.body,
       ) : null}
     </span>
   );
