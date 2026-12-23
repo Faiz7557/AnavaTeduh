@@ -1,0 +1,1066 @@
+{
+  "prediktor_ltfu": [
+    {
+      "kode": "tanpa_pmo",
+      "nama": "Tanpa PMO / Dukungan Keluarga Lemah",
+      "ahr": 2.6,
+      "label": "LITERATUR",
+      "sumber": "Studi kohort LTFU Indonesia 2020-2025 (dukungan sosial/PMO prediktor dominan; terkalibrasi konservatif)"
+    },
+    {
+      "kode": "efek_samping_adr",
+      "nama": "Efek Samping OAT Fase Intensif (Bulan 1–2)",
+      "ahr": 2.4,
+      "label": "LITERATUR",
+      "sumber": "Analisis Cox PH LTFU Indonesia (UI/FKM 2020-2025: ADR pemicu utama putus obat awal)"
+    },
+    {
+      "kode": "hiv_positif",
+      "nama": "Koinfeksi TB–HIV",
+      "ahr": 2.19,
+      "label": "LITERATUR",
+      "sumber": "Studi registri TB–HIV Papua & Indonesia Timur 2023-2025 (aOR 2,19 untuk outcome gagal/LTFU)"
+    },
+    {
+      "kode": "jarak_3t",
+      "nama": "Jarak Tempuh Faskes > 1 Jam / Wilayah 3T",
+      "ahr": 2.1,
+      "label": "LITERATUR",
+      "sumber": "Studi domisili & akses geografis TB Papua/Wamena 2023-2025"
+    },
+    {
+      "kode": "riwayat_putus_ro",
+      "nama": "Riwayat Pengobatan Ulang / RO-TB",
+      "ahr": 2.05,
+      "label": "LITERATUR",
+      "sumber": "Evaluasi kaskade DR-TB & retreatment SITB Indonesia 2024-2025"
+    },
+    {
+      "kode": "terlambat_gt7hr",
+      "nama": "Keterlambatan Mulai OAT / Ambil Obat > 7 Hari",
+      "ahr": 1.85,
+      "label": "ASUMSI",
+      "sumber": "Kalibrasi operasional keterlambatan retensi awal (ambang peringatan Lacak >7 hr)"
+    },
+    {
+      "kode": "pekerja_stigma",
+      "nama": "Pekerja Harian / Hambatan Jam Kerja & Stigma",
+      "ahr": 1.45,
+      "label": "LITERATUR",
+      "sumber": "Studi hambatan pekerja swasta & stigma TB Indonesia 2024-2025"
+    }
+  ],
+  "evaluasi_survival_6bulan": [
+    {
+      "wilayah": "Jawa Tengah (Baseline)",
+      "intervensi_pmo": false,
+      "n_kohort": 3000,
+      "tsr_tercapai_pct": 86.0,
+      "ltfu_gagal_pct": 14.0,
+      "auroc_skor_risiko": 0.706,
+      "top30_tangkap_ltfu_pct": 57.6,
+      "distribusi_strata_pct": {
+        "Tinggi": 0.8,
+        "Sedang": 14.0,
+        "Rendah": 85.2
+      },
+      "km_bulanan": [
+        {
+          "bulan": 0,
+          "hari": 0,
+          "retensi_pct": 100.0
+        },
+        {
+          "bulan": 1,
+          "hari": 30,
+          "retensi_pct": 95.4
+        },
+        {
+          "bulan": 2,
+          "hari": 60,
+          "retensi_pct": 92.8
+        },
+        {
+          "bulan": 3,
+          "hari": 90,
+          "retensi_pct": 91.0
+        },
+        {
+          "bulan": 4,
+          "hari": 120,
+          "retensi_pct": 89.1
+        },
+        {
+          "bulan": 5,
+          "hari": 150,
+          "retensi_pct": 87.3
+        },
+        {
+          "bulan": 6,
+          "hari": 180,
+          "retensi_pct": 86.0
+        }
+      ]
+    },
+    {
+      "wilayah": "Jawa Tengah (+PMO Terarah)",
+      "intervensi_pmo": true,
+      "n_kohort": 3000,
+      "tsr_tercapai_pct": 88.6,
+      "ltfu_gagal_pct": 11.4,
+      "auroc_skor_risiko": 0.676,
+      "top30_tangkap_ltfu_pct": 56.3,
+      "distribusi_strata_pct": {
+        "Tinggi": 0.9,
+        "Sedang": 15.1,
+        "Rendah": 84.0
+      },
+      "km_bulanan": [
+        {
+          "bulan": 0,
+          "hari": 0,
+          "retensi_pct": 100.0
+        },
+        {
+          "bulan": 1,
+          "hari": 30,
+          "retensi_pct": 96.5
+        },
+        {
+          "bulan": 2,
+          "hari": 60,
+          "retensi_pct": 94.1
+        },
+        {
+          "bulan": 3,
+          "hari": 90,
+          "retensi_pct": 92.5
+        },
+        {
+          "bulan": 4,
+          "hari": 120,
+          "retensi_pct": 90.9
+        },
+        {
+          "bulan": 5,
+          "hari": 150,
+          "retensi_pct": 89.8
+        },
+        {
+          "bulan": 6,
+          "hari": 180,
+          "retensi_pct": 88.6
+        }
+      ]
+    },
+    {
+      "wilayah": "Papua Pegunungan (Baseline TSR 56%)",
+      "intervensi_pmo": false,
+      "n_kohort": 3000,
+      "tsr_tercapai_pct": 55.1,
+      "ltfu_gagal_pct": 44.9,
+      "auroc_skor_risiko": 0.771,
+      "top30_tangkap_ltfu_pct": 54.2,
+      "distribusi_strata_pct": {
+        "Tinggi": 14.6,
+        "Sedang": 52.1,
+        "Rendah": 33.2
+      },
+      "km_bulanan": [
+        {
+          "bulan": 0,
+          "hari": 0,
+          "retensi_pct": 100.0
+        },
+        {
+          "bulan": 1,
+          "hari": 30,
+          "retensi_pct": 83.0
+        },
+        {
+          "bulan": 2,
+          "hari": 60,
+          "retensi_pct": 74.4
+        },
+        {
+          "bulan": 3,
+          "hari": 90,
+          "retensi_pct": 67.8
+        },
+        {
+          "bulan": 4,
+          "hari": 120,
+          "retensi_pct": 62.6
+        },
+        {
+          "bulan": 5,
+          "hari": 150,
+          "retensi_pct": 58.8
+        },
+        {
+          "bulan": 6,
+          "hari": 180,
+          "retensi_pct": 55.1
+        }
+      ]
+    },
+    {
+      "wilayah": "Papua Pegunungan (+Paket Ganda PMO & TB-HIV)",
+      "intervensi_pmo": true,
+      "n_kohort": 3000,
+      "tsr_tercapai_pct": 67.5,
+      "ltfu_gagal_pct": 32.5,
+      "auroc_skor_risiko": 0.714,
+      "top30_tangkap_ltfu_pct": 53.7,
+      "distribusi_strata_pct": {
+        "Tinggi": 15.4,
+        "Sedang": 50.9,
+        "Rendah": 33.7
+      },
+      "km_bulanan": [
+        {
+          "bulan": 0,
+          "hari": 0,
+          "retensi_pct": 100.0
+        },
+        {
+          "bulan": 1,
+          "hari": 30,
+          "retensi_pct": 88.6
+        },
+        {
+          "bulan": 2,
+          "hari": 60,
+          "retensi_pct": 82.5
+        },
+        {
+          "bulan": 3,
+          "hari": 90,
+          "retensi_pct": 78.1
+        },
+        {
+          "bulan": 4,
+          "hari": 120,
+          "retensi_pct": 74.1
+        },
+        {
+          "bulan": 5,
+          "hari": 150,
+          "retensi_pct": 70.5
+        },
+        {
+          "bulan": 6,
+          "hari": 180,
+          "retensi_pct": 67.5
+        }
+      ]
+    }
+  ],
+  "kaskade_tpt_jateng_tahun": {
+    "wilayah": "Program ACF Jateng (MILP Adil v2b, 1 Tahun)",
+    "kasus_indeks_tcm_pos": 2200,
+    "total_kontak_serumah": 8800,
+    "kontak_anak_lt15_jalur_klinis": 2640,
+    "kontak_dewasa_ge15_jalur_cxr": 6160,
+    "kontak_diinvestigasi": 7040,
+    "tb_aktif_sekunder_ditemukan": 218,
+    "layak_tpt": 6822,
+    "mulai_tpt_3hp": 4912,
+    "tuntas_tpt_3hp": 4175,
+    "estimasi_tb_masa_depan_dicegah": 137.8
+  },
+  "simulasi_papua_3t": {
+    "kode_wilayah": "9700",
+    "nama": "Simulasi Kawasan 3T — Papua Pegunungan [SIMULASI]",
+    "indikator_resmi_prov": {
+      "tc_2025": 41.0,
+      "tsr_2025": 56.0,
+      "p0": 30.03,
+      "ipm": 54.91
+    },
+    "kaskade": [
+      {
+        "tahap": "disaring",
+        "jumlah": 1200
+      },
+      {
+        "tahap": "abnormal",
+        "jumlah": 372
+      },
+      {
+        "tahap": "dites_tcm",
+        "jumlah": 290
+      },
+      {
+        "tahap": "tcm_positif",
+        "jumlah": 18
+      },
+      {
+        "tahap": "mulai_oat",
+        "jumlah": 15
+      },
+      {
+        "tahap": "tuntas",
+        "jumlah": 8
+      }
+    ],
+    "proyeksi_tuntas_dengan_pmo": 12,
+    "kaskade_tpt_kontak": {
+      "wilayah": "Papua Pegunungan (Simulasi 3T)",
+      "kasus_indeks_tcm_pos": 18,
+      "total_kontak_serumah": 72,
+      "kontak_anak_lt15_jalur_klinis": 22,
+      "kontak_dewasa_ge15_jalur_cxr": 50,
+      "kontak_diinvestigasi": 58,
+      "tb_aktif_sekunder_ditemukan": 2,
+      "layak_tpt": 56,
+      "mulai_tpt_3hp": 40,
+      "tuntas_tpt_3hp": 34,
+      "estimasi_tb_masa_depan_dicegah": 1.1
+    },
+    "peserta_prioritas": [
+      {
+        "peserta_id": "sim-pp-017",
+        "kode": "SIM-PP-0017",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 14,
+        "kelompok_risiko": "efek_samping_adr",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 84.5,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 1.7,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-016",
+        "kode": "SIM-PP-0016",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 11,
+        "kelompok_risiko": "jarak_3t_hiv",
+        "kelompok_umur": "15-29",
+        "skor_risiko_ltfu": 71.2,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 0.5,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-012",
+        "kode": "SIM-PP-0012",
+        "status": "tertunda_oat",
+        "hari_tertunda": 24,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "60+",
+        "skor_risiko_ltfu": 68.5,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 2.2,
+        "rekomendasi_kader": "Pastikan mulai OAT hari ini + tetapkan PMO keluarga"
+      },
+      {
+        "peserta_id": "sim-pp-009",
+        "kode": "SIM-PP-0009",
+        "status": "tertunda_oat",
+        "hari_tertunda": 23,
+        "kelompok_risiko": "kontak_serumah",
+        "kelompok_umur": "60+",
+        "skor_risiko_ltfu": 68.5,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 1.7,
+        "rekomendasi_kader": "Pastikan mulai OAT hari ini + tetapkan PMO keluarga"
+      },
+      {
+        "peserta_id": "sim-pp-020",
+        "kode": "SIM-PP-0020",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 10,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 66.3,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 2.8,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-007",
+        "kode": "SIM-PP-0007",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 14,
+        "kelompok_risiko": "efek_samping_adr",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 61.2,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 4.5,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-013",
+        "kode": "SIM-PP-0013",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 21,
+        "kelompok_risiko": "kontak_serumah",
+        "kelompok_umur": "60+",
+        "skor_risiko_ltfu": 56.4,
+        "strata_risiko": "Tinggi",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 2.5,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-004",
+        "kode": "SIM-PP-0004",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 26,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "45-59",
+        "skor_risiko_ltfu": 53.0,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 1.7,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-010",
+        "kode": "SIM-PP-0010",
+        "status": "tertunda_oat",
+        "hari_tertunda": 10,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "45-59",
+        "skor_risiko_ltfu": 53.0,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 3.2,
+        "rekomendasi_kader": "Pastikan mulai OAT hari ini + tetapkan PMO keluarga"
+      },
+      {
+        "peserta_id": "sim-pp-008",
+        "kode": "SIM-PP-0008",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 26,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "60+",
+        "skor_risiko_ltfu": 49.6,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 2.2,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-021",
+        "kode": "SIM-PP-0021",
+        "status": "kontak_tpt",
+        "hari_tertunda": 9,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "15-29",
+        "skor_risiko_ltfu": 48.5,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 0.7,
+        "rekomendasi_kader": "Evaluasi 4 kontak serumah (anak <15 jalur klinis) → inisiasi TPT 3HP"
+      },
+      {
+        "peserta_id": "sim-pp-019",
+        "kode": "SIM-PP-0019",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 18,
+        "kelompok_risiko": "jarak_3t_hiv",
+        "kelompok_umur": "45-59",
+        "skor_risiko_ltfu": 48.3,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 3.2,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-006",
+        "kode": "SIM-PP-0006",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 11,
+        "kelompok_risiko": "jarak_3t_hiv",
+        "kelompok_umur": "15-29",
+        "skor_risiko_ltfu": 48.3,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 3.9,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-018",
+        "kode": "SIM-PP-0018",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 19,
+        "kelompok_risiko": "kontak_serumah",
+        "kelompok_umur": "15-29",
+        "skor_risiko_ltfu": 47.7,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 3.4,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-001",
+        "kode": "SIM-PP-0001",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 23,
+        "kelompok_risiko": "efek_samping_adr",
+        "kelompok_umur": "15-29",
+        "skor_risiko_ltfu": 45.7,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 3.1,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-014",
+        "kode": "SIM-PP-0014",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 22,
+        "kelompok_risiko": "riwayat_putus_ro",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 45.7,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 1.3,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-002",
+        "kode": "SIM-PP-0002",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 8,
+        "kelompok_risiko": "efek_samping_adr",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 42.3,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": true,
+        "jarak_faskes_jam": 1.3,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-015",
+        "kode": "SIM-PP-0015",
+        "status": "risiko_putus_oat",
+        "hari_tertunda": 12,
+        "kelompok_risiko": "kontak_serumah",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 36.2,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 0.7,
+        "rekomendasi_kader": "Kunjungan PMO 48 jam + koordinasi ART TB–HIV + paket obat 1 bulan"
+      },
+      {
+        "peserta_id": "sim-pp-011",
+        "kode": "SIM-PP-0011",
+        "status": "tertunda_oat",
+        "hari_tertunda": 14,
+        "kelompok_risiko": "efek_samping_adr",
+        "kelompok_umur": "45-59",
+        "skor_risiko_ltfu": 34.2,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 2.8,
+        "rekomendasi_kader": "Pastikan mulai OAT hari ini + tetapkan PMO keluarga"
+      },
+      {
+        "peserta_id": "sim-pp-003",
+        "kode": "SIM-PP-0003",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 24,
+        "kelompok_risiko": "tanpa_pmo",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 31.0,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 0.5,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      },
+      {
+        "peserta_id": "sim-pp-023",
+        "kode": "SIM-PP-0023",
+        "status": "kontak_tpt",
+        "hari_tertunda": 18,
+        "kelompok_risiko": "jarak_3t_hiv",
+        "kelompok_umur": "45-59",
+        "skor_risiko_ltfu": 31.0,
+        "strata_risiko": "Sedang",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 0.6,
+        "rekomendasi_kader": "Evaluasi 4 kontak serumah (anak <15 jalur klinis) → inisiasi TPT 3HP"
+      },
+      {
+        "peserta_id": "sim-pp-022",
+        "kode": "SIM-PP-0022",
+        "status": "kontak_tpt",
+        "hari_tertunda": 8,
+        "kelompok_risiko": "kontak_serumah",
+        "kelompok_umur": "15-29",
+        "skor_risiko_ltfu": 21.5,
+        "strata_risiko": "Rendah",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 0.4,
+        "rekomendasi_kader": "Evaluasi 4 kontak serumah (anak <15 jalur klinis) → inisiasi TPT 3HP"
+      },
+      {
+        "peserta_id": "sim-pp-024",
+        "kode": "SIM-PP-0024",
+        "status": "kontak_tpt",
+        "hari_tertunda": 18,
+        "kelompok_risiko": "tanpa_pmo",
+        "kelompok_umur": "45-59",
+        "skor_risiko_ltfu": 12.2,
+        "strata_risiko": "Rendah",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 0.5,
+        "rekomendasi_kader": "Evaluasi 4 kontak serumah (anak <15 jalur klinis) → inisiasi TPT 3HP"
+      },
+      {
+        "peserta_id": "sim-pp-005",
+        "kode": "SIM-PP-0005",
+        "status": "tertunda_tcm",
+        "hari_tertunda": 15,
+        "kelompok_risiko": "jarak_3t_hiv",
+        "kelompok_umur": "30-44",
+        "skor_risiko_ltfu": 12.2,
+        "strata_risiko": "Rendah",
+        "koinfeksi_hiv": false,
+        "jarak_faskes_jam": 0.8,
+        "rekomendasi_kader": "Jemput pot dahak ke distrik via kurir lokal/SITRUST"
+      }
+    ]
+  },
+  "audit_dppm_swasta": [
+    {
+      "id": 3,
+      "kab_kode": "3310",
+      "nama_sintetis": "RS Swasta Sintetis 03",
+      "jenis": "rs_swasta",
+      "didiagnosis_2024": 106,
+      "klaim_bpjs_oat_2024": 98,
+      "dilaporkan_sitb_2024": 59,
+      "selisih_rekonsiliasi": 39,
+      "cakupan_lapor_pct": 55.7,
+      "rujukan_balik_puskesmas_pct": 60,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 4,
+      "kab_kode": "3310",
+      "nama_sintetis": "RS Swasta Sintetis 04",
+      "jenis": "rs_swasta",
+      "didiagnosis_2024": 57,
+      "klaim_bpjs_oat_2024": 54,
+      "dilaporkan_sitb_2024": 33,
+      "selisih_rekonsiliasi": 21,
+      "cakupan_lapor_pct": 57.9,
+      "rujukan_balik_puskesmas_pct": 66,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 16,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 16",
+      "jenis": "klinik",
+      "didiagnosis_2024": 29,
+      "klaim_bpjs_oat_2024": 28,
+      "dilaporkan_sitb_2024": 9,
+      "selisih_rekonsiliasi": 19,
+      "cakupan_lapor_pct": 31.0,
+      "rujukan_balik_puskesmas_pct": 16,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 12,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 12",
+      "jenis": "klinik",
+      "didiagnosis_2024": 34,
+      "klaim_bpjs_oat_2024": 33,
+      "dilaporkan_sitb_2024": 15,
+      "selisih_rekonsiliasi": 18,
+      "cakupan_lapor_pct": 44.1,
+      "rujukan_balik_puskesmas_pct": 22,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 9,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 09",
+      "jenis": "klinik",
+      "didiagnosis_2024": 29,
+      "klaim_bpjs_oat_2024": 24,
+      "dilaporkan_sitb_2024": 8,
+      "selisih_rekonsiliasi": 16,
+      "cakupan_lapor_pct": 27.6,
+      "rujukan_balik_puskesmas_pct": 49,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 18,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 18",
+      "jenis": "klinik",
+      "didiagnosis_2024": 33,
+      "klaim_bpjs_oat_2024": 31,
+      "dilaporkan_sitb_2024": 15,
+      "selisih_rekonsiliasi": 16,
+      "cakupan_lapor_pct": 45.5,
+      "rujukan_balik_puskesmas_pct": 39,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 22,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 22",
+      "jenis": "dpm",
+      "didiagnosis_2024": 17,
+      "klaim_bpjs_oat_2024": 15,
+      "dilaporkan_sitb_2024": 0,
+      "selisih_rekonsiliasi": 15,
+      "cakupan_lapor_pct": 0.0,
+      "rujukan_balik_puskesmas_pct": 32,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 8,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 08",
+      "jenis": "klinik",
+      "didiagnosis_2024": 22,
+      "klaim_bpjs_oat_2024": 21,
+      "dilaporkan_sitb_2024": 6,
+      "selisih_rekonsiliasi": 15,
+      "cakupan_lapor_pct": 27.3,
+      "rujukan_balik_puskesmas_pct": 21,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 30,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 30",
+      "jenis": "dpm",
+      "didiagnosis_2024": 16,
+      "klaim_bpjs_oat_2024": 15,
+      "dilaporkan_sitb_2024": 1,
+      "selisih_rekonsiliasi": 14,
+      "cakupan_lapor_pct": 6.2,
+      "rujukan_balik_puskesmas_pct": 37,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 29,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 29",
+      "jenis": "dpm",
+      "didiagnosis_2024": 15,
+      "klaim_bpjs_oat_2024": 14,
+      "dilaporkan_sitb_2024": 1,
+      "selisih_rekonsiliasi": 13,
+      "cakupan_lapor_pct": 6.7,
+      "rujukan_balik_puskesmas_pct": 54,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 14,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 14",
+      "jenis": "klinik",
+      "didiagnosis_2024": 17,
+      "klaim_bpjs_oat_2024": 15,
+      "dilaporkan_sitb_2024": 3,
+      "selisih_rekonsiliasi": 12,
+      "cakupan_lapor_pct": 17.6,
+      "rujukan_balik_puskesmas_pct": 41,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 10,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 10",
+      "jenis": "klinik",
+      "didiagnosis_2024": 25,
+      "klaim_bpjs_oat_2024": 22,
+      "dilaporkan_sitb_2024": 10,
+      "selisih_rekonsiliasi": 12,
+      "cakupan_lapor_pct": 40.0,
+      "rujukan_balik_puskesmas_pct": 22,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 27,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 27",
+      "jenis": "dpm",
+      "didiagnosis_2024": 13,
+      "klaim_bpjs_oat_2024": 12,
+      "dilaporkan_sitb_2024": 1,
+      "selisih_rekonsiliasi": 11,
+      "cakupan_lapor_pct": 7.7,
+      "rujukan_balik_puskesmas_pct": 26,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 13,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 13",
+      "jenis": "klinik",
+      "didiagnosis_2024": 17,
+      "klaim_bpjs_oat_2024": 16,
+      "dilaporkan_sitb_2024": 5,
+      "selisih_rekonsiliasi": 11,
+      "cakupan_lapor_pct": 29.4,
+      "rujukan_balik_puskesmas_pct": 53,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 17,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 17",
+      "jenis": "klinik",
+      "didiagnosis_2024": 27,
+      "klaim_bpjs_oat_2024": 26,
+      "dilaporkan_sitb_2024": 15,
+      "selisih_rekonsiliasi": 11,
+      "cakupan_lapor_pct": 55.6,
+      "rujukan_balik_puskesmas_pct": 26,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Sedang"
+    },
+    {
+      "id": 21,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 21",
+      "jenis": "dpm",
+      "didiagnosis_2024": 11,
+      "klaim_bpjs_oat_2024": 10,
+      "dilaporkan_sitb_2024": 0,
+      "selisih_rekonsiliasi": 10,
+      "cakupan_lapor_pct": 0.0,
+      "rujukan_balik_puskesmas_pct": 19,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 6,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 06",
+      "jenis": "klinik",
+      "didiagnosis_2024": 16,
+      "klaim_bpjs_oat_2024": 15,
+      "dilaporkan_sitb_2024": 5,
+      "selisih_rekonsiliasi": 10,
+      "cakupan_lapor_pct": 31.2,
+      "rujukan_balik_puskesmas_pct": 50,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 26,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 26",
+      "jenis": "dpm",
+      "didiagnosis_2024": 12,
+      "klaim_bpjs_oat_2024": 11,
+      "dilaporkan_sitb_2024": 2,
+      "selisih_rekonsiliasi": 9,
+      "cakupan_lapor_pct": 16.7,
+      "rujukan_balik_puskesmas_pct": 30,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 28,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 28",
+      "jenis": "dpm",
+      "didiagnosis_2024": 12,
+      "klaim_bpjs_oat_2024": 11,
+      "dilaporkan_sitb_2024": 3,
+      "selisih_rekonsiliasi": 8,
+      "cakupan_lapor_pct": 25.0,
+      "rujukan_balik_puskesmas_pct": 31,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 15,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 15",
+      "jenis": "klinik",
+      "didiagnosis_2024": 14,
+      "klaim_bpjs_oat_2024": 13,
+      "dilaporkan_sitb_2024": 5,
+      "selisih_rekonsiliasi": 8,
+      "cakupan_lapor_pct": 35.7,
+      "rujukan_balik_puskesmas_pct": 58,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 19,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 19",
+      "jenis": "klinik",
+      "didiagnosis_2024": 14,
+      "klaim_bpjs_oat_2024": 13,
+      "dilaporkan_sitb_2024": 5,
+      "selisih_rekonsiliasi": 8,
+      "cakupan_lapor_pct": 35.7,
+      "rujukan_balik_puskesmas_pct": 47,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 5,
+      "kab_kode": "3310",
+      "nama_sintetis": "RS Swasta Sintetis 05",
+      "jenis": "rs_swasta",
+      "didiagnosis_2024": 57,
+      "klaim_bpjs_oat_2024": 52,
+      "dilaporkan_sitb_2024": 45,
+      "selisih_rekonsiliasi": 7,
+      "cakupan_lapor_pct": 78.9,
+      "rujukan_balik_puskesmas_pct": 45,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Baik"
+    },
+    {
+      "id": 25,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 25",
+      "jenis": "dpm",
+      "didiagnosis_2024": 10,
+      "klaim_bpjs_oat_2024": 9,
+      "dilaporkan_sitb_2024": 3,
+      "selisih_rekonsiliasi": 6,
+      "cakupan_lapor_pct": 30.0,
+      "rujukan_balik_puskesmas_pct": 55,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 24,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 24",
+      "jenis": "dpm",
+      "didiagnosis_2024": 11,
+      "klaim_bpjs_oat_2024": 10,
+      "dilaporkan_sitb_2024": 4,
+      "selisih_rekonsiliasi": 6,
+      "cakupan_lapor_pct": 36.4,
+      "rujukan_balik_puskesmas_pct": 20,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 20,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 20",
+      "jenis": "klinik",
+      "didiagnosis_2024": 34,
+      "klaim_bpjs_oat_2024": 29,
+      "dilaporkan_sitb_2024": 23,
+      "selisih_rekonsiliasi": 6,
+      "cakupan_lapor_pct": 67.6,
+      "rujukan_balik_puskesmas_pct": 49,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Sedang"
+    },
+    {
+      "id": 23,
+      "kab_kode": "3310",
+      "nama_sintetis": "Praktik Dokter Mandiri Sintetis 23",
+      "jenis": "dpm",
+      "didiagnosis_2024": 5,
+      "klaim_bpjs_oat_2024": 5,
+      "dilaporkan_sitb_2024": 0,
+      "selisih_rekonsiliasi": 5,
+      "cakupan_lapor_pct": 0.0,
+      "rujukan_balik_puskesmas_pct": 39,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Kritis"
+    },
+    {
+      "id": 11,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 11",
+      "jenis": "klinik",
+      "didiagnosis_2024": 13,
+      "klaim_bpjs_oat_2024": 11,
+      "dilaporkan_sitb_2024": 6,
+      "selisih_rekonsiliasi": 5,
+      "cakupan_lapor_pct": 46.2,
+      "rujukan_balik_puskesmas_pct": 56,
+      "satusehat_terhubung": false,
+      "prioritas_pembinaan": "Sedang"
+    },
+    {
+      "id": 7,
+      "kab_kode": "3310",
+      "nama_sintetis": "Klinik Pratama Sintetis 07",
+      "jenis": "klinik",
+      "didiagnosis_2024": 11,
+      "klaim_bpjs_oat_2024": 11,
+      "dilaporkan_sitb_2024": 6,
+      "selisih_rekonsiliasi": 5,
+      "cakupan_lapor_pct": 54.5,
+      "rujukan_balik_puskesmas_pct": 54,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Sedang"
+    },
+    {
+      "id": 2,
+      "kab_kode": "3310",
+      "nama_sintetis": "RS Swasta Sintetis 02",
+      "jenis": "rs_swasta",
+      "didiagnosis_2024": 78,
+      "klaim_bpjs_oat_2024": 73,
+      "dilaporkan_sitb_2024": 68,
+      "selisih_rekonsiliasi": 5,
+      "cakupan_lapor_pct": 87.2,
+      "rujukan_balik_puskesmas_pct": 51,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Baik"
+    },
+    {
+      "id": 1,
+      "kab_kode": "3310",
+      "nama_sintetis": "RS Swasta Sintetis 01",
+      "jenis": "rs_swasta",
+      "didiagnosis_2024": 41,
+      "klaim_bpjs_oat_2024": 36,
+      "dilaporkan_sitb_2024": 34,
+      "selisih_rekonsiliasi": 2,
+      "cakupan_lapor_pct": 82.9,
+      "rujukan_balik_puskesmas_pct": 84,
+      "satusehat_terhubung": true,
+      "prioritas_pembinaan": "Baik"
+    }
+  ],
+  "ringkasan_dppm": {
+    "total_faskes": 30,
+    "total_dx": 796,
+    "total_bpjs_oat": 733,
+    "total_sitb": 390,
+    "total_selisih_rekon": 343,
+    "faskes_kritis": 23
+  }
+}

@@ -1,0 +1,1963 @@
+{
+  "kalibrasi_onnx_tbx11k": {
+    "platt_a": 0.97378,
+    "platt_b": -3.0829,
+    "temperature_T": 0.9361,
+    "ambang_tpp_raw": 0.9809,
+    "ambang_tpp_platt": 0.6799,
+    "shortcut_border_intensity_auc_tbx11k": 0.7165,
+    "penurunan_auc_eksternal": 0.3137
+  },
+  "validasi_multi_pusat": [
+    {
+      "kohort": "TBX11K Val (Internal)",
+      "n": 1800,
+      "n_tb": 200,
+      "prevalensi": 0.1111,
+      "auc": 0.9979,
+      "auc_lo": 0.9964,
+      "auc_hi": 0.9994,
+      "ambang_tetap_tbx11k": 0.9809,
+      "se_ambang_tetap": 0.905,
+      "se_tetap_ci": [
+        0.8564,
+        0.9383
+      ],
+      "sp_ambang_tetap": 0.9969,
+      "sp_tetap_ci": [
+        0.9927,
+        0.9987
+      ],
+      "lolos_tpp_tanpa_kalibrasi": true,
+      "ambang_lokal_raw": 0.9809,
+      "se_setelah_kalibrasi": 0.905,
+      "sp_setelah_kalibrasi": 0.9969,
+      "sp_lokal_ci": [
+        0.9927,
+        0.9987
+      ],
+      "lolos_tpp_setelah_kalibrasi": true,
+      "brier_raw": 0.0258,
+      "brier_platt": 0.0091,
+      "brier_temp": 0.0257,
+      "ece_raw": 0.0505,
+      "ece_platt": 0.0046,
+      "ece_temp": 0.0478,
+      "trizone_t_low": 0.1266,
+      "trizone_t_high": 0.2266,
+      "trizone_abu_abu_pct": 0.6,
+      "trizone_akurasi_otomatis_pct": 98.6
+    },
+    {
+      "kohort": "Montgomery (AS, Jaeger 2014)",
+      "n": 73,
+      "n_tb": 31,
+      "prevalensi": 0.4247,
+      "auc": 0.6536,
+      "auc_lo": 0.5236,
+      "auc_hi": 0.7836,
+      "ambang_tetap_tbx11k": 0.9809,
+      "se_ambang_tetap": 0.2258,
+      "se_tetap_ci": [
+        0.114,
+        0.3981
+      ],
+      "sp_ambang_tetap": 0.881,
+      "sp_tetap_ci": [
+        0.75,
+        0.9481
+      ],
+      "lolos_tpp_tanpa_kalibrasi": false,
+      "ambang_lokal_raw": 0.1444,
+      "se_setelah_kalibrasi": 0.9032,
+      "sp_setelah_kalibrasi": 0.3095,
+      "sp_lokal_ci": [
+        0.1907,
+        0.4603
+      ],
+      "lolos_tpp_setelah_kalibrasi": false,
+      "brier_raw": 0.3027,
+      "brier_platt": 0.3045,
+      "brier_temp": 0.3064,
+      "ece_raw": 0.2801,
+      "ece_platt": 0.287,
+      "ece_temp": 0.2873,
+      "trizone_t_low": 0.0002,
+      "trizone_t_high": 0.4505,
+      "trizone_abu_abu_pct": 76.7,
+      "trizone_akurasi_otomatis_pct": 52.9
+    },
+    {
+      "kohort": "Shenzhen (Tiongkok, Jaeger 2014)",
+      "n": 327,
+      "n_tb": 167,
+      "prevalensi": 0.5107,
+      "auc": 0.7766,
+      "auc_lo": 0.7265,
+      "auc_hi": 0.8266,
+      "ambang_tetap_tbx11k": 0.9809,
+      "se_ambang_tetap": 0.9401,
+      "se_tetap_ci": [
+        0.8933,
+        0.9672
+      ],
+      "sp_ambang_tetap": 0.2875,
+      "sp_tetap_ci": [
+        0.223,
+        0.362
+      ],
+      "lolos_tpp_tanpa_kalibrasi": false,
+      "ambang_lokal_raw": 0.9898,
+      "se_setelah_kalibrasi": 0.9042,
+      "sp_setelah_kalibrasi": 0.4125,
+      "sp_lokal_ci": [
+        0.3391,
+        0.49
+      ],
+      "lolos_tpp_setelah_kalibrasi": false,
+      "brier_raw": 0.4554,
+      "brier_platt": 0.3271,
+      "brier_temp": 0.4584,
+      "ece_raw": 0.4629,
+      "ece_platt": 0.3378,
+      "ece_temp": 0.4651,
+      "trizone_t_low": 0.5938,
+      "trizone_t_high": 0.9672,
+      "trizone_abu_abu_pct": 50.2,
+      "trizone_akurasi_otomatis_pct": 80.4
+    },
+    {
+      "kohort": "DA+DB (India, Chauhan 2014)",
+      "n": 176,
+      "n_tb": 74,
+      "prevalensi": 0.4205,
+      "auc": 0.57,
+      "auc_lo": 0.4832,
+      "auc_hi": 0.6567,
+      "ambang_tetap_tbx11k": 0.9809,
+      "se_ambang_tetap": 0.3108,
+      "se_tetap_ci": [
+        0.2169,
+        0.4234
+      ],
+      "sp_ambang_tetap": 0.7745,
+      "sp_tetap_ci": [
+        0.6843,
+        0.8448
+      ],
+      "lolos_tpp_tanpa_kalibrasi": false,
+      "ambang_lokal_raw": 0.0202,
+      "se_setelah_kalibrasi": 0.9054,
+      "sp_setelah_kalibrasi": 0.1961,
+      "sp_lokal_ci": [
+        0.1307,
+        0.2835
+      ],
+      "lolos_tpp_setelah_kalibrasi": false,
+      "brier_raw": 0.4124,
+      "brier_platt": 0.3647,
+      "brier_temp": 0.4178,
+      "ece_raw": 0.3931,
+      "ece_platt": 0.3524,
+      "ece_temp": 0.3996,
+      "trizone_t_low": 0.0004,
+      "trizone_t_high": 0.8609,
+      "trizone_abu_abu_pct": 69.3,
+      "trizone_akurasi_otomatis_pct": 64.8
+    },
+    {
+      "kohort": "Gabungan Eksternal (3 Negara)",
+      "n": 576,
+      "n_tb": 272,
+      "prevalensi": 0.4722,
+      "auc": 0.6842,
+      "auc_lo": 0.6397,
+      "auc_hi": 0.7286,
+      "ambang_tetap_tbx11k": 0.9809,
+      "se_ambang_tetap": 0.6875,
+      "se_tetap_ci": [
+        0.6301,
+        0.7397
+      ],
+      "sp_ambang_tetap": 0.5329,
+      "sp_tetap_ci": [
+        0.4767,
+        0.5882
+      ],
+      "lolos_tpp_tanpa_kalibrasi": false,
+      "ambang_lokal_raw": 0.1767,
+      "se_setelah_kalibrasi": 0.9007,
+      "sp_setelah_kalibrasi": 0.1645,
+      "sp_lokal_ci": [
+        0.127,
+        0.2103
+      ],
+      "lolos_tpp_setelah_kalibrasi": false,
+      "brier_raw": 0.4229,
+      "brier_platt": 0.3357,
+      "brier_temp": 0.4267,
+      "ece_raw": 0.4131,
+      "ece_platt": 0.3288,
+      "ece_temp": 0.4152,
+      "trizone_t_low": 0.0024,
+      "trizone_t_high": 0.9496,
+      "trizone_abu_abu_pct": 63.2,
+      "trizone_akurasi_otomatis_pct": 72.2
+    }
+  ],
+  "ood_quality_gate": {
+    "auroc_deteksi_non_cxr": 0.9972,
+    "cxr_nyata_lolos_pct": 100.0,
+    "non_cxr_ditolak_pct": 86.9,
+    "n_cxr_uji": 589,
+    "n_non_cxr_uji": 360,
+    "ambang_penalti": 1.0,
+    "batas_browser": {
+      "max_chroma_mean": 0.08,
+      "min_std_lum": 0.08,
+      "min_dyn_range": 0.3,
+      "min_entropy": 3.2,
+      "min_bilateral_corr": 0.25,
+      "max_edge_mean": 0.14,
+      "max_frac_clip_hi": 0.45
+    },
+    "distribusi_cxr_nyata": {
+      "chroma_mean": {
+        "p05": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "std_lum": {
+        "p05": 0.216,
+        "median": 0.258,
+        "p95": 0.319
+      },
+      "dyn_range": {
+        "p05": 0.664,
+        "median": 0.824,
+        "p95": 0.936
+      },
+      "entropy": {
+        "p05": 4.107,
+        "median": 4.499,
+        "p95": 4.736
+      },
+      "bilateral_corr": {
+        "p05": 0.532,
+        "median": 0.847,
+        "p95": 0.949
+      },
+      "edge_mean": {
+        "p05": 0.026,
+        "median": 0.035,
+        "p95": 0.043
+      }
+    }
+  },
+  "profil_lapangan_cad_agnostic": [
+    {
+      "id": "lapangan_standar",
+      "nama": "Standar Lapangan WHO / CAD Komersial (Qin 2021)",
+      "auc": 0.9,
+      "ambang_tpp": 0.5,
+      "se_tpp": 0.9,
+      "sp_tpp": 0.7022,
+      "rujukan_tcm_per150_tpp": 45.4,
+      "trizone": {
+        "t_low": 0.371,
+        "t_high": 0.675,
+        "langsung_tcm_per150": 23.3,
+        "zona_abu_dokter_per150": 42.4,
+        "beban_dokter_dihemat_pct": 71.8
+      },
+      "sumber": "Qin dkk., Lancet Digit Health 2021 (5 algoritma CAD, n=23.954)",
+      "label": "LITERATUR",
+      "catatan_klinis": "Rujukan baku untuk kalibrasi kapasitas TCM: pada TPP (Se 90%, Sp 70,5%), 150 orang disaring menghasilkan ~45 tes TCM/hari (hemat ~70% vs tes semua).",
+      "roc": [
+        {
+          "ambang": 0.05,
+          "se": 0.9995,
+          "sp": 0.0668
+        },
+        {
+          "ambang": 0.0616,
+          "se": 0.9992,
+          "sp": 0.089
+        },
+        {
+          "ambang": 0.0733,
+          "se": 0.9988,
+          "sp": 0.1114
+        },
+        {
+          "ambang": 0.0849,
+          "se": 0.9983,
+          "sp": 0.1337
+        },
+        {
+          "ambang": 0.0965,
+          "se": 0.9976,
+          "sp": 0.1558
+        },
+        {
+          "ambang": 0.1081,
+          "se": 0.9969,
+          "sp": 0.1776
+        },
+        {
+          "ambang": 0.1198,
+          "se": 0.9961,
+          "sp": 0.1991
+        },
+        {
+          "ambang": 0.1314,
+          "se": 0.9951,
+          "sp": 0.2201
+        },
+        {
+          "ambang": 0.143,
+          "se": 0.9941,
+          "sp": 0.2407
+        },
+        {
+          "ambang": 0.1546,
+          "se": 0.9929,
+          "sp": 0.2608
+        },
+        {
+          "ambang": 0.1663,
+          "se": 0.9917,
+          "sp": 0.2806
+        },
+        {
+          "ambang": 0.1779,
+          "se": 0.9903,
+          "sp": 0.2998
+        },
+        {
+          "ambang": 0.1895,
+          "se": 0.9888,
+          "sp": 0.3187
+        },
+        {
+          "ambang": 0.2011,
+          "se": 0.9872,
+          "sp": 0.3371
+        },
+        {
+          "ambang": 0.2127,
+          "se": 0.9855,
+          "sp": 0.3551
+        },
+        {
+          "ambang": 0.2244,
+          "se": 0.9837,
+          "sp": 0.3728
+        },
+        {
+          "ambang": 0.236,
+          "se": 0.9818,
+          "sp": 0.39
+        },
+        {
+          "ambang": 0.2476,
+          "se": 0.9797,
+          "sp": 0.4069
+        },
+        {
+          "ambang": 0.2592,
+          "se": 0.9776,
+          "sp": 0.4234
+        },
+        {
+          "ambang": 0.2709,
+          "se": 0.9753,
+          "sp": 0.4396
+        },
+        {
+          "ambang": 0.2825,
+          "se": 0.9728,
+          "sp": 0.4554
+        },
+        {
+          "ambang": 0.2941,
+          "se": 0.9703,
+          "sp": 0.4709
+        },
+        {
+          "ambang": 0.3057,
+          "se": 0.9676,
+          "sp": 0.4861
+        },
+        {
+          "ambang": 0.3174,
+          "se": 0.9648,
+          "sp": 0.5011
+        },
+        {
+          "ambang": 0.329,
+          "se": 0.9619,
+          "sp": 0.5157
+        },
+        {
+          "ambang": 0.3406,
+          "se": 0.9588,
+          "sp": 0.53
+        },
+        {
+          "ambang": 0.3523,
+          "se": 0.9556,
+          "sp": 0.5441
+        },
+        {
+          "ambang": 0.3639,
+          "se": 0.9522,
+          "sp": 0.5579
+        },
+        {
+          "ambang": 0.3755,
+          "se": 0.9487,
+          "sp": 0.5714
+        },
+        {
+          "ambang": 0.3871,
+          "se": 0.945,
+          "sp": 0.5847
+        },
+        {
+          "ambang": 0.3987,
+          "se": 0.9412,
+          "sp": 0.5978
+        },
+        {
+          "ambang": 0.4104,
+          "se": 0.9372,
+          "sp": 0.6106
+        },
+        {
+          "ambang": 0.422,
+          "se": 0.933,
+          "sp": 0.6232
+        },
+        {
+          "ambang": 0.4336,
+          "se": 0.9286,
+          "sp": 0.6356
+        },
+        {
+          "ambang": 0.4452,
+          "se": 0.9241,
+          "sp": 0.6477
+        },
+        {
+          "ambang": 0.4569,
+          "se": 0.9194,
+          "sp": 0.6597
+        },
+        {
+          "ambang": 0.4685,
+          "se": 0.9144,
+          "sp": 0.6714
+        },
+        {
+          "ambang": 0.4801,
+          "se": 0.9093,
+          "sp": 0.683
+        },
+        {
+          "ambang": 0.4917,
+          "se": 0.9039,
+          "sp": 0.6943
+        },
+        {
+          "ambang": 0.5034,
+          "se": 0.8984,
+          "sp": 0.7055
+        },
+        {
+          "ambang": 0.515,
+          "se": 0.8925,
+          "sp": 0.7164
+        },
+        {
+          "ambang": 0.5266,
+          "se": 0.8865,
+          "sp": 0.7272
+        },
+        {
+          "ambang": 0.5383,
+          "se": 0.8802,
+          "sp": 0.7378
+        },
+        {
+          "ambang": 0.5499,
+          "se": 0.8736,
+          "sp": 0.7482
+        },
+        {
+          "ambang": 0.5615,
+          "se": 0.8667,
+          "sp": 0.7585
+        },
+        {
+          "ambang": 0.5731,
+          "se": 0.8596,
+          "sp": 0.7685
+        },
+        {
+          "ambang": 0.5847,
+          "se": 0.8521,
+          "sp": 0.7784
+        },
+        {
+          "ambang": 0.5964,
+          "se": 0.8443,
+          "sp": 0.7882
+        },
+        {
+          "ambang": 0.608,
+          "se": 0.8362,
+          "sp": 0.7977
+        },
+        {
+          "ambang": 0.6196,
+          "se": 0.8277,
+          "sp": 0.8071
+        },
+        {
+          "ambang": 0.6313,
+          "se": 0.8188,
+          "sp": 0.8164
+        },
+        {
+          "ambang": 0.6429,
+          "se": 0.8095,
+          "sp": 0.8254
+        },
+        {
+          "ambang": 0.6545,
+          "se": 0.7998,
+          "sp": 0.8343
+        },
+        {
+          "ambang": 0.6661,
+          "se": 0.7896,
+          "sp": 0.8431
+        },
+        {
+          "ambang": 0.6778,
+          "se": 0.779,
+          "sp": 0.8517
+        },
+        {
+          "ambang": 0.6894,
+          "se": 0.7678,
+          "sp": 0.8601
+        },
+        {
+          "ambang": 0.701,
+          "se": 0.7561,
+          "sp": 0.8683
+        },
+        {
+          "ambang": 0.7126,
+          "se": 0.7438,
+          "sp": 0.8764
+        },
+        {
+          "ambang": 0.7243,
+          "se": 0.7309,
+          "sp": 0.8843
+        },
+        {
+          "ambang": 0.7359,
+          "se": 0.7173,
+          "sp": 0.892
+        },
+        {
+          "ambang": 0.7475,
+          "se": 0.703,
+          "sp": 0.8996
+        },
+        {
+          "ambang": 0.7591,
+          "se": 0.6879,
+          "sp": 0.907
+        },
+        {
+          "ambang": 0.7708,
+          "se": 0.672,
+          "sp": 0.9142
+        },
+        {
+          "ambang": 0.7824,
+          "se": 0.6551,
+          "sp": 0.9212
+        },
+        {
+          "ambang": 0.794,
+          "se": 0.6372,
+          "sp": 0.928
+        },
+        {
+          "ambang": 0.8056,
+          "se": 0.6183,
+          "sp": 0.9347
+        },
+        {
+          "ambang": 0.8173,
+          "se": 0.5982,
+          "sp": 0.9411
+        },
+        {
+          "ambang": 0.8289,
+          "se": 0.5767,
+          "sp": 0.9473
+        },
+        {
+          "ambang": 0.8405,
+          "se": 0.5538,
+          "sp": 0.9532
+        },
+        {
+          "ambang": 0.8521,
+          "se": 0.5294,
+          "sp": 0.959
+        },
+        {
+          "ambang": 0.8638,
+          "se": 0.5032,
+          "sp": 0.9644
+        },
+        {
+          "ambang": 0.8754,
+          "se": 0.475,
+          "sp": 0.9696
+        },
+        {
+          "ambang": 0.887,
+          "se": 0.4445,
+          "sp": 0.9745
+        },
+        {
+          "ambang": 0.8986,
+          "se": 0.4116,
+          "sp": 0.9791
+        },
+        {
+          "ambang": 0.9103,
+          "se": 0.3759,
+          "sp": 0.9834
+        },
+        {
+          "ambang": 0.9219,
+          "se": 0.337,
+          "sp": 0.9872
+        },
+        {
+          "ambang": 0.9335,
+          "se": 0.2945,
+          "sp": 0.9907
+        },
+        {
+          "ambang": 0.9451,
+          "se": 0.2478,
+          "sp": 0.9937
+        },
+        {
+          "ambang": 0.9567,
+          "se": 0.1966,
+          "sp": 0.9962
+        },
+        {
+          "ambang": 0.9684,
+          "se": 0.1405,
+          "sp": 0.9981
+        },
+        {
+          "ambang": 0.98,
+          "se": 0.0804,
+          "sp": 0.9993
+        }
+      ]
+    },
+    {
+      "id": "tbscreen_ugm",
+      "nama": "Profil Adaptor TBScreen.AI UGM (Diseminasi 2026)",
+      "auc": 0.929,
+      "ambang_tpp": 0.5,
+      "se_tpp": 0.9,
+      "sp_tpp": 0.7867,
+      "rujukan_tcm_per150_tpp": 32.9,
+      "trizone": {
+        "t_low": 0.371,
+        "t_high": 0.587,
+        "langsung_tcm_per150": 23.4,
+        "zona_abu_dokter_per150": 27.3,
+        "beban_dokter_dihemat_pct": 81.8
+      },
+      "sumber": "FK-KMK & DIKE FMIPA UGM (KONEKSI 2026: Se 83%, Sp 87%, uji Klaten & Mimika)",
+      "label": "LITERATUR",
+      "catatan_klinis": "Menunjukkan TEMU-TB bersifat CAD-agnostic: skor dari mesin lokal seperti TBScreen.AI UGM dapat langsung dikalibrasi terhadap stok kartrid TCM harian puskesmas.",
+      "roc": [
+        {
+          "ambang": 0.05,
+          "se": 0.9995,
+          "sp": 0.1083
+        },
+        {
+          "ambang": 0.0616,
+          "se": 0.9992,
+          "sp": 0.1394
+        },
+        {
+          "ambang": 0.0733,
+          "se": 0.9988,
+          "sp": 0.1697
+        },
+        {
+          "ambang": 0.0849,
+          "se": 0.9983,
+          "sp": 0.1991
+        },
+        {
+          "ambang": 0.0965,
+          "se": 0.9976,
+          "sp": 0.2274
+        },
+        {
+          "ambang": 0.1081,
+          "se": 0.9969,
+          "sp": 0.2546
+        },
+        {
+          "ambang": 0.1198,
+          "se": 0.9961,
+          "sp": 0.2807
+        },
+        {
+          "ambang": 0.1314,
+          "se": 0.9951,
+          "sp": 0.3059
+        },
+        {
+          "ambang": 0.143,
+          "se": 0.9941,
+          "sp": 0.33
+        },
+        {
+          "ambang": 0.1546,
+          "se": 0.9929,
+          "sp": 0.3533
+        },
+        {
+          "ambang": 0.1663,
+          "se": 0.9917,
+          "sp": 0.3756
+        },
+        {
+          "ambang": 0.1779,
+          "se": 0.9903,
+          "sp": 0.3972
+        },
+        {
+          "ambang": 0.1895,
+          "se": 0.9888,
+          "sp": 0.4179
+        },
+        {
+          "ambang": 0.2011,
+          "se": 0.9872,
+          "sp": 0.4379
+        },
+        {
+          "ambang": 0.2127,
+          "se": 0.9855,
+          "sp": 0.4573
+        },
+        {
+          "ambang": 0.2244,
+          "se": 0.9837,
+          "sp": 0.4759
+        },
+        {
+          "ambang": 0.236,
+          "se": 0.9818,
+          "sp": 0.494
+        },
+        {
+          "ambang": 0.2476,
+          "se": 0.9797,
+          "sp": 0.5114
+        },
+        {
+          "ambang": 0.2592,
+          "se": 0.9776,
+          "sp": 0.5283
+        },
+        {
+          "ambang": 0.2709,
+          "se": 0.9753,
+          "sp": 0.5447
+        },
+        {
+          "ambang": 0.2825,
+          "se": 0.9728,
+          "sp": 0.5605
+        },
+        {
+          "ambang": 0.2941,
+          "se": 0.9703,
+          "sp": 0.5759
+        },
+        {
+          "ambang": 0.3057,
+          "se": 0.9676,
+          "sp": 0.5908
+        },
+        {
+          "ambang": 0.3174,
+          "se": 0.9648,
+          "sp": 0.6052
+        },
+        {
+          "ambang": 0.329,
+          "se": 0.9619,
+          "sp": 0.6193
+        },
+        {
+          "ambang": 0.3406,
+          "se": 0.9588,
+          "sp": 0.6329
+        },
+        {
+          "ambang": 0.3523,
+          "se": 0.9556,
+          "sp": 0.6461
+        },
+        {
+          "ambang": 0.3639,
+          "se": 0.9522,
+          "sp": 0.659
+        },
+        {
+          "ambang": 0.3755,
+          "se": 0.9487,
+          "sp": 0.6716
+        },
+        {
+          "ambang": 0.3871,
+          "se": 0.945,
+          "sp": 0.6838
+        },
+        {
+          "ambang": 0.3987,
+          "se": 0.9412,
+          "sp": 0.6956
+        },
+        {
+          "ambang": 0.4104,
+          "se": 0.9372,
+          "sp": 0.7072
+        },
+        {
+          "ambang": 0.422,
+          "se": 0.933,
+          "sp": 0.7184
+        },
+        {
+          "ambang": 0.4336,
+          "se": 0.9286,
+          "sp": 0.7294
+        },
+        {
+          "ambang": 0.4452,
+          "se": 0.9241,
+          "sp": 0.74
+        },
+        {
+          "ambang": 0.4569,
+          "se": 0.9194,
+          "sp": 0.7504
+        },
+        {
+          "ambang": 0.4685,
+          "se": 0.9144,
+          "sp": 0.7605
+        },
+        {
+          "ambang": 0.4801,
+          "se": 0.9093,
+          "sp": 0.7704
+        },
+        {
+          "ambang": 0.4917,
+          "se": 0.9039,
+          "sp": 0.78
+        },
+        {
+          "ambang": 0.5034,
+          "se": 0.8984,
+          "sp": 0.7894
+        },
+        {
+          "ambang": 0.515,
+          "se": 0.8925,
+          "sp": 0.7985
+        },
+        {
+          "ambang": 0.5266,
+          "se": 0.8865,
+          "sp": 0.8075
+        },
+        {
+          "ambang": 0.5383,
+          "se": 0.8802,
+          "sp": 0.8161
+        },
+        {
+          "ambang": 0.5499,
+          "se": 0.8736,
+          "sp": 0.8246
+        },
+        {
+          "ambang": 0.5615,
+          "se": 0.8667,
+          "sp": 0.8329
+        },
+        {
+          "ambang": 0.5731,
+          "se": 0.8596,
+          "sp": 0.8409
+        },
+        {
+          "ambang": 0.5847,
+          "se": 0.8521,
+          "sp": 0.8488
+        },
+        {
+          "ambang": 0.5964,
+          "se": 0.8443,
+          "sp": 0.8564
+        },
+        {
+          "ambang": 0.608,
+          "se": 0.8362,
+          "sp": 0.8638
+        },
+        {
+          "ambang": 0.6196,
+          "se": 0.8277,
+          "sp": 0.8711
+        },
+        {
+          "ambang": 0.6313,
+          "se": 0.8188,
+          "sp": 0.8782
+        },
+        {
+          "ambang": 0.6429,
+          "se": 0.8095,
+          "sp": 0.885
+        },
+        {
+          "ambang": 0.6545,
+          "se": 0.7998,
+          "sp": 0.8917
+        },
+        {
+          "ambang": 0.6661,
+          "se": 0.7896,
+          "sp": 0.8982
+        },
+        {
+          "ambang": 0.6778,
+          "se": 0.779,
+          "sp": 0.9045
+        },
+        {
+          "ambang": 0.6894,
+          "se": 0.7678,
+          "sp": 0.9107
+        },
+        {
+          "ambang": 0.701,
+          "se": 0.7561,
+          "sp": 0.9166
+        },
+        {
+          "ambang": 0.7126,
+          "se": 0.7438,
+          "sp": 0.9224
+        },
+        {
+          "ambang": 0.7243,
+          "se": 0.7309,
+          "sp": 0.928
+        },
+        {
+          "ambang": 0.7359,
+          "se": 0.7173,
+          "sp": 0.9334
+        },
+        {
+          "ambang": 0.7475,
+          "se": 0.703,
+          "sp": 0.9387
+        },
+        {
+          "ambang": 0.7591,
+          "se": 0.6879,
+          "sp": 0.9437
+        },
+        {
+          "ambang": 0.7708,
+          "se": 0.672,
+          "sp": 0.9486
+        },
+        {
+          "ambang": 0.7824,
+          "se": 0.6551,
+          "sp": 0.9533
+        },
+        {
+          "ambang": 0.794,
+          "se": 0.6372,
+          "sp": 0.9578
+        },
+        {
+          "ambang": 0.8056,
+          "se": 0.6183,
+          "sp": 0.9621
+        },
+        {
+          "ambang": 0.8173,
+          "se": 0.5982,
+          "sp": 0.9662
+        },
+        {
+          "ambang": 0.8289,
+          "se": 0.5767,
+          "sp": 0.9702
+        },
+        {
+          "ambang": 0.8405,
+          "se": 0.5538,
+          "sp": 0.9739
+        },
+        {
+          "ambang": 0.8521,
+          "se": 0.5294,
+          "sp": 0.9774
+        },
+        {
+          "ambang": 0.8638,
+          "se": 0.5032,
+          "sp": 0.9807
+        },
+        {
+          "ambang": 0.8754,
+          "se": 0.475,
+          "sp": 0.9838
+        },
+        {
+          "ambang": 0.887,
+          "se": 0.4445,
+          "sp": 0.9867
+        },
+        {
+          "ambang": 0.8986,
+          "se": 0.4116,
+          "sp": 0.9893
+        },
+        {
+          "ambang": 0.9103,
+          "se": 0.3759,
+          "sp": 0.9916
+        },
+        {
+          "ambang": 0.9219,
+          "se": 0.337,
+          "sp": 0.9937
+        },
+        {
+          "ambang": 0.9335,
+          "se": 0.2945,
+          "sp": 0.9956
+        },
+        {
+          "ambang": 0.9451,
+          "se": 0.2478,
+          "sp": 0.9971
+        },
+        {
+          "ambang": 0.9567,
+          "se": 0.1966,
+          "sp": 0.9983
+        },
+        {
+          "ambang": 0.9684,
+          "se": 0.1405,
+          "sp": 0.9992
+        },
+        {
+          "ambang": 0.98,
+          "se": 0.0804,
+          "sp": 0.9997
+        }
+      ]
+    },
+    {
+      "id": "subgrup_lansia_60",
+      "nama": "Subgrup Lansia ≥ 60 Tahun (Penurunan Spesifisitas)",
+      "auc": 0.85,
+      "ambang_tpp": 0.5,
+      "se_tpp": 0.9,
+      "sp_tpp": 0.5731,
+      "rujukan_tcm_per150_tpp": 64.7,
+      "trizone": {
+        "t_low": 0.371,
+        "t_high": 0.775,
+        "langsung_tcm_per150": 23.2,
+        "zona_abu_dokter_per150": 63.0,
+        "beban_dokter_dihemat_pct": 58.0
+      },
+      "sumber": "Qin dkk. 2021 (penurunan akurasi CAD pada lansia karena PPOK/perubahan paru degeneratif)",
+      "label": "LITERATUR",
+      "catatan_klinis": "Pada lansia ≥60 th, spesifisitas turun ke ~54% pada Se 90% (~69 tes TCM/150 orang). Disarankan memperluas Zona Abu-Abu untuk tinjauan dokter.",
+      "roc": [
+        {
+          "ambang": 0.05,
+          "se": 0.9995,
+          "sp": 0.0324
+        },
+        {
+          "ambang": 0.0616,
+          "se": 0.9992,
+          "sp": 0.0452
+        },
+        {
+          "ambang": 0.0733,
+          "se": 0.9988,
+          "sp": 0.0587
+        },
+        {
+          "ambang": 0.0849,
+          "se": 0.9983,
+          "sp": 0.0727
+        },
+        {
+          "ambang": 0.0965,
+          "se": 0.9976,
+          "sp": 0.0872
+        },
+        {
+          "ambang": 0.1081,
+          "se": 0.9969,
+          "sp": 0.1019
+        },
+        {
+          "ambang": 0.1198,
+          "se": 0.9961,
+          "sp": 0.1167
+        },
+        {
+          "ambang": 0.1314,
+          "se": 0.9951,
+          "sp": 0.1317
+        },
+        {
+          "ambang": 0.143,
+          "se": 0.9941,
+          "sp": 0.1467
+        },
+        {
+          "ambang": 0.1546,
+          "se": 0.9929,
+          "sp": 0.1617
+        },
+        {
+          "ambang": 0.1663,
+          "se": 0.9917,
+          "sp": 0.1767
+        },
+        {
+          "ambang": 0.1779,
+          "se": 0.9903,
+          "sp": 0.1917
+        },
+        {
+          "ambang": 0.1895,
+          "se": 0.9888,
+          "sp": 0.2067
+        },
+        {
+          "ambang": 0.2011,
+          "se": 0.9872,
+          "sp": 0.2215
+        },
+        {
+          "ambang": 0.2127,
+          "se": 0.9855,
+          "sp": 0.2363
+        },
+        {
+          "ambang": 0.2244,
+          "se": 0.9837,
+          "sp": 0.251
+        },
+        {
+          "ambang": 0.236,
+          "se": 0.9818,
+          "sp": 0.2657
+        },
+        {
+          "ambang": 0.2476,
+          "se": 0.9797,
+          "sp": 0.2802
+        },
+        {
+          "ambang": 0.2592,
+          "se": 0.9776,
+          "sp": 0.2946
+        },
+        {
+          "ambang": 0.2709,
+          "se": 0.9753,
+          "sp": 0.309
+        },
+        {
+          "ambang": 0.2825,
+          "se": 0.9728,
+          "sp": 0.3232
+        },
+        {
+          "ambang": 0.2941,
+          "se": 0.9703,
+          "sp": 0.3374
+        },
+        {
+          "ambang": 0.3057,
+          "se": 0.9676,
+          "sp": 0.3515
+        },
+        {
+          "ambang": 0.3174,
+          "se": 0.9648,
+          "sp": 0.3654
+        },
+        {
+          "ambang": 0.329,
+          "se": 0.9619,
+          "sp": 0.3793
+        },
+        {
+          "ambang": 0.3406,
+          "se": 0.9588,
+          "sp": 0.3931
+        },
+        {
+          "ambang": 0.3523,
+          "se": 0.9556,
+          "sp": 0.4067
+        },
+        {
+          "ambang": 0.3639,
+          "se": 0.9522,
+          "sp": 0.4203
+        },
+        {
+          "ambang": 0.3755,
+          "se": 0.9487,
+          "sp": 0.4338
+        },
+        {
+          "ambang": 0.3871,
+          "se": 0.945,
+          "sp": 0.4472
+        },
+        {
+          "ambang": 0.3987,
+          "se": 0.9412,
+          "sp": 0.4606
+        },
+        {
+          "ambang": 0.4104,
+          "se": 0.9372,
+          "sp": 0.4738
+        },
+        {
+          "ambang": 0.422,
+          "se": 0.933,
+          "sp": 0.4869
+        },
+        {
+          "ambang": 0.4336,
+          "se": 0.9286,
+          "sp": 0.5
+        },
+        {
+          "ambang": 0.4452,
+          "se": 0.9241,
+          "sp": 0.513
+        },
+        {
+          "ambang": 0.4569,
+          "se": 0.9194,
+          "sp": 0.5259
+        },
+        {
+          "ambang": 0.4685,
+          "se": 0.9144,
+          "sp": 0.5387
+        },
+        {
+          "ambang": 0.4801,
+          "se": 0.9093,
+          "sp": 0.5515
+        },
+        {
+          "ambang": 0.4917,
+          "se": 0.9039,
+          "sp": 0.5641
+        },
+        {
+          "ambang": 0.5034,
+          "se": 0.8984,
+          "sp": 0.5767
+        },
+        {
+          "ambang": 0.515,
+          "se": 0.8925,
+          "sp": 0.5892
+        },
+        {
+          "ambang": 0.5266,
+          "se": 0.8865,
+          "sp": 0.6017
+        },
+        {
+          "ambang": 0.5383,
+          "se": 0.8802,
+          "sp": 0.6141
+        },
+        {
+          "ambang": 0.5499,
+          "se": 0.8736,
+          "sp": 0.6264
+        },
+        {
+          "ambang": 0.5615,
+          "se": 0.8667,
+          "sp": 0.6386
+        },
+        {
+          "ambang": 0.5731,
+          "se": 0.8596,
+          "sp": 0.6508
+        },
+        {
+          "ambang": 0.5847,
+          "se": 0.8521,
+          "sp": 0.6629
+        },
+        {
+          "ambang": 0.5964,
+          "se": 0.8443,
+          "sp": 0.6749
+        },
+        {
+          "ambang": 0.608,
+          "se": 0.8362,
+          "sp": 0.6868
+        },
+        {
+          "ambang": 0.6196,
+          "se": 0.8277,
+          "sp": 0.6987
+        },
+        {
+          "ambang": 0.6313,
+          "se": 0.8188,
+          "sp": 0.7105
+        },
+        {
+          "ambang": 0.6429,
+          "se": 0.8095,
+          "sp": 0.7223
+        },
+        {
+          "ambang": 0.6545,
+          "se": 0.7998,
+          "sp": 0.7339
+        },
+        {
+          "ambang": 0.6661,
+          "se": 0.7896,
+          "sp": 0.7455
+        },
+        {
+          "ambang": 0.6778,
+          "se": 0.779,
+          "sp": 0.7571
+        },
+        {
+          "ambang": 0.6894,
+          "se": 0.7678,
+          "sp": 0.7685
+        },
+        {
+          "ambang": 0.701,
+          "se": 0.7561,
+          "sp": 0.7799
+        },
+        {
+          "ambang": 0.7126,
+          "se": 0.7438,
+          "sp": 0.7912
+        },
+        {
+          "ambang": 0.7243,
+          "se": 0.7309,
+          "sp": 0.8024
+        },
+        {
+          "ambang": 0.7359,
+          "se": 0.7173,
+          "sp": 0.8135
+        },
+        {
+          "ambang": 0.7475,
+          "se": 0.703,
+          "sp": 0.8245
+        },
+        {
+          "ambang": 0.7591,
+          "se": 0.6879,
+          "sp": 0.8354
+        },
+        {
+          "ambang": 0.7708,
+          "se": 0.672,
+          "sp": 0.8462
+        },
+        {
+          "ambang": 0.7824,
+          "se": 0.6551,
+          "sp": 0.8569
+        },
+        {
+          "ambang": 0.794,
+          "se": 0.6372,
+          "sp": 0.8675
+        },
+        {
+          "ambang": 0.8056,
+          "se": 0.6183,
+          "sp": 0.8779
+        },
+        {
+          "ambang": 0.8173,
+          "se": 0.5982,
+          "sp": 0.8882
+        },
+        {
+          "ambang": 0.8289,
+          "se": 0.5767,
+          "sp": 0.8984
+        },
+        {
+          "ambang": 0.8405,
+          "se": 0.5538,
+          "sp": 0.9083
+        },
+        {
+          "ambang": 0.8521,
+          "se": 0.5294,
+          "sp": 0.918
+        },
+        {
+          "ambang": 0.8638,
+          "se": 0.5032,
+          "sp": 0.9276
+        },
+        {
+          "ambang": 0.8754,
+          "se": 0.475,
+          "sp": 0.9368
+        },
+        {
+          "ambang": 0.887,
+          "se": 0.4445,
+          "sp": 0.9458
+        },
+        {
+          "ambang": 0.8986,
+          "se": 0.4116,
+          "sp": 0.9544
+        },
+        {
+          "ambang": 0.9103,
+          "se": 0.3759,
+          "sp": 0.9626
+        },
+        {
+          "ambang": 0.9219,
+          "se": 0.337,
+          "sp": 0.9704
+        },
+        {
+          "ambang": 0.9335,
+          "se": 0.2945,
+          "sp": 0.9776
+        },
+        {
+          "ambang": 0.9451,
+          "se": 0.2478,
+          "sp": 0.9841
+        },
+        {
+          "ambang": 0.9567,
+          "se": 0.1966,
+          "sp": 0.9898
+        },
+        {
+          "ambang": 0.9684,
+          "se": 0.1405,
+          "sp": 0.9945
+        },
+        {
+          "ambang": 0.98,
+          "se": 0.0804,
+          "sp": 0.9979
+        }
+      ]
+    },
+    {
+      "id": "subgrup_riwayat_tb",
+      "nama": "Subgrup Riwayat TB Lama (Parut Fibrosis — Peringatan WHO)",
+      "auc": 0.658,
+      "ambang_tpp": 0.5,
+      "se_tpp": 0.9,
+      "sp_tpp": 0.2401,
+      "rujukan_tcm_per150_tpp": 114.2,
+      "trizone": {
+        "t_low": 0.371,
+        "t_high": 0.926,
+        "langsung_tcm_per150": 22.7,
+        "zona_abu_dokter_per150": 106.0,
+        "beban_dokter_dihemat_pct": 29.3
+      },
+      "sumber": "Evaluasi CAD4TB/qXR 2021-2025 (Sp turun ke ~22-24% pada Se 90% akibat jaringan parut)",
+      "label": "LITERATUR",
+      "catatan_klinis": "Jaringan parut TB lama memicu false-positive masif (Sp ~24%, ~114 tes TCM/150 orang). Wajib diarahkan ke Zona Abu-Abu / evaluasi klinis & TCM langsung bila bergejala.",
+      "roc": [
+        {
+          "ambang": 0.05,
+          "se": 0.9995,
+          "sp": 0.0031
+        },
+        {
+          "ambang": 0.0616,
+          "se": 0.9992,
+          "sp": 0.0049
+        },
+        {
+          "ambang": 0.0733,
+          "se": 0.9988,
+          "sp": 0.007
+        },
+        {
+          "ambang": 0.0849,
+          "se": 0.9983,
+          "sp": 0.0095
+        },
+        {
+          "ambang": 0.0965,
+          "se": 0.9976,
+          "sp": 0.0123
+        },
+        {
+          "ambang": 0.1081,
+          "se": 0.9969,
+          "sp": 0.0153
+        },
+        {
+          "ambang": 0.1198,
+          "se": 0.9961,
+          "sp": 0.0187
+        },
+        {
+          "ambang": 0.1314,
+          "se": 0.9951,
+          "sp": 0.0223
+        },
+        {
+          "ambang": 0.143,
+          "se": 0.9941,
+          "sp": 0.0261
+        },
+        {
+          "ambang": 0.1546,
+          "se": 0.9929,
+          "sp": 0.0302
+        },
+        {
+          "ambang": 0.1663,
+          "se": 0.9917,
+          "sp": 0.0345
+        },
+        {
+          "ambang": 0.1779,
+          "se": 0.9903,
+          "sp": 0.0391
+        },
+        {
+          "ambang": 0.1895,
+          "se": 0.9888,
+          "sp": 0.0438
+        },
+        {
+          "ambang": 0.2011,
+          "se": 0.9872,
+          "sp": 0.0487
+        },
+        {
+          "ambang": 0.2127,
+          "se": 0.9855,
+          "sp": 0.0539
+        },
+        {
+          "ambang": 0.2244,
+          "se": 0.9837,
+          "sp": 0.0592
+        },
+        {
+          "ambang": 0.236,
+          "se": 0.9818,
+          "sp": 0.0647
+        },
+        {
+          "ambang": 0.2476,
+          "se": 0.9797,
+          "sp": 0.0705
+        },
+        {
+          "ambang": 0.2592,
+          "se": 0.9776,
+          "sp": 0.0764
+        },
+        {
+          "ambang": 0.2709,
+          "se": 0.9753,
+          "sp": 0.0824
+        },
+        {
+          "ambang": 0.2825,
+          "se": 0.9728,
+          "sp": 0.0887
+        },
+        {
+          "ambang": 0.2941,
+          "se": 0.9703,
+          "sp": 0.0951
+        },
+        {
+          "ambang": 0.3057,
+          "se": 0.9676,
+          "sp": 0.1018
+        },
+        {
+          "ambang": 0.3174,
+          "se": 0.9648,
+          "sp": 0.1086
+        },
+        {
+          "ambang": 0.329,
+          "se": 0.9619,
+          "sp": 0.1156
+        },
+        {
+          "ambang": 0.3406,
+          "se": 0.9588,
+          "sp": 0.1227
+        },
+        {
+          "ambang": 0.3523,
+          "se": 0.9556,
+          "sp": 0.1301
+        },
+        {
+          "ambang": 0.3639,
+          "se": 0.9522,
+          "sp": 0.1376
+        },
+        {
+          "ambang": 0.3755,
+          "se": 0.9487,
+          "sp": 0.1453
+        },
+        {
+          "ambang": 0.3871,
+          "se": 0.945,
+          "sp": 0.1532
+        },
+        {
+          "ambang": 0.3987,
+          "se": 0.9412,
+          "sp": 0.1613
+        },
+        {
+          "ambang": 0.4104,
+          "se": 0.9372,
+          "sp": 0.1696
+        },
+        {
+          "ambang": 0.422,
+          "se": 0.933,
+          "sp": 0.178
+        },
+        {
+          "ambang": 0.4336,
+          "se": 0.9286,
+          "sp": 0.1867
+        },
+        {
+          "ambang": 0.4452,
+          "se": 0.9241,
+          "sp": 0.1956
+        },
+        {
+          "ambang": 0.4569,
+          "se": 0.9194,
+          "sp": 0.2046
+        },
+        {
+          "ambang": 0.4685,
+          "se": 0.9144,
+          "sp": 0.2139
+        },
+        {
+          "ambang": 0.4801,
+          "se": 0.9093,
+          "sp": 0.2234
+        },
+        {
+          "ambang": 0.4917,
+          "se": 0.9039,
+          "sp": 0.2331
+        },
+        {
+          "ambang": 0.5034,
+          "se": 0.8984,
+          "sp": 0.243
+        },
+        {
+          "ambang": 0.515,
+          "se": 0.8925,
+          "sp": 0.2532
+        },
+        {
+          "ambang": 0.5266,
+          "se": 0.8865,
+          "sp": 0.2636
+        },
+        {
+          "ambang": 0.5383,
+          "se": 0.8802,
+          "sp": 0.2742
+        },
+        {
+          "ambang": 0.5499,
+          "se": 0.8736,
+          "sp": 0.285
+        },
+        {
+          "ambang": 0.5615,
+          "se": 0.8667,
+          "sp": 0.2962
+        },
+        {
+          "ambang": 0.5731,
+          "se": 0.8596,
+          "sp": 0.3076
+        },
+        {
+          "ambang": 0.5847,
+          "se": 0.8521,
+          "sp": 0.3192
+        },
+        {
+          "ambang": 0.5964,
+          "se": 0.8443,
+          "sp": 0.3312
+        },
+        {
+          "ambang": 0.608,
+          "se": 0.8362,
+          "sp": 0.3434
+        },
+        {
+          "ambang": 0.6196,
+          "se": 0.8277,
+          "sp": 0.3559
+        },
+        {
+          "ambang": 0.6313,
+          "se": 0.8188,
+          "sp": 0.3687
+        },
+        {
+          "ambang": 0.6429,
+          "se": 0.8095,
+          "sp": 0.3819
+        },
+        {
+          "ambang": 0.6545,
+          "se": 0.7998,
+          "sp": 0.3954
+        },
+        {
+          "ambang": 0.6661,
+          "se": 0.7896,
+          "sp": 0.4092
+        },
+        {
+          "ambang": 0.6778,
+          "se": 0.779,
+          "sp": 0.4234
+        },
+        {
+          "ambang": 0.6894,
+          "se": 0.7678,
+          "sp": 0.438
+        },
+        {
+          "ambang": 0.701,
+          "se": 0.7561,
+          "sp": 0.4529
+        },
+        {
+          "ambang": 0.7126,
+          "se": 0.7438,
+          "sp": 0.4683
+        },
+        {
+          "ambang": 0.7243,
+          "se": 0.7309,
+          "sp": 0.4841
+        },
+        {
+          "ambang": 0.7359,
+          "se": 0.7173,
+          "sp": 0.5003
+        },
+        {
+          "ambang": 0.7475,
+          "se": 0.703,
+          "sp": 0.517
+        },
+        {
+          "ambang": 0.7591,
+          "se": 0.6879,
+          "sp": 0.5341
+        },
+        {
+          "ambang": 0.7708,
+          "se": 0.672,
+          "sp": 0.5518
+        },
+        {
+          "ambang": 0.7824,
+          "se": 0.6551,
+          "sp": 0.5701
+        },
+        {
+          "ambang": 0.794,
+          "se": 0.6372,
+          "sp": 0.5888
+        },
+        {
+          "ambang": 0.8056,
+          "se": 0.6183,
+          "sp": 0.6082
+        },
+        {
+          "ambang": 0.8173,
+          "se": 0.5982,
+          "sp": 0.6282
+        },
+        {
+          "ambang": 0.8289,
+          "se": 0.5767,
+          "sp": 0.6488
+        },
+        {
+          "ambang": 0.8405,
+          "se": 0.5538,
+          "sp": 0.6701
+        },
+        {
+          "ambang": 0.8521,
+          "se": 0.5294,
+          "sp": 0.6921
+        },
+        {
+          "ambang": 0.8638,
+          "se": 0.5032,
+          "sp": 0.7149
+        },
+        {
+          "ambang": 0.8754,
+          "se": 0.475,
+          "sp": 0.7384
+        },
+        {
+          "ambang": 0.887,
+          "se": 0.4445,
+          "sp": 0.7627
+        },
+        {
+          "ambang": 0.8986,
+          "se": 0.4116,
+          "sp": 0.7878
+        },
+        {
+          "ambang": 0.9103,
+          "se": 0.3759,
+          "sp": 0.8137
+        },
+        {
+          "ambang": 0.9219,
+          "se": 0.337,
+          "sp": 0.8404
+        },
+        {
+          "ambang": 0.9335,
+          "se": 0.2945,
+          "sp": 0.8678
+        },
+        {
+          "ambang": 0.9451,
+          "se": 0.2478,
+          "sp": 0.8956
+        },
+        {
+          "ambang": 0.9567,
+          "se": 0.1966,
+          "sp": 0.9236
+        },
+        {
+          "ambang": 0.9684,
+          "se": 0.1405,
+          "sp": 0.9509
+        },
+        {
+          "ambang": 0.98,
+          "se": 0.0804,
+          "sp": 0.976
+        }
+      ]
+    }
+  ]
+}

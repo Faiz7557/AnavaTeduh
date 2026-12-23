@@ -1,0 +1,7 @@
+strategi,kasus_ditemukan,biaya_per_kasus_jt,kab_menerima,lagging7_terjangkau,maks_hari_1kab
+Proporsional Penduduk (Komunitas Umum),667.8,28.76,35,7,48.0
+Proporsional Penduduk (Dengan Target NNS),1447.2,13.27,35,7,48.0
+Greedy v1 Mentah (Dievaluasi di Finite-Pool),2438.7,7.87,4,4,377.0
+MILP v2a: Optimal Lintas Batas + NNS + Batas TCM,2662.7,7.21,9,6,160.0
+MILP v2b: Optimal Adil (Ekuitas 7 Kab Bayes + NNS + TCM),2602.4,7.38,10,7,140.0
+MILP v2c: Optimal Adil Tanpa Target NNS (Komunitas Umum),1408.0,13.64,8,7,140.0
