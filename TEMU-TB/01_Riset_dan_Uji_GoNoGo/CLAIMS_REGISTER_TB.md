@@ -49,3 +49,24 @@ Setiap angka di kanvas wajib ada di tabel ini. Dihasilkan otomatis oleh `03_TB_K
 | CAD demo tim di TBX11K (split val resmi) | AUC 0.998 (0.996-0.999); Se 90.5% / Sp 99.7% pada ambang TPP; n=1,800 | `[PROTOTIPE]` | Seksi 12a & 20 |
 
 **Tidak boleh diklaim (lanjutan):** angka CEA dan model transmisi sebagai hasil terukur (semuanya [SIMULASI]); rasio diagnosis/notifikasi sebagai angka under-reporting resmi; kinerja CAD dari kohort sintetis Seksi 20.
+
+## Klaim Pemodelan v2 (4 Lapisan — Riset & Validasi Mendalam)
+
+| Klaim | Nilai | Label | Sumber/Seksi |
+|---|---|---|---|
+| Korelasi keterpencilan geografis vs TC & TSR 2025 | rho(TC)=-0.19; rho(TSR)=-0.56 (retensi lebih peka geografi) | `[HASIL HITUNG TIM]` | Model 1 v2 |
+| Paket Intervensi MATCH 38 provinsi (koreksi DOB Papua) | Segmen A: 7, B: 7, C: 16, D: 5, E: 1 (Papua Peg.), F: 2 | `[HASIL HITUNG TIM]` | Model 1 v2 |
+| Spatial Lag SAR-ML 38 provinsi vs OLS | rho=0.12 (LR p=0.62); AIC OLS 110.6 vs SAR 112.4 | `[HASIL HITUNG TIM]` | Model 1 v2 |
+| Transmisi v2 berstruktur risiko (laten 30%, 2024) | 18% populasi risiko tinggi menyumbang 34.1% insidensi | `[SIMULASI]` | Model 1 v2 |
+| Transmisi v2: S1 (CDR 90% saja) vs S2 (+TSR 90%) | Kematian dicegah 559 rb -> 753 rb (+194 rb dari retensi TSR) | `[SIMULASI]` | Model 1 v2 |
+| Transmisi v2: S3 (+TPT 3HP) & S4 (+Kendali Risiko) | Insidensi 2030: 138 & 132/100k; 867-883 rb kematian dicegah | `[SIMULASI]` | Model 1 v2 |
+| Realokasi gravitasi lintas batas 6 kota Jateng | Kab. Semarang 55.4%->86.6%; Klaten tetap 35.7% (nyata tertinggal) | `[SIMULASI]` | Model 2 v2 |
+| MILP Adil v2b (Lintas Batas + NNS + TCM + Ekuitas) | 2,602 kasus (Rp7.4 jt/kasus; 3.90x proporsional umum); 7/7 kab Bayes | `[SIMULASI]` | Model 2 v2 |
+| Price of Fairness MILP v2a vs v2b Adil | 2.26% (2,663 -> 2,602 kasus untuk menjangkau 7/7 kab tertinggal) | `[SIMULASI]` | Model 2 v2 |
+| Nilai tambah penargetan NNS (MILP v2b vs v2c Umum) | 1.85x kasus ditemukan (2,602 vs 1,408 kasus; Rp7.4 jt vs Rp13.6 jt) | `[SIMULASI]` | Model 2 v2 |
+| Validasi eksternal CAD zero-leakage (3 negara, n=576) | AUC turun 0.998 (TBX11K) -> 0.684 (AS 0.654, Tiongkok 0.777, India 0.570) | `[PROTOTIPE]` | Model 3 v2 |
+| Diagnostik shortcut learning TBX11K (border+intensitas) | AUC 0.717 tanpa anatomi paru; bukti perlunya CAD lokal & kalibrasi | `[HASIL HITUNG TIM]` | Model 3 v2 |
+| Simulator CAD-agnostic lapangan (AUC 0.90 vs TBScreen.AI) | TPP 45.4 tes TCM/150 org (AUC 0.90) vs 32.9 (TBScreen.AI); Riwayat TB 114.2 | `[SIMULASI]` | Model 3 v2 |
+| Model risiko LTFU/TSR 6 bln & TPT 3HP (Jateng vs Papua 3T) | AUROC 0.71-0.77; Top-30% tangkap 54-58% LTFU; Papua TSR 55.1%->67.5% (+PMO) | `[SIMULASI]` | Model 4 v2 |
+
+**Tidak boleh diklaim (v2):** hasil realokasi gravitasi lintas batas sebagai data domisili resmi SITB; skor risiko LTFU atau proyeksi Papua 3T sebagai data klinis pasien nyata (seluruhnya [SIMULASI] berbasis aHR literatur); performa TBScreen.AI UGM pada kurva binormal sebagai validasi independen tim; OOD quality gate browser sebagai pengganti pemeriksaan kualitas radiografer.

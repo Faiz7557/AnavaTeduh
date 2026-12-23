@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TB Catch • Lima rancangan A3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf2ea;color:#43192b;font-family:"Segoe UI",sans-serif}main{max-width:1600px;margin:auto;display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:26px;padding:24px}aside{position:sticky;top:20px;align-self:start}h1{font-size:36px;letter-spacing:-1.3px;line-height:1.04;margin:.45em 0}p{line-height:1.45}button,a{font:inherit;font-weight:650;color:inherit;cursor:pointer}button{display:block;text-align:left;border:1px solid #ceaab1;border-radius:12px;background:transparent;padding:11px;margin-bottom:6px;width:100%}button[aria-pressed=true]{color:white;background:#6c2039;border-color:transparent}button:hover{border-color:#6c2039}a{color:#105b56}img{width:100%;display:block;box-shadow:0 5px 25px #40172720}#s.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}figure{margin:0}figcaption{display:flex;gap:14px;padding:0 0 10px;flex-wrap:wrap;align-items:center}figcaption strong{margin-right:auto}.meta{font-size:14px;color:#105b56;font-weight:750}small{display:block;margin-top:16px}a:focus-visible,button:focus-visible{outline:3px solid #167467}
+@media(max-width:800px){main{display:block;padding:14px}aside{position:static}nav{display:flex;flex-wrap:wrap;gap:5px}button{font-size:13px;width:auto;margin:0;padding:7px}h1{font-size:26px}small{margin-bottom:22px}#s.grid{grid-template-columns:1fr}}
+</style><main><aside><div class="meta">TB Catch · Tim Niche · KIS ANAVA #21</div><h1>Angka Sama,<br>Jalan Berbeda</h1><p>Pilih satu desain atau lihat kelimanya. Klik poster untuk membuka versi yang dapat diperbesar.</p><nav aria-label="Pilih poster"></nav><p id="note" aria-live="polite"></p><p><a href="Blueprint.pdf">Rancangan dan register</a> · <a href="Deskripsi.pdf">Deskripsi</a></p><small>Kode peserta pada draf mengikuti proyek sebelumnya. Cocokkan dengan konfirmasi panitia sebelum pengumpulan.</small></aside><section id="s"></section></main>
+<script>
+const list=[
+['01_Rute_Layanan','Rute layanan','Pilihan utama. Ikuti rute mobil dari angka penemuan hingga keputusan hari layanan. Paling mudah dibaca dari atas ke bawah.'],
+['02_Atlas_Nusantara','Atlas Nusantara','Peta membuka cerita. Pilih ini bila kesenjangan antarwilayah perlu tampak lebih dulu. Tiga kolom memerlukan pembacaan lebih dekat.'],
+['03_Dua_Jalur','Dua jalur','Dua cabang TB Catch mempertemukan peran dinas dan petugas. Lebih kuat untuk menjelaskan pembagian tugas.'],
+['04_Buku_Lapangan','Buku lapangan','Baca sisi kiri lalu kanan untuk membandingkan masalah dengan solusi dalam porsi setara. Cocok untuk cetak A3.'],
+['05_Di_Balik_80','Di balik 80%','Angka 80% dan dua tokoh menjadi pembuka. Pilihan kedua untuk tampilan kecil. Alur kerja lebih singkat daripada versi pertama.']]
+const nav=document.querySelector('nav'),panel=document.querySelector('#s')
+function show(i){
+ const items=i===5?list:[list[i]]
+ panel.className=i===5?'grid':''
+ panel.innerHTML=items.map(([f,n])=>'<figure><figcaption><strong>'+n+'</strong><a href="poster/'+f+'.png" download>PNG A3</a><a href="poster/'+f+'.svg" download>SVG</a><a href="poster/'+f+'.html">HTML</a></figcaption><a href="poster/'+f+'.png"><img src="preview/'+f+'.jpg" alt="Poster TB Catch — '+n+'"></a></figure>').join('')
+ document.querySelector('#note').textContent=i===5?'Bandingkan alur baca, fokus visual dan porsi solusi pada lima rancangan.':list[i][2]
+ Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+;[...list.map((a,i)=>'0'+(i+1)+'   '+a[1]),'Bandingkan semua'].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);nav.appendChild(b)})
+show(0)
+</script></html>

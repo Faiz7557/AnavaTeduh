@@ -1,0 +1,39 @@
+provinsi,tc_2025,tsr_2025,ipm,indeks_keterpencilan,segmen_match,segmen_nama,rasio_dx_notif_v2
+Aceh,68,81,76.23,0.3701722390094079,B,Celah Pelaporan (DPPM Swasta),1.2566917004281823
+Sumatera Utara,74,79,76.47,0.2208829880811314,C,Celah Penemuan (Optimasi Kawasan & NNS),0.6115995932662168
+Sumatera Barat,62,86,77.27,0.1178895834455512,A,Kaya Tapi Hilang (ACF Industri & DM),0.964624981105579
+Riau,72,86,76.31,0.3766271735779177,C,Celah Penemuan (Optimasi Kawasan & NNS),0.8641630288656793
+Jambi,65,86,75.13,0.1797994302791764,A,Kaya Tapi Hilang (ACF Industri & DM),0.8180905974584046
+Sumatera Selatan,63,89,74.76,0.1566576749166462,C,Celah Penemuan (Optimasi Kawasan & NNS),0.8220142259424688
+Bengkulu,48,76,75.68,-0.0584704953132645,B,Celah Pelaporan (DPPM Swasta),1.2985528308527756
+Lampung,65,92,73.98,-0.3540351554495911,C,Celah Penemuan (Optimasi Kawasan & NNS),0.9969214636657444
+Kepulauan Bangka Belitung,63,85,75.26,-0.1136041997168287,A,Kaya Tapi Hilang (ACF Industri & DM),0.8684119697061238
+Kepulauan Riau,50,82,80.53,-0.358961547580294,A,Kaya Tapi Hilang (ACF Industri & DM),0.4676234341074453
+DKI Jakarta,86,78,85.05,-2.5214483731473303,C,Celah Penemuan (Optimasi Kawasan & NNS),0.6297041403515334
+Jawa Barat,97,86,75.9,-0.1675295917639045,F,Penemuan Memadai (Audit Kualitas & Efisiensi),1.1021531928828516
+Jawa Tengah,84,86,74.77,-0.5441976666445271,C,Celah Penemuan (Optimasi Kawasan & NNS),1.0996035836856402
+DI Yogyakarta,75,85,82.48,-0.9835972863918336,B,Celah Pelaporan (DPPM Swasta),1.4580224947326257
+Jawa Timur,77,88,76.13,-1.527356753851006,C,Celah Penemuan (Optimasi Kawasan & NNS),1.1616653662511036
+Banten,112,91,77.25,-1.052365628910252,F,Penemuan Memadai (Audit Kualitas & Efisiensi),0.9605148502287908
+Bali,83,81,79.37,-0.7799018611455332,C,Celah Penemuan (Optimasi Kawasan & NNS),1.1103053364290372
+Nusa Tenggara Barat,60,87,73.97,-0.3188932514816623,B,Celah Pelaporan (DPPM Swasta),1.3396562066905493
+Nusa Tenggara Timur,62,85,69.89,0.1108335467967444,B,Celah Pelaporan (DPPM Swasta),1.7244982820369623
+Kalimantan Barat,75,86,72.09,0.5366541465526616,C,Celah Penemuan (Optimasi Kawasan & NNS),0.9438740186000706
+Kalimantan Tengah,77,77,74.86,0.6319382566505855,C,Celah Penemuan (Optimasi Kawasan & NNS),1.1845028493713567
+Kalimantan Selatan,77,78,76.1,0.0025513178380698,B,Celah Pelaporan (DPPM Swasta),1.5976209689037468
+Kalimantan Timur,52,83,79.39,0.4879663100023773,A,Kaya Tapi Hilang (ACF Industri & DM),0.8792598410344725
+Kalimantan Utara,64,69,74.04,0.6796545250888207,C,Celah Penemuan (Optimasi Kawasan & NNS),0.6984152135168881
+Sulawesi Utara,67,82,76.32,-0.1269813605694364,A,Kaya Tapi Hilang (ACF Industri & DM),0.8379961520679728
+Sulawesi Tengah,84,80,72.82,0.240936135135727,C,Celah Penemuan (Optimasi Kawasan & NNS),1.0008869533157971
+Sulawesi Selatan,65,84,75.92,-1.278697473616085,A,Kaya Tapi Hilang (ACF Industri & DM),0.9502348631308168
+Sulawesi Tenggara,72,81,74.25,0.0133036375956594,C,Celah Penemuan (Optimasi Kawasan & NNS),1.0174260378829665
+Gorontalo,77,88,72.62,-0.0963141462607083,C,Celah Penemuan (Optimasi Kawasan & NNS),0.781878423809437
+Sulawesi Barat,80,87,71.16,-0.2069949804664378,B,Celah Pelaporan (DPPM Swasta),1.365902212536135
+Maluku,63,85,74.09,0.358826436718405,C,Celah Penemuan (Optimasi Kawasan & NNS),0.8139905436805492
+Maluku Utara,80,75,72.52,0.3103662750564679,C,Celah Penemuan (Optimasi Kawasan & NNS),0.9548740181335246
+Papua Barat,88,73,68.48,0.7828656403390776,D,Terpencil-Miskin (Celah Akses & Retensi),0.9635536730976476
+Papua Barat Daya,82,67,70.55,0.5742497040303843,D,Terpencil-Miskin (Celah Akses & Retensi),
+Papua,58,75,74.69,0.8524639024042081,D,Terpencil-Miskin (Celah Akses & Retensi),1.977571567303632
+Papua Selatan,81,80,69.54,1.107060309512358,D,Terpencil-Miskin (Celah Akses & Retensi),
+Papua Tengah,72,77,60.64,1.1915077072048388,D,Terpencil-Miskin (Celah Akses & Retensi),
+Papua Pegunungan,41,56,54.91,1.186142832072462,E,Dua Celah Ekstrem (3T),

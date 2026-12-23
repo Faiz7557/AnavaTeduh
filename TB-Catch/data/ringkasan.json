@@ -1,0 +1,660 @@
+{
+  "nasional": 79,
+  "ambang": 2,
+  "rho": {
+    "tc_2025": -0.189,
+    "tsr_2025": -0.559
+  },
+  "sama": 19,
+  "lebar": 5,
+  "pasangan": [
+    {
+      "tahun": 2025,
+      "a": "Sumatera Barat",
+      "b": "Nusa Tenggara Timur",
+      "tc_a": 62,
+      "tc_b": 62,
+      "beda_tc": 0,
+      "tsr_a": 86,
+      "tsr_b": 85,
+      "beda_tsr": 1
+    },
+    {
+      "tahun": 2025,
+      "a": "Riau",
+      "b": "Sulawesi Tenggara",
+      "tc_a": 72,
+      "tc_b": 72,
+      "beda_tc": 0,
+      "tsr_a": 86,
+      "tsr_b": 81,
+      "beda_tsr": 5
+    },
+    {
+      "tahun": 2025,
+      "a": "Riau",
+      "b": "Papua Tengah",
+      "tc_a": 72,
+      "tc_b": 72,
+      "beda_tc": 0,
+      "tsr_a": 86,
+      "tsr_b": 77,
+      "beda_tsr": 9
+    },
+    {
+      "tahun": 2025,
+      "a": "Jambi",
+      "b": "Lampung",
+      "tc_a": 65,
+      "tc_b": 65,
+      "beda_tc": 0,
+      "tsr_a": 86,
+      "tsr_b": 92,
+      "beda_tsr": 6
+    },
+    {
+      "tahun": 2025,
+      "a": "Jambi",
+      "b": "Sulawesi Selatan",
+      "tc_a": 65,
+      "tc_b": 65,
+      "beda_tc": 0,
+      "tsr_a": 86,
+      "tsr_b": 84,
+      "beda_tsr": 2
+    },
+    {
+      "tahun": 2025,
+      "a": "Sumatera Selatan",
+      "b": "Kepulauan Bangka Belitung",
+      "tc_a": 63,
+      "tc_b": 63,
+      "beda_tc": 0,
+      "tsr_a": 89,
+      "tsr_b": 85,
+      "beda_tsr": 4
+    },
+    {
+      "tahun": 2025,
+      "a": "Sumatera Selatan",
+      "b": "Maluku",
+      "tc_a": 63,
+      "tc_b": 63,
+      "beda_tc": 0,
+      "tsr_a": 89,
+      "tsr_b": 85,
+      "beda_tsr": 4
+    },
+    {
+      "tahun": 2025,
+      "a": "Lampung",
+      "b": "Sulawesi Selatan",
+      "tc_a": 65,
+      "tc_b": 65,
+      "beda_tc": 0,
+      "tsr_a": 92,
+      "tsr_b": 84,
+      "beda_tsr": 8
+    },
+    {
+      "tahun": 2025,
+      "a": "Kepulauan Bangka Belitung",
+      "b": "Maluku",
+      "tc_a": 63,
+      "tc_b": 63,
+      "beda_tc": 0,
+      "tsr_a": 85,
+      "tsr_b": 85,
+      "beda_tsr": 0
+    },
+    {
+      "tahun": 2025,
+      "a": "Jawa Tengah",
+      "b": "Sulawesi Tengah",
+      "tc_a": 84,
+      "tc_b": 84,
+      "beda_tc": 0,
+      "tsr_a": 86,
+      "tsr_b": 80,
+      "beda_tsr": 6
+    },
+    {
+      "tahun": 2025,
+      "a": "DI Yogyakarta",
+      "b": "Kalimantan Barat",
+      "tc_a": 75,
+      "tc_b": 75,
+      "beda_tc": 0,
+      "tsr_a": 85,
+      "tsr_b": 86,
+      "beda_tsr": 1
+    },
+    {
+      "tahun": 2025,
+      "a": "Jawa Timur",
+      "b": "Kalimantan Tengah",
+      "tc_a": 77,
+      "tc_b": 77,
+      "beda_tc": 0,
+      "tsr_a": 88,
+      "tsr_b": 77,
+      "beda_tsr": 11
+    },
+    {
+      "tahun": 2025,
+      "a": "Jawa Timur",
+      "b": "Kalimantan Selatan",
+      "tc_a": 77,
+      "tc_b": 77,
+      "beda_tc": 0,
+      "tsr_a": 88,
+      "tsr_b": 78,
+      "beda_tsr": 10
+    },
+    {
+      "tahun": 2025,
+      "a": "Jawa Timur",
+      "b": "Gorontalo",
+      "tc_a": 77,
+      "tc_b": 77,
+      "beda_tc": 0,
+      "tsr_a": 88,
+      "tsr_b": 88,
+      "beda_tsr": 0
+    },
+    {
+      "tahun": 2025,
+      "a": "Kalimantan Tengah",
+      "b": "Kalimantan Selatan",
+      "tc_a": 77,
+      "tc_b": 77,
+      "beda_tc": 0,
+      "tsr_a": 77,
+      "tsr_b": 78,
+      "beda_tsr": 1
+    },
+    {
+      "tahun": 2025,
+      "a": "Kalimantan Tengah",
+      "b": "Gorontalo",
+      "tc_a": 77,
+      "tc_b": 77,
+      "beda_tc": 0,
+      "tsr_a": 77,
+      "tsr_b": 88,
+      "beda_tsr": 11
+    },
+    {
+      "tahun": 2025,
+      "a": "Kalimantan Selatan",
+      "b": "Gorontalo",
+      "tc_a": 77,
+      "tc_b": 77,
+      "beda_tc": 0,
+      "tsr_a": 78,
+      "tsr_b": 88,
+      "beda_tsr": 10
+    },
+    {
+      "tahun": 2025,
+      "a": "Sulawesi Tenggara",
+      "b": "Papua Tengah",
+      "tc_a": 72,
+      "tc_b": 72,
+      "beda_tc": 0,
+      "tsr_a": 81,
+      "tsr_b": 77,
+      "beda_tsr": 4
+    },
+    {
+      "tahun": 2025,
+      "a": "Sulawesi Barat",
+      "b": "Maluku Utara",
+      "tc_a": 80,
+      "tc_b": 80,
+      "beda_tc": 0,
+      "tsr_a": 87,
+      "tsr_b": 75,
+      "beda_tsr": 12
+    }
+  ],
+  "biaya": 19.2,
+  "model": [
+    {
+      "sasaran": "umum",
+      "minimum": 35,
+      "kasus": 1407.99,
+      "juta": 13.64,
+      "jangkauan": 8,
+      "prioritas": 7,
+      "terendah": 35
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 0,
+      "kasus": 2643.12,
+      "juta": 7.27,
+      "jangkauan": 9,
+      "prioritas": 6,
+      "terendah": 0
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 10,
+      "kasus": 2631.91,
+      "juta": 7.3,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 10
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 20,
+      "kasus": 2620.69,
+      "juta": 7.33,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 20
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 35,
+      "kasus": 2602.42,
+      "juta": 7.38,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 35
+    },
+    {
+      "sasaran": "terarah",
+      "minimum": 50,
+      "kasus": 2578.77,
+      "juta": 7.45,
+      "jangkauan": 10,
+      "prioritas": 7,
+      "terendah": 50
+    }
+  ],
+  "provinsi": [
+    {
+      "provinsi": "Aceh",
+      "tc_2025": 68,
+      "tsr_2025": 81,
+      "ipm": 76.23,
+      "indeks_keterpencilan": 0.370172239,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.2566917004
+    },
+    {
+      "provinsi": "Sumatera Utara",
+      "tc_2025": 74,
+      "tsr_2025": 79,
+      "ipm": 76.47,
+      "indeks_keterpencilan": 0.2208829881,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.6115995933
+    },
+    {
+      "provinsi": "Sumatera Barat",
+      "tc_2025": 62,
+      "tsr_2025": 86,
+      "ipm": 77.27,
+      "indeks_keterpencilan": 0.1178895834,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.9646249811
+    },
+    {
+      "provinsi": "Riau",
+      "tc_2025": 72,
+      "tsr_2025": 86,
+      "ipm": 76.31,
+      "indeks_keterpencilan": 0.3766271736,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.8641630289
+    },
+    {
+      "provinsi": "Jambi",
+      "tc_2025": 65,
+      "tsr_2025": 86,
+      "ipm": 75.13,
+      "indeks_keterpencilan": 0.1797994303,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.8180905975
+    },
+    {
+      "provinsi": "Sumatera Selatan",
+      "tc_2025": 63,
+      "tsr_2025": 89,
+      "ipm": 74.76,
+      "indeks_keterpencilan": 0.1566576749,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.8220142259
+    },
+    {
+      "provinsi": "Bengkulu",
+      "tc_2025": 48,
+      "tsr_2025": 76,
+      "ipm": 75.68,
+      "indeks_keterpencilan": -0.0584704953,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.2985528309
+    },
+    {
+      "provinsi": "Lampung",
+      "tc_2025": 65,
+      "tsr_2025": 92,
+      "ipm": 73.98,
+      "indeks_keterpencilan": -0.3540351554,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.9969214637
+    },
+    {
+      "provinsi": "Kepulauan Bangka Belitung",
+      "tc_2025": 63,
+      "tsr_2025": 85,
+      "ipm": 75.26,
+      "indeks_keterpencilan": -0.1136041997,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.8684119697
+    },
+    {
+      "provinsi": "Kepulauan Riau",
+      "tc_2025": 50,
+      "tsr_2025": 82,
+      "ipm": 80.53,
+      "indeks_keterpencilan": -0.3589615476,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.4676234341
+    },
+    {
+      "provinsi": "DKI Jakarta",
+      "tc_2025": 86,
+      "tsr_2025": 78,
+      "ipm": 85.05,
+      "indeks_keterpencilan": -2.5214483731,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.6297041404
+    },
+    {
+      "provinsi": "Jawa Barat",
+      "tc_2025": 97,
+      "tsr_2025": 86,
+      "ipm": 75.9,
+      "indeks_keterpencilan": -0.1675295918,
+      "segmen_match": "F",
+      "segmen_nama": "Penemuan Memadai (Audit Kualitas & Efisiensi)",
+      "rasio_dx_notif_v2": 1.1021531929
+    },
+    {
+      "provinsi": "Jawa Tengah",
+      "tc_2025": 84,
+      "tsr_2025": 86,
+      "ipm": 74.77,
+      "indeks_keterpencilan": -0.5441976666,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 1.0996035837
+    },
+    {
+      "provinsi": "DI Yogyakarta",
+      "tc_2025": 75,
+      "tsr_2025": 85,
+      "ipm": 82.48,
+      "indeks_keterpencilan": -0.9835972864,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.4580224947
+    },
+    {
+      "provinsi": "Jawa Timur",
+      "tc_2025": 77,
+      "tsr_2025": 88,
+      "ipm": 76.13,
+      "indeks_keterpencilan": -1.5273567539,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 1.1616653663
+    },
+    {
+      "provinsi": "Banten",
+      "tc_2025": 112,
+      "tsr_2025": 91,
+      "ipm": 77.25,
+      "indeks_keterpencilan": -1.0523656289,
+      "segmen_match": "F",
+      "segmen_nama": "Penemuan Memadai (Audit Kualitas & Efisiensi)",
+      "rasio_dx_notif_v2": 0.9605148502
+    },
+    {
+      "provinsi": "Bali",
+      "tc_2025": 83,
+      "tsr_2025": 81,
+      "ipm": 79.37,
+      "indeks_keterpencilan": -0.7799018611,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 1.1103053364
+    },
+    {
+      "provinsi": "Nusa Tenggara Barat",
+      "tc_2025": 60,
+      "tsr_2025": 87,
+      "ipm": 73.97,
+      "indeks_keterpencilan": -0.3188932515,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.3396562067
+    },
+    {
+      "provinsi": "Nusa Tenggara Timur",
+      "tc_2025": 62,
+      "tsr_2025": 85,
+      "ipm": 69.89,
+      "indeks_keterpencilan": 0.1108335468,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.724498282
+    },
+    {
+      "provinsi": "Kalimantan Barat",
+      "tc_2025": 75,
+      "tsr_2025": 86,
+      "ipm": 72.09,
+      "indeks_keterpencilan": 0.5366541466,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.9438740186
+    },
+    {
+      "provinsi": "Kalimantan Tengah",
+      "tc_2025": 77,
+      "tsr_2025": 77,
+      "ipm": 74.86,
+      "indeks_keterpencilan": 0.6319382567,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 1.1845028494
+    },
+    {
+      "provinsi": "Kalimantan Selatan",
+      "tc_2025": 77,
+      "tsr_2025": 78,
+      "ipm": 76.1,
+      "indeks_keterpencilan": 0.0025513178,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.5976209689
+    },
+    {
+      "provinsi": "Kalimantan Timur",
+      "tc_2025": 52,
+      "tsr_2025": 83,
+      "ipm": 79.39,
+      "indeks_keterpencilan": 0.48796631,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.879259841
+    },
+    {
+      "provinsi": "Kalimantan Utara",
+      "tc_2025": 64,
+      "tsr_2025": 69,
+      "ipm": 74.04,
+      "indeks_keterpencilan": 0.6796545251,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.6984152135
+    },
+    {
+      "provinsi": "Sulawesi Utara",
+      "tc_2025": 67,
+      "tsr_2025": 82,
+      "ipm": 76.32,
+      "indeks_keterpencilan": -0.1269813606,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.8379961521
+    },
+    {
+      "provinsi": "Sulawesi Tengah",
+      "tc_2025": 84,
+      "tsr_2025": 80,
+      "ipm": 72.82,
+      "indeks_keterpencilan": 0.2409361351,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 1.0008869533
+    },
+    {
+      "provinsi": "Sulawesi Selatan",
+      "tc_2025": 65,
+      "tsr_2025": 84,
+      "ipm": 75.92,
+      "indeks_keterpencilan": -1.2786974736,
+      "segmen_match": "A",
+      "segmen_nama": "Kaya Tapi Hilang (ACF Industri & DM)",
+      "rasio_dx_notif_v2": 0.9502348631
+    },
+    {
+      "provinsi": "Sulawesi Tenggara",
+      "tc_2025": 72,
+      "tsr_2025": 81,
+      "ipm": 74.25,
+      "indeks_keterpencilan": 0.0133036376,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 1.0174260379
+    },
+    {
+      "provinsi": "Gorontalo",
+      "tc_2025": 77,
+      "tsr_2025": 88,
+      "ipm": 72.62,
+      "indeks_keterpencilan": -0.0963141463,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.7818784238
+    },
+    {
+      "provinsi": "Sulawesi Barat",
+      "tc_2025": 80,
+      "tsr_2025": 87,
+      "ipm": 71.16,
+      "indeks_keterpencilan": -0.2069949805,
+      "segmen_match": "B",
+      "segmen_nama": "Celah Pelaporan (DPPM Swasta)",
+      "rasio_dx_notif_v2": 1.3659022125
+    },
+    {
+      "provinsi": "Maluku",
+      "tc_2025": 63,
+      "tsr_2025": 85,
+      "ipm": 74.09,
+      "indeks_keterpencilan": 0.3588264367,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.8139905437
+    },
+    {
+      "provinsi": "Maluku Utara",
+      "tc_2025": 80,
+      "tsr_2025": 75,
+      "ipm": 72.52,
+      "indeks_keterpencilan": 0.3103662751,
+      "segmen_match": "C",
+      "segmen_nama": "Celah Penemuan (Optimasi Kawasan & NNS)",
+      "rasio_dx_notif_v2": 0.9548740181
+    },
+    {
+      "provinsi": "Papua Barat",
+      "tc_2025": 88,
+      "tsr_2025": 73,
+      "ipm": 68.48,
+      "indeks_keterpencilan": 0.7828656403,
+      "segmen_match": "D",
+      "segmen_nama": "Terpencil-Miskin (Celah Akses & Retensi)",
+      "rasio_dx_notif_v2": 0.9635536731
+    },
+    {
+      "provinsi": "Papua Barat Daya",
+      "tc_2025": 82,
+      "tsr_2025": 67,
+      "ipm": 70.55,
+      "indeks_keterpencilan": 0.574249704,
+      "segmen_match": "D",
+      "segmen_nama": "Terpencil-Miskin (Celah Akses & Retensi)",
+      "rasio_dx_notif_v2": null
+    },
+    {
+      "provinsi": "Papua",
+      "tc_2025": 58,
+      "tsr_2025": 75,
+      "ipm": 74.69,
+      "indeks_keterpencilan": 0.8524639024,
+      "segmen_match": "D",
+      "segmen_nama": "Terpencil-Miskin (Celah Akses & Retensi)",
+      "rasio_dx_notif_v2": 1.9775715673
+    },
+    {
+      "provinsi": "Papua Selatan",
+      "tc_2025": 81,
+      "tsr_2025": 80,
+      "ipm": 69.54,
+      "indeks_keterpencilan": 1.1070603095,
+      "segmen_match": "D",
+      "segmen_nama": "Terpencil-Miskin (Celah Akses & Retensi)",
+      "rasio_dx_notif_v2": null
+    },
+    {
+      "provinsi": "Papua Tengah",
+      "tc_2025": 72,
+      "tsr_2025": 77,
+      "ipm": 60.64,
+      "indeks_keterpencilan": 1.1915077072,
+      "segmen_match": "D",
+      "segmen_nama": "Terpencil-Miskin (Celah Akses & Retensi)",
+      "rasio_dx_notif_v2": null
+    },
+    {
+      "provinsi": "Papua Pegunungan",
+      "tc_2025": 41,
+      "tsr_2025": 56,
+      "ipm": 54.91,
+      "indeks_keterpencilan": 1.1861428321,
+      "segmen_match": "E",
+      "segmen_nama": "Dua Celah Ekstrem (3T)",
+      "rasio_dx_notif_v2": null
+    }
+  ]
+}

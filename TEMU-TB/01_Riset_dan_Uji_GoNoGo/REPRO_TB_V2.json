@@ -1,0 +1,57 @@
+{
+  "versi": "2.0.0",
+  "dibuat_utc": "2026-12-21T17:29:52Z",
+  "seed_rng_utama": 20261222,
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pustaka": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "scipy": "1.16.2",
+    "statsmodels": "0.14.5",
+    "scikit-learn": "1.7.1",
+    "pulp": "3.3.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.20.1",
+    "networkx": "3.5",
+    "pillow": "11.3.0"
+  },
+  "skrip_sha256_16": {
+    "analysis/modeling_v2/model1_spasial_transmisi.py": "557ecd246c3b9a52",
+    "analysis/modeling_v2/model2_optimasi_alokasi.py": "e73f0f92cf498c38",
+    "analysis/modeling_v2/model3_cad_validasi_ood.py": "3cf999dae67aeb4a",
+    "analysis/modeling_v2/model4_ltfu_tsr_tpt.py": "f711b619a7d1eeb1",
+    "prototype-tb/scripts/export_temu_tb.py": "116524b126a6a58c",
+    "prototype-tb/scripts/cek_klaim.py": "c1168c1d76adcfac"
+  },
+  "masukan_sha256_16": {
+    "analysis/data/raw_gonogo/tb/parameter_literatur_tb.csv": "94a661c23200abb5",
+    "analysis/data/raw_gonogo/tb/bps_tbc_prov_2024_2025.csv": "ce377be344f76086",
+    "analysis/data/raw_gonogo/tb/jateng_tbc_kabkota_2024.csv": "9ed9581d6cdd5de5",
+    "analysis/data/raw_gonogo/tb/bps_jateng_penduduk_kabkota_2024.csv": "79c0b8ca18352422",
+    "analysis/data/raw_gonogo/tb/who_tb_estimates.csv": "6849d50d91579eae",
+    "analysis/data/processed/tb_provinsi_38_master.csv": "8344bb888e1387cd",
+    "analysis/data/processed/tb_jateng_bayes_kabkota.csv": "752a2e5c7e758dca",
+    "analysis/data/processed/tb_sae_fayherriot_38.csv": "55359a7e01ce3356",
+    "prototype-tb/public/cad/model_fp16.onnx": "cd09c26b47f4a9e8",
+    "analysis/exports/CLAIMS_REGISTER_TB.md": "d5e0ae5b3dee82b3"
+  },
+  "keluaran_v2_sha256_16": {
+    "analysis/data/processed/v2/v2_alokasi_meta.json": "8873dc1486aeee58",
+    "analysis/data/processed/v2/v2_alokasi_strategi.csv": "d88e76f3ea577400",
+    "analysis/data/processed/v2/v2_cad_model3_meta.json": "b2e22cbb981485be",
+    "analysis/data/processed/v2/v2_cad_validasi_eksternal.csv": "5270f95be4882c3c",
+    "analysis/data/processed/v2/v2_jateng_alokasi_milp.csv": "4ac1a639ef7eee19",
+    "analysis/data/processed/v2/v2_kausal_geografi_dag.csv": "4b45ba7638aaf638",
+    "analysis/data/processed/v2/v2_ltfu_tsr_tpt_dppm.json": "469d04b23a853682",
+    "analysis/data/processed/v2/v2_provinsi_38_match.csv": "1e6b4dd302e34699",
+    "analysis/data/processed/v2/v2_spasial_sar_38.json": "65737c39ad7b7af5",
+    "analysis/data/processed/v2/v2_transmisi_meta.json": "122521331e5b3c01",
+    "analysis/data/processed/v2/v2_transmisi_ringkasan.csv": "8396e4dd00f8e99c",
+    "analysis/data/processed/v2/v2_transmisi_seri.csv": "1c52c18164a58129",
+    "analysis/data/processed/v2/v2_transmisi_sweep_cdr.csv": "36d5d3f4c6746ac2",
+    "prototype-tb/public/data/temu_tb.json": "e1be22936cd14c26"
+  },
+  "ukuran_temu_tb_json_kb": 165.98,
+  "jumlah_keluaran_v2": 13
+}

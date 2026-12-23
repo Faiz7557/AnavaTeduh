@@ -1,0 +1,36 @@
+# Register klaim dan uji ketahanan
+## Batas pembacaan
+Edisi TB Catch • 23 Desember 2026. Register ini mengatur klaim yang tampil pada poster dan bagian perbandingan di aplikasi. Register 50 klaim v2 tetap menjadi catatan teknis untuk model lama. Kode di bawah menggantikan interpretasi lama bila topiknya sama.
+
+## Fakta terbitan dan hasil olah
+BC01 • Kemenkes [1]. Notifikasi TB Indonesia pada 2025 berjumlah 860.814. Gunakan seri notifikasi program ini sendiri. Angka 839.018 dalam ekspor WHO lama memakai tahun 2024 dan definisi berbeda. Selisih antarsumber tidak mengukur kasus yang hilang.
+BC02 • BPS [2]. Penemuan nasional 79%, keberhasilan 85%. Ambang 90% dilampaui Jawa Barat (97%) dan Banten (112%). Cakupan dapat melebihi 100% karena penyebut berupa estimasi. Jangan memotong nilainya menjadi 100% atau menyebutnya peluang individu.
+BC03 • Olah tim [2]. Dari 703 kombinasi tanpa urutan, 19 sama pada presisi publikasi 2025. Nilai mutlak selisih keberhasilan ≥10 poin pada 5 pasangan. Sulawesi Barat dan Maluku Utara memberi selisih terbesar pada kelompok ini, yaitu 87% dan 75% (penemuan keduanya 80%). Provinsi dapat berulang. Ini deskripsi eksploratif, bukan 19 observasi independen. Penemuan memakai estimasi kasus sebagai penyebut, keberhasilan merujuk pasien yang diobati dan dilaporkan. Jangan mengalikan keduanya seolah satu kohor.
+BC04 • Uji kepekaan [2]. Jika selisih penemuan diizinkan hingga satu atau dua poin, hasilnya 13/40 dan 20/78. Tahun 2024 dengan angka sama menghasilkan 5/14. Ambang sepuluh poin dipilih untuk keterbacaan dan tidak menandakan signifikansi statistik.
+BC05 • BPS [2–3]. Kepulauan Riau 50%, Bengkulu 48%. IPM Kepri 80,53 dan Indonesia 75,90. IPM mengukur pembangunan manusia, bukan kekayaan pasien. Dua contoh ini tidak membuktikan efek IPM.
+
+## Diagnosis, pelaporan, dan akses
+BC06 • Studi inventori 2023 [4]. Estimasi belum terdiagnosis 14% dari kasus insiden (IK 95% 7–20%). Estimasi belum dilaporkan 15,6% dari kasus yang terdeteksi (IK 95% 13,4–18,2%). Tidak boleh dijumlahkan atau dialihkan langsung ke provinsi maupun ke 2025.
+BC07 • Olah tim [5–6]. Pembilang memakai estimasi area kecil Fay–Herriot atas diagnosis dokter yang dilaporkan responden SKI 2023, dikalikan populasi yang tersedia dalam proyek (2025). Penyebut memakai notifikasi 2022 dikali rasio notifikasi nasional 2023/2022. Bengkulu 1,30 dan Kepri 0,47. Indikator ini rentan terhadap tahun, ingatan responden dan proksi. Ambang eksploratif 1,20 untuk audit pelaporan tidak membuktikan penyebab. Jika penyebut naik 10%, Bengkulu menjadi 1,18 dan berpindah kategori. Kepri tetap di bawah ambang untuk perubahan ±15%. Wajib memeriksa catatan setempat sebelum menentukan prioritas.
+BC08 • Model 1 v2. Korelasi peringkat Spearman antara indeks keterpencilan tim dan keberhasilan −0,559, dengan penemuan −0,189. Unit 38 provinsi tanpa pembobotan. Indeks memakai karakteristik wilayah termasuk jarak dan kepadatan. Ini hubungan ekologis. Selisih koefisien tidak diuji sebagai efek kausal.
+BC09 • Pilihan intervensi dalam model berbeda dari klasifikasi celah. A industri dan diabetes (7), B pelaporan (7), C penemuan (16), D akses dan kelanjutan (5), E hambatan ganda (1), F audit mutu (2). Klasifikasi 34 wilayah asal mencakup 8 sinyal pelaporan, 22 penemuan dan 4 memadai. Empat provinsi baru tidak mendapat rasio turunan induk.
+BC10 • Prototipe. Pilihan menu Dinkes dan Lapangan merupakan demo. Pelaporan dan pelacakan memakai data contoh. Tidak ada koneksi langsung ke SITB, klaim akurasi klinis lokal atau dampak kesehatan terukur. Jadwal luar jam kerja adalah usulan pilot.
+
+## Pembuktian keputusan
+BC11 • Simulasi [7]. Data dasar 35 kabupaten/kota tahun 2024. Model optimasi linier bilangan bulat memakai 880 hari-unit × 150 pemeriksaan, biaya skrining dan tes sekitar Rp19,20 miliar. Biaya belum mencakup seluruh logistik, pendampingan atau pengobatan. Tidak ada klaim penghematan anggaran total.
+BC12 • Pembanding sasaran. Pada batas 35–140 hari untuk tujuh kabupaten prioritas, estimasi 1.407,99 temuan bila hanya menyasar komunitas umum dan 2.602,42 bila model juga dapat memilih kelompok berisiko (1,85 kali). Biaya model per temuan Rp13,64 juta dan Rp7,38 juta. Jadwal dioptimalkan ulang pada tiap kebijakan. Perbandingan 3,90 kali dalam v2 juga mengubah metode pembagian hari.
+BC13 • Pembanding pemerataan. Dengan sasaran terarah, batas atas tetap 140 hari per daerah dan batas kapasitas laboratorium sama. Tanpa minimum diperoleh 2.643,12 temuan pada 9 wilayah (6 prioritas). Dengan minimum 35 hari, hasilnya 2.602,42 pada 10 wilayah (7 prioritas). Penurunan relatif 1,54% dihitung sebelum pembulatan. Hasil lama 2,26% juga mengubah batas maksimum dari 160 ke 140. Nol hari berarti tidak mendapat mobil tambahan dalam simulasi.
+BC14 • Sensitivitas. Minimum 10, 20 dan 50 hari menghasilkan 2.632, 2.621 dan 2.579 temuan. Sepuluh hari juga menjangkau tujuh wilayah. Tiga puluh lima adalah skenario tim, bukan minimum yang diperlukan untuk menjangkau semua prioritas. Daftar prioritas memakai peluang posterior cakupan di bawah 70% setidaknya 0,90 sebelum koreksi lintas batas. Periksa kembali domisili pasien, kapasitas tes, ukuran kelompok, prevalensi dan biaya sebelum uji coba.
+BC15 • Evaluasi pilot. Ukur persentase diagnosis yang cocok dengan laporan, jumlah diagnosis terkonfirmasi per 1.000 peserta skrining, biaya per temuan, sebaran hari layanan, dan hasil pengobatan kohor. Bandingkan dengan periode dasar pada wilayah serupa.
+
+## Daftar sumber
+[1] Kemenkes, Laporan Kinerja Ditjen P2 Semester I 2026, bagian notifikasi TBC. https://p2.kemkes.go.id/wp-content/uploads/2026/09/Final-Laporan-Kinerja-Ditjen-P2-Semester-I-Tahun-2026.pdf
+[2] BPS, Kasus Penyakit Menurut Provinsi dan Jenis Penyakit 2025. https://www.bps.go.id/id/statistics-table/3/YTA1Q1ptRmhUMEpXWTBsQmQyZzBjVzgwUzB4aVp6MDkjMyMwMDAw/kasus-penyakit-menurut-provinsi-dan-jenis-penyakit.html?year=2025
+[3] BPS, Indeks Pembangunan Manusia Menurut Provinsi 2025. https://www.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMw%3D%3D/human-development-index-by-province--2014.html
+[4] WHO, The second national TB inventory study in Indonesia, studi 2023. https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2024/featured-topics/the-second-national-tb-inventory-study-in-indonesia
+[5] Kemenkes, SKI 2023 Dalam Angka, tabel 6.14. Salinan di analysis/data/raw_gonogo/lansia/ski2023_dalam_angka.pdf.
+[6] Kemenkes, Profil Kesehatan Indonesia 2023, lampiran 56.a. https://layanandata.kemkes.go.id/file/profil-kesehatan/2023/bab-6.pdf
+[7] Portal Data Jawa Tengah, Jumlah Penemuan dan Pengobatan Kasus TBC 2024, BPS Jawa Tengah dan asumsi model 2 tim. https://data.jatengprov.go.id/datastore/dump/06c06108-cdb0-48fa-94d1-40e6424e2c86
+[8] WHO Global Tuberculosis Report 2026, konteks global. https://www.who.int/publications/i/item/9789240126480
+[9] WHO Indonesia, tinjauan surveilans 2025. https://www.who.int/indonesia/news/detail/01-07-2025-strengthening-tb-surveillance-to-accelerate-indonesia-s-path-to-elimination
+[10] Panitia KIS ANAVA #21, bingkai dan templat asli. https://drive.google.com/drive/folders/1EdStCZwxP6kGvkvked0m-ohVfq2yobIH

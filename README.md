@@ -1,4 +1,8 @@
-# Teduh — Atlas Stres Panas Kerja & Proteksi Pekerja Informal Indonesia
+# TB Catch • Angka Sama, Jalan Berbeda
+
+Karya aktif KIS ANAVA #21 tim Niche tersedia di [TB-Catch](TB-Catch/README.md). Buka [galeri lima poster](TB-Catch/Galeri.html), [rancangan isi](TB-Catch/Blueprint.pdf), [register](TB-Catch/Register.md) atau [prototipe](prototype-tb/README.md). Materi TEMU-TB dan Teduh disimpan sebagai riwayat riset.
+
+## Arsip Teduh — Atlas Stres Panas Kerja & Proteksi Pekerja Informal Indonesia
 
 > **Karya Ilmiah Statistika (KIS) ANAVA #21 FMIPA UGM 2026** · Subtema Perubahan Iklim (SDG 1, SDG 8, SDG 13)  
 > **Live Prototype:** https://anava-teduh.vercel.app

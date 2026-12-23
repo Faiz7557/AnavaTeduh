@@ -1,0 +1,46 @@
+{
+  "kalibrasi_2024": {
+    "beta": 7.41,
+    "d_rate": 0.678,
+    "mu_tb": 0.0774,
+    "clr_laten": 0.0426,
+    "inc_100k": 382.0,
+    "mort_100k": 44.45,
+    "cdr": 0.7769,
+    "prevalensi_laten_pct": 30.0,
+    "porsi_insidensi_strata_risiko_tinggi_pct": 34.1,
+    "max_err": 0.0
+  },
+  "psa_valid_draws": 100,
+  "psa_s1_insidensi_2030": {
+    "median": 249.9,
+    "p5": 247.0,
+    "p95": 253.8
+  },
+  "psa_s1_kematian_dicegah": {
+    "median": 559199.3,
+    "p5": 550190.8,
+    "p95": 566271.1
+  },
+  "psa_s3_insidensi_2030": {
+    "median": 138.4,
+    "p5": 129.3,
+    "p95": 148.5
+  },
+  "psa_s3_kematian_dicegah": {
+    "median": 867112.9,
+    "p5": 846850.2,
+    "p95": 884131.5
+  },
+  "psa_s4_insidensi_2030": {
+    "median": 132.1,
+    "p5": 123.7,
+    "p95": 141.3
+  },
+  "psa_s4_kematian_dicegah": {
+    "median": 882468.0,
+    "p5": 863433.9,
+    "p95": 898559.5
+  },
+  "perbandingan_vs_v1": "Model v1 homogen memiliki prevalensi laten implisit ~80% (terlalu optimistis). Model v2 berstruktur risiko (18% populasi risiko tinggi menyumbang ~36% insidensi) dikalibrasi ke prevalensi laten realistis ~30% (Houben & Dodd, PLoS Med 2016) dan membuktikan bahwa penemuan kasus saja menyisakan insidensi 2030 jauh di atas 65/100k tanpa kombinasi TSR 90%, TPT 3HP, dan pengendalian DM/rokok."
+}
