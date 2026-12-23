@@ -1,160 +1,181 @@
-# 03 · Design Brief — TEMU-TB (Versi 2.0: Warm Pulmonology Editorial)
+# 03. Design Brief TB Catch (versi 3.0)
 
-> Seri dokumen: [01 PRD](01_PRD.md) · [02 TRD](02_TRD.md) · **03 Design Brief (v2.0)** · [04 App Flow](04_App_Flow.md) · [05 Backend Schema](05_Backend_Schema.md) · [06 Implementation Plan](06_Implementation_Plan.md)
-> Keputusan v2.0: **Rombakan total identitas visual TEMU·TB** meninggalkan sistem warna lama *Teduh* menuju bahasa desain independen **Warm Clinical Editorial & 3D Translucent Pulmonology** (Alabaster Blush Cream, Coral-Rose Gradient, Deep Wine/Oxblood, dan Warm Clinical Harmony colorblind-safe), seluruh pasangan warna terverifikasi matematis **WCAG 2.2 AA/AAA** & **APCA**.
+> Seri dokumen: [01 PRD](01_PRD.md), [02 TRD](02_TRD.md), **03 Design Brief (v3.0)**, [04 App Flow](04_App_Flow.md), [05 Backend Schema](05_Backend_Schema.md), [06 Implementation Plan](06_Implementation_Plan.md)
+> Diperbarui 23 Desember 2026. Menggantikan v2.0 (*Warm Pulmonology Editorial*).
+
+**Yang berubah dari v2.0**
+
+| Hal | v2.0 | v3.0 |
+|---|---|---|
+| Nama | TEMU·TB | **TB Catch** |
+| Hero | Kartu gradasi merah muda, teks di kiri, paru di kanan | Tanpa kartu. Paru melayang di tengah, menimpa huruf raksasa |
+| Paru 3D | Bentuk rekaan, kaca, stetoskop | Mesh anatomi HuBMAP, spesimen klinis solid, tanpa stetoskop |
+| Latar | Krem `#F4E9E5` | Putih (terang) atau oxblood gelap (gelap) |
+| Tema | Terang saja | Terang dan gelap, mengikuti perangkat pengguna |
+| Hiasan | Pil di atas judul, bilah dua warna, titik tengah | Dihapus |
 
 ---
 
 ## 1. Inti kreatif
 
-**Gagasan:** *"Yang tak terhitung menjadi terlihat — dan yang ditemukan dapat disembuhkan."* Setiap layar bergerak dari **kasus tak tercatat** (ketidakpastian, siluet putus-putus) menuju **temuan nyata dan pengobatan tuntas** dengan kehangatan manusiawi, bukan estetika rumah sakit yang dingin atau menakutkan.
+**Gagasan:** *Angka sama, jalan berbeda.* Dua provinsi dapat mencatat angka penemuan TB yang sama, tetapi hasil pengobatannya berjauhan. TB Catch menunjukkan perbedaan itu dan langkah berikutnya.
 
-**Tiga kata kunci:** Hangat · Jernih · Bergerak-ke-aksi.
+**Tiga kata kunci:** Tegas, jernih, jujur.
 
-**Bahasa visual utama:** Kanvas kertas editorial hangat (*Blush Alabaster* `#F4E9E5`), kartu hero gradasi *Blush → Coral → Dusty Rose* (`#FDB3B6 → #F4A0A7 → #D1838E`) dengan objek **3D Paru-Paru Kaca-Koral + Stetoskop** yang menembus tepi bingkai (*frame-breaking pop-out*), pil berlapis (*nested split-pill*), tombol aksi asimetris (`[↘]` kotak *hairline* + kapsul *Warm Wine*), dan bilah pemisah *dual-tone* (`#DA9592` | `#5A3137`).
+**Bahasa visual:** satu objek, satu kalimat, satu tindakan per layar pembuka. Ruang kosong dipakai dengan sengaja. Angka tampil besar dan selalu disertai asalnya.
 
-## 2. Audiens & konteks pakai
+## 2. Audiens dan konteks pakai
 
 | Peran | Konteks | Implikasi desain |
 |---|---|---|
-| Juri (semua peran) | Membuka dari QR, 2–5 menit, ponsel atau laptop | Hero 3D paru & KPI menjelaskan cerita dalam 10 detik; peran bisa dicoba tanpa login |
-| Dinkes | Rapat bulanan, layar laptop/proyektor | Kontras teks Deep Oxblood 12,9–15,2:1 (AAA); peta 38 provinsi + panel detail; angka besar dengan label asal |
-| Lapangan | Di unit keliling/puskesmas, ponsel, cahaya terang, sinyal lemah | Sentuhan besar (≥ 44–56 px), bingkai radiologi gelap netral (`#141112`) tanpa bias warna, satu keputusan per layar |
-| Lab Riset & Audit | Pemeriksaan teliti, desktop | Tabel lengkap, grafik ilmiah colorblind-safe, kotak Batasan Jujur permanen, tautan ke register klaim |
+| Juri | Membuka dari QR, 2–5 menit, ponsel atau laptop | Cerita terbaca dalam 10 detik dari hero; peran bisa dicoba tanpa login |
+| Dinkes | Rapat bulanan, laptop atau proyektor | Kontras tinggi, peta 38 provinsi dan panel detail, angka dengan label asal |
+| Lapangan | Unit keliling atau puskesmas, ponsel, sinyal lemah | Sasaran sentuh ≥ 44 px, satu keputusan per layar, 3D tidak dimuat otomatis di ponsel |
+| Audit | Pemeriksaan teliti, desktop | Tabel lengkap, grafik aman buta warna, kotak Batasan Jujur permanen |
 
-## 3. Sistem visual (TEMU-TB 2.0 — Warm Clinical Harmony)
+## 3. Tema
 
-### 3.1 Warna — Permukaan, Tinta & Brand (Terukur OKLCH & WCAG 2.2)
+- **Default mengikuti setelan perangkat** (`prefers-color-scheme`). Pengguna dapat memilih Sistem, Terang, atau Gelap lewat tombol di bilah atas. Pilihan disimpan di perangkat itu (`tbcatch-tema`).
+- **Terang** berasal dari sketsa S3: putih bersih, huruf raksasa Wine.
+- **Gelap** berasal dari sketsa S1: oxblood studio, huruf raksasa blush.
+- Kedua tema memakai token yang sama. Komponen **dilarang** menulis kode warna langsung; pakai token.
+- Cetak selalu memakai tema terang.
 
-| Token CSS | Hex | OKLCH | Peran & Kontras Terukur |
+### 3.1 Permukaan dan tinta
+
+| Token | Terang | Gelap | Peran |
 |---|---|---|---|
-| `--background` | `#F4E9E5` | `oklch(0.942 0.013 41.2°)` | Kanvas halaman utama (*Blush Alabaster*) |
-| `--card` | `#FFFDFC` | `oklch(0.995 0.003 48.7°)` | Kartu & panel elevated (*Warm White*) |
-| `--secondary` | `#EFE2DD` | `oklch(0.922 0.016 42.4°)` | Trek segmented control, pil netral, header tabel |
-| `--surface-pill` | `#F2E8E2` | `oklch(0.937 0.014 53.3°)` | Pil dalam *eyebrow* (`TEMU·TB · KIS ANAVA #21`) |
-| `--border` | `#E3D0CA` | `oklch(0.871 0.023 38.3°)` | Garis pemisah struktural halus |
-| `--input` | `#967270` | `oklch(0.588 0.044 19.8°)` | Batas input/select (kontras 3,57:1 di kanvas, 4,19:1 di kartu — lulus WCAG 1.4.11) |
-| `--foreground` | `#3B1B22` | `oklch(0.270 0.051 7.1°)` | Tinta utama & judul (**12,91:1** di kanvas; **15,16:1** di kartu; **9,01:1** di kartu Blush Hero — **AAA**) |
-| `--ink-oxblood` | `#5A3137` | `oklch(0.367 0.060 11.0°)` | Tab/peran aktif (teks putih **10,89:1 AAA**), outline tombol ikon, separuh kanan *split bar* |
-| `--muted-foreground` | `#6B484E` | `oklch(0.443 0.049 8.0°)` | Teks sekunder, label sumbu, keterangan (**6,62:1** di kanvas; **7,78:1** di kartu — **AA+**) |
-| `--primary` | `#964848` | `oklch(0.500 0.105 21.6°)` | Tombol aksi utama (*Warm Wine*, teks putih **6,33:1 AA**) |
-| `--primary-hover` / `--ring` | `#84363C` | `oklch(0.442 0.107 17.9°)` | Hover CTA utama (**8,16:1 AAA** dgn putih), cincin fokus keyboard (`2px`) |
-| Hero Gradient | `#FDB3B6 → #F4A0A7 → #D1838E` | `H ≈ 11°–16°` | Kartu Hero mengambang dengan judul Deep Oxblood `#3B1B22` (lulus WCAG AAA) |
-| Dual-Tone Bar | `#DA9592` \| `#5A3137` | — | Garis aksen khas `3px` di bawah logo, kepala seksi, dan footer |
+| `canvas` | `#FFFFFF` | `#1D0C11` | Latar halaman |
+| `panel` | `#F8F5F5` | `#241017` | Blok di dalam halaman |
+| `card` | `#FFFFFF` | `#2B151C` | Kartu di layar kerja |
+| `fill` | `#F1EBEB` | `#3D222A` | Pil netral, kepala tabel, pilihan aktif |
+| `line` / `line-strong` | `#E6DAD9` / `#8A6A69` | `#553540` / `#A98284` | Pemisah / batas input |
+| `ink` | `#3B1B22` | `#F8E7E1` | Teks utama |
+| `ink-strong` / `ink-soft` | `#5A3137` / `#6B484E` | `#F1D3CC` / `#D3AFA9` | Penekanan / teks sekunder |
+| `primary` | `#3B1B22` | `#F8E7E1` | Tombol utama, satu per bagian |
+| `on-fill` | `#FFFFFF` | `#1D0C11` | Teks di atas warna isi |
 
-### 3.2 Makna warna khusus TB (Warm Clinical Harmony — Colorblind-Safe)
+### 3.2 Warna bermakna
 
-Semua aksen klinis dipisahkan > 35° dalam ruang OKLCH dari hue brand agar tidak bentrok makna:
+Setiap makna punya tiga token: isi (`sage`), teks (`sage-ink`), dan latar lembut (`sage-soft`).
 
-| Makna Epidemiologi | Skala / Warna | Teks Tinggi Kontras | Latar Chip / Badge |
+| Makna | Token | Terang (isi / teks / latar) | Gelap (isi / teks / latar) |
 |---|---|---|---|
-| Porsi kasus hilang (peta 5 kelas) | Monotonik luminansi: `#F7C6C4 → #EC989C → #D6636B → #A63846 → #661E2E` (0–10, 10–20, 20–35, 35–50, > 50%) | `#3B1B22` / `#FFF` | Laut peta: `#FBF5F2` |
-| Celah penemuan / abnormal | Coral Wine `#C94D54` | `#84363C` (7,51:1) | `#FEF3F3` |
-| Celah pelaporan / `SIMULASI` | Warm Ochre `#C97F2E` | `#7A4610` (6,98:1) | `#FBF2E3` |
-| Ditemukan / Memadai / Target 90% / `LITERATUR` | Botanical Sage `#286B5A` | `#1D5245` (8,04:1) | `#EBF5F1` |
-| Tuntas / Sembuh (Kaskade) | Warm Olive `#567832` | `#3B5420` (7,59:1) | `#EFF4E8` |
-| Ekstrem / `PROTOTIPE` / Destructive | Deep Plum `#862B62` | `#6B1F4D` (9,36:1) | `#F8EAF3` |
-| `DATA RESMI` | Deep Oxblood `#3B1B22` | `#3B1B22` (11,77:1) | `#EFE2DD` |
-| `HASIL HITUNG TIM` | Warm Wine `#964848` | `#7D2E36` (7,82:1) | `#FCEAEB` |
-| `ASUMSI` | Mauve Taupe `#6B484E` | `#543D42` (8,06:1) | `#EFE6E4` |
-| Kaskade Lacak (6 tahap) | Disaring `#5A3137` → Abnormal `#C94D54` → Dites TCM `#C97F2E` → TCM+ `#862B62` → Mulai OAT `#286B5A` → Tuntas `#567832` | — | — |
-| Ketidakpastian (CrI / P5–P95) | Pita Blush/Rose Clay (`#FDB3B6` / `#DA9592`), titik median solid | — | — |
+| Brand, `HASIL HITUNG TIM` | `wine` | `#964848` / `#84363C` / `#FCEDEE` | `#E08F90` / `#F3AEB0` / `#47212A` |
+| Celah penemuan, abnormal | `coral` | `#C2444C` | `#F08088` |
+| Memadai, ditemukan, `LITERATUR` | `sage` | `#286B5A` / `#1D5245` / `#EBF5F1` | `#6FC2A8` / `#94D6C0` / `#18362E` |
+| Celah pelaporan, `SIMULASI` | `ochre` | `#A5621B` / `#7A4610` / `#FBF2E3` | `#E3A353` / `#F0BE7C` / `#402C12` |
+| Ekstrem, `PROTOTIPE` | `plum` | `#862B62` / `#6B1F4D` / `#F8EAF3` | `#DD86BD` / `#EFADD6` / `#431D35` |
+| Tuntas, sembuh | `olive` | `#567832` / `#3B5420` / `#EFF4E8` | `#9DBC72` / `#BCD596` / `#2C3A1B` |
+| Porsi kasus hilang, 5 kelas | `hilang-1..5` | makin gelap = makin besar | makin terang = makin besar |
 
-**Aturan kontras:** Teks putih **tidak pernah** diletakkan di atas latar pastel Blush (`#FDB3B6–#D1838E`). Semua pasangan teks memenuhi WCAG 2.2 AA (≥ 4,5:1) dan kontrol non-teks ≥ 3:1. Warna selalu disertai ikon, pola garis, atau label teks.
+**Aturan kontras:** semua pasangan teks di atas terukur ≥ 4,5:1 di kedua tema. Warna selalu disertai teks, ikon, atau pola.
 
-### 3.3 Tipografi (Chunky Geometric Clean)
+### 3.3 Tipografi
 
 | Peran | Font | Pemakaian |
 |---|---|---|
-| Display & KPI | Outfit 600–800 (`tracking: -0.03em` pada judul besar) | Judul halaman, Hero headline, angka KPI besar |
-| UI & Narasi | Plus Jakarta Sans 400–700 (`text-wrap: pretty`) | Isi, label, tombol, deskripsi |
-| Angka & Kode | JetBrains Mono, `tabular-nums` | Tabel, skor CAD, kode peserta `SIM-JT-0412`, SHA-256 |
+| Huruf raksasa | Outfit 800, `clamp(4.5rem, 20.2vw, 21rem)`, spasi −0,045em | Hanya "TB CATCH" di hero |
+| Judul | Outfit 600–700 | Judul halaman dan bagian, 24–37 px |
+| Angka besar | Outfit 800, `tabular-nums` | Fakta hero dan KPI |
+| Isi dan antarmuka | Plus Jakarta Sans 400–700 | Teks, tombol, label |
+| Data | JetBrains Mono | Tabel, skor, kode peserta |
 
-- Skala: 12 / 14 / 16 (dasar) / 20 / 24 / 32 / 48–54 px.
-- Input & `<select>` menggunakan `text-base sm:text-xs` untuk mencegah auto-zoom iOS Safari.
+## 4. Hero
 
-### 3.4 Bentuk, ruang, elevasi
+1. **Huruf raksasa** "TB CATCH" dari tepi ke tepi. Dekoratif (`aria-hidden`); judul sebenarnya adalah `h1` "Angka Sama, Jalan Berbeda".
+2. **Paru di tengah, di depan huruf.** Trakea dan puncak paru hanya menutup bagian bawah huruf, sehingga nama tetap terbaca.
+3. **Satu arah cahaya** dari kiri atas, dengan bayangan di bawah objek.
+4. **Fakta di dua sudut:** Sulawesi Barat dan Maluku Utara. Penemuan dan keberhasilan pengobatan ditulis terpisah karena penyebutnya berbeda. Jangan menulis "87% dari 80%".
+5. **Satu dok kaca** di bawah: mode paru, kendali gerak, dan satu tombol utama.
+6. **Tidak ada kartu, pil, atau lencana** di sekitar judul.
 
-- Radius konsentris: Hero Card `28–36 px`; kartu konten & KPI `20 px`; kotak dalam `12–16 px`; tombol & tab utama `9999 px` (pil); tombol ikon aksi editorial `12 px` (`rounded-xl`).
-- Grid 12 kolom desktop (maks 1280 px), 4 kolom ponsel; jarak dasar 4 px.
-- Elevasi hangat berlapis berbasis *oxblood-rose* (`--shadow-card`, `--shadow-hero`), hover hanya aktif di `@media (hover: hover) and (pointer: fine)`.
+Di ponsel urutannya: huruf dan paru, judul, dua fakta, lalu dok.
 
-### 3.5 Identitas TEMU-TB 2.0
+## 5. Paru 3D
 
-- **Wordmark "TEMU·TB"**: Outfit 800, Deep Oxblood `#3B1B22`. Titik tengah berwarna Warm Wine `#964848` dengan bilah *dual-tone* di bawahnya.
-- **Simbol (`temu-tb-symbol.svg`):** Squircle alabaster berbingkai Oxblood berisi paru-paru geometris (lobus kiri siluet lembut, lobus kanan solid terungkap pancaran rontgen koral-wine) + titik nadi koral `#EB5252` di sudut kanan atas.
-- **Aset Hero 3D (`hero-lungs-3d.webp` / `.png`):** Ilustrasi 3D paru-paru kaca transparan dengan pohon bronkus koral menyala dan stetoskop medis, terpotong alfa bersih (74 KB WebP) melayang menembus tepi kartu Hero.
-- **Akrostik T·E·M·U** (Telusuri, Evaluasi, Mobilisasi, Ukur) sebagai stepper interaktif di Beranda.
-
-### 3.6 Ikonografi & citra
-
-- Ikon: `lucide-react`, garis `1,75–2 px`, mewarisi `currentColor`.
-- Citra rontgen hanya dari TBX11K dalam bingkai radiologi gelap netral (`#141112`) ber-outline `outline-black/10` agar tidak terdistorsi nuansa warna antarmuka, wajib menyertakan atribusi *"TBX11K, CC BY 4.0, Liu dkk. 2020"*.
-- Tidak ada foto pasien nyata; proporsi epidemiologi 4-dari-5 tetap menggunakan siluet netral.
-
-## 4. Komponen kunci
-
-| Komponen | Spesifikasi v2.0 |
+| Hal | Ketentuan |
 |---|---|
-| `Hero Card` | `.hero-blush-card` (`#FDB3B6 → #F4A0A7 → #D1838E`), nested split-pill `#F2E8E2`/`#975356`, floating corner badge `#964042`, 3D lungs pop-out, kartu mikro `ProporsiSiluetMini`, baris aksi asimetris `[↘]` + kapsul Wine CTA |
-| `LabelAsal` | Chip berlatar lembut berkontras ≥ 6,98:1 (`DATA RESMI`, `HASIL HITUNG TIM`, `SIMULASI`, `PROTOTIPE`, `ASUMSI`, `LITERATUR`) + popover sumber & seksi |
-| `PitaSimulasi` & `BannerCadangan` | Palet Warm Ochre `#FBF2E3` / `#7A4610` |
-| `MetricTile` | Kartu `#FFFDFC` berradius `20px`, *warm shadow ring*, angka Deep Oxblood `tabular-nums`, slot wajib `LabelAsal` |
-| `Peta38` | d3-geo SVG di atas laut `#FBF5F2`, choropleth 5-kelas Blush→Oxblood, tab lapisan `radiogroup`, tabel alternatif |
-| `PenampilCAD` | Bingkai gelap `#141112`, slider opasitas Grad-CAM, keputusan Coral-Wine (`RUJUK`) vs Botanical Sage (`TIDAK RUJUK`), disclaimer Deep Plum |
-| `KaskadeBar` & `DaftarTindakLanjut` | Corong 6 warna *Warm Clinical Harmony*, daftar tertunda mobile-first (sentuh ≥ 44 px) |
-| `RingkasanKebijakanPrint` | Cetak 1 halaman A4 bertinta Oxblood `#3B1B22` di atas kertas putih murni |
+| Sumber | [HuBMAP Human Reference Atlas](https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html), organ acuan pria v1.4, CC BY 4.0. Atribusi wajib tampil di Beranda |
+| Bentuk | 5 lobus, trakea, bronkus utama dan lobar, arteri dan vena pulmonalis. Dilarang mengubah proporsi. Penghalusan menggeser permukaan paling jauh 2,9 mm |
+| Tampilan | Spesimen klinis solid dan lembap. Arteri biru dan vena merah mengikuti konvensi atlas |
+| Berkas | `public/3d/paru.glb` (1,9 MB), dibuat ulang dengan `scripts/bangun_paru_glb.py` |
+| Gambar diam | `public/brand/paru-hero.webp`. Tampil sebelum 3D siap, di ponsel, dan di perangkat tanpa akselerasi grafis atau di bawah ±8 fps |
 
-## 5. Pedoman grafik (ECharts)
+**Tiga mode**
 
-1. Satu pesan per grafik; judul berbentuk kalimat temuan.
-2. Tema ECharts `temu` (`src/lib/echarts-tema.ts`) memakai `TEMU_COLORS`: tinta `#3B1B22`, sumbu `#6B484E`, grid `#EFE2DD`, tooltip kartu hangat `#FFFDFC`.
-3. Interval ketidakpastian selalu tampil bila ada. Label `[SIMULASI]` tampil pada keluaran model.
-4. Tooltip memuat nilai, interval, label asal, dan sumber.
-5. Setiap grafik menyediakan `aria-label` dan tombol *"Lihat tabel data (aksesibilitas)"*.
-6. Tidak ada grafik pai; komposisi menggunakan batang bertumpuk atau corong.
+| Mode | Yang terjadi | Keterangan wajib |
+|---|---|---|
+| Anatomi | Tampak depan, bernapas pelan | – |
+| Pindai | Paru berputar, contoh lesi muncul di segmen apikal-posterior kanan | "Ilustrasi, bukan hasil pindai pasien" |
+| 4 dari 5 | Lobus membuka, empat lobus meredup, lobus kanan atas tetap berwarna | "Kiasan visual, bukan ukuran organ" |
 
-## 6. Pola layar per peran
+**Batas akurasi yang harus diakui:** bentuk berasal dari satu orang, bukan rata-rata populasi. Warna dan pola permukaan adalah interpretasi, bukan hasil pindai.
 
-| Peran | Kerangka |
+## 6. Aturan "tanpa ciri templat"
+
+| Hindari | Gantinya |
 |---|---|
-| Beranda | Hero Blush 3D Pop-Out + baris aksi asimetris, 4 KPI, strip "Jalan ke 2030", 3 kartu peran, T·E·M·U stepper, panel "Tentang data" + *split footer bar* |
-| Dinkes | Bilah atas tetap hangat + tab modul pil Oxblood. Petakan (peta 8/12 + panel 4/12), Prioritaskan (caterpillar + funnel + saklar Solo Raya), Jadwalkan (penggeser 4/12 + hasil 8/12), Lapor (rasio 34 prov + alur FHIR terminal Oxblood) |
-| Lapangan | Desktop: 2 kolom. Ponsel: tab bawah hangat `≥ 56px` (Baca · Lacak · Jadwal) |
-| Lab | Navigasi samping + kotak Batasan Jujur Deep Plum permanen (7 tab audit) |
+| Pil atau tulisan kecil di atas judul | Judul langsung |
+| Titik tengah di antara kata | Koma, titik dua, atau baris baru |
+| Latar krem | `canvas` |
+| Semua isi dibungkus kartu | Di Beranda: kolom terbuka dan garis pemisah. Kartu hanya di layar kerja |
+| Tiga atau empat kartu ikon berjajar | Daftar baris atau kolom teks |
+| Nomor 01, 02, 03 sebagai hiasan | Nama langkah saja. Nomor boleh di Lampiran Audit sebagai rujukan |
+| Garis tebal berwarna di kiri kutipan | Garis tipis di atas |
+| Cahaya kabur tanpa sumber | Satu arah cahaya pada objek |
+| Bagian muncul perlahan saat digulir | Tidak ada animasi gulir |
+| Angka tanpa sumber | `LabelAsal` |
 
-## 7. Suara & mikrokopi
+**Pengecualian tetap:** `LabelAsal` (`DATA RESMI`, `HASIL HITUNG TIM`, `SIMULASI`, `PROTOTIPE`, `ASUMSI`, `LITERATUR`) wajib ada di dekat setiap angka. Ini bukti kejujuran data, bukan hiasan.
 
-- Bahasa Indonesia baku tetapi ramah & optimis berbasis bukti; kalimat ≤ 20 kata; angka lebih dulu.
-- Pesan inti hero: *"Bila ditemukan & diobati tepat waktu, TB dapat disembuhkan."*
-- Tetap jujur terhadap batasan: hindari *"AI mendiagnosis"*; gunakan *"AI membantu memilih siapa yang dites TCM"*.
+## 7. Komponen kunci
 
-## 8. Gerak
-
-- Easing kustom `--ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1)`, durasi interaksi `150–240 ms`.
-- Feedback tekan taktil `active:scale-[0.97]` pada tombol dan kartu klikabel.
-- Pernapasan organik sangat halus pada 3D paru Hero (`scale 1 → 1.018`, 5,8 dtk, GPU `transform` only), otomatis mati pada `prefers-reduced-motion: reduce`.
-
-## 9. Aksesibilitas (WCAG 2.2 AA)
-
-- Seluruh pasangan teks ≥ 4,5:1 (mayoritas AAA ≥ 7:1); komponen non-teks & border input ≥ 3:1.
-- Fokus keyboard terlihat (`2px solid #84363C`, offset `2px`) pada semua kontrol.
-- Scroll overlay terisolasi (`overscroll-behavior: contain`).
-- Diverifikasi otomatis dengan `@axe-core/playwright` (`wcag2a`, `wcag2aa`, `wcag22aa`) dan uji nol overflow di viewport `360px`.
-
-## 10. Yang harus dan tidak boleh
-
-| Lakukan | Hindari |
+| Komponen | Ketentuan |
 |---|---|
-| Pakai tinta Deep Oxblood `#3B1B22` di atas permukaan Blush/Cream | Menaruh teks putih langsung di atas pink pastel `#FDB3B6` (gagal kontras) |
-| Pisahkan warna positif (Botanical Sage) dari warna brand/hilang (Rose/Wine) | Memakai warna merah/pink yang sama untuk kasus hilang dan status berhasil |
-| Pertahankan bingkai gelap netral `#141112` pada citra rontgen TBX11K | Memberi tint merah muda pada area tampilan rontgen medis |
-| Tampilkan interval ketidakpastian & label asal di setiap angka | Menyembunyikan batasan model atau memakai data pasien nyata |
+| `HeroCatch` | Lihat bagian 4 |
+| `PemilihTema` | Satu tombol di bilah atas: Sistem, Terang, Gelap |
+| `MetricTile` | `polos` di Beranda (tanpa kartu), berkartu di layar kerja. Slot `LabelAsal` wajib |
+| `LabelAsal` | Chip dan popover berisi sumber, seksi, dan nomor klaim |
+| `Peta38` | SVG d3-geo, semua warna dari token, tabel alternatif tersedia |
+| `PenampilCAD` | Bingkai netral gelap `#141112` di kedua tema agar rontgen tidak terpengaruh warna antarmuka |
+| `EChartBox` | Modul menulis palet terang; `warnaGrafik` menukarnya di tema gelap |
+| `RingkasanKebijakanPrint` | Satu halaman A4, selalu terang |
 
-## 11. Deliverable desain v2.0
+## 8. Grafik
 
-1. Token CSS & utilitas visual: `prototype-tb/src/index.css` & `prototype-tb/index.html`.
-2. Tema ECharts & palet: `prototype-tb/src/lib/echarts-tema.ts` & `src/lib/label.ts`.
-3. Aset brand & 3D hero: `public/brand/hero-lungs-3d.{webp,png}`, `public/brand/temu-tb-{symbol,wordmark}.svg`, `public/favicon.svg`, `public/manifest.json`.
-4. Rombakan penuh seluruh 33+ berkas komponen, modul Dinkes, Lapangan, Lab Audit, dan cetak A4.
-5. Verifikasi penuh: zero legacy hex audit, `npm run build`, Vitest, Playwright E2E + axe-core WCAG 2.2 AA, dan inspeksi visual browser desktop & mobile.
+1. Satu pesan per grafik; judul berupa kalimat temuan.
+2. Interval ketidakpastian selalu tampil bila ada. Keluaran model diberi label `[SIMULASI]`.
+3. Setiap grafik punya `aria-label` dan tabel data.
+4. Tidak ada grafik pai.
+
+## 9. Suara dan mikrokopi
+
+- Bahasa Indonesia baku dan ramah. Kalimat ≤ 20 kata. Angka lebih dulu.
+- Hindari "AI mendiagnosis". Tulis "AI membantu memilih siapa yang dites TCM".
+- Selisih estimasi dan notifikasi bukan jumlah pasti orang yang hilang; sebutkan ketidakpastiannya.
+
+## 10. Gerak
+
+- **Hanya paru yang bergerak:** bernapas (5,8 detik per siklus) dan membuka lobus.
+- Interaksi antarmuka 150–300 ms, tanpa animasi masuk.
+- Tombol jeda selalu tersedia. `prefers-reduced-motion` mematikan napas dan membuat perpindahan mode langsung.
+- 3D berhenti menggambar saat tidak terlihat.
+
+## 11. Aksesibilitas (WCAG 2.2 AA)
+
+- Teks ≥ 4,5:1, komponen non-teks ≥ 3:1, di kedua tema.
+- Putaran paru dapat dilakukan dengan tombol, tidak hanya dengan seret.
+- Titik anatomi berupa tombol berlabel; kanvas disembunyikan dari pembaca layar dan diwakili teks.
+- Fokus terlihat 2 px di semua kontrol.
+- Diuji otomatis dengan axe-core di tema terang dan gelap, serta tanpa gulir horizontal pada 360 px.
+
+## 12. Aset
+
+| Aset | Lokasi |
+|---|---|
+| Token dua tema | `prototype-tb/src/index.css` |
+| Tema dan grafik | `src/lib/tema.ts`, `src/lib/echarts-tema.ts` |
+| Hero dan paru | `src/features/beranda/HeroCatch.tsx`, `src/components/hero-3d/` |
+| Logo | `public/brand/temu-tb-symbol.svg`, `temu-tb-wordmark.svg` (nama berkas lama, isi TB Catch) |
+| Key visual dan sketsa | [`key_visual_paru/`](key_visual_paru/) |

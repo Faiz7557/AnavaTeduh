@@ -1,170 +1,107 @@
-# 01 · PRD — Product Requirements Document TEMU-TB (Demo Lomba + Jalur Pilot)
+# 01 · PRD — Product Requirements Document TEMU-TB v2.0 (Demo Lomba + Jalur Pilot)
 
-> Seri dokumen: **01 PRD** · [02 TRD](02_TRD.md) · [03 Design Brief](03_Design_Brief.md) · [04 App Flow](04_App_Flow.md) · [05 Backend Schema](05_Backend_Schema.md) · [06 Implementation Plan](06_Implementation_Plan.md)
-> Dasar riset: `Knowledge Base/13_UJI_GO_NO_GO_TB.md`, `Knowledge Base/14_KURASI_LANJUTAN_TB.md`, notebook `analysis/03_TB_KASUS_HILANG_EndToEnd.ipynb`.
-> Versi 1.0 · 19 Desember 2026 · Deadline karya KIS ANAVA #21: **6 Januari 2027**.
+> Seri dokumen: [00 Statement of Intent v2](00_STATEMENT_OF_INTENT_V2.md) · **01 PRD v2.0** · [02 TRD](02_TRD.md) · [03 Design Brief](03_Design_Brief.md) · [04 App Flow](04_App_Flow.md) · [05 Backend Schema](05_Backend_Schema.md) · [06 Implementation Plan](06_Implementation_Plan.md)
+> Dasar riset: `Knowledge Base/13_UJI_GO_NO_GO_TB.md`, `Knowledge Base/14_KURASI_LANJUTAN_TB.md`, pemodelan 4 lapisan `analysis/modeling_v2/model1..model4`, `CLAIMS_REGISTER_TB.md` (50 klaim), dan `REPRO_TB_V2.json`.
+> Versi **2.0** · 22 Desember 2026 · Deadline karya KIS ANAVA #21: **6 Januari 2027**.
 
 ---
 
-## 1. Ringkasan produk
+## 1. Ringkasan Produk
 
-**TEMU-TB** adalah dasbor keputusan dan alat lapangan untuk menemukan kasus TB yang hilang. Produk ini menjawab tiga pertanyaan dengan data:
-1. **Di mana** kasus hilang, dan **jenis** kehilangannya apa: belum terdiagnosis atau sudah terdiagnosis tetapi tidak tercatat?
-2. **Ke mana** unit rontgen keliling dikirim agar kasus per rupiah maksimal?
-3. **Siapa** yang harus dites TCM hari ini, dan siapa yang hilang dari rantai tindak lanjut?
-
-Produk ini punya dua wujud yang berbagi satu desain:
+**TEMU-TB v2.0** adalah **Orkestrator Penemuan, Retensi, & Pelaporan TB End-to-End yang CAD-Agnostic dan Terhubung ke Ekosistem SITB/SATUSEHAT**. Produk ini menjawab empat pertanyaan operasional dengan bukti statistik dan pemodelan 4 lapisan:
+1. **Di mana & apa jenis celahnya?** — Memetakan 38 provinsi (termasuk koreksi DOB Papua 2022) ke dalam **6 Segmen Paket Intervensi MATCH (A–F)**, memisahkan celah penemuan (TC), celah pelaporan (DPPM), dan celah retensi pengobatan 6 bulan (TSR).
+2. **Ke mana unit rontgen keliling dikirim agar adil & maksimal?** — Mengoreksi artefak rujukan lintas batas 6 kota surplus Jateng (model gravitasi) lalu mengoptimalkan penjadwalan lewat **MILP Adil v2b** dengan kolam sasaran NNS terbatas (Kontak Serumah, DM/Prolanis, Industri, Komunitas Umum), batas mesin TCM harian, dan lantai ekuitas 7/7 kab tertinggal Bayes (*Price of Fairness* hanya `2,26%`).
+3. **Siapa yang harus dites TCM hari ini tanpa membuat lab jebol?** — Menyediakan orkestrasi triase **CAD-agnostic** (kompatibel dengan **TBScreen.AI UGM**, CAD4TB/qXR, atau standar WHO `AUC 0,90`), dilengkapi gerbang klinis WHO (usia `<15` ke jalur klinis anak, riwayat TB lama ditandai risiko fibrosis), keputusan **3-zona** (hemat 72–82% baca dokter), serta gerbang kualitas/OOD citra di browser (`AUROC 0,9972`) sebelum inferensi ONNX demo.
+4. **Siapa yang berisiko hilang dari rantai OAT 6 bulan, TPT kontak, & pelaporan swasta?** — Memperluas pelacakan hingga **retensi OAT 6 bulan** dengan skor risiko LTFU berbasis Cox PH Weibull (Jateng & simulasi **Papua Pegunungan 3T**), pemicu **TPT 3HP** kontak serumah, serta audit rekonsiliasi **klaim BPJS/OAT vs SITB** untuk fasilitas swasta (DPPM).
 
 | Wujud | Tujuan | Pengguna nyata | Data |
 |---|---|---|---|
-| **Demo lomba** (dibangun sekarang) | Membuktikan bahwa temuan statistik di poster bisa dioperasikan; diakses juri lewat QR | Juri, tim | Agregat resmi (BPS, WHO, SKI, Profil Kesehatan, Portal Data Jateng) + **data individu sintetis berlabel `[SIMULASI]`** + model CAD demo TBX11K `[PROTOTIPE]` |
-| **Pilot** (2027–2028, hanya dirancang) | Operasional di 2 kawasan | Dinkes, puskesmas, radiografer, kader | SITB/SATUSEHAT, rontgen nyata, CAD berizin |
+| **Demo lomba v2** (dibangun sekarang; *single source of truth* untuk Poster A3) | Membuktikan alur orkestrasi end-to-end berbasis 4 lapisan model & 50 klaim terverifikasi; diakses juri lewat QR | Juri, tim | Agregat resmi (BPS 2024–2025, WHO 2024, SKI 2023, Profil Kesehatan, Portal Data Jateng) + keluaran pemodelan v2 + **data individu sintetis `[SIMULASI]`** + model CAD demo TBX11K + validasi eksternal 3 negara `[PROTOTIPE]` |
+| **Pilot** (2027–2028, dirancang) | Operasional lintas Dinkes, Puskesmas, RS/Klinik swasta | Dinkes, puskesmas, radiografer, kader | Bridging SITB/SATUSEHAT/CKG, rontgen nyata, mesin CAD tervalidasi lokal (mis. TBScreen.AI UGM / CAD4TB) |
 
-## 2. Masalah & bukti
+---
 
-| Bukti | Angka | Sumber |
-|---|---|---|
-| Kasus tidak ternotifikasi 2024 | ±241 ribu (66–391 ribu) | WHO + hitung tim (Seksi 2) |
-| Provinsi yang mencapai TC 90% (2025) | 2 dari 38 | BPS |
-| Kasus hilang tidak berasosiasi dengan kemiskinan | ρ(TC, P0) = −0,11; ρ(TC, IPM) = −0,03 | Seksi 6 (ekologis; lihat DAG Seksi 21) |
-| Dua jenis kasus hilang | 8 provinsi celah pelaporan, 22 provinsi celah penemuan | Seksi 16a |
-| Kab/kota tertinggal nyata (bukan noise) | 7 kab Jateng P(TC < 70%) ≥ 0,9 | Seksi 16b |
-| Alokasi menentukan biaya | Rp38 jt → Rp16 jt per kasus (proporsional vs optimal) | Seksi 19 `[SIMULASI]` |
-| Rontgen + CAD paling hemat biaya | ICER ±0,08× PDB/kapita per DALY | Seksi 19 `[SIMULASI]` |
+## 2. Masalah & Bukti Utama (Terkunci 50 Klaim)
 
-## 3. Tujuan & ukuran keberhasilan
-
-### 3.1 Tujuan demo lomba
-
-| ID | Tujuan | Metrik keberhasilan |
-|---|---|---|
-| G1 | Juri memahami "dua jenis kasus hilang" dan "ke mana rontgen dikirim" dalam < 2 menit | Uji 5 pengguna: ≥ 4 dari 5 bisa menyebut 1 provinsi celah pelaporan dan 1 kab prioritas Jateng tanpa bantuan |
-| G2 | Setiap angka di layar bisa dilacak ke register klaim | 100% angka bertanda label asal; tautan ke `CLAIMS_REGISTER_TB.md` |
-| G3 | AI terasa nyata tetapi jujur | Inferensi CAD di browser < 2 detik per citra pada laptop juri; badge `[PROTOTIPE]` selalu tampil |
-| G4 | Demo dapat dibuka dari QR poster | URL publik Vercel; LCP < 2,5 s di 4G; tidak butuh login |
-| G5 | Konsisten dengan poster & notebook | Tidak ada angka yang berbeda dari register klaim (cek otomatis di build) |
-
-### 3.2 Tujuan pilot (dirancang, bukan dibangun)
-
-Mengikuti KPI dokumen 14 §7.3: ≥ 90% peserta abnormal dites TCM, median rontgen → keputusan < 10 menit, biaya per kasus ≤ Rp27 juta, Se CAD lokal ≥ 90% dengan batas bawah Sp ≥ 70%.
-
-### 3.3 Non-tujuan (demo)
-
-- Bukan alat diagnosis klinis, dan tidak menyimpan data pasien nyata.
-- Tidak ada integrasi SITB/SATUSEHAT sungguhan (hanya dirancang di dokumen 05).
-- Tidak ada aplikasi mobile native; Lapangan cukup web responsif.
-- Tidak ada login.
-- Model transmisi dan CEA tidak dijalankan ulang di browser; hasilnya prakomputasi dari notebook.
-
-## 4. Pengguna & peran
-
-Tiga peran ditambah satu beranda. Peran dipilih di beranda tanpa login. URL: `?peran=dinkes|lapangan|lab`.
-
-| Peran | Persona (dok. 14 §5.1) | Pekerjaan utama (JTBD) | Modul |
+| Bukti | Angka | Label | Sumber / Klaim |
 |---|---|---|---|
-| **Dinkes** (pengambil keputusan) | Bu Ratna, pengelola program TB Dinkes | "Saat anggaran ACF terbatas, saya ingin tahu ke mana unit dikirim agar kasus per rupiah maksimal" | Petakan · Prioritaskan · Jadwalkan · Lapor |
-| **Lapangan** (puskesmas, radiografer, kader) | Pak Dodi, Mbak Sari, dr. Fajar, Bu Yuli | "Saat skrining, saya ingin tahu siapa yang harus dites TCM hari ini, dan siapa yang belum kembali" | Baca · Lacak |
-| **Lab Riset & Audit** | Tim/juri/akademisi | "Saya ingin memeriksa apakah angka dan AI di aplikasi ini bisa dipercaya" | Validasi CAD · Register klaim · Parameter · Skenario dampak & CEA · Reproduksibilitas |
+| Kasus tidak ternotifikasi 2024 | ±241 ribu (`66–391 ribu`) | `[HASIL HITUNG TIM]` | WHO + hitung tim (`K-02`) |
+| Provinsi mencapai TC 90% (2025) | `2 dari 38` | `[DATA RESMI]` | BPS 2025 (`K-05`) |
+| Keterpencilan geografis memukul TSR, bukan TC | `rho(TSR) = -0,56` vs `rho(TC) = -0,19` | `[HASIL HITUNG TIM]` | Model 1 v2 (`K-37`) |
+| Paket MATCH 38 prov (koreksi DOB Papua) | `A:7, B:7, C:16, D:5, E:1 (Papua Peg.), F:2` | `[HASIL HITUNG TIM]` | Model 1 v2 (`K-38`) |
+| Transmisi v2 berstruktur risiko (laten 30%) | S1 (CDR 90%) cegah `559 rb` kematian → S2 (+TSR 90%) `753 rb` → S4 (+TPT+risiko) `883 rb` | `[SIMULASI]` | Model 1 v2 (`K-40..K-42`) |
+| Koreksi gravitasi lintas batas Jateng | Kab. Semarang `55,4% → 86,6%`; Kab. Klaten tetap `35,7%` (nyata tertinggal) | `[SIMULASI]` | Model 2 v2 (`K-43`) |
+| MILP Adil v2b vs Proporsional Umum | `2.602` kasus (`Rp7,38 jt/kasus`, **3,90×**), 7/7 kab Bayes, *Price of Fairness* `2,26%`, uplift NNS `1,85×` | `[SIMULASI]` | Model 2 v2 (`K-44..K-46`) |
+| Domain shift & shortcut learning CAD demo | AUC turun `0,998` (TBX11K) → `0,684` (3 negara, `n=576`); border+kecerahan saja `AUC 0,717` | `[PROTOTIPE]` / `[HASIL HITUNG TIM]` | Model 3 v2 (`K-47..K-48`) |
+| Simulator CAD-agnostic lapangan (per 150 org) | WHO `AUC 0,90` → `45,4` tes TCM; `TBScreen.AI UGM` → `32,9` tes; Riwayat TB lama → `114,2` tes | `[SIMULASI]` | Model 3 v2 (`K-49`) |
+| Retensi OAT 6 bln (Cox PH) & TPT 3HP | AUROC `0,71–0,77`; Top-30% tangkap `54–58%` LTFU; Papua TSR `55,1% → 67,5%` (+PMO); `4.175` tuntas 3HP | `[SIMULASI]` | Model 4 v2 (`K-50`) |
 
-## 5. Ruang lingkup fitur
+---
 
-Prioritas: **P0** = wajib demo, **P1** = sebaiknya ada, **P2** = bila waktu cukup, **Pilot** = hanya dirancang.
+## 3. Tujuan & Ukuran Keberhasilan
+
+| ID | Tujuan | Metrik Keberhasilan |
+|---|---|---|
+| G1 | Juri memahami alur hulu-hilir (peta celah MATCH → jadwal adil MILP+NNS → triase CAD-agnostic → lacak OAT 6 bln & TPT → rekonsiliasi DPPM) dalam < 2 menit | Navigasi bersih 2 peran operasional (`Dinkes`, `Lapangan`) + Beranda + 1 halaman Lampiran Audit |
+| G2 | 100% kejujuran & ketertelusuran angka | Setiap angka (termasuk visual 3D) memiliki `LabelAsal` dan lulus `cek_klaim.py` (50 klaim, SHA-256) + tes `label-coverage` |
+| G3 | AI jujur & aman secara klinis | Gerbang OOD menolak citra non-CXR, gerbang klinis WHO memblokir CAD untuk usia `<15`, kalibrasi Platt aktif, simulator TCM memakai profil lapangan `AUC 0,90` / `TBScreen.AI` (bukan TBX11K) |
+| G4 | Siap produksi & aksesibel | `vite build` lulus, Vitest + Playwright E2E + axe-core WCAG 2.2 AA tanpa pelanggaran kritis |
+
+---
+
+## 4. Pengguna & Arsitektur Navigasi (v2.0)
+
+Navigasi utama disederhanakan menjadi **Beranda** + **2 Peran Operasional** + **1 Halaman Lampiran & Audit Data** di tautan header/footer:
+
+| Jalur URL | Peran / Halaman | Modul / Isi |
+|---|---|---|
+| `?peran=beranda` | **Beranda** | Hero 3D Paru-paru (bebas angka keras tak berlabel), 4 KPI nasional + sorotan 4 lapisan v2, CTA 2 peran operasional, Tur 2 menit (opsional) |
+| `?peran=dinkes` | **Dinkes** (Pengambil Keputusan) | **Petakan** (38 prov + 6 Segmen MATCH + DOB Papua fix) · **Prioritaskan** (35 kab Bayes + gravitasi lintas batas + audit overdiagnosis `TC>100%`) · **Jadwalkan** (MILP Adil v2b + NNS target mix + batas TCM + *Price of Fairness*) · **Lapor** (Rekonsiliasi DPPM 30 faskes BPJS/OAT vs SITB + bridging SATUSEHAT) |
+| `?peran=lapangan` | **Lapangan** (Puskesmas, Radiografer, Kader) | **Baca** (CAD-agnostic: profil WHO `0,90` / `TBScreen.AI UGM` / Lansia / Riwayat TB + gerbang klinis WHO + 3-zona + OOD gate browser + ONNX Platt + kirim ke Lacak) · **Lacak** (Kaskade penuh 6 bln + skor risiko LTFU + pemicu TPT 3HP + switcher **Papua Pegunungan 3T `[SIMULASI]`** & 35 kab Jateng) |
+| `?peran=audit` (alias `?peran=lab`) | **Lampiran & Audit Data** (1 Halaman Tunggal) | Konsolidasi seluruh 7 bagian audit dalam 1 halaman berdaftar isi: Validasi Eksternal CAD 3 Negara & Shortcut · Transmisi v2 Berstruktur Risiko · CEA · Kausal Geografi & SAR-ML · Register 50 Klaim · 68 Parameter · Reproduksibilitas `REPRO_TB_V2.json` & Batasan Jujur |
+
+---
+
+## 5. Ruang Lingkup Fitur v2.0
 
 ### 5.1 Beranda
-| ID | Fitur | Prioritas |
-|---|---|---|
-| B-1 | Hero cerita "Yang Tak Terhitung": 241 ribu kasus hilang, 2/38 provinsi, CTA tiga peran | P0 |
-| B-2 | Empat KPI nasional bertanda label (estimasi 2024, notifikasi, TC 2025, kematian) | P0 |
-| B-3 | Kartu tiga peran dengan ringkasan modul | P0 |
-| B-4 | Strip "Jalan ke 2030": laju yang dibutuhkan −25,6%/th vs historis +1,8%/th | P1 |
-| B-5 | Panel "Tentang data": sumber, label, tautan register klaim, QR balik ke poster | P0 |
+- **B-1**: Hero TB Catch sesuai [Design Brief v3.0](03_Design_Brief.md): paru anatomi HuBMAP di depan huruf raksasa, dua fakta provinsi ber-`LabelAsal`, satu dok kontrol. Tema terang atau gelap mengikuti perangkat pengguna.
+- **B-2**: Empat KPI nasional + strip "4 Lapisan Orkestrasi v2" yang menautkan langsung ke modul Dinkes dan Lapangan.
+- **B-3**: CTA utama ke **2 peran operasional (`Dinkes` & `Lapangan`)**, plus tautan sekunder ke **Lampiran & Audit Data** serta dialog **Tentang Data**.
 
 ### 5.2 Peran Dinkes
-| ID | Modul | Fitur | Prioritas |
-|---|---|---|---|
-| D-1 | Petakan | Peta 38 provinsi dengan lapisan yang bisa diganti: porsi hilang 2025 · tipe celah (pelaporan/penemuan/memadai) · tipologi K-Means · LISA (hanya klaster lolos FDR) | P0 |
-| D-2 | Petakan | Panel provinsi: TC 2024–2025, TSR, IPM, P0, tipe celah, rasio diagnosis/notifikasi, PAF DM & rokok, tahun proyeksi capai TC 90% | P0 |
-| D-3 | Petakan | Interval Monte Carlo kasus hilang 2022 (top 20) dengan P(top-5) | P1 |
-| D-4 | Prioritaskan | Daftar 35 kab/kota Jateng: TC mentah vs posterior Bayes (90% CrI), P(TC < 70%), penanda artefak kota (TC > 100%) | P0 |
-| D-5 | Prioritaskan | Funnel plot kab/kota dengan batas 95% dan 99,8% | P1 |
-| D-6 | Prioritaskan | Saklar "baca per kawasan": gabungan Solo Raya | P1 |
-| D-7 | Jadwalkan | Penggeser: jumlah unit (1–8), hari/unit (100–240), kapasitas/hari (80–250), faktor pengayaan ε (3–20) | P0 |
-| D-8 | Jadwalkan | Hasil alokasi *greedy* optimal vs proporsional vs rata: hari-unit per kab, kasus ditemukan, **biaya per kasus** | P0 |
-| D-9 | Jadwalkan | Simpan jadwal ke Supabase (sesi demo) dan tampilkan di Lapangan sebagai "jadwal minggu ini" | P1 |
-| D-10 | Lapor | Peta/diagram rasio diagnosis SKI ÷ notifikasi 34 provinsi + daftar 8 provinsi celah pelaporan | P0 |
-| D-11 | Lapor | Alur *bridging* SIMRS/klinik → SITB (diagram langkah + contoh payload FHIR yang dimock) | P1 |
-| D-12 | Lapor | Daftar fasilitas swasta sintetis dengan status pelaporan (tercatat/belum) di 1 kab demo | P2 |
-| D-13 | Semua | Unduh ringkasan kebijakan 1 halaman (PDF cetak browser) | P2 |
+- **D-1 (Petakan)**: Peta 38 provinsi dengan lapisan **6 Segmen MATCH**, porsi hilang 2025, tipe celah (sudah memperbaiki bug DOB Papua Pegunungan → Segmen E), tipologi, dan LISA FDR. Panel provinsi otomatis menampilkan **Kartu Paket Intervensi MATCH**, status DOB 2022, serta wawasan keterpencilan (`rho TSR -0,56` vs `rho TC -0,19`).
+- **D-2 (Prioritaskan)**: Tabel & funnel plot 35 kab/kota Jateng dengan saklar **Koreksi Lintas Batas (Model Gravitasi 6 Kota Surplus)** & kawasan Solo Raya, menampilkan perubahan nyata (`Kab. Semarang 55,4% → 86,6%`, `Kab. Klaten tetap 35,7%`), indikator **Audit Overdiagnosis Klinis (`TC > 100%`)**, serta tombol langsung mengirim konfigurasi koreksi lintas batas ke `Jadwalkan`.
+- **D-3 (Jadwalkan)**: Pengganti slider abstrak `ε` menjadi **Kontrol Bauran Sasaran NNS Operasional** (*Preset MILP Adil v2b*, *Kontak & DM Intensif*, *Kawasan Industri Permenaker 13/2022*, *Komunitas Umum*), saklar **Lantai Ekuitas 7 Kab Bayes** & **Koreksi Lintas Batas + Batas Lab TCM**, tabel perbandingan 6 strategi (`Proporsional Umum` vs `Greedy v1` vs `MILP v2a/v2b/v2c`), kartu *Price of Fairness (`2,26%`)* dan *Uplift NNS (`1,85×`)*, serta simpan jadwal ke sesi/Lapangan.
+- **D-4 (Lapor)**: Fokus pada celah tersisa pasca-SATUSEHAT/CKG (`8` provinsi celah pelaporan + `343` selisih rekonsiliasi di 30 faskes swasta sintetis). Tabel **Audit Rekonsiliasi BPJS/OAT vs SITB** interaktif (filter prioritas kritis, jenis RS Swasta/Klinik/DPM, status koneksi SATUSEHAT, dan laju rujukan balik Puskesmas).
 
 ### 5.3 Peran Lapangan
-| ID | Modul | Fitur | Prioritas |
-|---|---|---|---|
-| L-1 | Baca | Galeri ±20 citra contoh TBX11K: skor CAD, keputusan rujuk, peta panas (prakomputasi) | P0 |
-| L-2 | Baca | Unggah citra rontgen sendiri → inferensi ONNX **di browser** (citra tidak dikirim ke server) | P0 |
-| L-3 | Baca | Penggeser ambang dengan indikator "kapasitas TCM hari ini" → jumlah rujukan dan perkiraan Se/Sp pada ambang itu (dari kurva ROC validasi) | P0 |
-| L-4 | Baca | Badge tetap: `[PROTOTIPE] Model dilatih pada TBX11K. Bukan alat diagnosis.` | P0 |
-| L-5 | Lacak | Kaskade per kab/kota: disaring → abnormal → dites TCM → TCM+ → mulai OAT (data sintetis Supabase) | P0 |
-| L-6 | Lacak | Daftar peserta tertunda > 7 hari, dengan aksi "catat tindak lanjut" (RPC Supabase) | P0 |
-| L-7 | Lacak | Tampilan kader mobile-first: daftar kunjungan minggu ini | P1 |
-| L-8 | Lacak | Jadwal unit minggu ini (dari D-9) | P1 |
+- **L-1 (Baca — CAD-Agnostic & Gerbang Klinis WHO)**:
+  - Pemilih profil mesin/subgrup lapangan (`Standar WHO AUC 0,90`, `TBScreen.AI UGM AUC 0,929`, `Lansia ≥60`, `Riwayat TB Lama`) untuk simulasi kapasitas TCM harian (`45,4` / `32,9` / `64,7` / `114,2` tes per 150 orang) + simulasi **Triase 3-Zona** (`Rendah` / `Zona Abu-Abu Baca Dokter` / `Langsung TCM`).
+  - **Gerbang Klinis Pra-Triase WHO**: input usia (`<15 th` memblokir penggunaan CAD dan mengarahkan ke jalur klinis/skor TB anak), riwayat TB sebelumnya (memunculkan peringatan positif palsu fibrosis + wajib tinjauan dokter), dan status gejala (menyoroti TB subklinis asimtomatik).
+  - **Gerbang Kualitas & OOD Browser (Canvas 2D)**: mengecek 7 fitur citra (saturasi warna, kontras, rentang dinamis, entropi, simetri bilateral, kepadatan tepi, klip putih) sebelum inferensi ONNX berjalan, mencegah foto non-CXR/buram diproses sembarangan.
+  - **Skor Kalibrasi Platt** ditampilkan bersama skor mentah TBX11K + tombol **"Kirim ke Antrean Lacak"** agar hasil triase langsung mengalir ke tab `Lacak` pada sesi aktif.
+- **L-2 (Lacak — Retensi OAT 6 Bulan, TPT 3HP & Papua 3T)**:
+  - Switcher wilayah mencakup **35 kab/kota Jateng** dan **Papua Pegunungan 3T `[SIMULASI]`** (TC 41%, TSR 56%).
+  - Kaskade penuh 6 tahap: `Disaring → Abnormal → Dites TCM → TCM+ → Mulai OAT → Tuntas OAT 6 Bln` (+ kurva retensi Kaplan–Meier bulanan baseline vs +PMO terarah).
+  - Antrean prioritas lintas 4 status (`Tertunda TCM`, `Tertunda OAT`, `Risiko Putus OAT`, `Kontak Layak TPT`) berperingkat **Skor Risiko LTFU (`Tinggi / Sedang / Rendah`)** berdasarkan 7 prediktor `aHR`, termasuk pasien hasil handoff langsung dari `Baca`.
+  - Panel **Kaskade Investigasi Kontak & TPT 3HP** yang otomatis memisahkan anak `<15 th` (jalur klinis) dan dewasa `≥15 th` (jalur CXR) saat kasus `TCM+` terkonfirmasi.
 
-### 5.4 Peran Lab Riset & Audit
-| ID | Fitur | Prioritas |
-|---|---|---|
-| R-1 | Validasi CAD: ROC + zona TPP, Se/Sp + CI, kalibrasi, *decision curve*, ukuran sampel validasi lokal | P0 |
-| R-2 | Register klaim interaktif (filter per label & seksi) | P0 |
-| R-3 | Tabel parameter literatur (55 baris) dengan sumber | P0 |
-| R-4 | Skenario model transmisi (SQ/S1–S4) vs target 2030 + sapuan CDR | P1 |
-| R-5 | CEA: tabel strategi, CEAC, tornado | P1 |
-| R-6 | DAG kausal + register hipotesis (Holm/FDR) | P1 |
-| R-7 | Unduh JSON audit + sidik SHA-256 data (`REPRO_TB.json`) | P1 |
-| R-8 | "Batasan jujur": daftar hal yang tidak boleh diklaim | P0 |
+### 5.4 Lampiran & Audit Data (1 Halaman Tunggal)
+Mengonsolidasikan seluruh 7 tab Lab lama ditambah temuan v2 dalam satu dokumen web terstruktur dengan navigasi lompat-seksi (anchor TOC):
+1. Validasi Eksternal CAD 3 Negara (`n=576`), *Shortcut Learning* (`AUC 0,717`), Kalibrasi Platt & OOD Gate.
+2. Skenario Transmisi v2 Berstruktur Risiko (SQ/S1–S4 + PSA P5–P95) & Efektivitas Biaya (CEA).
+3. Kausalitas Geografi (`rho TSR -0,56`), SAR-ML 38 Provinsi, & Register 16 Hipotesis (FDR).
+4. Perbandingan Strategi Alokasi MILP v2 & Kurva Survival LTFU 6 Bulan.
+5. Register 50 Klaim interaktif & Tabel 68 Parameter Literatur.
+6. Batasan Jujur (*Tidak Boleh Diklaim v1+v2*) & Unduh Manifes `REPRO_TB_V2.json`.
 
-### 5.5 Jalur pilot (hanya dirancang)
-| ID | Kemampuan pilot | Dokumen |
-|---|---|---|
-| X-1 | Login berbasis peran (Supabase Auth/OIDC Kemenkes), RLS per wilayah | 05 §6 |
-| X-2 | Integrasi FHIR R4 SATUSEHAT + *bridging* SITB | 05 §7, dok. 14 §4.6 |
-| X-3 | Aplikasi lapangan offline-first (PWA) + CAD edge berizin | 02 §8 |
-| X-4 | Registry model + pemantauan *drift* | 02 §8, dok. 14 §4.8 |
-| X-5 | DPIA, *ethical clearance*, audit log | 02 §7 |
+---
 
-## 6. Kebutuhan konten & kejujuran data
+## 6. Kriteria Penerimaan Rilis Demo v2.0
 
-1. Setiap angka memiliki **label asal** yang terlihat: `DATA RESMI` · `HASIL HITUNG TIM` · `SIMULASI` · `PROTOTIPE` · `ASUMSI`.
-2. Data individu **selalu sintetis**: kode peserta acak (mis. `SIM-JT-0412`), tanpa nama, NIK, atau alamat. Setiap layar yang memuatnya menampilkan pita `[SIMULASI]`.
-3. Skor CAD pada data sintetis Lacak dibangkitkan dari ROC binormal **AUC 0,90** (kinerja lapangan literatur), **bukan** AUC 0,998 dari TBX11K.
-4. Daftar "tidak boleh diklaim" dari register klaim ditampilkan di Lab (R-8) dan di "Tentang data" (B-5).
-5. Bahasa: Indonesia. Istilah teknis diberi tooltip penjelasan (mis. TC, TCM, CAD, posterior).
-
-## 7. Kebutuhan non-fungsional (ringkas; rinci di TRD)
-
-| Aspek | Kebutuhan |
-|---|---|
-| Kinerja | LCP < 2,5 s (4G); JS awal < 300 KB gzip; ONNX dimuat malas hanya di Baca |
-| Aksesibilitas | WCAG 2.2 AA: kontras ≥ 4,5:1, navigasi keyboard, peta punya alternatif tabel |
-| Privasi | Unggahan citra diproses lokal; tidak ada PII; anon key Supabase hanya untuk tabel demo |
-| Ketahanan | Bila Supabase tidak terjangkau, Lacak jatuh ke salinan statis (`public/data/lacak_cadangan.json`) |
-| Reproduksibilitas | `npm run export-data` membangun ulang JSON dari notebook; uji paritas algoritma TS vs Python |
-| Perangkat | Desktop 1280+ untuk Dinkes/Lab; 360–414 px untuk Lacak kader |
-
-## 8. Asumsi, ketergantungan, risiko
-
-| Item | Jenis | Mitigasi |
-|---|---|---|
-| Free tier Supabase (500 MB DB, jeda saat tidak aktif 7 hari) | Ketergantungan | Ping terjadwal sebelum penjurian; cadangan statis |
-| Ukuran ONNX (±22 MB FP16) di jaringan juri | Risiko | Unduh malas + indikator progres; galeri prakomputasi tetap jalan tanpa ONNX |
-| Penyalahgunaan RPC tulis anonim | Risiko | Tulis hanya via RPC tervalidasi, batas per sesi, pembersihan otomatis 24 jam (dok. 05 §5) |
-| Angka berubah bila notebook dijalankan ulang | Risiko | JSON diekspor dengan versi dan hash; build gagal bila klaim tidak cocok (TRD §6) |
-| Waktu 18 hari, dibagi dengan desain poster | Risiko | Lingkup P0 dikunci; P1/P2 dipotong lebih dulu (dok. 06) |
-
-## 9. Kriteria penerimaan rilis demo
-
-- [ ] Semua fitur P0 berjalan di URL Vercel publik, tanpa login.
-- [ ] Ketiga peran dapat dibuka langsung dari *deep link* (`?peran=`), dan QR poster mengarah ke beranda.
-- [ ] 0 angka tanpa label asal (cek manual + uji otomatis `label-coverage`).
-- [ ] Uji paritas *greedy* TS = Python (selisih kasus ditemukan < 0,5%).
-- [ ] Paritas ONNX vs PyTorch pada 1.800 citra val: |ΔAUC| ≤ 0,002.
-- [ ] Lighthouse: Performance ≥ 85, Accessibility ≥ 95 untuk beranda.
-- [ ] Supabase: RLS aktif di semua tabel; anon tidak bisa `INSERT/UPDATE/DELETE` langsung.
-- [ ] Demo tetap berfungsi (mode cadangan) saat Supabase dimatikan.
+- [ ] `npm run export-data` (memanggil `cek_klaim.py`) lulus 50 klaim & 68 parameter, `temu_tb.json < 400 KB`, 0 `NaN`/`Inf`.
+- [ ] `npm run build` (`tsc -b && vite build`) exit `0` tanpa error tipe maupun import rusak.
+- [ ] Navigasi utama bersih (Beranda, Dinkes, Lapangan) + Lampiran Audit tunggal di header/footer (`?peran=audit` dan alias `?peran=lab`).
+- [ ] 0 angka tanpa `LabelAsal` (termasuk di `HeroLungs3D`), diverifikasi Vitest (`label-coverage`, `roc`, `alokasi`).
+- [ ] Playwright E2E lulus mencakup alur: Beranda → Dinkes (Papua Pegunungan Segmen E, Prioritaskan gravitasi, Jadwalkan MILP+NNS, Lapor DPPM) → Lapangan (Baca gerbang klinis `<15`, profil `AUC 0,90` ~45 tes TCM, handoff ke Lacak, switcher Papua 3T + TPT 3HP) → Lampiran Audit Data + axe-core WCAG 2.2 AA bersih.
