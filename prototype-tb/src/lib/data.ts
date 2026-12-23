@@ -6,6 +6,9 @@ import type {
   TemuTB,
 } from "@/types/temu";
 
+// Data dan kode dirilis bersama: tanya server dulu agar cache browser lama tidak dipakai kode baru
+const SELALU_CEK: RequestInit = { cache: "no-cache" };
+
 let cacheTemu: TemuTB | null = null;
 let cacheGeo: IndoGeoCollection | null = null;
 let cacheCadMeta: CadMeta | null = null;
@@ -43,7 +46,7 @@ function validateTemuTB(d: unknown): TemuTB {
 
 export async function loadTemuTB(): Promise<TemuTB> {
   if (cacheTemu) return cacheTemu;
-  const res = await fetch("/data/temu_tb.json");
+  const res = await fetch("/data/temu_tb.json", SELALU_CEK);
   if (!res.ok) throw new Error(`Gagal memuat data inti (HTTP ${res.status}).`);
   const parsed = validateTemuTB(await res.json());
   cacheTemu = parsed;
@@ -79,7 +82,7 @@ export async function loadCadSamples(): Promise<CadSampleManifest> {
 
 export async function loadLacakCadangan(): Promise<LacakCadangan> {
   if (cacheCadangan) return cacheCadangan;
-  const res = await fetch("/data/lacak_cadangan.json");
+  const res = await fetch("/data/lacak_cadangan.json", SELALU_CEK);
   if (!res.ok) throw new Error(`Gagal memuat salinan cadangan Lacak (HTTP ${res.status}).`);
   const parsed = (await res.json()) as LacakCadangan;
   cacheCadangan = parsed;

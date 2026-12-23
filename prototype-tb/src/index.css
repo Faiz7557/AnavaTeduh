@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Laptop dengan jendela pendek (mis. 1366x768 dikurangi bilah browser) */
+@custom-variant pendek (@media (min-width: 64rem) and (max-height: 780px));
+
 /* TB Catch, Design Brief v3.0. Satu sumber warna untuk dua tema:
    terang (S3 putih) dan gelap (S1 oxblood). Tema mengikuti perangkat,
    kecuali pengguna memilih sendiri lewat atribut data-tema di <html>. */
@@ -151,13 +154,18 @@
   background: radial-gradient(60% 70% at 50% 42%, var(--hero-tengah) 0%, var(--hero-tepi) 58%, var(--canvas) 100%);
 }
 .hero-raksasa {
-  font: 800 clamp(4.5rem, 20.2vw, 21rem) / 0.8 var(--font-display);
+  font: 800 min(clamp(4.5rem, 20.2vw, 21rem), var(--raksasa-maks, 100vw)) / 0.8 var(--font-display);
   letter-spacing: -0.045em;
   white-space: nowrap;
   color: transparent;
   background: linear-gradient(180deg, var(--huruf-raksasa-1), var(--huruf-raksasa-2));
   background-clip: text;
   -webkit-background-clip: text;
+}
+@media (min-width: 64rem) and (max-height: 780px) {
+  .hero-raksasa {
+    --raksasa-maks: 44svh;
+  }
 }
 .hero-bayangan {
   background: radial-gradient(50% 50% at 50% 50%, var(--bayang-paru), transparent);

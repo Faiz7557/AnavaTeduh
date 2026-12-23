@@ -23,13 +23,13 @@ const MODE: { id: LungVisualMode; nama: string; ket: string }[] = [
 function Fakta({ provinsi, tc, tsr, kanan }: { provinsi: string; tc: number; tsr: number; kanan?: boolean }) {
   return (
     <div data-angka="true" className={kanan ? "text-right" : ""}>
-      <h2 className="text-lg font-semibold sm:text-xl">{provinsi}</h2>
-      <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-5xl">{tsr}%</p>
-      <p className="mt-2 text-sm text-ink-soft">keberhasilan pengobatan</p>
-      <p className="mt-1 text-sm text-ink-soft">
+      <h2 className="text-lg font-semibold sm:text-xl pendek:text-base">{provinsi}</h2>
+      <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-5xl pendek:text-4xl">{tsr}%</p>
+      <p className="mt-2 text-sm text-ink-soft pendek:mt-1 pendek:text-[13px]">keberhasilan pengobatan</p>
+      <p className="mt-1 text-sm text-ink-soft pendek:mt-0 pendek:text-[13px]">
         <strong className="font-semibold text-ink">{tc}%</strong> penemuan TB
       </p>
-      <LabelAsal className="mt-2" label="DATA RESMI" sumber="BPS 2025. Dua indikator ini memakai penyebut berbeda." seksi="BC03" compact />
+      <LabelAsal className="mt-2 pendek:mt-1" label="DATA RESMI" sumber="BPS 2025. Dua indikator ini memakai penyebut berbeda." seksi="BC03" compact />
     </div>
   );
 }
@@ -108,8 +108,8 @@ export function HeroCatch({ onSelectPeran }: { onSelectPeran: (peran: PeranId, m
 
   return (
     <section aria-label="Ringkasan TB Catch" className="hero-panggung relative left-1/2 -mt-6 w-screen -translate-x-1/2 overflow-hidden">
-      <div className="relative mx-auto flex max-w-[1520px] flex-col px-4 pb-7 sm:px-10 lg:block lg:h-[clamp(620px,calc(100svh-61px),880px)] lg:pb-0">
-        <p aria-hidden="true" className="hero-raksasa pointer-events-none absolute inset-x-0 top-[9vw] select-none text-center sm:top-[6vw] lg:top-[min(4.4vw,62px)]">
+      <div className="relative mx-auto flex max-w-[1520px] flex-col px-4 pb-7 sm:px-10 lg:block lg:h-[clamp(520px,calc(100svh-61px),880px)] lg:pb-0">
+        <p aria-hidden="true" className="hero-raksasa pointer-events-none absolute inset-x-0 top-[9vw] select-none text-center sm:top-[6vw] lg:top-[min(4.4vw,62px)] pendek:top-7">
           TB CATCH
         </p>
 
@@ -118,19 +118,19 @@ export function HeroCatch({ onSelectPeran }: { onSelectPeran: (peran: PeranId, m
           <HeroLungs3D {...{ mode, interaktif, jeda, gerakMinim, putaran }} onGagal={gagal} onSelectPeran={onSelectPeran} />
         </div>
 
-        <div className="relative mt-4 max-w-[330px] lg:pointer-events-none lg:absolute lg:left-10 lg:top-[40%] lg:mt-0 xl:top-[46%] lg:max-w-[215px] xl:max-w-[320px]">
-          <h1 className="text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-[2rem] xl:text-[2.3rem]">Angka Sama, Jalan Berbeda</h1>
-          <p aria-live="polite" className="mt-3 text-sm leading-relaxed text-ink-soft">
+        <div className="relative mt-4 max-w-[330px] lg:pointer-events-none lg:absolute lg:left-10 lg:bottom-[228px] lg:mt-0 lg:max-w-[215px] xl:max-w-[320px] pendek:bottom-[166px]">
+          <h1 className="text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-[2rem] xl:text-[2.3rem] pendek:text-[1.6rem]">Angka Sama, Jalan Berbeda</h1>
+          <p aria-live="polite" className="mt-3 text-sm leading-relaxed text-ink-soft pendek:mt-1.5 pendek:text-[13px] pendek:leading-snug">
             {ket || "Dua provinsi menemukan TB pada angka yang sama. Hasil pengobatannya terpaut 12 poin persentase."}
           </p>
         </div>
 
-        <div className="relative order-2 mt-7 flex justify-between gap-6 lg:absolute lg:inset-x-10 lg:bottom-9 lg:mt-0">
+        <div className="relative order-2 mt-7 flex justify-between gap-6 lg:absolute lg:inset-x-10 lg:bottom-9 lg:mt-0 pendek:bottom-5">
           <Fakta provinsi={kontras.a} tc={kontras.tc_a} tsr={kontras.tsr_a} />
           <Fakta kanan provinsi={kontras.b} tc={kontras.tc_b} tsr={kontras.tsr_b} />
         </div>
 
-        <div className="hero-dok relative z-20 order-1 mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-[28px] p-1.5 lg:absolute lg:bottom-6 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:flex-nowrap lg:rounded-full">
+        <div className="hero-dok relative z-20 order-1 mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-[28px] p-1.5 lg:absolute lg:bottom-6 pendek:bottom-4 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:flex-nowrap lg:rounded-full">
           {kendali}
           <button
             type="button"
