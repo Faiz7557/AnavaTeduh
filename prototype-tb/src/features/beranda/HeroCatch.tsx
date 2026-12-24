@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Pause, Play, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
-import data from "@/lib/tb-catch.json";
+import analisis from "@/lib/analisis-catch.json";
+import { fmtInt } from "@/lib/label";
 import { dukungWebGL2, HeroLungs3D } from "@/components/hero-3d/HeroLungs3D";
 import type { LungVisualMode } from "@/components/hero-3d/types";
 import { LabelAsal } from "@/components/label-asal";
@@ -20,16 +21,13 @@ const MODE: { id: LungVisualMode; nama: string; ket: string }[] = [
   },
 ];
 
-function Fakta({ provinsi, tc, tsr, kanan }: { provinsi: string; tc: number; tsr: number; kanan?: boolean }) {
+function Fakta({ nilai, nama, ket, sumber, kanan }: { nilai: string; nama: string; ket: string; sumber: string; kanan?: boolean }) {
   return (
     <div data-angka="true" className={kanan ? "text-right" : ""}>
-      <h2 className="text-lg font-semibold sm:text-xl pendek:text-base">{provinsi}</h2>
-      <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-5xl pendek:text-4xl">{tsr}%</p>
-      <p className="mt-2 text-sm text-ink-soft pendek:mt-1 pendek:text-[13px]">keberhasilan pengobatan</p>
-      <p className="mt-1 text-sm text-ink-soft pendek:mt-0 pendek:text-[13px]">
-        <strong className="font-semibold text-ink">{tc}%</strong> penemuan TB
-      </p>
-      <LabelAsal className="mt-2 pendek:mt-1" label="DATA RESMI" sumber="BPS 2025. Dua indikator ini memakai penyebut berbeda." seksi="BC03" compact />
+      <h2 className="text-lg font-semibold sm:text-xl pendek:text-base">{nama}</h2>
+      <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-5xl pendek:text-4xl">{nilai}</p>
+      <p className="mt-2 max-w-[26ch] text-sm text-ink-soft pendek:mt-1 pendek:text-[13px]">{ket}</p>
+      <LabelAsal className="mt-2 pendek:mt-1" label="SIMULASI" sumber={sumber} compact />
     </div>
   );
 }
@@ -37,7 +35,6 @@ function Fakta({ provinsi, tc, tsr, kanan }: { provinsi: string; tc: number; tsr
 const TOMBOL_IKON = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink hover:bg-fill sm:size-10";
 
 export function HeroCatch({ onSelectPeran }: { onSelectPeran: (peran: PeranId, modul?: string) => void }) {
-  const { kontras } = data;
   const [mode, setMode] = useState<LungVisualMode>("anatomi");
   const [bisa3D, setBisa3D] = useState(false);
   const [interaktif, setInteraktif] = useState(false);
@@ -119,22 +116,22 @@ export function HeroCatch({ onSelectPeran }: { onSelectPeran: (peran: PeranId, m
         </div>
 
         <div className="relative mt-4 max-w-[330px] lg:pointer-events-none lg:absolute lg:left-10 lg:bottom-[228px] lg:mt-0 lg:max-w-[215px] xl:max-w-[320px] pendek:bottom-[166px]">
-          <h1 className="text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-[2rem] xl:text-[2.3rem] pendek:text-[1.6rem]">Angka Sama, Jalan Berbeda</h1>
+          <h1 className="text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.02em] lg:text-[1.5rem] xl:text-[1.85rem] pendek:text-[1.35rem]">Platform Cerdas untuk Mencocokkan, Mencari, dan Mengawal Kasus TB yang Hilang</h1>
           <p aria-live="polite" className="mt-3 text-sm leading-relaxed text-ink-soft pendek:mt-1.5 pendek:text-[13px] pendek:leading-snug">
-            {ket || "Dua provinsi menemukan TB pada angka yang sama. Hasil pengobatannya terpaut 12 poin persentase."}
+            {ket || "Separuh yang hilang sebenarnya sudah pernah bertemu dokter."}
           </p>
         </div>
 
         <div className="relative order-2 mt-7 flex justify-between gap-6 lg:absolute lg:inset-x-10 lg:bottom-9 lg:mt-0 pendek:bottom-5">
-          <Fakta provinsi={kontras.a} tc={kontras.tc_a} tsr={kontras.tsr_a} />
-          <Fakta kanan provinsi={kontras.b} tc={kontras.tc_b} tsr={kontras.tsr_b} />
+          <Fakta nama="Rapikan laporan RS" nilai={`±${fmtInt(analisis.rs_ribu)} ribu`} ket="kasus per tahun kembali tercatat" sumber="Skenario laporan RS setara puskesmas, Studi Inventori TBC 2023. Cakupan +4,1 poin (2,6–5,6)." />
+          <Fakta kanan nama="Atur jadwal mobil rontgen" nilai="1,8 kali" ket="temuan di Jawa Tengah, anggaran sama" sumber="Optimasi MILP, 120 skenario, rentang 1,7–2,3 kali. Tujuh kabupaten prioritas dijamin 35 hari." />
         </div>
 
         <div className="hero-dok relative z-20 order-1 mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-[28px] p-1.5 lg:absolute lg:bottom-6 pendek:bottom-4 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:flex-nowrap lg:rounded-full">
           {kendali}
           <button
             type="button"
-            onClick={() => onSelectPeran("dinkes", "petakan")}
+            onClick={() => onSelectPeran("dinkes", "cocokkan")}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-on-fill hover:bg-primary-hover active:scale-[0.98]"
           >
             Mulai sebagai Dinkes

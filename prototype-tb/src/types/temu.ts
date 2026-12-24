@@ -740,7 +740,7 @@ export interface IndoGeoCollection {
 }
 
 export type PeranId = "beranda" | "dinkes" | "lapangan" | "audit";
-export type DinkesModul = "petakan" | "prioritaskan" | "jadwalkan" | "lapor";
+export type DinkesModul = "petakan" | "cocokkan" | "prioritaskan" | "jadwalkan";
 export type LapanganModul = "baca" | "lacak";
-export type AuditSeksi = "validasi" | "skenario" | "cea" | "kausal" | "milp_ltfu" | "klaim" | "parameter" | "unduh";
-export type PetaLapisan = "match" | "hilang" | "celah" | "tipologi" | "lisa";
+export type AuditSeksi = "validasi" | "skenario" | "cea" | "kausal" | "milp_ltfu" | "klaim" | "parameter" | "unduh" | "swasta" | "segmen";
+export type PetaLapisan = "wajah" | "match" | "hilang" | "celah" | "tipologi" | "lisa";

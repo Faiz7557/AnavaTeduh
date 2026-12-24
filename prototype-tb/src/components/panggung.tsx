@@ -5,8 +5,8 @@ import type { Label } from "@/types/temu";
 
 /** Lebar kata dalam em (Outfit 800, spasi -0,045em), diukur sekali agar ukuran huruf dihitung CSS tanpa kedipan. */
 const LEBAR_KATA: Record<string, number> = {
-  "4 DARI 5": 3.64, "80%": 1.8, "2030": 2.31, DINKES: 3.45, LAPANGAN: 5.24, PETAKAN: 4.39, PRIORITASKAN: 6.87,
-  JADWALKAN: 6.01, LAPOR: 3.17, BACA: 2.58, LACAK: 3.15, AUDIT: 2.92,
+  "80%": 1.8, "2030": 2.31, DINKES: 3.45, LAPANGAN: 5.24, PETAKAN: 4.39, PRIORITASKAN: 6.87,
+  JADWALKAN: 6.01, COCOKKAN: 5.47, "73 DARI 100": 5.15, BACA: 2.58, LACAK: 3.15, AUDIT: 2.92,
 };
 
 /** Kata raksasa. Dekoratif: judul sebenarnya selalu ada di h1/h2. */

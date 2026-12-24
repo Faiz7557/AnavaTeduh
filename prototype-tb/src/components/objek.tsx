@@ -1,21 +1,20 @@
 /** Piktogram untuk panggung dan pita. Semua warna dari token, jadi ikut tema. */
 
-export function Siluet() {
+/** Seratus orang: tercatat, belum terdiagnosis, dan tak dilaporkan. Warna didampingi bentuk garis. */
+export function SeratusOrang({ belum, tak }: { belum: number; tak: number }) {
+  const ada = 100 - belum - tak;
   return (
-    <svg viewBox="0 0 760 330" role="img" aria-label="Empat siluet penuh dan satu siluet putus-putus">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <g
-          key={i}
-          transform={`translate(${i * 152 + 14} 2) scale(3.05)`}
-          fill={i < 4 ? "var(--ink-strong)" : "var(--canvas)"}
-          stroke={i < 4 ? "var(--canvas)" : "var(--wine-ink)"}
-          strokeWidth="1.7"
-          strokeDasharray={i < 4 ? undefined : "4 3"}
-        >
-          <circle cx="20" cy="18" r="13" />
-          <path d="M0 104C0 62 6 36 20 36s20 26 20 68Z" />
-        </g>
-      ))}
+    <svg viewBox="0 0 1000 330" role="img" aria-label={`${ada} orang tercatat, ${belum} belum terdiagnosis, ${tak} tak dilaporkan`}>
+      {Array.from({ length: 100 }, (_, i) => {
+        const jenis = i < ada ? 0 : i < ada + belum ? 1 : 2;
+        const isi = ["var(--ink-strong)", "var(--coral)", "var(--ochre)"][jenis];
+        return (
+          <g key={i} transform={`translate(${Math.floor(i / 5) * 50 + 7} ${(i % 5) * 65 + 4})`} fill={jenis === 1 ? "var(--canvas)" : isi} stroke={jenis === 1 ? isi : "var(--canvas)"} strokeWidth={jenis === 1 ? 3 : 2}>
+            <circle cx="18" cy="12" r="10" />
+            <path d="M2 56V42Q2 26 18 26T34 42V56Z" />
+          </g>
+        );
+      })}
     </svg>
   );
 }

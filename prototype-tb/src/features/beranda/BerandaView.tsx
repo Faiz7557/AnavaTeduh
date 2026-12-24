@@ -6,7 +6,7 @@ import { jalurTarget, opsiJalan } from "./grafik";
 import { AngkaBerlabel } from "@/components/label-asal";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
-import { Siluet } from "@/components/objek";
+import { SeratusOrang } from "@/components/objek";
 import { Panggung, Raksasa } from "@/components/panggung";
 import { fmtDec, fmtInt } from "@/lib/label";
 import type { PeranId, TemuTB } from "@/types/temu";
@@ -23,42 +23,18 @@ interface BerandaViewProps {
 }
 
 const CATCH_STEPS = [
-  {
-    judul: "Telusuri",
-    sub: "6 Segmen MATCH (38 Prov)",
-    desc: "Uji dugaan celah penemuan, celah pelaporan DPPM, kawasan industri, hingga dua celah ekstrem 3T Papua Pegunungan (koreksi DOB 2022).",
-    peran: "dinkes" as PeranId,
-    modul: "petakan",
-  },
-  {
-    judul: "Evaluasi",
-    sub: "Bayes & Lintas Batas",
-    desc: "Periksa apakah rujukan lintas daerah mengubah prioritas layanan dalam simulasi Jawa Tengah.",
-    peran: "dinkes" as PeranId,
-    modul: "prioritaskan",
-  },
-  {
-    judul: "Mobilisasi",
-    sub: "MILP Adil + CAD-Agnostic",
-    desc: "Uji jadwal mobil rontgen dengan mempertimbangkan kelompok sasaran, akses kabupaten prioritas dan kapasitas tes.",
-    peran: "dinkes" as PeranId,
-    modul: "jadwalkan",
-  },
-  {
-    judul: "Tuntaskan",
-    sub: "Retensi 6 Bln, TPT & DPPM",
-    desc: "Pantau risiko putus obat LTFU (Jateng & Papua 3T), picu TPT 3HP kontak serumah, dan rekonsiliasi klaim BPJS/OAT vs SITB swasta.",
-    peran: "lapangan" as PeranId,
-    modul: "lacak",
-  },
+  { judul: "Petakan", sub: "Empat wajah, 38 provinsi", desc: "Kenali wajah tiap provinsi dan langkah pertama yang disarankan.", peran: "dinkes" as PeranId, modul: "petakan" },
+  { judul: "Cocokkan", sub: "Untuk yang sudah didiagnosis, tetapi belum tercatat", desc: "Sandingkan catatan rumah sakit, klinik, dan lab dengan SITB. Minta faskes melaporkan yang tertinggal.", peran: "dinkes" as PeranId, modul: "cocokkan" },
+  { judul: "Cari", sub: "Untuk yang belum pernah diperiksa", desc: "Kirim mobil rontgen ke warga berisiko, dengan jatah minimum untuk kabupaten tertinggal.", peran: "dinkes" as PeranId, modul: "jadwalkan" },
+  { judul: "Kawal", sub: "Sampai obat terakhir", desc: "Tunjuk pendamping, pantau enam bulan pengobatan, dan periksa kontak serumah.", peran: "lapangan" as PeranId, modul: "lacak" },
 ];
 
 const PERAN: { kata: string; judul: string; ket: string; modul: string; tombol: string; peran: PeranId; tujuan: string }[] = [
   {
     kata: "DINKES",
     judul: "Pengambil keputusan",
-    ket: "Di mana celah penemuan, retensi, dan pelaporan swasta terjadi, dan ke mana unit rontgen keliling harus dikirim agar adil serta efisien?",
-    modul: "Petakan, Prioritaskan, Jadwalkan, Lapor",
+    ket: "Siapa yang sudah didiagnosis tetapi belum tercatat, dan ke mana mobil rontgen harus dikirim?",
+    modul: "Petakan, Cocokkan, Prioritaskan, Jadwalkan",
     tombol: "Masuk ke Dinkes",
     peran: "dinkes",
     tujuan: "petakan",
@@ -101,12 +77,13 @@ export function BerandaView({
 
       <Panggung
         id="proporsi-heading"
-        kata="4 DARI 5"
-        objek={<Siluet />}
-        judul="Notifikasi setara 4 dari 5 estimasi kasus"
-        ket="Siluet putus-putus menandai selisihnya, termasuk ketidakpastian estimasi."
-        kiri={{ nama: "Ternotifikasi 2024", nilai: fmtInt(kpi.notifikasi_2024.v), ket: "kasus tercatat resmi", label: kpi.notifikasi_2024.label, sumber: kpi.notifikasi_2024.sumber, seksi: kpi.notifikasi_2024.seksi, klaimId: kpi.notifikasi_2024.klaim_id }}
-        kanan={{ nama: "Estimasi 2024", nilai: fmtInt(kpi.estimasi_2024.v), ket: `rentang ${fmtInt(kpi.estimasi_2024.lo ?? 0)} sampai ${fmtInt(kpi.estimasi_2024.hi ?? 0)}`, label: kpi.estimasi_2024.label, sumber: kpi.estimasi_2024.sumber, seksi: kpi.estimasi_2024.seksi, klaimId: kpi.estimasi_2024.klaim_id }}
+        kata="73 DARI 100"
+        objek={<SeratusOrang belum={14} tak={13} />}
+        judul="Yang hilang lewat dua lubang"
+        ket="Dari 100 orang yang sakit TB, 73 tercatat. Sekitar separuh dari yang hilang sudah pernah bertemu dokter."
+        kiri={{ nama: "Belum terdiagnosis", nilai: "14 orang", ket: "belum pernah diperiksa. Rentang 7–20", label: "DATA RESMI", sumber: "Studi Inventori TBC 2023–2024, Kemenkes: 13,8% (7,2–20,3%)" }}
+        kanan={{ nama: "Tak dilaporkan", nilai: "13 orang", ket: "sudah didiagnosis, tidak tercatat", label: "HASIL HITUNG TIM", sumber: "Studi Inventori TBC 2023–2024: 15,6% dari kasus terdeteksi (13,4–18,2%), dikalikan 86,2% agar penyebutnya sama" }}
+        dok={<Button size="lg" onClick={() => onSelectPeran("dinkes", "cocokkan")}><span>Buka meja Cocokkan</span><ArrowRight className="size-4" aria-hidden="true" /></Button>}
       />
 
       {/* B-2: angka nasional yang belum tampil di panggung */}
@@ -124,7 +101,7 @@ export function BerandaView({
             judul="Selisih estimasi dan notifikasi 2024"
             nilai={fmtInt(kpi.celah_2024.v)}
             rentang={`${fmtInt(kpi.celah_2024.lo ?? 0)} – ${fmtInt(kpi.celah_2024.hi ?? 0)}`}
-            keterangan="Bukan jumlah pasti orang yang hilang. Akumulasi 2015–2024 sekitar 3.797.628 (K-05)."
+            keterangan={`Tercatat ${fmtInt(kpi.notifikasi_2024.v)} dari estimasi ${fmtInt(kpi.estimasi_2024.v)}. Data rutin WHO, tahunnya berbeda dari Studi Inventori 2023.`}
             label={kpi.celah_2024.label}
             sumber={kpi.celah_2024.sumber}
             seksi={kpi.celah_2024.seksi}
@@ -277,7 +254,7 @@ export function BerandaView({
               <span>Lampiran Ilmiah, Audit Data &amp; Batasan Jujur</span>
             </h2>
             <p className="max-w-3xl text-xs leading-relaxed text-ink-soft">
-              Seluruh angka terkunci di{" "}
+              Angka fitur Cocokkan dan empat wajah berasal dari Studi Inventori TBC 2023 dan analisis poster. Angka lain terkunci di{" "}
               <code className="font-mono text-ink">CLAIMS_REGISTER_TB.md</code> ({data.klaim.length} klaim &amp;{" "}
               {data.parameter.length} parameter terverifikasi otomatis). Validasi eksternal 3 negara (n=576), bukti{" "}
               <em>shortcut learning</em>, model transmisi v2, CEA, korelasi geografis, dan manifes{" "}

@@ -1,23 +1,27 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   ArrowLeft,
   BookOpen,
+  Building2,
   Coins,
   Download,
   GitBranch,
   HeartPulse,
   ListChecks,
+  Map,
   ShieldAlert,
   TrendingDown,
 } from "lucide-react";
 import { EChartBox } from "@/components/echart-box";
 import { AngkaBerlabel, LabelAsal } from "@/components/label-asal";
+import { Peta38 } from "@/components/peta-38";
 import { KisiTitik } from "@/components/objek";
 import { KepalaPita } from "@/components/panggung";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LaporModule } from "@/features/dinkes/lapor/LaporModule";
 import { CeaTab } from "@/features/lab/cea/CeaTab";
 import { KausalTab } from "@/features/lab/kausal/KausalTab";
 import { KlaimTab } from "@/features/lab/klaim/KlaimTab";
@@ -26,7 +30,8 @@ import { UnduhAuditTab } from "@/features/lab/unduh/UnduhAuditTab";
 import { ValidasiCadTab } from "@/features/lab/validasi/ValidasiCadTab";
 import { TEMU_COLORS } from "@/lib/echarts-tema";
 import { fmtDec, fmtInt } from "@/lib/label";
-import type { AuditSeksi, PeranId, TemuTB } from "@/types/temu";
+import { loadIndoGeo } from "@/lib/data";
+import type { AuditSeksi, IndoGeoCollection, PeranId, PetaLapisan, TemuTB } from "@/types/temu";
 
 interface LampiranAuditViewProps {
   data: TemuTB;
@@ -43,6 +48,8 @@ const TOC_ITEMS: { id: AuditSeksi; label: string; icon: typeof Activity }[] = [
   { id: "klaim", label: "6. Register Klaim", icon: ListChecks },
   { id: "parameter", label: "7. Parameter Literatur", icon: BookOpen },
   { id: "unduh", label: "8. Reproduksibilitas", icon: Download },
+  { id: "swasta", label: "9. Audit Faskes Swasta & FHIR", icon: Building2 },
+  { id: "segmen", label: "10. Segmentasi Lama", icon: Map },
 ];
 
 export default function LampiranAuditView({
@@ -51,6 +58,14 @@ export default function LampiranAuditView({
   onBackOperasional,
 }: LampiranAuditViewProps) {
   const mv2 = data.modeling_v2;
+  const [geo, setGeo] = useState<IndoGeoCollection | null>(null);
+  const [lapisan, setLapisan] = useState<PetaLapisan>("match");
+  const [prov, setProv] = useState("Papua Pegunungan");
+  useEffect(() => {
+    let hidup = true;
+    loadIndoGeo().then((g) => hidup && setGeo(g)).catch(() => undefined);
+    return () => { hidup = false; };
+  }, []);
 
   useEffect(() => {
     if (!initialSeksi || initialSeksi === "validasi") return;
@@ -507,6 +522,18 @@ export default function LampiranAuditView({
           8. Reproduksibilitas &amp; Unduh Berkas Audit
         </h2>
         <UnduhAuditTab data={data} />
+      </section>
+
+      <section id="audit-swasta" aria-labelledby="audit-swasta-judul" className="scroll-mt-24 space-y-4">
+        <h2 id="audit-swasta-judul" className="font-display text-xl font-bold text-ink">9. Audit faskes swasta dan contoh FHIR</h2>
+        <p className="max-w-[75ch] text-sm text-ink-soft">Versi awal modul Lapor. Alur kerja utamanya sekarang ada di Dinkes, Cocokkan, yang mencakup rumah sakit dan puskesmas.</p>
+        <LaporModule data={data} />
+      </section>
+
+      <section id="audit-segmen" aria-labelledby="audit-segmen-judul" className="scroll-mt-24 space-y-4">
+        <h2 id="audit-segmen-judul" className="font-display text-xl font-bold text-ink">10. Segmentasi lama: enam segmen, tipologi, dan LISA penemuan</h2>
+        <p className="max-w-[75ch] text-sm text-ink-soft">Disimpan untuk jejak analisis. Peta utama kini memakai empat wajah, karena klasternya lebih tegas (siluet 0,41) dan label "Kaya Tapi Hilang" tidak bertahan saat diuji ulang.</p>
+        {geo ? <Peta38 provinsi={data.provinsi} geojson={geo} lapisan={lapisan} tersedia={["match", "tipologi", "lisa"]} selectedProv={prov} onChangeLapisan={setLapisan} onSelectProv={setProv} /> : null}
       </section>
     </div>
   );

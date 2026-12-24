@@ -1,0 +1,528 @@
+{
+ "nasional": {
+  "u": 13.8,
+  "u_lo": 7.2,
+  "u_hi": 20.3,
+  "r": 15.6,
+  "r_lo": 13.4,
+  "r_hi": 18.2,
+  "tercatat": 72.8,
+  "tak_lapor": 13.4,
+  "tak_diagnosis": 13.8,
+  "porsi_lapor": 49,
+  "porsi_lapor_ci": [
+   37.2,
+   66.8
+  ],
+  "kasus_ribu": 1082
+ },
+ "faskes": [
+  {
+   "jenis": "Rumah sakit",
+   "ur": 16.9,
+   "catatan": 52399,
+   "porsi": 58.4
+  },
+  {
+   "jenis": "Puskesmas",
+   "ur": 8.1,
+   "catatan": 41291,
+   "porsi": 22.1
+  },
+  {
+   "jenis": "Klinik",
+   "ur": 27.6,
+   "catatan": 4635,
+   "porsi": 8.4
+  },
+  {
+   "jenis": "Dokter praktik mandiri",
+   "ur": 77.2,
+   "catatan": 1210,
+   "porsi": 6.2
+  },
+  {
+   "jenis": "Laboratorium",
+   "ur": 54.8,
+   "catatan": 1262,
+   "porsi": 4.6
+  },
+  {
+   "jenis": "Balai paru",
+   "ur": 9.2,
+   "catatan": 530,
+   "porsi": 0.3
+  }
+ ],
+ "tangga": [
+  72.8,
+  76.8,
+  78.9,
+  90.2
+ ],
+ "rs_ribu": 44.3,
+ "rs_ci": [
+  2.6,
+  5.6
+ ],
+ "kabkota": [
+  {
+   "nama": "Kota Medan",
+   "bocor": 8.9,
+   "lo": 8.2,
+   "hi": 9.8,
+   "klinis": 50.8,
+   "kasus": 6662,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Simalungun",
+   "bocor": 9.2,
+   "lo": 7.3,
+   "hi": 11.6,
+   "klinis": 36.1,
+   "kasus": 1367,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Bulukumba",
+   "bocor": 9.5,
+   "lo": 6.5,
+   "hi": 13.8,
+   "klinis": 27.5,
+   "kasus": 545,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Nganjuk",
+   "bocor": 9.6,
+   "lo": 7.3,
+   "hi": 12.5,
+   "klinis": 42.9,
+   "kasus": 999,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kota Tarakan",
+   "bocor": 9.7,
+   "lo": 6.7,
+   "hi": 13.8,
+   "klinis": 36.7,
+   "kasus": 556,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kediri",
+   "bocor": 11.1,
+   "lo": 9.1,
+   "hi": 13.4,
+   "klinis": 43.3,
+   "kasus": 1497,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kebumen",
+   "bocor": 12.1,
+   "lo": 10.1,
+   "hi": 14.4,
+   "klinis": 53.5,
+   "kasus": 2173,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Buton Selatan",
+   "bocor": 12.5,
+   "lo": 5.7,
+   "hi": 25.2,
+   "klinis": 30.7,
+   "kasus": 115,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Bogor",
+   "bocor": 12.8,
+   "lo": 12.1,
+   "hi": 13.4,
+   "klinis": 51.7,
+   "kasus": 13224,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Sabu Raijua",
+   "bocor": 12.9,
+   "lo": 4.9,
+   "hi": 29.8,
+   "klinis": 33.3,
+   "kasus": 75,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kota Jakarta Utara",
+   "bocor": 13.4,
+   "lo": 12.4,
+   "hi": 14.5,
+   "klinis": 49.8,
+   "kasus": 5745,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Tangerang",
+   "bocor": 14.0,
+   "lo": 13.0,
+   "hi": 15.1,
+   "klinis": 50.6,
+   "kasus": 8004,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Gresik",
+   "bocor": 14.4,
+   "lo": 12.7,
+   "hi": 16.4,
+   "klinis": 43.2,
+   "kasus": 2590,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Pasuruan",
+   "bocor": 14.4,
+   "lo": 12.6,
+   "hi": 16.5,
+   "klinis": 40.0,
+   "kasus": 2321,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kota Palembang",
+   "bocor": 14.5,
+   "lo": 13.1,
+   "hi": 16.0,
+   "klinis": 44.8,
+   "kasus": 4083,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Deli Serdang",
+   "bocor": 14.8,
+   "lo": 13.4,
+   "hi": 16.3,
+   "klinis": 41.7,
+   "kasus": 3233,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kota Semarang",
+   "bocor": 15.1,
+   "lo": 13.7,
+   "hi": 16.5,
+   "klinis": 65.0,
+   "kasus": 4966,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kota Padang",
+   "bocor": 15.5,
+   "lo": 13.7,
+   "hi": 17.4,
+   "klinis": 54.8,
+   "kasus": 2720,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Sidoarjo",
+   "bocor": 15.5,
+   "lo": 14.1,
+   "hi": 17.1,
+   "klinis": 50.3,
+   "kasus": 4233,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Kota Makassar",
+   "bocor": 15.9,
+   "lo": 14.5,
+   "hi": 17.3,
+   "klinis": 45.2,
+   "kasus": 4539,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Pekalongan",
+   "bocor": 19.3,
+   "lo": 16.8,
+   "hi": 22.1,
+   "klinis": 40.7,
+   "kasus": 1317,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Bandung",
+   "bocor": 19.6,
+   "lo": 18.5,
+   "hi": 20.7,
+   "klinis": 69.2,
+   "kasus": 8040,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Subang",
+   "bocor": 19.9,
+   "lo": 18.3,
+   "hi": 21.6,
+   "klinis": 65.5,
+   "kasus": 3292,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Bekasi",
+   "bocor": 20.6,
+   "lo": 19.5,
+   "hi": 21.8,
+   "klinis": 67.4,
+   "kasus": 8895,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Tulang Bawang",
+   "bocor": 21.7,
+   "lo": 18.0,
+   "hi": 26.0,
+   "klinis": 42.6,
+   "kasus": 591,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Seluma",
+   "bocor": 27.1,
+   "lo": 18.0,
+   "hi": 38.7,
+   "klinis": 51.6,
+   "kasus": 159,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Cianjur",
+   "bocor": 29.0,
+   "lo": 27.6,
+   "hi": 30.4,
+   "klinis": 72.2,
+   "kasus": 5006,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Tanjung Jabung Timur",
+   "bocor": 32.1,
+   "lo": 25.2,
+   "hi": 39.8,
+   "klinis": 37.9,
+   "kasus": 233,
+   "jabar_banten": false
+  },
+  {
+   "nama": "Pandeglang",
+   "bocor": 33.9,
+   "lo": 31.7,
+   "hi": 36.2,
+   "klinis": 59.3,
+   "kasus": 3019,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Kota Banjar",
+   "bocor": 35.6,
+   "lo": 31.9,
+   "hi": 39.6,
+   "klinis": 76.8,
+   "kasus": 975,
+   "jabar_banten": true
+  },
+  {
+   "nama": "Barito Selatan",
+   "bocor": 38.0,
+   "lo": 30.8,
+   "hi": 45.8,
+   "klinis": 35.3,
+   "kasus": 153,
+   "jabar_banten": false
+  }
+ ],
+ "kurva": [
+  [
+   26,
+   9.0
+  ],
+  [
+   29,
+   9.8
+  ],
+  [
+   32,
+   10.7
+  ],
+  [
+   35,
+   11.7
+  ],
+  [
+   38,
+   12.7
+  ],
+  [
+   41,
+   13.8
+  ],
+  [
+   44,
+   15.0
+  ],
+  [
+   47,
+   16.3
+  ],
+  [
+   50,
+   17.6
+  ],
+  [
+   53,
+   19.1
+  ],
+  [
+   56,
+   20.6
+  ],
+  [
+   59,
+   22.2
+  ],
+  [
+   62,
+   23.9
+  ],
+  [
+   65,
+   25.7
+  ],
+  [
+   68,
+   27.6
+  ],
+  [
+   71,
+   29.5
+  ],
+  [
+   74,
+   31.6
+  ],
+  [
+   77,
+   33.7
+  ]
+ ],
+ "skor": {
+  "r2": 0.5,
+  "r2_silang": 0.36,
+  "odds": 1.5,
+  "odds_lo": 1.28,
+  "odds_hi": 1.76,
+  "siluet": 0.41,
+  "ari": 0.86,
+  "moran_tsr": 0.3,
+  "moran_bocor": -0.01
+ },
+ "kantong": [
+  "Papua Barat",
+  "Papua",
+  "Papua Selatan",
+  "Papua Tengah"
+ ],
+ "klaster": [
+  {
+   "id": 2,
+   "nama": "Belum terjaring",
+   "n": 20,
+   "langkah": "Cari",
+   "alasan": "Kirim skrining lebih dulu. Penemuannya paling rendah di antara klaster besar.",
+   "tc": 63.0,
+   "tsr": 85.8,
+   "kepadatan": 103.2,
+   "anggota": [
+    "Aceh",
+    "Bengkulu",
+    "Gorontalo",
+    "Jambi",
+    "Kalimantan Barat",
+    "Kalimantan Timur",
+    "Kepulauan Bangka Belitung",
+    "Kepulauan Riau",
+    "Lampung",
+    "Maluku",
+    "Nusa Tenggara Barat",
+    "Nusa Tenggara Timur",
+    "Riau",
+    "Sulawesi Barat",
+    "Sulawesi Selatan",
+    "Sulawesi Tenggara",
+    "Sulawesi Utara",
+    "Sumatera Barat",
+    "Sumatera Selatan",
+    "Sumatera Utara"
+   ]
+  },
+  {
+   "id": 0,
+   "nama": "Terjaring, belum sembuh",
+   "n": 10,
+   "langkah": "Kawal",
+   "alasan": "Kasus sudah banyak ditemukan, tetapi pengobatannya sering tidak tuntas. Dahulukan pendampingan.",
+   "tc": 77.8,
+   "tsr": 77.2,
+   "kepadatan": 17.5,
+   "anggota": [
+    "Kalimantan Selatan",
+    "Kalimantan Tengah",
+    "Kalimantan Utara",
+    "Maluku Utara",
+    "Papua",
+    "Papua Barat",
+    "Papua Barat Daya",
+    "Papua Selatan",
+    "Papua Tengah",
+    "Sulawesi Tengah"
+   ]
+  },
+  {
+   "id": 1,
+   "nama": "Jaring paling rapat",
+   "n": 7,
+   "langkah": "Cocokkan",
+   "alasan": "Penemuan sudah tinggi, tetapi laporannya masih bisa bocor. Mulai dari pencocokan catatan.",
+   "tc": 83.5,
+   "tsr": 86.0,
+   "kepadatan": 1188.0,
+   "anggota": [
+    "Bali",
+    "Banten",
+    "DI Yogyakarta",
+    "DKI Jakarta",
+    "Jawa Barat",
+    "Jawa Tengah",
+    "Jawa Timur"
+   ]
+  },
+  {
+   "id": 3,
+   "nama": "Dua kali tertinggal",
+   "n": 1,
+   "langkah": "Cari dan Kawal",
+   "alasan": "Penemuan dan pengobatan sama-sama tertinggal. Keduanya harus berjalan bersama.",
+   "tc": 34.0,
+   "tsr": 50.0,
+   "kepadatan": 27.4,
+   "anggota": [
+    "Papua Pegunungan"
+   ]
+  }
+ ]
+}

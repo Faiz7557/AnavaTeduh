@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { Layers, Map as MapIcon, Table } from "lucide-react";
+import analisis from "@/lib/analisis-catch.json";
 import { LabelAsal } from "@/components/label-asal";
 import { cn } from "@/lib/utils";
 import type { IndoGeoCollection, PetaLapisan, ProvinsiTB, SegmenMatchKode } from "@/types/temu";
@@ -50,6 +51,11 @@ export const MATCH_SEGMENT_COLORS: Record<SegmenMatchKode, { color: string; shor
   F: { color: "var(--sage)", short: "F: Memadai, Audit Klinis & Efisiensi (2)" },
 };
 
+export const WAJAH = analisis.klaster.map((k, i) => ({ ...k, warna: ["var(--wajah-1)", "var(--plum)", "var(--sage)", "var(--coral)"][i] }));
+const WAJAH_PROV = new Map(WAJAH.flatMap((w) => w.anggota.map((p) => [p, w] as const)));
+export const wajahDari = (provinsi: string) => WAJAH_PROV.get(provinsi)!;
+const KANTONG = new Set(analisis.kantong);
+
 export function colorHilang(pct: number): string {
   if (pct <= 10) return "var(--hilang-1)";
   if (pct <= 20) return "var(--hilang-2)";
@@ -82,6 +88,12 @@ function colorLisaFdr(p: ProvinsiTB): string {
 }
 
 const LAYERS: { id: PetaLapisan; label: string; badge: "DATA RESMI" | "HASIL HITUNG TIM"; deskripsi: string }[] = [
+  {
+    id: "wajah",
+    label: "Empat wajah",
+    badge: "HASIL HITUNG TIM",
+    deskripsi: "Provinsi dikelompokkan menurut penemuan, kesembuhan, dan kepadatan. Garis tebal menandai kantong pengobatan rendah yang saling bertetangga (LISA, lolos FDR).",
+  },
   {
     id: "match",
     label: "6 Segmen MATCH",
@@ -122,6 +134,8 @@ export interface Peta38Props {
   geojson: IndoGeoCollection;
   lapisan: PetaLapisan;
   selectedProv: string;
+  /** Lapisan yang boleh dipilih. */
+  tersedia?: PetaLapisan[];
   onChangeLapisan: (l: PetaLapisan) => void;
   onSelectProv: (name: string) => void;
 }
@@ -131,6 +145,7 @@ export function Peta38({
   geojson,
   lapisan,
   selectedProv,
+  tersedia = ["wajah", "hilang", "celah"],
   onChangeLapisan,
   onSelectProv,
 }: Peta38Props) {
@@ -158,6 +173,7 @@ export function Peta38({
 
   const getFill = (p: ProvinsiTB | undefined): string => {
     if (!p) return "var(--fill)";
+    if (lapisan === "wajah") return wajahDari(p.provinsi).warna;
     if (lapisan === "match") return MATCH_SEGMENT_COLORS[p.segmen_match]?.color ?? "var(--ink-soft)";
     if (lapisan === "hilang") return colorHilang(p.hilang_pct_2025);
     if (lapisan === "celah") return colorCelah(p);
@@ -190,7 +206,7 @@ export function Peta38({
             const isHovered = name === hoveredProv;
             const d = pathGen(feat as unknown as GeoPermissibleObjects) ?? "";
             const ariaDesc = p
-              ? `${name}: TC 2025 ${p.tc_2025}%, TSR ${p.tsr_2025}%, Segmen ${p.segmen_match} (${p.segmen_nama})`
+              ? `${name}: TC 2025 ${p.tc_2025}%, TSR ${p.tsr_2025}%, ${wajahDari(name).nama}`
               : name;
 
             return (
@@ -219,6 +235,11 @@ export function Peta38({
               />
             );
           })}
+          {lapisan === "wajah"
+            ? fixedGeojson.features.filter((f) => KANTONG.has(f.properties.provinsi)).map((f) => (
+                <path key={`k-${f.properties.provinsi}`} d={pathGen(f as unknown as GeoPermissibleObjects) ?? ""} fill="none" stroke="var(--ink)" strokeWidth={1.6} pointerEvents="none" />
+              ))
+            : null}
         </g>
       </svg>
 
@@ -235,7 +256,9 @@ export function Peta38({
             </span>
           </div>
           <span className="text-[11px] font-medium text-ink-soft">
-            {lapisan === "match"
+            {lapisan === "wajah"
+              ? `${wajahDari(previewProv.provinsi).nama}: ${wajahDari(previewProv.provinsi).langkah}`
+              : lapisan === "match"
               ? `Segmen ${previewProv.segmen_match}: ${previewProv.segmen_nama}`
               : lapisan === "celah"
                 ? (previewProv.tipe_celah ?? "Tidak tersedia")
@@ -253,7 +276,14 @@ export function Peta38({
       ) : null}
 
       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1 text-[11px] text-ink-soft">
-        {lapisan === "match" ? (
+        {lapisan === "wajah" ? (
+          WAJAH.map((w) => (
+            <span key={w.id} className="inline-flex items-center gap-1">
+              <span className="inline-block size-3 rounded-xs border border-ink/20" style={{ background: w.warna }} />
+              {w.nama} ({w.n})
+            </span>
+          ))
+        ) : lapisan === "match" ? (
           <>
             <span className="font-semibold text-ink">Segmen MATCH:</span>
             {(Object.keys(MATCH_SEGMENT_COLORS) as SegmenMatchKode[]).map((k) => (
@@ -331,7 +361,7 @@ export function Peta38({
         <thead className="sticky top-0 bg-fill text-ink">
           <tr>
             <th className="px-3 py-2 font-semibold">Provinsi</th>
-            <th className="px-2 py-2 font-semibold">Segmen</th>
+            <th className="px-2 py-2 font-semibold">Wajah</th>
             <th className="px-2 py-2 font-semibold">TC 2025</th>
             <th className="px-2 py-2 font-semibold">TSR</th>
             <th className="px-2 py-2 font-semibold">Tipe celah</th>
@@ -357,7 +387,7 @@ export function Peta38({
                 )}
               >
                 <td className="px-3 py-2 text-ink">{p.provinsi}</td>
-                <td className="px-2 py-2 font-mono font-bold text-wine-ink">{p.segmen_match}</td>
+                <td className="px-2 py-2 text-ink">{wajahDari(p.provinsi).nama}</td>
                 <td className="px-2 py-2 font-mono tabular-nums text-ink">{p.tc_2025}%</td>
                 <td className="px-2 py-2 font-mono tabular-nums text-ink">{p.tsr_2025}%</td>
                 <td className="px-2 py-2 text-[11px] text-ink-soft">
@@ -379,7 +409,7 @@ export function Peta38({
           aria-label="Lapisan peta 38 provinsi"
           className="inline-flex flex-wrap items-center gap-1 rounded-2xl bg-fill p-1 ring-1 ring-ink/10"
         >
-          {LAYERS.map((l) => {
+          {LAYERS.filter((l) => tersedia.includes(l.id)).map((l) => {
             const active = lapisan === l.id;
             return (
               <button
@@ -403,8 +433,8 @@ export function Peta38({
         <div className="flex items-center gap-2">
           <LabelAsal
             label={activeLayerMeta.badge}
-            sumber="BPS 2025, SKI 2023, Model 1 v2"
-            seksi={lapisan === "match" ? "Model 1 v2" : lapisan === "celah" ? "Seksi 16a" : "Seksi 3 & 8"}
+            sumber={lapisan === "wajah" ? "K-Means 38 provinsi, BPS 2024–2025. Siluet 0,41, stabilitas ARI 0,86" : "BPS 2025, SKI 2023, Model 1 v2"}
+            seksi={lapisan === "wajah" ? undefined : lapisan === "match" ? "Model 1 v2" : lapisan === "celah" ? "Seksi 16a" : "Seksi 3 & 8"}
             compact
           />
           <button

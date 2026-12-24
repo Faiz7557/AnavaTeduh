@@ -1,3 +1,4 @@
+import type { Keputusan } from "@/lib/cocokkan";
 import type { AuditSeksi, DinkesModul, HandoffBacaItem, LapanganModul, PeranId, PetaLapisan } from "@/types/temu";
 
 const KEY_SESSION = "temu_tb_session_id";
@@ -48,11 +49,11 @@ export function resetSessionId(): string {
 export function loadSavedLayer(): PetaLapisan {
   try {
     const v = window.localStorage.getItem(KEY_LAYER);
-    if (v === "match" || v === "hilang" || v === "celah" || v === "tipologi" || v === "lisa") return v;
+    if (v === "wajah" || v === "hilang" || v === "celah") return v;
   } catch {
     // ignore
   }
-  return "match";
+  return "wajah";
 }
 
 export function saveLayerPref(lapisan: PetaLapisan): void {
@@ -144,6 +145,27 @@ export function removeBacaHandoff(pesertaId: string): HandoffBacaItem[] {
   return next;
 }
 
+function bacaJson<T>(key: string, kosong: T): T {
+  try {
+    return (JSON.parse(window.localStorage.getItem(key) ?? "null") as T) ?? kosong;
+  } catch {
+    return kosong;
+  }
+}
+function tulisJson(key: string, v: unknown): void {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    // ignore
+  }
+}
+const KEY_COCOKKAN = "tb_catch_cocokkan_v1";
+const KEY_DAMPINGI = "tb_catch_dampingi_v1";
+export const loadKeputusan = () => bacaJson<Record<string, Keputusan>>(KEY_COCOKKAN, {});
+export const saveKeputusan = (v: Record<string, Keputusan>) => tulisJson(KEY_COCOKKAN, v);
+export const loadDampingi = () => bacaJson<string[]>(KEY_DAMPINGI, []);
+export const saveDampingi = (v: string[]) => tulisJson(KEY_DAMPINGI, v);
+
 export interface RouteState {
   peran: PeranId;
   modul: string;
@@ -157,7 +179,7 @@ export interface RouteState {
 }
 
 const VALID_PERAN = new Set<PeranId>(["beranda", "dinkes", "lapangan", "audit"]);
-const VALID_DINKES = new Set<DinkesModul>(["petakan", "prioritaskan", "jadwalkan", "lapor"]);
+const VALID_DINKES = new Set<DinkesModul>(["petakan", "cocokkan", "prioritaskan", "jadwalkan"]);
 const VALID_LAPANGAN = new Set<LapanganModul>(["baca", "lacak"]);
 const VALID_AUDIT = new Set<AuditSeksi>([
   "validasi",
@@ -168,8 +190,10 @@ const VALID_AUDIT = new Set<AuditSeksi>([
   "klaim",
   "parameter",
   "unduh",
+  "swasta",
+  "segmen",
 ]);
-const VALID_LAPISAN = new Set<PetaLapisan>(["match", "hilang", "celah", "tipologi", "lisa"]);
+const VALID_LAPISAN = new Set<PetaLapisan>(["wajah", "hilang", "celah"]);
 
 export function defaultModulFor(peran: PeranId): string {
   if (peran === "dinkes") return "petakan";
@@ -197,6 +221,7 @@ export function parseRouteFromSearch(search: string): RouteState {
   const rawModul = sp.get("modul") ?? "";
   let modul = defaultModulFor(peran);
   if (peran === "dinkes" && VALID_DINKES.has(rawModul as DinkesModul)) modul = rawModul;
+  if (peran === "dinkes" && rawModul === "lapor") modul = "cocokkan"; // tautan lama
   if (peran === "lapangan" && VALID_LAPANGAN.has(rawModul as LapanganModul)) modul = rawModul;
   if (peran === "audit" && VALID_AUDIT.has(rawModul as AuditSeksi)) modul = rawModul;
 
@@ -224,7 +249,7 @@ export function buildSearchFromRoute(state: RouteState): string {
     if (state.modul) sp.set("modul", state.modul);
   }
   if (state.peran === "dinkes" && state.modul === "petakan") {
-    if (state.lapisan && state.lapisan !== "match") sp.set("lapisan", state.lapisan);
+    if (state.lapisan && state.lapisan !== "wajah") sp.set("lapisan", state.lapisan);
     if (state.prov) sp.set("prov", state.prov);
   }
   if (state.kab && (state.modul === "prioritaskan" || state.modul === "lacak")) {

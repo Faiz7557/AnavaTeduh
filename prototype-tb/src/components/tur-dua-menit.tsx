@@ -2,74 +2,24 @@ import { ArrowLeft, ArrowRight, Compass, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { RouteState } from "@/lib/sesi";
 
+type Tokoh = "darto-0" | "darto-1" | "rina-0" | "rina-1";
+
 export interface TourStep {
   judul: string;
   peranLabel: string;
-  durasi: string;
   narasi: string;
+  tokoh: Tokoh[];
   targetRoute: Partial<RouteState>;
 }
 
 export const TOUR_STEPS: TourStep[] = [
-  {
-    judul: "1. Angka Sama, Jalan Berbeda (Beranda)",
-    peranLabel: "Beranda",
-    durasi: "15 detik",
-    narasi:
-      "Sulawesi Barat dan Maluku Utara sama-sama mencatat penemuan TB 80% pada 2025. Keberhasilan pengobatannya berbeda 12 poin persentase. Bandingkan kebutuhan kedua daerah bersama TB Catch.",
-    targetRoute: { peran: "beranda", modul: "" },
-  },
-  {
-    judul: "2. Paket 6 Segmen MATCH & Koreksi Papua (Petakan)",
-    peranLabel: "Dinkes, Petakan",
-    durasi: "25 detik",
-    narasi:
-      "Peta 38 provinsi memisahkan 6 paket intervensi MATCH (A–F). Papua Pegunungan (DOB 2022, TC 41%, TSR 56%) kini masuk Segmen E (Dua Celah Ekstrem 3T), dan keterpencilan berkorelasi lebih kuat dengan TSR (ρ = −0,56) daripada TC (ρ = −0,19).",
-    targetRoute: {
-      peran: "dinkes",
-      modul: "petakan",
-      lapisan: "match",
-      prov: "Papua Pegunungan",
-    },
-  },
-  {
-    judul: "3. MILP Adil v2b: Lintas Batas + NNS + Batas TCM (Jadwalkan)",
-    peranLabel: "Dinkes, Jadwalkan",
-    durasi: "25 detik",
-    narasi:
-      "Simulasi Jawa Tengah memberi setiap kabupaten prioritas sedikitnya 35 hari layanan. Dengan batas atas 140 hari, perkiraan temuan mencapai 2.602 kasus, dibanding 1.408 bila hanya menyasar masyarakat umum.",
-    targetRoute: {
-      peran: "dinkes",
-      modul: "jadwalkan",
-      u: 4,
-      h: 220,
-      c: 150,
-    },
-  },
-  {
-    judul: "4. Triase CAD-Agnostic & Gerbang Klinis WHO (Baca)",
-    peranLabel: "Lapangan, Baca",
-    durasi: "25 detik",
-    narasi:
-      "Simulator TCM memakai kurva lapangan realistis (WHO AUC 0,90 ≈ 45 tes/150 org; TBScreen.AI UGM ≈ 33 tes/150), disertai gerbang usia ≥15 tahun, peringatan fibrosis riwayat TB lama, triase 3-zona, dan cek kualitas OOD di browser.",
-    targetRoute: { peran: "lapangan", modul: "baca" },
-  },
-  {
-    judul: "5. Retensi OAT 6 Bulan, TPT 3HP & Papua 3T (Lacak)",
-    peranLabel: "Lapangan, Lacak",
-    durasi: "20 detik",
-    narasi:
-      "Lacak memperluas kaskade hingga tuntas OAT 6 bulan dengan skor risiko LTFU berbasis Cox PH, pemicu TPT 3HP kontak serumah, serta simulasi kawasan 3T Papua Pegunungan.",
-    targetRoute: { peran: "lapangan", modul: "lacak", kab: "9700" },
-  },
-  {
-    judul: "6. Lampiran & Audit Data Terbuka (50 Klaim)",
-    peranLabel: "Lampiran & Audit",
-    durasi: "10 detik",
-    narasi:
-      "Satu halaman audit lengkap memuat validasi eksternal CAD 3 negara (AUC turun 0,998→0,684), bukti shortcut learning, model transmisi v2 berstruktur risiko (laten 30%), 50 klaim, 68 parameter, dan REPRO_TB_V2.json.",
-    targetRoute: { peran: "audit", modul: "validasi" },
-  },
+  { judul: "Dua orang, dua cara hilang", peranLabel: "Beranda", tokoh: ["darto-0", "rina-0"], narasi: "Pak Darto batuk tiga minggu dan belum sempat periksa. Bu Rina sudah didiagnosis TB, tetapi kliniknya tidak pernah melapor. Ikuti keduanya sampai tercatat.", targetRoute: { peran: "beranda", modul: "" } },
+  { judul: "Kenali wajah daerahnya", peranLabel: "Dinkes, Petakan", tokoh: ["rina-0"], narasi: "Bu Rina tinggal di Pandeglang, Banten. Provinsinya termasuk jaring paling rapat, tetapi laporannya masih bocor. Langkah pertamanya: Cocokkan.", targetRoute: { peran: "dinkes", modul: "petakan", lapisan: "wajah", prov: "Banten" } },
+  { judul: "Temukan nama Bu Rina", peranLabel: "Dinkes, Cocokkan", tokoh: ["rina-0"], narasi: "Catatannya ada di urutan pertama, dan tidak ada di SITB. Tekan Minta faskes melapor. Lalu buka Menunggu faskes dan simulasikan laporannya masuk.", targetRoute: { peran: "dinkes", modul: "cocokkan" } },
+  { judul: "Datangi Pak Darto", peranLabel: "Dinkes, Jadwalkan", tokoh: ["darto-0"], narasi: "Pak Darto tidak punya catatan untuk dicocokkan. Ia harus dicari. Jadwal ini mengirim mobil rontgen ke warga berisiko, dan tiap kabupaten prioritas dijamin 35 hari.", targetRoute: { peran: "dinkes", modul: "jadwalkan", u: 4, h: 220, c: 150 } },
+  { judul: "Pastikan dengan tes", peranLabel: "Lapangan, Baca", tokoh: ["darto-0"], narasi: "AI memilah foto rontgen Pak Darto, lalu petugas menentukan siapa yang dites. AI tidak mendiagnosis, dan di sini hanya prototipe.", targetRoute: { peran: "lapangan", modul: "baca" } },
+  { judul: "Kawal sampai obat terakhir", peranLabel: "Lapangan, Lacak", tokoh: ["darto-1", "rina-1"], narasi: "Keduanya kini tercatat dan punya pendamping selama enam bulan. Setiap angka adalah seseorang.", targetRoute: { peran: "lapangan", modul: "lacak" } },
+  { judul: "Periksa sendiri angkanya", peranLabel: "Lampiran & Audit", tokoh: [], narasi: "Semua angka punya sumber dan label. Pak Darto dan Bu Rina adalah tokoh rekaan, dan seluruh data pasien di aplikasi ini fiktif.", targetRoute: { peran: "audit", modul: "validasi" } },
 ];
 
 interface TurDuaMenitProps {
@@ -99,7 +49,7 @@ export function TurDuaMenit({ stepIndex, onSelectStep, onClose }: TurDuaMenitPro
           </span>
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-wine-ink">
-              Tur 2 Menit, {step.peranLabel}, {step.durasi}
+              Tur 2 Menit, {step.peranLabel}
             </p>
             <h4 className="font-display text-sm font-bold text-ink">{step.judul}</h4>
           </div>
@@ -114,7 +64,12 @@ export function TurDuaMenit({ stepIndex, onSelectStep, onClose }: TurDuaMenitPro
         </button>
       </div>
 
-      <p className="mt-2.5 text-xs leading-relaxed text-ink-strong">{step.narasi}</p>
+      <div className="mt-3 flex items-end gap-3">
+        {step.tokoh.map((k) => (
+          <img key={k} src={`/brand/tokoh-${k}.svg`} alt={k.startsWith("darto") ? "Pak Darto" : "Bu Rina"} width={64} height={76} className="shrink-0" />
+        ))}
+        <p className="text-[13px] leading-relaxed text-ink-strong">{step.narasi}</p>
+      </div>
 
       <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
         {TOUR_STEPS.map((_, idx) => (

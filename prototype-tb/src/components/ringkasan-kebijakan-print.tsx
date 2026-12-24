@@ -1,4 +1,5 @@
 import { fmtDec, fmtInt, fmtRpJuta } from "@/lib/label";
+import analisis from "@/lib/analisis-catch.json";
 import { hitungAlokasiV2 } from "@/lib/alokasi";
 import type { TemuTB } from "@/types/temu";
 
@@ -21,7 +22,6 @@ export function RingkasanKebijakanPrint({ data }: { data: TemuTB }) {
   const perKasusV2b = alok.kasus_terpilih > 0 ? totalBiaya / alok.kasus_terpilih : 0;
   const perKasusProp = alok.kasus_prop_umum > 0 ? totalBiaya / alok.kasus_prop_umum : 0;
   const top6Kab = [...alok.per_kab].sort((a, b) => b.hari - a.hari).slice(0, 6);
-  const celahPelaporan = data.triangulasi.filter((t) => t.tipe_celah.startsWith("Celah pelaporan"));
 
   return (
     <div className="print-only hidden p-4 text-[#3B1B22]">
@@ -31,7 +31,7 @@ export function RingkasanKebijakanPrint({ data }: { data: TemuTB }) {
             Ringkasan Kebijakan 1 Halaman, TB Catch v{data.meta.versi}, KIS ANAVA #21 UGM
           </p>
           <h1 className="mt-1 font-display text-xl font-bold text-[#3B1B22]">
-            Orkestrator Penemuan, Retensi OAT 6 Bulan &amp; Pelaporan TB (CAD-Agnostic)
+            Platform Cerdas untuk Mencocokkan, Mencari, dan Mengawal Kasus TB yang Hilang
           </h1>
         </div>
         <div className="text-right font-mono text-[10px] text-[#6B484E]">
@@ -63,13 +63,11 @@ export function RingkasanKebijakanPrint({ data }: { data: TemuTB }) {
 
       <div className="mt-3 grid grid-cols-2 gap-4 text-[11px] leading-relaxed">
         <div>
-          <h2 className="font-display text-sm font-bold">1. 6 Segmen Paket MATCH &amp; Geografi (38 Provinsi)</h2>
+          <h2 className="font-display text-sm font-bold">1. Dua lubang dan empat wajah (38 provinsi)</h2>
           <p className="mt-1 text-[#6B484E]">
-            Keterpencilan geografis berkorelasi dengan <strong>TSR</strong> (ρ = {fmtDec(data.modeling_v2.spasial_kausal.korelasi_tsr_keterpencilan_spearman, 2)})
-            lebih kuat daripada <strong>TC</strong> (ρ = {fmtDec(data.modeling_v2.spasial_kausal.korelasi_tc_keterpencilan_spearman, 2)}).
-            Papua Pegunungan (DOB 2022, TC 41%, TSR 56%) masuk Segmen E (paket ganda 3T + PMO + TB-HIV). Sementara{" "}
-            <strong>8 provinsi dengan indikasi celah pelaporan</strong> ({celahPelaporan.map((p) => p.provinsi).join(", ")}) perlu menguji dugaan melalui
-            rekonsiliasi klaim BPJS/OAT vs SITB (DPPM).
+            Dari 100 kasus TB, 73 tercatat, 14 belum terdiagnosis, dan 13 tidak dilaporkan [DATA RESMI, 2023]. Bila laporan rumah sakit serapi
+            puskesmas, cakupan naik menjadi <strong>77%</strong>. Bila semua faskes rapi, <strong>79%</strong> [SIMULASI]. Langkah pertama tiap wajah:{" "}
+            {analisis.klaster.map((k) => `${k.nama} (${k.n} provinsi) mulai dari ${k.langkah}`).join("; ")}.
           </p>
         </div>
 

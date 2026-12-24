@@ -1,7 +1,7 @@
 {
-  "name": "TB Catch: Angka Sama, Jalan Berbeda",
+  "name": "TB Catch",
   "short_name": "TB Catch",
-  "description": "Dasbor keputusan Dinkes dan alat lapangan untuk menemukan kasus TB hilang, optimasi rute rontgen keliling, dan triase CAD lokal.",
+  "description": "Platform Cerdas untuk Mencocokkan, Mencari, dan Mengawal Kasus TB yang Hilang.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

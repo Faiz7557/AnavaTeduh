@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import { FileCheck, ListOrdered, Map, Printer, Truck } from "lucide-react";
+import { FileSearch, ListOrdered, Map, Printer, Truck } from "lucide-react";
 import { KabupatenTerlayani, KisiTitik } from "@/components/objek";
 import { Dok, KepalaPita } from "@/components/panggung";
 import { PetaMini } from "@/components/peta-mini";
 import { Button } from "@/components/ui/button";
+import { CocokkanModule } from "@/features/dinkes/cocokkan/CocokkanModule";
 import { JadwalkanModule } from "@/features/dinkes/jadwalkan/JadwalkanModule";
-import { LaporModule } from "@/features/dinkes/lapor/LaporModule";
 import { PetakanModule } from "@/features/dinkes/petakan/PetakanModule";
 import { PrioritaskanModule } from "@/features/dinkes/prioritaskan/PrioritaskanModule";
 import type { ParameterAlokasi } from "@/lib/alokasi";
 import { loadIndoGeo } from "@/lib/data";
-import { fmtDec, fmtInt } from "@/lib/label";
+import { fmtInt } from "@/lib/label";
 import type { DinkesModul, IndoGeoCollection, PetaLapisan, TemuTB } from "@/types/temu";
 
 interface DinkesViewProps {
@@ -28,13 +28,15 @@ interface DinkesViewProps {
   onParamsChange: (p: ParameterAlokasi) => void;
   onGoLapanganJadwal: () => void;
   onGoLacakPapua: () => void;
+  onGoLacak: () => void;
+  tur: boolean;
 }
 
 const MODULS: { id: DinkesModul; label: string; icon: typeof Map }[] = [
   { id: "petakan", label: "Petakan", icon: Map },
+  { id: "cocokkan", label: "Cocokkan", icon: FileSearch },
   { id: "prioritaskan", label: "Prioritaskan", icon: ListOrdered },
   { id: "jadwalkan", label: "Jadwalkan", icon: Truck },
-  { id: "lapor", label: "Lapor", icon: FileCheck },
 ];
 
 export default function DinkesView({
@@ -52,6 +54,8 @@ export default function DinkesView({
   onParamsChange,
   onGoLapanganJadwal,
   onGoLacakPapua,
+  onGoLacak,
+  tur,
 }: DinkesViewProps) {
   const [geojson, setGeojson] = useState<IndoGeoCollection | null>(null);
   const [geoErr, setGeoErr] = useState<string | null>(null);
@@ -65,14 +69,13 @@ export default function DinkesView({
 
   const { kpi, tambahan } = data.nasional;
   const milp = data.modeling_v2.alokasi_milp;
-  const dppm = data.modeling_v2.ltfu_tsr_tpt_dppm.ringkasan_dppm;
   const tertinggal = data.jateng.filter((k) => k.p_tc_lt70 >= 0.9).length;
   const kepala: Omit<React.ComponentProps<typeof KepalaPita>, "id"> = {
     petakan: {
       kata: "PETAKAN",
       objek: <PetaMini geojson={geojson} provinsi={data.provinsi} />,
       judul: "Di mana celahnya?",
-      ket: "Pilih provinsi di peta untuk melihat jenis celah dan paket intervensi yang sesuai.",
+      ket: "Pilih provinsi untuk melihat wajahnya dan langkah pertama yang disarankan.",
       kiri: { nama: "Penemuan nasional 2025", nilai: `${kpi.tc_2025.v}%`, ket: "dari estimasi kasus", label: kpi.tc_2025.label, sumber: kpi.tc_2025.sumber, seksi: kpi.tc_2025.seksi, klaimId: kpi.tc_2025.klaim_id },
       kanan: { nama: "Sudah mencapai 90%", nilai: `${tambahan.provinsi_tc90_2025.v} dari 38`, ket: "provinsi pada 2025", label: tambahan.provinsi_tc90_2025.label, sumber: tambahan.provinsi_tc90_2025.sumber, seksi: tambahan.provinsi_tc90_2025.seksi, klaimId: tambahan.provinsi_tc90_2025.klaim_id },
     },
@@ -92,13 +95,13 @@ export default function DinkesView({
       kiri: { nama: "Kapasitas setahun", nilai: fmtInt(milp.total_hari_unit), ket: "hari-unit, 4 mobil × 220 hari", label: "ASUMSI", sumber: "Parameter dasar Model 2 v2" },
       kanan: { nama: "Sasaran skrining", nilai: fmtInt(milp.total_disaring), ket: "orang per tahun", label: "SIMULASI", sumber: "Model 2 v2, 150 orang per hari", klaimId: "K-44" },
     },
-    lapor: {
-      kata: "LAPOR",
-      objek: <KisiTitik total={dppm.total_faskes} isi={dppm.faskes_kritis} kolom={10} label={`${dppm.faskes_kritis} dari ${dppm.total_faskes} faskes swasta contoh perlu pendampingan`} />,
-      judul: "Siapa yang belum melapor?",
-      ket: "Cocokkan klaim obat dengan notifikasi SITB untuk menemukan kasus yang diobati tetapi belum tercatat.",
-      kiri: { nama: "Perlu pendampingan", nilai: `${dppm.faskes_kritis} dari ${dppm.total_faskes}`, ket: "faskes swasta sintetis", label: "SIMULASI", sumber: "Audit rekonsiliasi DPPM 30 faskes sintetis (Model 4 v2)" },
-      kanan: { nama: "Diagnosis dibanding laporan", nilai: `${fmtDec(tambahan.rasio_dx_notif_nasional.v, 2)}×`, ket: "rasio nasional 2023", label: tambahan.rasio_dx_notif_nasional.label, sumber: tambahan.rasio_dx_notif_nasional.sumber, seksi: tambahan.rasio_dx_notif_nasional.seksi, klaimId: tambahan.rasio_dx_notif_nasional.klaim_id },
+    cocokkan: {
+      kata: "COCOKKAN",
+      objek: <KisiTitik total={100} isi={66} kolom={20} label="66 dari 100 catatan Pandeglang sudah ada di SITB, 34 belum" />,
+      judul: "Siapa yang sudah didiagnosis, tetapi belum tercatat?",
+      ket: "Sandingkan catatan faskes dengan SITB, minta faskes melapor, lalu teruskan pasiennya untuk didampingi.",
+      kiri: { nama: "Tak dilaporkan, nasional", nilai: "15,6%", ket: "dari kasus terdiagnosis, 2023", label: "DATA RESMI", sumber: "Studi Inventori TBC 2023–2024, Kemenkes, hal. 101. Rentang 13,4–18,2%." },
+      kanan: { nama: "Tak dilaporkan, Pandeglang", nilai: "33,9%", ket: "rentang 31,7–36,2%", label: "DATA RESMI", sumber: "Studi Inventori TBC 2023–2024, Kemenkes, hal. 106" },
     },
   }[modul];
 
@@ -107,7 +110,7 @@ export default function DinkesView({
       <KepalaPita
         id="judul-modul"
         {...kepala}
-        balik={modul === "prioritaskan" || modul === "lapor"}
+        balik={modul === "prioritaskan" || modul === "cocokkan"}
         dok={
           <>
             <Dok
@@ -139,7 +142,8 @@ export default function DinkesView({
             onChangeLapisan={onChangeLapisan}
             onSelectProv={onSelectProv}
             onGoPrioritaskan={() => onChangeModul("prioritaskan")}
-            onGoLapor={() => onChangeModul("lapor")}
+            onGoCocokkan={() => onChangeModul("cocokkan")}
+            onGoJadwalkan={() => onChangeModul("jadwalkan")}
             onGoLacakPapua={onGoLacakPapua}
           />
         ) : (
@@ -168,7 +172,7 @@ export default function DinkesView({
         />
       ) : null}
 
-      {modul === "lapor" ? <LaporModule data={data} /> : null}
+      {modul === "cocokkan" ? <CocokkanModule tur={tur} onGoLacak={onGoLacak} /> : null}
     </div>
   );
 }

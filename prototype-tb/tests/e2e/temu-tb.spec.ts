@@ -13,9 +13,9 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
 
     await page.goto("/");
     const main = page.getByRole("main");
-    await expect(main.getByRole("heading", { name: /Angka Sama, Jalan Berbeda/i })).toBeVisible();
-    await expect(main.getByText("1.080.000")).toBeVisible();
-    await expect(main.getByText("839.018")).toBeVisible();
+    await expect(main.getByRole("heading", { name: /Platform Cerdas untuk Mencocokkan/i })).toBeVisible();
+    await expect(main.getByText(/1\.080\.000/).first()).toBeVisible();
+    await expect(main.getByText(/839\.018/).first()).toBeVisible();
 
     // Navigasi utama hanya Beranda, Dinkes, Lapangan (Lampiran Audit di luar segmented nav)
     const primaryNav = page.getByRole("navigation", { name: "Pemilih peran utama" });
@@ -33,10 +33,10 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     expect(errors).toEqual([]);
   });
 
-  test("Alur 2: Dinkes Petakan (MATCH & DOB Papua fix) -> Prioritaskan (Lintas Batas) -> Jadwalkan (MILP v2b) -> Lapor (DPPM)", async ({
+  test("Alur 2: Dinkes Petakan (empat wajah) -> Cocokkan -> Prioritaskan (Lintas Batas) -> Jadwalkan (MILP v2b) dan audit swasta di Lampiran", async ({
     page,
   }) => {
-    await page.goto("/?peran=dinkes&modul=petakan&lapisan=match&prov=Kepulauan%20Riau");
+    await page.goto("/?peran=dinkes&modul=petakan&prov=Kepulauan%20Riau");
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { name: "Kepulauan Riau" })).toBeVisible();
 
@@ -45,8 +45,27 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     await papuaPath.focus();
     await page.keyboard.press("Enter");
     await expect(main.getByRole("heading", { name: "Papua Pegunungan" })).toBeVisible();
-    await expect(main.getByText(/Segmen E/i).first()).toBeVisible();
+    await expect(main.getByText("Mulai dari: Cari dan Kawal")).toBeVisible();
     await expect(main.getByText(/Koreksi DOB 2022/i)).toBeVisible();
+
+    // Cocokkan: minta faskes melapor, simulasikan laporan masuk, lalu putuskan satu catatan ragu
+    await main.getByRole("button", { name: "Cocokkan", exact: true }).click();
+    await expect(main.getByText(/48.*dari 100 catatan sudah tercatat/)).toBeVisible();
+    await expect(main.getByText(/Bu Rina|Pak Darto/)).toHaveCount(0);
+    await main.getByRole("button", { name: "Minta faskes melapor" }).click();
+    await main.getByRole("button", { name: /Menunggu faskes 1/ }).click();
+    await main.getByRole("button", { name: /Simulasikan: faskes sudah melapor/ }).click();
+    await main.getByRole("button", { name: /Perlu dicek 23/ }).click();
+    await expect(main.getByText(/Mengapa skornya/)).toBeVisible();
+    await main.getByRole("button", { name: "Orang yang sama", exact: true }).click();
+    await expect(main.getByText(/50.*dari 100 catatan sudah tercatat/)).toBeVisible();
+    await main.getByRole("button", { name: "Semua faskes rapi" }).click();
+    await expect(main.getByText("79%", { exact: true })).toBeVisible();
+    await main.getByRole("button", { name: /Lihat 1 pasien baru di Lacak/ }).click();
+    await main.getByRole("button", { name: "Tunjuk pendamping" }).click();
+    await expect(main.getByText("Semua sudah punya pendamping minum obat.")).toBeVisible();
+    await page.goto("/?peran=dinkes&modul=lapor"); // tautan lama tetap berlaku
+    await expect(main.getByRole("heading", { name: "Meja pencocokan Pandeglang" })).toBeVisible();
 
     // Prioritaskan: koreksi lintas batas + saklar Solo Raya
     await main.getByRole("button", { name: "Prioritaskan" }).click();
@@ -61,8 +80,8 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     await expect(main.getByText("Rp7,4 jt").first()).toBeVisible();
     await expect(main.getByText("2,26%").first()).toBeVisible();
 
-    // Lapor: Audit rekonsiliasi DPPM 30 faskes (BPJS/OAT vs SITB)
-    await main.getByRole("button", { name: "Lapor", exact: true }).click();
+    // Audit faskes swasta kini ada di Lampiran
+    await page.goto("/?peran=audit&modul=swasta");
     await expect(main.getByText(/Audit Rekonsiliasi DPPM Swasta/i)).toBeVisible();
     await expect(main.getByText("343").first()).toBeVisible();
   });
@@ -141,14 +160,14 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
 
     // Pindah ke skenario Papua Pegunungan 3T [SIMULASI]
     await main.getByRole("button", { name: /Uji Skenario Papua 3T/i }).click();
-    await expect(main.getByText(/Skenario Segmen E — Papua Pegunungan 3T/i)).toBeVisible();
+    await expect(main.getByText(/Skenario Papua Pegunungan 3T/i)).toBeVisible();
     await expect(main.getByText(/SIM-PP-/).first()).toBeVisible();
   });
 
   test("Tema mengikuti perangkat, dapat diganti, dan lulus axe-core di mode gelap", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     const latar = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    for (const q of ["peran=beranda", "peran=dinkes&modul=petakan", "peran=dinkes&modul=jadwalkan", "peran=lapangan&modul=baca", "peran=audit"]) {
+    for (const q of ["peran=beranda", "peran=dinkes&modul=petakan", "peran=dinkes&modul=cocokkan", "peran=dinkes&modul=jadwalkan", "peran=lapangan&modul=baca", "peran=audit"]) {
       await page.goto(`/?${q}`);
       await expect(page.getByRole("main").getByRole("heading").first()).toBeVisible();
       expect(await latar()).toBe("rgb(29, 12, 17)");
@@ -160,6 +179,21 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     expect(await latar()).toBe("rgb(255, 255, 255)");
     await page.reload();
     expect(await latar()).toBe("rgb(255, 255, 255)");
+  });
+
+  test("Tur 2 menit: kedua tokoh hanya muncul saat tur, dan Cocokkan tidak meluber di ponsel", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Mulai Tur 2 Menit" }).click();
+    const tur = page.getByRole("region", { name: /Panduan Tur/ });
+    await expect(tur.getByAltText("Pak Darto")).toBeVisible();
+    await tur.getByRole("button", { name: "Lanjut" }).click();
+    await tur.getByRole("button", { name: "Lanjut" }).click();
+    await expect(page.getByRole("main").getByText("Bu Rina (contoh tur)").first()).toBeAttached();
+    const lebar = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    expect(lebar[0]).toBeLessThanOrEqual(lebar[1] + 2);
+    await tur.getByRole("button", { name: /Tutup tur/ }).click();
+    await expect(page.getByRole("main").getByText(/Bu Rina/)).toHaveCount(0);
   });
 
   test("Panggung Beranda: jatah hari mengubah fakta, dan popover sumber tidak terpotong", async ({ page }) => {

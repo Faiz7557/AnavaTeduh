@@ -4,6 +4,7 @@ import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import LampiranAuditView from "@/features/audit/LampiranAuditView";
 import { BerandaView } from "@/features/beranda/BerandaView";
+import { CocokkanModule } from "@/features/dinkes/cocokkan/CocokkanModule";
 import { JadwalkanModule } from "@/features/dinkes/jadwalkan/JadwalkanModule";
 import { LaporModule } from "@/features/dinkes/lapor/LaporModule";
 import { PetakanModule } from "@/features/dinkes/petakan/PetakanModule";
@@ -46,12 +47,13 @@ describe("Integritas LabelAsal & privasi worker v2 (TRD §6, §7 & PRD v2)", () 
       <PetakanModule
         data={temuData}
         geojson={geoData}
-        lapisan="match"
+        lapisan="wajah"
         selectedProv="Papua Pegunungan"
         onChangeLapisan={vi.fn()}
         onSelectProv={vi.fn()}
         onGoPrioritaskan={vi.fn()}
-        onGoLapor={vi.fn()}
+        onGoCocokkan={vi.fn()}
+        onGoJadwalkan={vi.fn()}
         onGoLacakPapua={vi.fn()}
       />,
     );
@@ -77,6 +79,12 @@ describe("Integritas LabelAsal & privasi worker v2 (TRD §6, §7 & PRD v2)", () 
       />,
     );
     assertAllAngkaHaveLabels(rJadwal.container, "JadwalkanModule");
+
+    const rCocok = render(<CocokkanModule tur onGoLacak={vi.fn()} />);
+    assertAllAngkaHaveLabels(rCocok.container, "CocokkanModule");
+    expect(rCocok.container.textContent).toContain("Bu Rina");
+    rCocok.unmount();
+    expect(render(<CocokkanModule onGoLacak={vi.fn()} />).container.textContent).not.toMatch(/Bu Rina|Pak Darto/);
 
     const rLapor = render(<LaporModule data={temuData} />);
     assertAllAngkaHaveLabels(rLapor.container, "LaporModule");

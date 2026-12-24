@@ -156,7 +156,7 @@ export default function App() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
         <div className="space-y-2.5 text-center">
-          <img src="/brand/temu-tb-symbol.svg" alt="" className="mx-auto size-12 animate-pulse" />
+          <img src="/brand/tb-catch.svg" alt="" className="mx-auto size-12 animate-pulse" />
           <p className="font-display text-sm font-bold text-ink">Memuat data TB Catch...</p>
         </div>
       </main>
@@ -181,7 +181,7 @@ export default function App() {
             className="flex items-center gap-2 rounded-xl py-0.5 transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 cursor-pointer"
             aria-label="Kembali ke Beranda TB Catch"
           >
-            <img src="/brand/temu-tb-symbol.svg" alt="" className="size-8 sm:size-9" />
+            <img src="/brand/tb-catch.svg" alt="" className="size-8 sm:size-9" />
             <span className="font-display text-base sm:text-lg font-extrabold leading-none tracking-[-0.02em] text-ink">
                 TB Catch
               </span>
@@ -294,6 +294,11 @@ export default function App() {
                 setLacakStartTab("kaskade");
                 navigate({ peran: "lapangan", modul: "lacak", kab: "9700" });
               }}
+              onGoLacak={() => {
+                setLacakStartTab("kader");
+                navigate({ peran: "lapangan", modul: "lacak" });
+              }}
+              tur={tourStep !== null}
             />
           ) : null}
 
@@ -324,7 +329,7 @@ export default function App() {
       <footer className="no-print border-t border-line bg-fill/55 py-4 text-xs text-ink-soft">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
           <span>
-            <strong className="text-ink">TB Catch v{data.meta.versi}</strong>: penemuan, retensi, dan pelaporan TB
+            <strong className="text-ink">TB Catch v{data.meta.versi}</strong>: mencocokkan, mencari, dan mengawal kasus TB yang hilang
           </span>
           <div className="flex flex-wrap items-center gap-3">
             <button

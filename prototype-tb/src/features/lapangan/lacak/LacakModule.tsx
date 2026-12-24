@@ -12,6 +12,7 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
+import { BaruTercatat } from "./BaruTercatat";
 import { EChartBox } from "@/components/echart-box";
 import { AngkaBerlabel, LabelAsal } from "@/components/label-asal";
 import { BannerCadangan, PitaSimulasi } from "@/components/pita-simulasi";
@@ -353,6 +354,8 @@ export function LacakModule({
 
       {mode === "cadangan" ? <BannerCadangan /> : null}
 
+      <BaruTercatat />
+
       {/* Kontrol Wilayah (35 Kab Jateng + Switcher Cepat Papua Pegunungan 3T) + sub-tab */}
       <div className="warm-surface flex flex-wrap items-center justify-between gap-3 rounded-[20px] p-3.5 min-w-0">
         <div className="flex w-full sm:w-auto flex-wrap items-center gap-2 min-w-0">
@@ -417,7 +420,7 @@ export function LacakModule({
         <div className="rounded-2xl border border-plum/30 bg-plum-soft/85 px-4 py-3 text-xs text-plum-ink">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-display font-bold">
-              Skenario Segmen E — Papua Pegunungan 3T (Dua Celah Ekstrem: Penemuan &amp; Retensi OAT)
+              Skenario Papua Pegunungan 3T (Dua Celah Ekstrem: Penemuan &amp; Retensi OAT)
             </span>
             <LabelAsal label="DATA RESMI" sumber="BPS 2025 (TC 41%, TSR 56%, P0 30,0%, IPM 54,9)" compact />
           </div>
