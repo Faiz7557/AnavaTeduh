@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="655.836016pt" height="259.183828pt" viewBox="0 0 655.836016 259.183828" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-25T01:33:12.752933</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.183828 
+L 655.836016 259.183828 
+L 655.836016 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 128.985938 251.983828 
+L 310.525937 251.983828 
+L 310.525937 21.463828 
+L 128.985938 21.463828 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 128.985938 241.505646 
+L 141.039003 241.505646 
+L 141.039003 212.600317 
+L 128.985938 212.600317 
+z
+" clip-path="url(#pa980d24550)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 128.985938 205.373985 
+L 142.675839 205.373985 
+L 142.675839 176.468656 
+L 128.985938 176.468656 
+z
+" clip-path="url(#pa980d24550)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 128.985938 169.242323 
+L 154.133692 169.242323 
+L 154.133692 140.336994 
+L 128.985938 140.336994 
+z
+" clip-path="url(#pa980d24550)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 128.985938 133.110662 
+L 170.055642 133.110662 
+L 170.055642 104.205333 
+L 128.985938 104.205333 
+z
+" clip-path="url(#pa980d24550)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 128.985938 96.979001 
+L 210.530134 96.979001 
+L 210.530134 68.073671 
+L 128.985938 68.073671 
+z
+" clip-path="url(#pa980d24550)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 128.985938 60.847339 
+L 243.862069 60.847339 
+L 243.862069 31.94201 
+L 128.985938 31.94201 
+z
+" clip-path="url(#pa980d24550)" style="fill: #d9822b"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mb1d5dccfd0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #0d2b3e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="128.985938" y="227.052982" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="121.985938" y="230.763138" transform="rotate(-0 121.985938 230.763138)">Puskesmas</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="128.985938" y="190.92132" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="121.985938" y="194.631477" transform="rotate(-0 121.985938 194.631477)">Balai paru</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="128.985938" y="154.789659" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="121.985938" y="158.499815" transform="rotate(-0 121.985938 158.499815)">Rumah sakit</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="128.985938" y="118.657997" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="121.985938" y="122.368154" transform="rotate(-0 121.985938 122.368154)">Klinik</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="128.985938" y="82.526336" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="121.985938" y="86.236492" transform="rotate(-0 121.985938 86.236492)">Laboratorium</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="128.985938" y="46.394675" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="121.985938" y="50.104831" transform="rotate(-0 121.985938 50.104831)">Dokter praktik mandiri</text>
+     </g>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 138.997422 227.052982 
+L 143.080584 227.052982 
+" clip-path="url(#pa980d24550)" style="fill: none; stroke: #64748b"/>
+    <path d="M 134.80117 190.92132 
+L 150.550509 190.92132 
+" clip-path="url(#pa980d24550)" style="fill: none; stroke: #64748b"/>
+    <path d="M 149.175566 154.789659 
+L 159.091817 154.789659 
+" clip-path="url(#pa980d24550)" style="fill: none; stroke: #64748b"/>
+    <path d="M 149.348178 118.657997 
+L 190.763107 118.657997 
+" clip-path="url(#pa980d24550)" style="fill: none; stroke: #64748b"/>
+    <path d="M 192.739214 82.526336 
+L 228.321054 82.526336 
+" clip-path="url(#pa980d24550)" style="fill: none; stroke: #64748b"/>
+    <path d="M 212.655045 46.394675 
+L 275.069092 46.394675 
+" clip-path="url(#pa980d24550)" style="fill: none; stroke: #64748b"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 128.985938 251.983828 
+L 128.985938 21.463828 
+" style="fill: none; stroke: #0d2b3e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="147.544682" y="229.518841" transform="rotate(-0 147.544682 229.518841)">8%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="155.014607" y="193.38718" transform="rotate(-0 155.014607 193.38718)">9%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="163.555915" y="157.255518" transform="rotate(-0 163.555915 157.255518)">17%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="195.227205" y="121.123857" transform="rotate(-0 195.227205 121.123857)">28%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="232.785153" y="84.992195" transform="rotate(-0 232.785153 84.992195)">55%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="279.533191" y="48.860534" transform="rotate(-0 279.533191 48.860534)">77%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="128.985938" y="15.463828" transform="rotate(-0 128.985938 15.463828)">Tingkat: paling bocor di dokter mandiri</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 452.185937 251.983828 
+L 633.725937 251.983828 
+L 633.725937 21.463828 
+L 452.185937 21.463828 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 452.185937 241.505646 
+L 452.954543 241.505646 
+L 452.954543 212.600317 
+L 452.185937 212.600317 
+z
+" clip-path="url(#pcd09b02ec5)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 452.185937 205.373985 
+L 463.087267 205.373985 
+L 463.087267 176.468656 
+L 452.185937 176.468656 
+z
+" clip-path="url(#pcd09b02ec5)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 452.185937 169.242323 
+L 466.910494 169.242323 
+L 466.910494 140.336994 
+L 452.185937 140.336994 
+z
+" clip-path="url(#pcd09b02ec5)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 452.185937 133.110662 
+L 472.350944 133.110662 
+L 472.350944 104.205333 
+L 452.185937 104.205333 
+z
+" clip-path="url(#pcd09b02ec5)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 452.185937 96.979001 
+L 504.906491 96.979001 
+L 504.906491 68.073671 
+L 452.185937 68.073671 
+z
+" clip-path="url(#pcd09b02ec5)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 452.185937 60.847339 
+L 591.774309 60.847339 
+L 591.774309 31.94201 
+L 452.185937 31.94201 
+z
+" clip-path="url(#pcd09b02ec5)" style="fill: #d9822b"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="452.185937" y="227.052982" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="445.185937" y="230.763138" transform="rotate(-0 445.185937 230.763138)">Balai paru</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="452.185937" y="190.92132" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="445.185937" y="194.631477" transform="rotate(-0 445.185937 194.631477)">Laboratorium</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="452.185937" y="154.789659" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="445.185937" y="158.499815" transform="rotate(-0 445.185937 158.499815)">Dokter praktik mandiri</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="452.185937" y="118.657997" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="445.185937" y="122.368154" transform="rotate(-0 445.185937 122.368154)">Klinik</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="452.185937" y="82.526336" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="445.185937" y="86.236492" transform="rotate(-0 445.185937 86.236492)">Puskesmas</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mb1d5dccfd0" x="452.185937" y="46.394675" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="445.185937" y="50.104831" transform="rotate(-0 445.185937 50.104831)">Rumah sakit</text>
+     </g>
+    </g>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 452.51097 227.052982 
+L 453.42572 227.052982 
+" clip-path="url(#pcd09b02ec5)" style="fill: none; stroke: #64748b"/>
+    <path d="M 460.567764 190.92132 
+L 465.935102 190.92132 
+" clip-path="url(#pcd09b02ec5)" style="fill: none; stroke: #64748b"/>
+    <path d="M 462.811753 154.789659 
+L 471.222638 154.789659 
+" clip-path="url(#pcd09b02ec5)" style="fill: none; stroke: #64748b"/>
+    <path d="M 462.563037 118.657997 
+L 481.90279 118.657997 
+" clip-path="url(#pcd09b02ec5)" style="fill: none; stroke: #64748b"/>
+    <path d="M 495.812194 82.526336 
+L 515.206356 82.526336 
+" clip-path="url(#pcd09b02ec5)" style="fill: none; stroke: #64748b"/>
+    <path d="M 576.623846 46.394675 
+L 605.206453 46.394675 
+" clip-path="url(#pcd09b02ec5)" style="fill: none; stroke: #64748b"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 452.185937 251.983828 
+L 452.185937 21.463828 
+" style="fill: none; stroke: #0d2b3e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="457.008746" y="229.518841" transform="rotate(-0 457.008746 229.518841)">0%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="469.518128" y="193.38718" transform="rotate(-0 469.518128 193.38718)">5%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="474.805665" y="157.255518" transform="rotate(-0 474.805665 157.255518)">6%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="485.485816" y="121.123857" transform="rotate(-0 485.485816 121.123857)">8%</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="518.789382" y="84.992195" transform="rotate(-0 518.789382 84.992195)">22%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="608.789479" y="48.860534" transform="rotate(-0 608.789479 48.860534)">58%</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="452.185937" y="15.463828" transform="rotate(-0 452.185937 15.463828)">Jumlah: terbanyak dari rumah sakit</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa980d24550">
+   <rect x="128.985938" y="21.463828" width="181.54" height="230.52"/>
+  </clipPath>
+  <clipPath id="pcd09b02ec5">
+   <rect x="452.185937" y="21.463828" width="181.54" height="230.52"/>
+  </clipPath>
+ </defs>
+</svg>

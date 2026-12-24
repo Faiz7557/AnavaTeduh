@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="640.8pt" height="253.649375pt" viewBox="0 0 640.8 253.649375" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-25T01:33:15.208645</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 253.649375 
+L 640.8 253.649375 
+L 640.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 222.231828 
+L 254.260465 222.231828 
+L 254.260465 21.463828 
+L 7.2 21.463828 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.430021 222.231828 
+L 82.601571 222.231828 
+L 82.601571 192.438532 
+L 18.430021 192.438532 
+z
+" clip-path="url(#p498b0e7479)" style="fill: #e6ecf1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 98.644458 222.231828 
+L 162.816007 222.231828 
+L 162.816007 157.665074 
+L 98.644458 157.665074 
+z
+" clip-path="url(#p498b0e7479)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 178.858895 222.231828 
+L 243.030444 222.231828 
+L 243.030444 106.124718 
+L 178.858895 106.124718 
+z
+" clip-path="url(#p498b0e7479)" style="fill: #0e7c86"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m3b1ec94ee1" d="M 0 0 
+L 0 3.5 
+" style="stroke: #0d2b3e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m3b1ec94ee1" x="50.515796" y="222.231828" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(16.337827 235.539094)">Rata penduduk,</text>
+      <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(21.305679 244.757344)">warga umum</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m3b1ec94ee1" x="130.730233" y="222.231828" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(96.552264 235.539094)">Rata penduduk,</text>
+      <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(99.517967 244.757344)">warga berisiko</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m3b1ec94ee1" x="210.944669" y="222.231828" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(190.731271 235.539094)">TB Catch,</text>
+      <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(179.732404 244.757344)">warga berisiko</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="LineCollection_1">
+    <path d="M 50.515796 207.776532 
+L 50.515796 178.77671 
+" clip-path="url(#p498b0e7479)" style="fill: none; stroke: #64748b"/>
+    <path d="M 130.730233 176.724415 
+L 130.730233 141.523092 
+" clip-path="url(#p498b0e7479)" style="fill: none; stroke: #64748b"/>
+    <path d="M 210.944669 131.395462 
+L 210.944669 67.952774 
+" clip-path="url(#p498b0e7479)" style="fill: none; stroke: #64748b"/>
+   </g>
+   <g id="line2d_4">
+    <defs>
+     <path id="m1b819e58ca" d="M 3 0 
+L -3 -0 
+" style="stroke: #64748b"/>
+    </defs>
+    <g clip-path="url(#p498b0e7479)">
+     <use xlink:href="#m1b819e58ca" x="50.515796" y="207.776532" style="fill: #1f77b4; stroke: #64748b"/>
+     <use xlink:href="#m1b819e58ca" x="130.730233" y="176.724415" style="fill: #1f77b4; stroke: #64748b"/>
+     <use xlink:href="#m1b819e58ca" x="210.944669" y="131.395462" style="fill: #1f77b4; stroke: #64748b"/>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <g clip-path="url(#p498b0e7479)">
+     <use xlink:href="#m1b819e58ca" x="50.515796" y="178.77671" style="fill: #1f77b4; stroke: #64748b"/>
+     <use xlink:href="#m1b819e58ca" x="130.730233" y="141.523092" style="fill: #1f77b4; stroke: #64748b"/>
+     <use xlink:href="#m1b819e58ca" x="210.944669" y="67.952774" style="fill: #1f77b4; stroke: #64748b"/>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 7.2 222.231828 
+L 254.260465 222.231828 
+" style="fill: none; stroke: #0d2b3e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: middle; fill: #0d2b3e" x="50.515796" y="164.053723" transform="rotate(-0 50.515796 164.053723)">668</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: middle; fill: #0d2b3e" x="50.515796" y="174.76135" transform="rotate(-0 50.515796 174.76135)">Rp28,8 jt/temuan</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: middle; fill: #0d2b3e" x="130.730233" y="126.800105" transform="rotate(-0 130.730233 126.800105)">1.447</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: middle; fill: #0d2b3e" x="130.730233" y="137.507732" transform="rotate(-0 130.730233 137.507732)">Rp13,3 jt/temuan</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: middle; fill: #0d2b3e" x="210.944669" y="53.229787" transform="rotate(-0 210.944669 53.229787)">2.602</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: middle; fill: #0d2b3e" x="210.944669" y="63.937414" transform="rotate(-0 210.944669 63.937414)">Rp7,4 jt/temuan</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="7.2" y="15.463828" transform="rotate(-0 7.2 15.463828)">Perkiraan temuan (simulasi)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 349.480465 222.231828 
+L 633.6 222.231828 
+L 633.6 21.463828 
+L 349.480465 21.463828 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 349.480465 213.10601 
+L 407.975663 213.10601 
+L 407.975663 198.206715 
+L 349.480465 198.206715 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 349.480465 194.481891 
+L 424.688577 194.481891 
+L 424.688577 179.582596 
+L 349.480465 179.582596 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 349.480465 175.857772 
+L 433.045034 175.857772 
+L 433.045034 160.958477 
+L 349.480465 160.958477 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 349.480465 157.233654 
+L 439.7302 157.233654 
+L 439.7302 142.334359 
+L 349.480465 142.334359 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 349.480465 138.609535 
+L 444.744074 138.609535 
+L 444.744074 123.71024 
+L 349.480465 123.71024 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 349.480465 119.985416 
+L 481.512484 119.985416 
+L 481.512484 105.086121 
+L 349.480465 105.086121 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #6e95ad"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 349.480465 101.361298 
+L 583.461259 101.361298 
+L 583.461259 86.462003 
+L 349.480465 86.462003 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 349.480465 82.737179 
+L 583.461259 82.737179 
+L 583.461259 67.837884 
+L 349.480465 67.837884 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 349.480465 64.11306 
+L 583.461259 64.11306 
+L 583.461259 49.213765 
+L 349.480465 49.213765 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 349.480465 45.488941 
+L 583.461259 45.488941 
+L 583.461259 30.589646 
+L 349.480465 30.589646 
+z
+" clip-path="url(#p75f313bff7)" style="fill: #0e7c86"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m7a8c2a073c" d="M 0 0 
+L -3.5 0 
+" style="stroke: #0d2b3e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="205.656362" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="209.341519" transform="rotate(-0 342.480465 209.341519)">Semarang</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="187.032244" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="190.7424" transform="rotate(-0 342.480465 190.7424)">Purworejo</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="168.408125" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="172.118281" transform="rotate(-0 342.480465 172.118281)">Magelang</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="149.784006" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="153.494162" transform="rotate(-0 342.480465 153.494162)">Kebumen</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="131.159887" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="134.845044" transform="rotate(-0 342.480465 134.845044)">Sragen</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="112.535769" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="116.245925" transform="rotate(-0 342.480465 116.245925)">Jepara</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="93.91165" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="97.621806" transform="rotate(-0 342.480465 97.621806)">Banjarnegara</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="75.287531" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="78.997688" transform="rotate(-0 342.480465 78.997688)">Boyolali</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="56.663413" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="60.373569" transform="rotate(-0 342.480465 60.373569)">Wonogiri</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m7a8c2a073c" x="349.480465" y="38.039294" style="fill: #0d2b3e; stroke: #0d2b3e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="342.480465" y="41.74945" transform="rotate(-0 342.480465 41.74945)">Klaten</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_18">
+    <path d="M 349.480465 222.231828 
+L 349.480465 21.463828 
+" style="fill: none; stroke: #0d2b3e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="411.318246" y="207.98523" transform="rotate(-0 411.318246 207.98523)">35 hari</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="428.03116" y="189.361111" transform="rotate(-0 428.03116 189.361111)">45 hari</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="436.387617" y="170.736992" transform="rotate(-0 436.387617 170.736992)">50 hari</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="443.072782" y="152.112873" transform="rotate(-0 443.072782 152.112873)">54 hari</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="448.086657" y="133.488755" transform="rotate(-0 448.086657 133.488755)">57 hari</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="484.855067" y="114.864636" transform="rotate(-0 484.855067 114.864636)">79 hari</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="586.803841" y="96.240517" transform="rotate(-0 586.803841 96.240517)">140 hari</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="586.803841" y="77.616398" transform="rotate(-0 586.803841 77.616398)">140 hari</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="586.803841" y="58.99228" transform="rotate(-0 586.803841 58.99228)">140 hari</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="586.803841" y="40.368161" transform="rotate(-0 586.803841 40.368161)">140 hari</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="349.480465" y="15.463828" transform="rotate(-0 349.480465 15.463828)">Jadwal 880 hari (teal: 6 prioritas)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p498b0e7479">
+   <rect x="7.2" y="21.463828" width="247.060465" height="200.768"/>
+  </clipPath>
+  <clipPath id="p75f313bff7">
+   <rect x="349.480465" y="21.463828" width="284.119535" height="200.768"/>
+  </clipPath>
+ </defs>
+</svg>
