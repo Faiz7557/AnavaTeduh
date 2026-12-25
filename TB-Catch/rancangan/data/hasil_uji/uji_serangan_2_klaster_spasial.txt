@@ -1,0 +1,92 @@
+== K-MEANS
+2 0.337 [11 27]
+3 0.4 [11  7 20]
+4 0.415 [10  7 20  1]
+5 0.301 [ 8  7 12  1 10]
+6 0.298 [12  1  1  8 10  6]
+7 0.283 [ 5 12 10  6  3  1  1]
+tanpa kepadatan sil 0.37 ARI thd poster 0.43 [12 12 13  1]
+data 2025 saja ARI 0.87 [ 8  4 19  7]
+Ward ARI 1.0 [20  7 10  1]
+tanpa PapPeg k 2 0.356 [27 10] ARI 0.6
+tanpa PapPeg k 3 0.424 [10  7 20] ARI 1.0
+tanpa PapPeg k 4 0.288 [ 9 12  7  9] ARI 0.61
+    tc_2025             tsr_2025           
+        min median  max      min median max
+lab                                        
+0        58   78.5   88       67   76.0  80
+1        75   84.0  112       78   86.0  91
+2        48   65.0   80       76   85.0  92
+3        41   41.0   41       56   56.0  56
+              provinsi  tc_2025  tsr_2025
+20   Kalimantan Tengah       77        77
+21  Kalimantan Selatan       77        78
+23    Kalimantan Utara       64        69
+25     Sulawesi Tengah       84        80
+31        Maluku Utara       80        75
+32         Papua Barat       88        73
+33    Papua Barat Daya       82        67
+34               Papua       58        75
+35       Papua Selatan       81        80
+36        Papua Tengah       72        77
+         provinsi  tc_2025  tsr_2025
+10    DKI Jakarta       86        78
+11     Jawa Barat       97        86
+12    Jawa Tengah       84        86
+13  DI Yogyakarta       75        85
+14     Jawa Timur       77        88
+15         Banten      112        91
+16           Bali       83        81
+== BOCOR per klaster
+    size  median  mean  min   max
+kl                               
+0      2    23.8  23.8  9.7  38.0
+1     17    15.1  18.3  9.6  35.6
+2     12    14.6  16.2  8.9  32.1
+berbobot {0: 15.8, 1: 17.5, 2: 13.4}
+    size  median       mean
+jb                         
+0      9   14.40  13.877778
+1      8   20.25  23.175000
+               kabkota    ur
+3              Nganjuk   9.6
+5               Kediri  11.1
+6              Kebumen  12.1
+10  Kota Jakarta Utara  13.4
+12              Gresik  14.4
+13            Pasuruan  14.4
+16       Kota Semarang  15.1
+18            Sidoarjo  15.5
+20          Pekalongan  19.3
+provinsi terwakili 16 per klaster {0: 2, 1: 5, 2: 9}
+MW klaster1 vs lain MannwhitneyuResult(statistic=np.float64(134.5), pvalue=np.float64(0.5514871010453135))
+== MORAN
+TSR semua (np.float64(0.299), np.float64(0.0025))
+TSR tanpa Papua (np.float64(-0.02), np.float64(0.8976))
+jarak 4 tetangga km median/maks 110.0 1130.0
+k 1 UR (np.float64(-0.046), np.float64(0.962)) logit (np.float64(0.009), np.float64(0.8464))
+k 2 UR (np.float64(0.052), np.float64(0.5688)) logit (np.float64(0.107), np.float64(0.3914))
+k 3 UR (np.float64(0.089), np.float64(0.3248)) logit (np.float64(0.152), np.float64(0.1474))
+k 4 UR (np.float64(-0.008), np.float64(0.7998)) logit (np.float64(0.044), np.float64(0.4912))
+k 5 UR (np.float64(0.03), np.float64(0.4736)) logit (np.float64(0.064), np.float64(0.3086))
+k 6 UR (np.float64(0.038), np.float64(0.3424)) logit (np.float64(0.067), np.float64(0.1946))
+hanya >=500 kasus n 26 (np.float64(0.17), np.float64(0.0559))
+tetangga=se-provinsi n 21 (np.float64(0.241), np.float64(0.139))
+== THEIL & KESEJAHTERAAN
+poster 47.1058644176762
+floor {0.1: 46, 1: 47, 3: 48, 5: 52, 10: 59}
+tanpa Jabar+Banten 48.60819666118671
+pakai cakupan TC, bukan celah 52.88058103868045
+grup hanya JabarBanten vs lain 72.35387699759116
+grup acak ukuran sama p95 [ 8.67238933 36.37847264]
+ipm tc_2025 38 -0.03 p 0.852 | ipm tsr_2025 38 0.21 p 0.212 | ipm tc_2025 luar Papua 0.01 p 0.964 | ipm tsr_2025 luar Papua -0.17 p 0.355 | ipm tc_2025 luar Jawa -0.28 p 0.118 | ipm tsr_2025 luar Jawa 0.2 p 0.271 | 
+p0 tc_2025 38 -0.11 p 0.5 | p0 tsr_2025 38 -0.15 p 0.358 | p0 tc_2025 luar Papua -0.17 p 0.351 | p0 tsr_2025 luar Papua 0.29 p 0.105 | p0 tc_2025 luar Jawa 0.0 p 0.995 | p0 tsr_2025 luar Jawa -0.21 p 0.246 | 
+rho minimum terdeteksi n=38 power80 0.45
+Jawa tanpa Jabar+Banten 80.75781972870575 Jawa clip100 87.49927852575071
+beda papua vs luar jawa median {'Jawa': 85.0, 'Luar Jawa lain': 66.0, 'Tanah Papua': 76.5}
+        faktor kelompok   kasus     lo      hi  porsi_insidensi
+0      Alkohol   15plus   17000   5300   34000         0.015741
+1      Merokok   15plus  152000  42000  331000         0.140741
+2     Diabetes   18plus   77000  45000  118000         0.071296
+3          HIV      all   31000  21000   43000         0.028704
+4  Gizi kurang      all   84000  57000  117000         0.077778

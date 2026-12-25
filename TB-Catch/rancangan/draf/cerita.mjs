@@ -1,4 +1,4 @@
-// Poster TB Catch. node draf/cerita.mjs lalu python draf/cetak.py. Tokoh rekaan; angka dari ../data/hasil.json dan register.
+// Komponen dasar poster TB Catch (tokoh, peta, gedung, gaya). Tidak menulis berkas; poster dirakit di poster.mjs.
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -176,4 +176,5 @@ mark{background:#18362E;border-radius:4px;color:#94D6C0;font-weight:800;padding:
 .qr{background:#fff;border-radius:6px;padding:2px}.qr svg{width:70px;height:70px;display:block}.sumber{font-size:9px;line-height:1.35;color:#F8E7E1;font-weight:500;z-index:10}.bingkai{position:absolute;inset:0;width:1240px;height:1753.6px;z-index:9;pointer-events:none}`
 const W=(y,b)=>`<div style="position:absolute;left:0;top:${y}px;width:1240px;height:0">${b}</div>`
 const sumber=at(150,1700,330,'<b>Sumber.</b> Studi Inventori TBC 2023–2024 dan Laporan Kinerja Ditjen P2 2026 (Kemenkes), WHO 2024, BPS 2025, Portal Data Jawa Tengah 2024.','sumber')+at(760,1700,330,'Pak Darto dan Bu Rina adalah tokoh rekaan. Tanda ± berarti perkiraan. Angka Jawa Tengah adalah hasil simulasi, bukan pengukuran lapangan.','sumber')
-fs.writeFileSync('TB_Catch.html',`<!doctype html><meta charset="utf-8"><title>TB Catch</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block"><style>${css}</style><body>${header}${W(-9,baik)}${W(-14,lubang+siapa)}${W(-20,cukup+kartu+petak)}${W(-34,solusi)}${W(0,akhir)}<div style="position:absolute;left:0;right:0;top:1610px;bottom:0;background:linear-gradient(#D34C60,#A93A4C 60%,#6E2533)"></div><img class="bingkai" src="../../sumber/Merah.png">${sumber}</body>`)
+export {lambang,kompas,petak,van,rumah,gd,lencana,pohon,awan,camar,pin,paru,anggota,warna,Q,bar,A,D,G,GR,K,KR,M,N,T,Y,X,at,box,cara,css,geo,gedung,g,gir,header,jalur,jam,jaring,kab,kapsul,kota,layar,lekuk,lembar,n,nama,org,pipa,pita,px,py,rina,darto,svg,svg2,sw,tx,wl2tc}
+const wl2tc=Object.fromEntries(prov.map(p=>[p.provinsi.toLowerCase(),p.tc_2025]))

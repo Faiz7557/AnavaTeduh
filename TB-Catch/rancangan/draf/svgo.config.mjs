@@ -1,0 +1,2 @@
+// Aman untuk Figma: nama lapisan (id), teks, dan bentuk asli dipertahankan; hanya angka dan markup berlebih yang dipangkas.
+export default {multipass:true,floatPrecision:2,js2svg:{indent:0,pretty:false},plugins:[{name:'preset-default',params:{overrides:{cleanupIds:false,convertShapeToPath:false,mergePaths:false,convertEllipseToCircle:false,removeHiddenElems:false,collapseGroups:false,convertPathData:{floatPrecision:2},convertTransform:{floatPrecision:4,transformPrecision:6}}}}]}

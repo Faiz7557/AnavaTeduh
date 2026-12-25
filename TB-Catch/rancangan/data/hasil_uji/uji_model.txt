@@ -1,0 +1,14 @@
+terbaik (np.float64(0.4703787869659891), ('s_klinis', 'lk'))
+p terkoreksi pencarian 28 pasangan 0.004975124378109453 R2 acak p50/p95 [0.   0.22]
+klinis+volume n 31 R2 0.47 OR [1.5  0.69] lo [1.27 0.58] hi [1.77 0.82] p [0.     0.0003]
+Jabar-Banten saja n 31 R2 0.12 OR [1.61] lo [1.11] hi [2.35] p [0.0192]
+klinis+volume+JabarBanten n 31 R2 0.53 OR [1.33 0.67 1.45] lo [1.09 0.57 0.97] hi [1.63 0.8  2.19] p [0.0105 0.0001 0.0833]
+tanpa Jabar-Banten n 23 R2 0.32 OR [1.32 0.69] lo [0.97 0.55] hi [1.79 0.87] p [0.0939 0.0047]
+tanpa kab <300 kasus n 26 R2 0.53 OR [1.49 0.79] lo [1.29 0.63] hi [1.74 1.  ] p [0.     0.0613]
+tanpa Kota Banjar&Cianjur n 29 R2 0.4 OR [1.47 0.69] lo [1.18 0.56] hi [1.83 0.85] p [0.0018 0.0014]
+SD klinis 12.7 rerata 48.7
+klinis 35 % -> bocor 11.7
+klinis 45 % -> bocor 15.4
+klinis 55 % -> bocor 20.1
+klinis 65 % -> bocor 25.7
+klinis 75 % -> bocor 32.3

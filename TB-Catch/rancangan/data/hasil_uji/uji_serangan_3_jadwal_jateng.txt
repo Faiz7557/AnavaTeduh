@@ -1,0 +1,13 @@
+poster 2602.416704 1447.1947324264552 ev MILP lewat eval 2602.416716497768
+pembanding lain: penduduk hanya kab bercelah 1768.7175987444011 | sebanding kasus hilang 2328.3935656828617 100.35699272433307
+aturan sederhana: urut celah per penduduk, isi 140 hari 2575.2224239089364 {'Kab. Klaten': np.float64(140.0), 'Kab. Wonogiri': np.float64(140.0), 'Kab. Banjarnegara': np.float64(140.0), 'Kab. Boyolali': np.float64(140.0), 'Kab. Purworejo': np.float64(99.0), 'Kab. Jepara': np.float64(140.0), 'Kab. Magelang': np.float64(81.0)}
+rasio poster vs pembanding wajar 1.1176876376725315 1.01055997332059
+per hari unit 150 org: temuan/1000 orang optimal 19.715278060606064 prop 10.963596457776175
+bauran [29559. 76041.     0. 26400.]
+eksponen skala 0 optimal baru/prop 1.0 | jadwal poster di dunia ini / prop 0.89
+eksponen skala 0.25 optimal baru/prop 1.4 | jadwal poster di dunia ini / prop 1.32
+eksponen skala 0.5 optimal baru/prop 1.57 | jadwal poster di dunia ini / prop 1.56
+eksponen skala 0.75 optimal baru/prop 1.8 | jadwal poster di dunia ini / prop 1.8
+eksponen skala 1 optimal baru/prop 1.94 | jadwal poster di dunia ini / prop 1.94
+ketidakpastian estimasi kasus 20% + porsi celah yg benar-benar belum terdiagnosis: rasio [1.   1.21 1.35 1.55 1.86] P(<=1) 0.03 P(<1.5) 0.685
+yield Semarang 1% umum: biaya/temuan juta 14.545454545454545 biaya/orang rb 145.45454545454547
