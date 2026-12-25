@@ -2,7 +2,6 @@ import type {
   CadMeta,
   CadSampleManifest,
   IndoGeoCollection,
-  LacakCadangan,
   TemuTB,
 } from "@/types/temu";
 
@@ -13,7 +12,6 @@ let cacheTemu: TemuTB | null = null;
 let cacheGeo: IndoGeoCollection | null = null;
 let cacheCadMeta: CadMeta | null = null;
 let cacheCadSamples: CadSampleManifest | null = null;
-let cacheCadangan: LacakCadangan | null = null;
 
 function validateTemuTB(d: unknown): TemuTB {
   if (!d || typeof d !== "object") {
@@ -80,19 +78,9 @@ export async function loadCadSamples(): Promise<CadSampleManifest> {
   return parsed;
 }
 
-export async function loadLacakCadangan(): Promise<LacakCadangan> {
-  if (cacheCadangan) return cacheCadangan;
-  const res = await fetch("/data/lacak_cadangan.json", SELALU_CEK);
-  if (!res.ok) throw new Error(`Gagal memuat salinan cadangan Lacak (HTTP ${res.status}).`);
-  const parsed = (await res.json()) as LacakCadangan;
-  cacheCadangan = parsed;
-  return parsed;
-}
-
 export function clearDataCache(): void {
   cacheTemu = null;
   cacheGeo = null;
   cacheCadMeta = null;
   cacheCadSamples = null;
-  cacheCadangan = null;
 }

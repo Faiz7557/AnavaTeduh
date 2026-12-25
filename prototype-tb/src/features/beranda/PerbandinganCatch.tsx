@@ -1,20 +1,14 @@
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import data from "@/lib/tb-catch.json";
 import { LabelAsal } from "@/components/label-asal";
-import { KabupatenTerlayani } from "@/components/objek";
-import { Dok, Panggung } from "@/components/panggung";
-import { fmtDec, fmtInt } from "@/lib/label";
+import { Panggung } from "@/components/panggung";
 import { opsiLereng } from "./grafik";
 
 const LazyEChartBox = lazy(() => import("@/components/echart-box").then((m) => ({ default: m.EChartBox })));
 
-const { model, kontras, contoh } = data;
-const pilihan = model.filter((row) => row.sasaran === "terarah");
-const dasar = pilihan[0];
+const { kontras, contoh } = data;
 
 export function PerbandinganCatch() {
-  const [min, setMin] = useState(35);
-  const hasil = pilihan.find((row) => row.minimum === min)!;
   const lereng = useMemo(() => opsiLereng(kontras), []);
   return (
     <>
@@ -52,25 +46,6 @@ export function PerbandinganCatch() {
           </div>
         ))}
         <p className="text-sm leading-relaxed text-ink-soft lg:col-span-6">Penemuan dan keberhasilan pengobatan memakai penyebut berbeda. Dua usulan ini perlu diuji. Perbandingan SKI 2023 dan proksi notifikasi dari 2022 sensitif terhadap penyebut. Angka 14 dan 13 dari 100 boleh dijumlahkan karena penyebutnya sudah disamakan: 15,6% kasus terdeteksi yang tak dilaporkan setara 13,4% dari semua kasus. <a className="underline" href="https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2024/featured-topics/the-second-national-tb-inventory-study-in-indonesia">Baca studi WHO</a>.</p>
-      </div>
-
-      <Panggung
-        id="hari-title"
-        kata={`${min} HARI`}
-        em={3.6}
-        objek={<KabupatenTerlayani jumlah={hasil.prioritas} isi={min ? String(min) : "0"} ket />}
-        judul="Berapa hari layanan yang perlu dijamin?"
-        ket="Pilih jatah minimum per kabupaten prioritas. Model membagi ulang 880 hari-unit dengan sasaran terarah."
-        kiri={{ nama: "Perkiraan temuan", nilai: fmtInt(Math.round(hasil.kasus)), ket: `${hasil.prioritas} dari 7 prioritas mendapat mobil`, label: "SIMULASI", sumber: "Model 2, Jateng 2024, batas tetap 140 hari per daerah", seksi: "BC11–14" }}
-        kanan={{ nama: "Biaya per temuan", nilai: `Rp${fmtDec(hasil.juta, 2)} jt`, ket: "4 mobil, 220 hari kerja", label: "SIMULASI", sumber: "Model 2, Jateng 2024, batas tetap 140 hari per daerah", seksi: "BC11–14" }}
-        dok={<Dok label="Jatah minimum per kabupaten prioritas" pilihan={pilihan.map((s) => ({ id: s.minimum, nama: `${s.minimum} hari` }))} aktif={min} onPilih={setMin} />}
-      />
-      <div className="grid gap-x-12 gap-y-3 py-12 text-sm leading-relaxed text-ink-soft lg:grid-cols-2">
-        <p aria-live="polite">
-          Dari 35 kabupaten/kota, {hasil.jangkauan} mendapat mobil tambahan. {min === 0 ? "Kabupaten Semarang tidak mendapat alokasi." : `Kabupaten Semarang mendapat ${min} hari. Estimasi temuan turun ${fmtDec(100 * (1 - hasil.kasus / dasar.kasus), 2)}% dibanding tanpa jatah minimum.`}
-          {min === 35 ? ` Pada jatah yang sama, skenario komunitas umum menghasilkan sekitar ${fmtInt(Math.round(model[0].kasus))} temuan dengan biaya Rp${fmtDec(model[0].juta, 2)} juta per temuan.` : ""}
-        </p>
-        <p>Biaya pemeriksaan diasumsikan tetap. Simulasi di sini memakai batas atas 140 hari untuk setiap pilihan. Modul Jadwalkan juga menyediakan perbandingan lama dengan batas 160 hari tanpa jatah minimum.</p>
       </div>
     </>
   );

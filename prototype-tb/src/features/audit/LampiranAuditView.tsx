@@ -9,6 +9,7 @@ import {
   GitBranch,
   HeartPulse,
   ListChecks,
+  ListOrdered,
   Map,
   ShieldAlert,
   TrendingDown,
@@ -21,6 +22,7 @@ import { KepalaPita } from "@/components/panggung";
 import { MetricTile } from "@/components/metric-tile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PrioritaskanModule } from "@/features/dinkes/prioritaskan/PrioritaskanModule";
 import { LaporModule } from "@/features/dinkes/lapor/LaporModule";
 import { CeaTab } from "@/features/lab/cea/CeaTab";
 import { KausalTab } from "@/features/lab/kausal/KausalTab";
@@ -50,6 +52,7 @@ const TOC_ITEMS: { id: AuditSeksi; label: string; icon: typeof Activity }[] = [
   { id: "unduh", label: "8. Reproduksibilitas", icon: Download },
   { id: "swasta", label: "9. Audit Faskes Swasta & FHIR", icon: Building2 },
   { id: "segmen", label: "10. Segmentasi Lama", icon: Map },
+  { id: "prioritas", label: "11. Peringkat Jawa Tengah", icon: ListOrdered },
 ];
 
 export default function LampiranAuditView({
@@ -534,6 +537,11 @@ export default function LampiranAuditView({
         <h2 id="audit-segmen-judul" className="font-display text-xl font-bold text-ink">10. Segmentasi lama: enam segmen, tipologi, dan LISA penemuan</h2>
         <p className="max-w-[75ch] text-sm text-ink-soft">Disimpan untuk jejak analisis. Peta utama kini memakai empat wajah, karena klasternya lebih tegas (siluet 0,41) dan label "Kaya Tapi Hilang" tidak bertahan saat diuji ulang.</p>
         {geo ? <Peta38 provinsi={data.provinsi} geojson={geo} lapisan={lapisan} tersedia={["match", "tipologi", "lisa"]} selectedProv={prov} onChangeLapisan={setLapisan} onSelectProv={setProv} /> : null}
+      </section>
+
+      <section id="audit-prioritas" aria-labelledby="audit-prioritas-judul" className="scroll-mt-24 space-y-4">
+        <h2 id="audit-prioritas-judul" className="font-display text-xl font-bold text-ink">11. Peringkat 35 kabupaten/kota Jawa Tengah</h2>
+        <PrioritaskanModule data={data} onGoJadwalkan={() => onBackOperasional("dinkes", "jadwalkan")} />
       </section>
     </div>
   );

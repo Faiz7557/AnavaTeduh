@@ -109,7 +109,7 @@ export function TentangDataDialog({
               </li>
               <li>
                 <strong className="text-ink">TBX11K + 3 Kohort Eksternal (Montgomery AS, Shenzhen Tiongkok, DA+DB India)</strong>:
-                digunakan untuk model demo ConvNeXt-Tiny FP16 &amp; bukti empiris <em>domain shift</em> lintas negara
+                digunakan untuk model demo ResNet-18 &amp; bukti empiris <em>domain shift</em> lintas negara
                 (n = 576). <em>Tidak ada data foto pasien nyata Indonesia.</em>
               </li>
             </ul>

@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Pause, Play, Rotate3d, RotateCcw, RotateCw } from "lucide-react";
-import analisis from "@/lib/analisis-catch.json";
-import { fmtInt } from "@/lib/label";
 import { dukungWebGL2, HeroLungs3D } from "@/components/hero-3d/HeroLungs3D";
 import type { LungVisualMode } from "@/components/hero-3d/types";
 import { LabelAsal } from "@/components/label-asal";
@@ -21,13 +19,13 @@ const MODE: { id: LungVisualMode; nama: string; ket: string }[] = [
   },
 ];
 
-function Fakta({ nilai, nama, ket, sumber, kanan }: { nilai: string; nama: string; ket: string; sumber: string; kanan?: boolean }) {
+function Fakta({ nilai, nama, ket, sumber, label, kanan }: { nilai: string; nama: string; ket: string; sumber: string; label: string; kanan?: boolean }) {
   return (
     <div data-angka="true" className={kanan ? "text-right" : ""}>
       <h2 className="text-lg font-semibold sm:text-xl pendek:text-base">{nama}</h2>
       <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-5xl pendek:text-4xl">{nilai}</p>
       <p className="mt-2 max-w-[26ch] text-sm text-ink-soft pendek:mt-1 pendek:text-[13px]">{ket}</p>
-      <LabelAsal className="mt-2 pendek:mt-1" label="SIMULASI" sumber={sumber} compact />
+      <LabelAsal className="mt-2 pendek:mt-1" label={label} sumber={sumber} compact />
     </div>
   );
 }
@@ -118,13 +116,13 @@ export function HeroCatch({ onSelectPeran }: { onSelectPeran: (peran: PeranId, m
         <div className="relative mt-4 max-w-[330px] lg:pointer-events-none lg:absolute lg:left-10 lg:bottom-[228px] lg:mt-0 lg:max-w-[215px] xl:max-w-[320px] pendek:bottom-[166px]">
           <h1 className="text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.02em] lg:text-[1.5rem] xl:text-[1.85rem] pendek:text-[1.35rem]">Platform Cerdas untuk Mencocokkan, Mencari, dan Mengawal Kasus TB yang Hilang</h1>
           <p aria-live="polite" className="mt-3 text-sm leading-relaxed text-ink-soft pendek:mt-1.5 pendek:text-[13px] pendek:leading-snug">
-            {ket || "Separuh yang hilang sebenarnya sudah pernah bertemu dokter."}
+            {ket || "Kasus TB hilang lewat dua lubang. Tiap lubang butuh cara menambal yang berbeda."}
           </p>
         </div>
 
         <div className="relative order-2 mt-7 flex justify-between gap-6 lg:absolute lg:inset-x-10 lg:bottom-9 lg:mt-0 pendek:bottom-5">
-          <Fakta nama="Rapikan laporan RS" nilai={`±${fmtInt(analisis.rs_ribu)} ribu`} ket="kasus per tahun kembali tercatat" sumber="Skenario laporan RS setara puskesmas, Studi Inventori TBC 2023. Cakupan +4,1 poin (2,6–5,6)." />
-          <Fakta kanan nama="Atur jadwal mobil rontgen" nilai="1,8 kali" ket="temuan di Jawa Tengah, anggaran sama" sumber="Optimasi MILP, 120 skenario, rentang 1,7–2,3 kali. Tujuh kabupaten prioritas dijamin 35 hari." />
+          <Fakta nama="Belum terdiagnosis" nilai="14 dari 100" ket="belum pernah diperiksa. Tambal dengan Cari" label="DATA RESMI" sumber="Studi Inventori TBC 2023–2024, Kemenkes: 13,8% (rentang 7,2–20,3%)" />
+          <Fakta kanan nama="Tak dilaporkan" nilai="13 dari 100" ket="sudah bertemu dokter. Tambal dengan Cocokkan" label="HASIL HITUNG TIM" sumber="Studi Inventori TBC 2023–2024: 15,6% dari kasus terdeteksi (13,4–18,2%), dikalikan 86,2% agar penyebutnya sama" />
         </div>
 
         <div className="hero-dok relative z-20 order-1 mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-[28px] p-1.5 lg:absolute lg:bottom-6 pendek:bottom-4 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:flex-nowrap lg:rounded-full">

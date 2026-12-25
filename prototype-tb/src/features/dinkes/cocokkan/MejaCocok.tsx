@@ -1,13 +1,12 @@
 import { useMemo, useState } from "react";
-import { Check, CheckCheck, RotateCcw, Send, X } from "lucide-react";
+import { Check, CheckCheck, RotateCcw, Send, Undo2, X } from "lucide-react";
 import { AngkaBerlabel } from "@/components/label-asal";
 import { PitaSimulasi } from "@/components/pita-simulasi";
 import { Button } from "@/components/ui/button";
-import { CATATAN, pasangkan, SITB, statusDari, urutkan, type Keputusan, type Pasangan, type Status } from "@/lib/cocokkan";
-import { loadKeputusan, saveKeputusan } from "@/lib/sesi";
+import { namaTampil, PASANGAN, statusDari, urutkan, type Keputusan, type Pasangan, type Status } from "@/lib/cocokkan";
+import { ID_RINA, loadKeputusan, saveKeputusan } from "@/lib/sesi";
 import { cn } from "@/lib/utils";
 
-const PASANGAN = pasangkan(CATATAN, SITB).sort(urutkan);
 const TARGET = 84;
 const SUMBER: Record<string, string> = { resep_obat: "Resep obat TB", klaim: "Klaim layanan", rekam_medis: "Rekam medis", hasil_lab: "Hasil lab" };
 const TAB: { id: Status; nama: string; kosong: string }[] = [
@@ -17,8 +16,7 @@ const TAB: { id: Status; nama: string; kosong: string }[] = [
   { id: "tercatat", nama: "Tercatat", kosong: "Belum ada." },
 ];
 const tgl = (s: string) => new Date(`${s}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-/** Catatan yang memerankan Bu Rina. Hanya tampil saat tur berjalan. */
-const RINA = PASANGAN.find((p) => p.hasil === "tak" && p.catatan.jenis === "klinik" && p.catatan.dx === "klinis")!;
+const iniRina = (p: Pasangan) => p.catatan.id === ID_RINA;
 
 function Identitas({ judul, baris, warna }: { judul: string; baris: [string, string][]; warna: string }) {
   return (
@@ -45,13 +43,14 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
   const kelompok = useMemo(() => {
     const m: Record<Status, Pasangan[]> = { periksa: [], belum: [], diminta: [], tercatat: [] };
     for (const p of PASANGAN) m[statusDari(p, putusan[p.catatan.id])].push(p);
-    if (tur) m.belum.sort((a, b) => Number(b === RINA) - Number(a === RINA));
+    for (const t of TAB) m[t.id].sort(urutkan(t.id));
+    if (tur) m.belum.sort((a, b) => Number(iniRina(b)) - Number(iniRina(a)));
     return m;
   }, [putusan, tur]);
 
   const daftar = kelompok[tab];
   const aktif = daftar.find((p) => p.catatan.id === pilih) ?? daftar[0];
-  const nama = (p: Pasangan) => (tur && p === RINA ? "Bu Rina (contoh tur)" : p.catatan.nama);
+  const nama = (p: Pasangan) => namaTampil(p.catatan, tur);
   const baru = PASANGAN.filter((p) => putusan[p.catatan.id] === "dilaporkan").length;
   const n = kelompok.tercatat.length;
 
@@ -60,6 +59,13 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
     setPutusan(next);
     saveKeputusan(next);
     setKabar(`${nama(p)}: ${pesan}`);
+    setPilih(null);
+  };
+  const batalkan = (p: Pasangan) => {
+    const { [p.catatan.id]: _, ...next } = putusan;
+    setPutusan(next);
+    saveKeputusan(next);
+    setKabar(`${nama(p)}: keputusan dibatalkan.`);
     setPilih(null);
   };
   const ulang = () => {
@@ -75,7 +81,7 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
         <div className="max-w-[68ch]">
           <h2 id="meja-heading" className="text-2xl font-semibold tracking-[-0.02em]">Meja pencocokan Pandeglang</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-            Catatan dari rumah sakit, klinik, dan lab disandingkan dengan SITB. Sistem hanya memutuskan sendiri bila NIK dan identitas cocok. Sisanya diputuskan petugas.
+            Catatan dari rumah sakit, klinik, dan lab disandingkan dengan SITB. Sistem hanya memutuskan sendiri bila NIK dan identitas cocok. Bila NIK berbeda tetapi identitasnya mirip, petugas yang memeriksa.
           </p>
         </div>
         <PitaSimulasi text="SIMULASI: semua orang dan faskes fiktif" />
@@ -84,13 +90,14 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
       <div data-angka="true" className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
           <p aria-live="polite" className="text-ink">
-            <AngkaBerlabel nilai={<span className="font-display text-3xl font-extrabold">{n}</span>} label="SIMULASI" sumber="100 catatan fiktif. Proporsi 34 tak dilaporkan mengikuti Pandeglang, Studi Inventori TBC 2023, hal. 106" /> dari 100 catatan sudah tercatat
+            <AngkaBerlabel nilai={<span className="font-display text-3xl font-extrabold">{n}</span>} label="SIMULASI" sumber="100 catatan fiktif. Proporsi tak dilaporkan mengikuti Pandeglang, Studi Inventori TBC 2023, hal. 106" /> dari 100 catatan sudah tercatat
           </p>
           <p className="text-ink-soft">Target uji coba: {TARGET}, setara rata-rata nasional</p>
         </div>
         <div className="relative h-4 overflow-hidden rounded-full bg-fill" role="img" aria-label={`${n} tercatat, ${kelompok.diminta.length} menunggu faskes, ${kelompok.periksa.length} perlu dicek, ${kelompok.belum.length} belum dilaporkan`}>
           <div className="absolute inset-y-0 left-0 bg-sage transition-[width] duration-500" style={{ width: `${n}%` }} />
           <div className="absolute inset-y-0 bg-ochre transition-[left,width] duration-500" style={{ left: `${n}%`, width: `${kelompok.diminta.length}%` }} />
+          <div className="absolute inset-y-0 bg-line-strong transition-[left,width] duration-500" style={{ left: `${n + kelompok.diminta.length}%`, width: `${kelompok.periksa.length}%` }} />
           <div className="absolute inset-y-0 w-0.5 bg-ink" style={{ left: `${TARGET}%` }} />
         </div>
       </div>
@@ -116,7 +123,10 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
         </Button>
       </div>
 
-      <p role="status" className={cn("text-sm font-medium text-sage-ink", !kabar && "sr-only")}>{kabar}</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p role="status" className={cn("text-sm font-medium text-sage-ink", !kabar && "sr-only")}>{kabar}</p>
+        {baru > 0 ? <Button size="sm" className="min-h-11" variant="outline" onClick={onGoLacak}>Lihat {baru} pasien baru di Lacak</Button> : null}
+      </div>
 
       {!aktif ? (
         <div className="rounded-[20px] border border-line bg-card p-10 text-center text-sm text-ink-soft">{TAB.find((t) => t.id === tab)!.kosong}</div>
@@ -135,7 +145,7 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
                     <span className="block truncate text-sm font-semibold text-ink">{nama(p)}</span>
                     <span className="block truncate text-xs text-ink-soft">{p.catatan.faskes}, {p.catatan.hari} hari lalu</span>
                   </span>
-                  {p.catatan.dx === "klinis" ? <span className="shrink-0 rounded-full bg-ochre-soft px-2 py-0.5 text-[11px] font-semibold text-ochre-ink">Klinis</span> : null}
+                  <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold", p.catatan.dx === "klinis" ? "bg-ochre-soft text-ochre-ink" : "bg-sage-soft text-sage-ink")}>{p.catatan.dx === "klinis" ? "Klinis" : "Bukti lab"}</span>
                 </button>
               </li>
             ))}
@@ -146,7 +156,7 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
               <Identitas
                 judul={`Catatan faskes ${aktif.catatan.id}`}
                 warna="border-ochre"
-                baris={[["Nama", nama(aktif)], ["Tanggal lahir", tgl(tur && aktif === RINA ? "1981-03-12" : aktif.catatan.lahir)], ["Kecamatan", aktif.catatan.kec], ["NIK tersamar", aktif.catatan.token ?? "Tidak dicatat"], ["Sumber", `${SUMBER[aktif.catatan.sumber]}, ${aktif.catatan.faskes}`]]}
+                baris={[["Nama", nama(aktif)], ["Tanggal lahir", tgl(tur && iniRina(aktif) ? "1981-03-12" : aktif.catatan.lahir)], ["Kecamatan", aktif.catatan.kec], ["NIK tersamar", aktif.catatan.token ?? "Tidak dicatat"], ["Sumber", `${SUMBER[aktif.catatan.sumber]}, ${aktif.catatan.faskes}`]]}
               />
               {aktif.kandidat && aktif.hasil !== "tak" ? (
                 <Identitas
@@ -171,18 +181,23 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
                   {aktif.aturan.map((a) => (
                     <li key={a.nama} className="grid grid-cols-[7.5rem_1fr_3.5rem] items-center gap-x-3 text-sm">
                       <span className="font-semibold text-ink">{a.nama}</span>
-                      <span className="h-2.5 overflow-hidden rounded-full bg-fill"><span className={cn("block h-full", a.poin < 0 ? "bg-coral" : "bg-sage")} style={{ width: `${(100 * Math.abs(a.poin)) / a.maks}%` }} /></span>
+                      <span className="h-2.5 overflow-hidden rounded-full bg-fill"><span className={"block h-full bg-sage"} style={{ width: `${(100 * a.poin) / a.maks}%` }} /></span>
                       <span className="text-right font-mono text-xs tabular-nums text-ink">{a.poin} / {a.maks}</span>
                       <span className="col-span-3 text-xs text-ink-soft sm:col-start-2 sm:col-span-2">{a.alasan}</span>
                     </li>
                   ))}
                 </ul>
+                {aktif.lama ? <p className="mt-3 rounded-xl bg-ochre-soft px-3 py-2 text-sm text-ochre-ink">Entri SITB ini jauh lebih tua dari diagnosisnya. Periksa apakah ini pengobatan yang berbeda.</p> : null}
               </div>
             ) : null}
 
-            {aktif.catatan.dx === "klinis" && tab !== "tercatat" ? (
+            {tab === "periksa" && aktif.catatan.dx === "klinis" ? (
               <p data-angka="true" className="text-sm leading-relaxed text-ink-soft">
-                Didahulukan karena diagnosisnya klinis, tanpa bukti lab. Peluangnya tidak dilaporkan <AngkaBerlabel nilai="3,1 kali" label="HASIL HITUNG TIM" sumber="Rasio odds dari Studi Inventori TBC 2023, hal. 101–104, rentang 2,3–4,2. Belum disesuaikan antarfaktor." /> lebih besar.
+                Didahulukan karena diagnosisnya klinis, tanpa bukti lab. Kasus seperti ini <AngkaBerlabel nilai="2,7 kali" label="HASIL HITUNG TIM" sumber="Rasio risiko: 20,6% banding 7,7%, Studi Inventori TBC 2023, hal. 101–104. Rentang 2,1–3,4. Belum disesuaikan antarfaktor." /> lebih sering tidak dilaporkan.
+              </p>
+            ) : tab === "belum" ? (
+              <p className="text-sm leading-relaxed text-ink-soft">
+                {aktif.catatan.dx === "klinis" ? "Diagnosisnya klinis. Minta faskes memastikan diagnosis sebelum melapor." : "Didahulukan karena ada bukti lab, sehingga lebih mungkin menular."}
               </p>
             ) : null}
 
@@ -195,16 +210,16 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
               ) : tab === "belum" ? (
                 <Button size="lg" onClick={() => putuskan(aktif, "diminta", `permintaan lapor dikirim ke ${aktif.catatan.faskes}.`)}><Send className="size-4" aria-hidden="true" /><span>Minta faskes melapor</span></Button>
               ) : tab === "diminta" ? (
-                <Button size="lg" onClick={() => putuskan(aktif, "dilaporkan", "sudah dilaporkan faskes ke SITB dan masuk antrean Lacak.")}><CheckCheck className="size-4" aria-hidden="true" /><span>Simulasikan: faskes sudah melapor</span></Button>
+                <Button size="lg" onClick={() => putuskan(aktif, "dilaporkan", "sudah dilaporkan faskes ke SITB dan masuk Lacak.")}><CheckCheck className="size-4" aria-hidden="true" /><span>Simulasikan: faskes sudah melapor</span></Button>
               ) : (
-                <p className="text-sm text-ink-soft">Kasus ini sudah ada di SITB.</p>
+                <p className="self-center text-sm text-ink-soft">Kasus ini sudah ada di SITB.</p>
               )}
-              {baru > 0 ? <Button size="lg" variant="ghost" onClick={onGoLacak}>Lihat {baru} pasien baru di Lacak</Button> : null}
+              {putusan[aktif.catatan.id] ? <Button size="lg" variant="ghost" onClick={() => batalkan(aktif)}><Undo2 className="size-4" aria-hidden="true" /><span>Batalkan keputusan</span></Button> : null}
             </div>
           </div>
         </div>
       )}
-      <p className="max-w-[80ch] text-xs leading-relaxed text-ink-soft">TB Catch tidak menulis ke SITB. Faskes yang melapor, dinas kesehatan yang meminta dan memeriksa. NIK disamarkan satu arah sebelum dibandingkan.</p>
+      <p className="max-w-[80ch] text-xs leading-relaxed text-ink-soft">TB Catch tidak menulis ke SITB. Faskes yang melapor, dinas kesehatan yang meminta dan memeriksa. Pada sistem nyata, NIK diganti kode berkunci (HMAC) dan kuncinya disimpan terpisah. Sidik biasa tidak cukup, karena NIK mudah ditebak.</p>
     </section>
   );
 }

@@ -92,7 +92,7 @@ const LAYERS: { id: PetaLapisan; label: string; badge: "DATA RESMI" | "HASIL HIT
     id: "wajah",
     label: "Empat wajah",
     badge: "HASIL HITUNG TIM",
-    deskripsi: "Provinsi dikelompokkan menurut penemuan, kesembuhan, dan kepadatan. Garis tebal menandai kantong pengobatan rendah yang saling bertetangga (LISA, lolos FDR).",
+    deskripsi: "Provinsi dikelompokkan menurut penemuan, keberhasilan pengobatan, dan kepadatan. Garis tebal menandai provinsi bertetangga yang sama-sama rendah pengobatannya.",
   },
   {
     id: "match",
@@ -206,7 +206,7 @@ export function Peta38({
             const isHovered = name === hoveredProv;
             const d = pathGen(feat as unknown as GeoPermissibleObjects) ?? "";
             const ariaDesc = p
-              ? `${name}: TC 2025 ${p.tc_2025}%, TSR ${p.tsr_2025}%, ${wajahDari(name).nama}`
+              ? `${name}: penemuan ${p.tc_2025}%, berhasil diobati ${p.tsr_2025}%, ${wajahDari(name).nama}`
               : name;
 
             return (
@@ -251,7 +251,7 @@ export function Peta38({
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-display font-bold text-ink">{previewProv.provinsi}</span>
             <span className="font-mono text-[11px] text-ink-soft">
-              TC: <strong className="text-ink">{previewProv.tc_2025}%</strong>, TSR:{" "}
+              Penemuan <strong className="text-ink">{previewProv.tc_2025}%</strong>, berhasil diobati{" "}
               <strong className="text-ink">{previewProv.tsr_2025}%</strong>
             </span>
           </div>
@@ -362,8 +362,8 @@ export function Peta38({
           <tr>
             <th className="px-3 py-2 font-semibold">Provinsi</th>
             <th className="px-2 py-2 font-semibold">Wajah</th>
-            <th className="px-2 py-2 font-semibold">TC 2025</th>
-            <th className="px-2 py-2 font-semibold">TSR</th>
+            <th className="px-2 py-2 font-semibold">Penemuan 2025</th>
+            <th className="px-2 py-2 font-semibold">Berhasil diobati</th>
             <th className="px-2 py-2 font-semibold">Tipe celah</th>
           </tr>
         </thead>

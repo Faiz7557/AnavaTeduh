@@ -6,25 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TEMU_COLORS } from "@/lib/echarts-tema";
 import { fmtDec, fmtInt } from "@/lib/label";
-import { loadPrioritasBridge, savePrioritasBridge } from "@/lib/sesi";
 import type { KabKotaTB, TemuTB } from "@/types/temu";
 
 interface PrioritaskanModuleProps {
   data: TemuTB;
-  selectedKab: string;
-  onSelectKab: (kab: string) => void;
   onGoJadwalkan: () => void;
 }
 
 export function PrioritaskanModule({
   data,
-  selectedKab,
-  onSelectKab,
   onGoJadwalkan,
 }: PrioritaskanModuleProps) {
-  const initialBridge = loadPrioritasBridge();
-  const [koreksiGravitasi, setKoreksiGravitasi] = useState<boolean>(initialBridge.koreksiLintasBatas);
-  const [gabungSoloRaya, setGabungSoloRaya] = useState<boolean>(initialBridge.hanyaSoloRaya);
+  const [koreksiGravitasi, setKoreksiGravitasi] = useState(true);
+  const [selectedKab, onSelectKab] = useState("Kab. Klaten");
+  const [gabungSoloRaya, setGabungSoloRaya] = useState(false);
 
   const soloStats = useMemo(() => {
     const solo = data.jateng.filter((k) => k.kawasan === "Solo Raya");
@@ -108,27 +103,6 @@ export function PrioritaskanModule({
     [data.jateng],
   );
 
-  const handleToggleGravitasi = () => {
-    setKoreksiGravitasi((prev) => {
-      const next = !prev;
-      savePrioritasBridge({ koreksiLintasBatas: next, hanyaSoloRaya: gabungSoloRaya });
-      return next;
-    });
-  };
-
-  const handleToggleSolo = () => {
-    setGabungSoloRaya((prev) => {
-      const next = !prev;
-      savePrioritasBridge({ koreksiLintasBatas: koreksiGravitasi, hanyaSoloRaya: next });
-      return next;
-    });
-  };
-
-  const handleGoJadwalkan = () => {
-    savePrioritasBridge({ koreksiLintasBatas: koreksiGravitasi, hanyaSoloRaya: gabungSoloRaya });
-    onGoJadwalkan();
-  };
-
   // Caterpillar Posterior Bayes + penanda TC terkoreksi gravitasi lintas batas
   const caterpillarOption = useMemo(() => {
     const names = displayRows.map((k) => k.kab_kota);
@@ -155,7 +129,6 @@ export function PrioritaskanModule({
             `TC mentah: <b>${fmtDec(k.tc_mentah, 1)}%</b>`,
             `TC terkoreksi lintas batas: <b>${fmtDec(k.tc_terkoreksi, 1)}%</b> [SIMULASI]`,
             `P(TC &lt; 70%): <b>${(k.p_tc_lt70 * 100).toFixed(1)}%</b>`,
-            `Alokasi MILP Adil v2b: <b>${k.hari_milp_adil_v2b} hari-unit</b>`,
           ].join("<br/>");
         },
       },
@@ -203,7 +176,7 @@ export function PrioritaskanModule({
                     ],
                   },
                   style: {
-                    fill: koreksiGravitasi ? "#3B1B22" : TEMU_COLORS.muted,
+                    fill: koreksiGravitasi ? TEMU_COLORS.ochre : TEMU_COLORS.muted,
                   },
                 },
               ],
@@ -316,15 +289,15 @@ export function PrioritaskanModule({
           <div className="flex flex-wrap items-center gap-2">
             <Layers className="size-4 text-wine-ink" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-ink">
-              7 Kab/Kota Jawa Tengah Nyata Tertinggal (P(TC &lt; 70%) ≥ 0,9) — Koreksi Lintas Batas Memisahkan Artefak Kota
+              Enam kabupaten Jawa Tengah tertinggal setelah koreksi rujukan lintas batas
             </h2>
             <LabelAsal label="HASIL HITUNG TIM" sumber="Posterior Bayes + Model Gravitasi v2" seksi="Seksi 16b & Model 2 v2" klaimId="K-43" compact />
           </div>
           <p className="text-xs text-ink-soft">
             Model gravitasi merealokasikan surplus 6 kota rujukan ke kabupaten tetangga: <strong>Kab. Semarang</strong> melompat{" "}
-            {fmtDec(soloStats.tcSemarangMentah, 1)}% → <strong>{fmtDec(soloStats.tcSemarangKoreksi, 1)}%</strong>, sedangkan{" "}
+            {fmtDec(soloStats.tcSemarangMentah, 1)}% → <strong>{fmtDec(soloStats.tcSemarangKoreksi, 1)}%</strong>, sehingga keluar dari daftar tertinggal.{" "}
             <strong>Kab. Klaten</strong> tetap rendah ({fmtDec(soloStats.tcKlaten, 1)}% →{" "}
-            <strong>{fmtDec(soloStats.tcKlatenKoreksi, 1)}%</strong>). Pilihan di bawah otomatis dibawa ke modul Jadwalkan.
+            <strong>{fmtDec(soloStats.tcKlatenKoreksi, 1)}%</strong>). Peluang di grafik hanya memuat variasi acak jumlah kasus, belum ketidakpastian taksiran kasusnya.
           </p>
         </div>
 
@@ -333,7 +306,7 @@ export function PrioritaskanModule({
             type="button"
             role="switch"
             aria-checked={koreksiGravitasi}
-            onClick={handleToggleGravitasi}
+            onClick={() => setKoreksiGravitasi((v) => !v)}
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] cursor-pointer ${
               koreksiGravitasi
                 ? "border-sage bg-sage text-on-fill shadow-xs"
@@ -349,7 +322,7 @@ export function PrioritaskanModule({
             type="button"
             role="switch"
             aria-checked={gabungSoloRaya}
-            onClick={handleToggleSolo}
+            onClick={() => setGabungSoloRaya((v) => !v)}
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-[transform,background-color,color] duration-150 active:scale-[0.97] cursor-pointer ${
               gabungSoloRaya
                 ? "border-wine bg-primary text-on-fill shadow-xs"
@@ -373,7 +346,6 @@ export function PrioritaskanModule({
             seksi="Seksi 10"
           />{" "}
           dibanding Kab. Klaten sendiri ({fmtDec(soloStats.tcKlaten, 1)}% mentah; {fmtDec(soloStats.tcKlatenKoreksi, 1)}% terkoreksi gravitasi).
-          Pengaturan ini akan disinkronkan ke modul <strong>Jadwalkan</strong>.
         </div>
       ) : null}
 
@@ -385,11 +357,11 @@ export function PrioritaskanModule({
               <div>
                 <CardTitle className="font-display text-base font-bold text-ink">
                   {koreksiGravitasi
-                    ? "Peringkat 35 Kab/Kota Jateng Setelah Koreksi Lintas Batas (Berlian Hitam) vs Posterior Bayes"
+                    ? "Peringkat 35 Kab/Kota Jateng Setelah Koreksi Lintas Batas (Berlian) vs Posterior Bayes"
                     : "Peringkat 35 Kab/Kota Jateng: Posterior Bayes 90% CrI vs TC Mentah"}
                 </CardTitle>
                 <CardDescription className="text-xs text-ink-soft">
-                  Titik koral = P(TC &lt; 70%) ≥ 90% ({nTertinggal} kab). Berlian hitam ={" "}
+                  Titik koral = P(TC &lt; 70%) ≥ 90% ({nTertinggal} kab). Berlian ={" "}
                   {koreksiGravitasi ? "TC terkoreksi gravitasi lintas batas [SIMULASI]" : "TC mentah"}. Klik baris mana saja untuk detail.
                 </CardDescription>
               </div>
@@ -516,12 +488,6 @@ export function PrioritaskanModule({
                   {activeKab.kapasitas_tcm_acf_hari} tes/hr ({activeKab.mesin_tcm_est} mesin)
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-ink-soft">Alokasi MILP Adil v2b:</span>
-                <span className="font-mono font-semibold text-sage-ink">
-                  {activeKab.hari_milp_adil_v2b} hari-unit (±{fmtDec(activeKab.kasus_milp_adil_v2b, 1)} kasus)
-                </span>
-              </div>
             </div>
 
             {activeKab.tc_mentah > 100 ? (
@@ -538,9 +504,9 @@ export function PrioritaskanModule({
               </div>
             ) : null}
 
-            <Button className="w-full" onClick={handleGoJadwalkan}>
+            <Button className="w-full" onClick={onGoJadwalkan}>
               <Truck className="size-4" aria-hidden="true" />
-              <span>Jadwalkan MILP dengan pengaturan ini</span>
+              <span>Lihat jadwal mobil rontgen</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
           </CardContent>

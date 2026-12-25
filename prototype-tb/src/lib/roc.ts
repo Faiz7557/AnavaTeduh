@@ -34,15 +34,6 @@ export function interpolasiRoc(roc: RocPoint[], ambang: number): { se: number; s
 }
 
 /**
- * Perkiraan jumlah rujukan TCM per 150 orang disaring (kapasitas harian 1 unit)
- * berdasarkan prevalensi skrining (default 0,86%) serta Se/Sp pada ambang aktif.
- */
-export function perkiraanRujukanHarian(se: number, sp: number, kapasitasOrang = 150, prevalensi = 0.0086): number {
-  const propRujuk = prevalensi * se + (1 - prevalensi) * (1 - sp);
-  return Math.round(kapasitasOrang * propRujuk);
-}
-
-/**
  * Kalibrasi Platt pada skor probabilitas mentah model ONNX:
  *   p_platt = sigmoid(a * logit(p_raw) + b)
  */
@@ -52,116 +43,25 @@ export function kalibrasiPlatt(probRaw: number, plattA = 0.97378, plattB = -3.08
   return sigmoid(plattA * logit + plattB);
 }
 
-export type ZonaTriase = "rendah" | "zona_abu_dokter" | "langsung_tcm";
-
-export interface HasilTriZona {
-  zona: ZonaTriase;
+export type Zona = "anak" | "tes" | "dokter" | "rendah";
+export interface Triase {
+  zona: Zona;
   judul: string;
-  aksi: string;
+  saran: string;
 }
 
 /**
- * Keputusan triase 3-zona (WHO/TDR & Model 3 v2):
- *  - skor < tLow       -> Rendah (edukasi / pantau gejala)
- *  - tLow <= skor < tHigh -> Zona abu-abu (baca dokter / teleradiologi)
- *  - skor >= tHigh     -> Langsung rujuk TCM
+ * Urutan keputusan: usia, gejala, lalu skor AI. Skor AI tidak pernah membatalkan tes bagi orang bergejala.
+ * `skor` null berarti foto belum dibaca, dan hasilnya null kecuali usia atau gejala sudah cukup memutuskan.
  */
-export function klasifikasiTriZona(skor: number, tLow: number, tHigh: number): HasilTriZona {
-  if (skor >= tHigh) {
-    return {
-      zona: "langsung_tcm",
-      judul: "Zona Tinggi — Langsung Rujuk TCM",
-      aksi: "Ambil spesimen dahak hari ini untuk konfirmasi molekuler TCM & daftarkan ke antrean Lacak.",
-    };
-  }
-  if (skor >= tLow) {
-    return {
-      zona: "zona_abu_dokter",
-      judul: "Zona Abu-Abu — Tinjauan Dokter / Radiolog",
-      aksi: "Skor berada di pita ketidakpastian. Minta pembacaan klinis dokter sebelum memutuskan TCM.",
-    };
-  }
-  return {
-    zona: "rendah",
-    judul: "Zona Rendah — Tidak Perlu TCM Hari Ini",
-    aksi: "Edukasi tanda bahaya TB dan anjurkan pemeriksaan ulang bila gejala batuk > 2 minggu menetap.",
-  };
-}
-
-export interface InputGerbangKlinisWho {
-  usia: number;
-  riwayatTb: boolean;
-  gejala: "bergejala" | "tanpa_gejala";
-}
-
-export interface HasilGerbangKlinisWho {
-  cadDiizinkan: boolean;
-  wajibBacaDokter: boolean;
-  level: "blokir" | "peringatan" | "aman";
-  pesanUtama: string;
-  catatan: string[];
-  profilDisarankan: "lapangan_standar" | "subgrup_lansia_60" | "subgrup_riwayat_tb";
-}
-
-/**
- * Gerbang klinis pra-triase sesuai WHO Consolidated Guidelines on TB Screening (2021):
- * - CAD hanya direkomendasikan untuk usia >= 15 tahun.
- * - Riwayat TB sebelumnya menurunkan spesifisitas CAD secara tajam karena fibrosis/parut.
- * - Usia >= 60 tahun menurunkan spesifisitas CAD sehingga beban TCM meningkat.
- */
-export function evaluasiGerbangKlinisWho(input: InputGerbangKlinisWho): HasilGerbangKlinisWho {
-  const catatan: string[] = [];
-
-  if (input.usia < 15) {
-    return {
-      cadDiizinkan: false,
-      wajibBacaDokter: true,
-      level: "blokir",
-      pesanUtama: "CAD tidak berlaku untuk usia < 15 tahun (WHO 2021). Alihkan ke jalur klinis TB anak.",
-      catatan: [
-        "Gunakan Sistem Skoring TB Anak Kemenkes, uji tuberkulin/IGRA, dan evaluasi kontak serumah.",
-        "Bila kontak serumah kasus TCM+ dan tanpa tanda TB aktif, evaluasi kelayakan TPT 3HP.",
-      ],
-      profilDisarankan: "lapangan_standar",
-    };
-  }
-
-  let wajibBacaDokter = false;
-  let profilDisarankan: HasilGerbangKlinisWho["profilDisarankan"] = "lapangan_standar";
-
-  if (input.riwayatTb) {
-    wajibBacaDokter = true;
-    profilDisarankan = "subgrup_riwayat_tb";
-    catatan.push(
-      "Riwayat TB sebelumnya menyebabkan jaringan parut/fibrosis: spesifisitas CAD lapangan turun hingga ~24% (≈114 tes TCM/150 orang). Wajib dibaca dokter.",
-    );
-  } else if (input.usia >= 60) {
-    profilDisarankan = "subgrup_lansia_60";
-    catatan.push(
-      "Usia ≥ 60 tahun cenderung memiliki perubahan paru terkait usia: spesifisitas CAD turun ke ~57% (≈65 tes TCM/150 orang).",
-    );
-  }
-
-  if (input.gejala === "tanpa_gejala") {
-    catatan.push(
-      "Peserta tanpa gejala batuk: rontgen + CAD justru bernilai tinggi karena ~40–50% TB di Survei Prevalensi bersifat subklinis.",
-    );
-  } else {
-    catatan.push(
-      "Peserta bergejala aktif: bila gejala sangat sugestif TB, dokter tetap dapat merujuk TCM meski skor CAD rendah.",
-    );
-  }
-
-  return {
-    cadDiizinkan: true,
-    wajibBacaDokter,
-    level: wajibBacaDokter ? "peringatan" : "aman",
-    pesanUtama: wajibBacaDokter
-      ? "CAD boleh dijalankan sebagai penunjang, tetapi WAJIB ditinjau dokter karena riwayat TB lama."
-      : "Memenuhi kriteria usia ≥ 15 tahun untuk triase rontgen dada + CAD.",
-    catatan,
-    profilDisarankan,
-  };
+export function triase(p: { usia: number; riwayatTb: boolean; bergejala: boolean }, skor: number | null, batas: { rendah: number; tinggi: number }): Triase | null {
+  if (p.usia < 15) return { zona: "anak", judul: "Periksa di jalur TB anak", saran: "AI tidak dipakai di bawah 15 tahun. Gunakan sistem skoring TB anak dan periksa kontak serumahnya." };
+  if (p.bergejala) return { zona: "tes", judul: "Tes TCM hari ini", saran: "Bergejala, jadi langsung ambil dahak untuk tes TCM, apa pun skor AI-nya." };
+  if (skor == null) return null;
+  if (skor >= batas.tinggi) return { zona: "tes", judul: "Tes TCM hari ini", saran: "Foto mencurigakan. Ambil dahak untuk tes TCM." };
+  if (p.riwayatTb) return { zona: "dokter", judul: "Dibaca dokter dulu", saran: "Pernah sakit TB. Bekas luka lama bisa mengecoh AI, jadi dokter membaca fotonya." };
+  if (skor >= batas.rendah) return { zona: "dokter", judul: "Dibaca dokter dulu", saran: "Skor AI tidak tegas. Dokter menentukan perlu tidaknya tes TCM." };
+  return { zona: "rendah", judul: "Belum perlu tes hari ini", saran: "Datang lagi bila muncul batuk 2 minggu atau lebih, demam, atau berat badan turun." };
 }
 
 export interface HasilOodGate {
@@ -191,7 +91,7 @@ const DEFAULT_OOD_BATAS: OodBatasBrowser = {
 
 /**
  * Gerbang kualitas & OOD citra di browser (Canvas 2D) — port langsung dari Model 3 v2
- * (AUROC 0,9972; 100% foto CXR nyata lolos, 86,9% citra non-CXR/buram ditolak).
+ * Hanya mengecek mutu dasar. Foto terbalik dan gambar abu-abu yang simetris masih bisa lolos.
  */
 export function cekOodQualityGate(
   rgba: ArrayLike<number>,

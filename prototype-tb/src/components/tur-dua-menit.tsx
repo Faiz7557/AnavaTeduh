@@ -1,24 +1,35 @@
 import { ArrowLeft, ArrowRight, Compass, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { RouteState } from "@/lib/sesi";
+import { ID_DARTO, ID_RINA, loadBaca, loadKawal, loadKeputusan, type RouteState } from "@/lib/sesi";
 
 type Tokoh = "darto-0" | "darto-1" | "rina-0" | "rina-1";
 
 export interface TourStep {
   judul: string;
   peranLabel: string;
-  narasi: string;
+  /** Fungsi bila isinya mengikuti apa yang sudah dilakukan pengguna. */
+  narasi: string | (() => string);
   tokoh: Tokoh[];
   targetRoute: Partial<RouteState>;
 }
 
+function narasiLacak(): string {
+  const rina = loadKeputusan()[ID_RINA] === "dilaporkan";
+  const darto = loadBaca().some((b) => b.id === ID_DARTO);
+  if (!rina && !darto) return "Bu Rina belum dilaporkan dan Pak Darto belum dikirim untuk dites. Kembali ke langkah 3 dan 5 untuk menyelesaikannya.";
+  if (!rina) return "Pak Darto sudah di sini, tetapi Bu Rina belum dilaporkan. Kembali ke langkah 3 untuk melaporkannya.";
+  if (!darto) return "Bu Rina sudah di sini. Pak Darto belum dikirim. Kembali ke langkah 5 lalu tekan Kirim ke Lacak.";
+  const lengkap = [ID_RINA, ID_DARTO].every((id) => loadKawal()[id]?.pendamping);
+  return lengkap ? "Keduanya kini tercatat dan punya pendamping. Catat obatnya tiap bulan sampai bulan keenam. Setiap angka adalah seseorang." : "Keduanya kini ada di sini. Catat hasil tes Pak Darto, lalu tunjuk pendamping untuk mereka.";
+}
+
 export const TOUR_STEPS: TourStep[] = [
   { judul: "Dua orang, dua cara hilang", peranLabel: "Beranda", tokoh: ["darto-0", "rina-0"], narasi: "Pak Darto batuk tiga minggu dan belum sempat periksa. Bu Rina sudah didiagnosis TB, tetapi kliniknya tidak pernah melapor. Ikuti keduanya sampai tercatat.", targetRoute: { peran: "beranda", modul: "" } },
-  { judul: "Kenali wajah daerahnya", peranLabel: "Dinkes, Petakan", tokoh: ["rina-0"], narasi: "Bu Rina tinggal di Pandeglang, Banten. Provinsinya termasuk jaring paling rapat, tetapi laporannya masih bocor. Langkah pertamanya: Cocokkan.", targetRoute: { peran: "dinkes", modul: "petakan", lapisan: "wajah", prov: "Banten" } },
+  { judul: "Kenali wajah daerahnya", peranLabel: "Dinkes, Petakan", tokoh: ["rina-0"], narasi: "Bu Rina tinggal di Pandeglang, Banten. Penemuan TB di sana tinggi, tetapi laporannya masih bocor. Langkah pertamanya: Cocokkan.", targetRoute: { peran: "dinkes", modul: "petakan", lapisan: "wajah", prov: "Banten" } },
   { judul: "Temukan nama Bu Rina", peranLabel: "Dinkes, Cocokkan", tokoh: ["rina-0"], narasi: "Catatannya ada di urutan pertama, dan tidak ada di SITB. Tekan Minta faskes melapor. Lalu buka Menunggu faskes dan simulasikan laporannya masuk.", targetRoute: { peran: "dinkes", modul: "cocokkan" } },
-  { judul: "Datangi Pak Darto", peranLabel: "Dinkes, Jadwalkan", tokoh: ["darto-0"], narasi: "Pak Darto tidak punya catatan untuk dicocokkan. Ia harus dicari. Jadwal ini mengirim mobil rontgen ke warga berisiko, dan tiap kabupaten prioritas dijamin 35 hari.", targetRoute: { peran: "dinkes", modul: "jadwalkan", u: 4, h: 220, c: 150 } },
-  { judul: "Pastikan dengan tes", peranLabel: "Lapangan, Baca", tokoh: ["darto-0"], narasi: "AI memilah foto rontgen Pak Darto, lalu petugas menentukan siapa yang dites. AI tidak mendiagnosis, dan di sini hanya prototipe.", targetRoute: { peran: "lapangan", modul: "baca" } },
-  { judul: "Kawal sampai obat terakhir", peranLabel: "Lapangan, Lacak", tokoh: ["darto-1", "rina-1"], narasi: "Keduanya kini tercatat dan punya pendamping selama enam bulan. Setiap angka adalah seseorang.", targetRoute: { peran: "lapangan", modul: "lacak" } },
+  { judul: "Datangi Pak Darto", peranLabel: "Dinkes, Jadwalkan", tokoh: ["darto-0"], narasi: "Pak Darto tidak punya catatan untuk dicocokkan. Ia harus dicari. Jadwal ini, dengan contoh Jawa Tengah, mengirim mobil rontgen ke daerah dengan celah terbesar.", targetRoute: { peran: "dinkes", modul: "jadwalkan" } },
+  { judul: "Pastikan dengan tes", peranLabel: "Lapangan, Baca", tokoh: ["darto-0"], narasi: "Pak Darto batuk tiga minggu, jadi ia langsung dites, apa pun kata AI. AI hanya membantu memilah orang tanpa gejala. Tekan Kirim ke Lacak.", targetRoute: { peran: "lapangan", modul: "baca" } },
+  { judul: "Kawal sampai obat terakhir", peranLabel: "Lapangan, Lacak", tokoh: ["darto-1", "rina-1"], narasi: narasiLacak, targetRoute: { peran: "lapangan", modul: "lacak" } },
   { judul: "Periksa sendiri angkanya", peranLabel: "Lampiran & Audit", tokoh: [], narasi: "Semua angka punya sumber dan label. Pak Darto dan Bu Rina adalah tokoh rekaan, dan seluruh data pasien di aplikasi ini fiktif.", targetRoute: { peran: "audit", modul: "validasi" } },
 ];
 
@@ -68,7 +79,7 @@ export function TurDuaMenit({ stepIndex, onSelectStep, onClose }: TurDuaMenitPro
         {step.tokoh.map((k) => (
           <img key={k} src={`/brand/tokoh-${k}.svg`} alt={k.startsWith("darto") ? "Pak Darto" : "Bu Rina"} width={64} height={76} className="shrink-0" />
         ))}
-        <p className="text-[13px] leading-relaxed text-ink-strong">{step.narasi}</p>
+        <p className="text-[13px] leading-relaxed text-ink-strong">{typeof step.narasi === "string" ? step.narasi : step.narasi()}</p>
       </div>
 
       <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">

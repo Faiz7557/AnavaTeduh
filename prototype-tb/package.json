@@ -14,6 +14,7 @@
     "export-onnx": "python -X utf8 scripts/export_onnx.py",
     "export-gradcam": "python -X utf8 scripts/gradcam_sampel.py",
     "export-lungs-3d": "python -X utf8 scripts/bangun_paru_glb.py",
+    "build-jadwal": "python -X utf8 scripts/bangun_jadwal.py",
     "seed-sintetis": "python -X utf8 scripts/seed_sintetis.py"
   },
   "dependencies": {
@@ -22,7 +23,6 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tabs": "^1.1.12",
     "@radix-ui/react-tooltip": "^1.2.7",
-    "@supabase/supabase-js": "^2.49.4",
     "@types/three": "^0.187.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

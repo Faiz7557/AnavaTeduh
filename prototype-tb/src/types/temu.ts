@@ -495,7 +495,7 @@ export interface LtfuTsrTptDppmV2 {
     kode_wilayah: string;
     nama: string;
     indikator_resmi_prov: { tc_2025: number; tsr_2025: number; p0: number; ipm: number };
-    kaskade: KaskadeStep[];
+    kaskade: { tahap: string; jumlah: number }[];
     proyeksi_tuntas_dengan_pmo: number;
     kaskade_tpt_kontak: KaskadeTpt;
     peserta_prioritas: PesertaPapua3T[];
@@ -628,101 +628,19 @@ export interface CadSampleManifest {
   sampel: CadSampleItem[];
 }
 
-export interface KaskadeStep {
-  tahap: "disaring" | "abnormal" | "dites_tcm" | "tcm_positif" | "mulai_oat" | "tuntas";
-  jumlah: number;
-}
-
-export interface PesertaTertunda {
-  peserta_id: string;
-  kode: string;
-  status:
-    | "tertunda_tcm"
-    | "tertunda_oat"
-    | "abnormal"
-    | "tcm_positif"
-    | "risiko_putus_oat"
-    | "kontak_tpt";
-  hari_tertunda: number;
-  kelompok_risiko?: string;
-  kelompok_umur?: string;
-  skor_cad?: number;
-  skor_risiko_ltfu?: number;
-  strata_risiko?: "Tinggi" | "Sedang" | "Rendah";
-  faktor_risiko?: string[];
-  aksi_prioritas?: string;
-  sumber_handoff?: "baca_cad";
-}
-
-export interface HandoffBacaItem {
-  peserta_id: string;
-  kode: string;
-  kab_kode: string;
-  skor_platt: number;
-  profil_cad: string;
-  zona: "rendah" | "zona_abu_dokter" | "langsung_tcm" | "jalur_klinis_anak";
-  usia: number;
-  riwayat_tb: boolean;
-  gejala: "bergejala" | "tanpa_gejala";
-  aksi_prioritas: string;
-  dibuat: string;
-}
-
-export interface JadwalDasarRow {
-  id?: number;
-  unit_id: number;
-  kab_kode: string;
-  tanggal: string;
-}
-
-export interface JadwalSesiRow {
+/** Peserta yang dikirim dari Baca ke Lacak. */
+export interface HasilBaca {
   id: string;
-  session_id: string;
-  parameter: {
-    unit: number;
-    hari: number;
-    c: number;
-    eps: number;
-    preset_nns?: string;
-    ekuitas_7_bayes?: boolean;
-    koreksi_lintas_batas?: boolean;
-    batas_tcm?: boolean;
-  };
-  alokasi: { kab_kode: string; kab_kota?: string; hari: number; kasus: number }[];
-  dibuat: string;
+  nama: string;
+  usia: number;
+  saran: string;
+  hasil?: "positif" | "negatif";
 }
 
-export interface FasilitasSwastaRow {
-  id?: number;
-  kab_kode: string;
-  nama_sintetis: string;
-  jenis: "rs_swasta" | "klinik" | "dpm";
-  didiagnosis_2024: number;
-  dilaporkan_sitb_2024: number;
-}
-
-export interface LacakCadangan {
-  meta: {
-    label: "SIMULASI";
-    seed: number;
-    tanggal_acuan: string;
-    auc_cad_sintetis: number;
-    total_peserta: number;
-    catatan: string;
-  };
-  kab_kota: {
-    kode_bps: string;
-    nama: string;
-    penduduk: number;
-    estimasi_2024: number;
-    penemuan_2024: number;
-    kawasan: string | null;
-  }[];
-  unit_rontgen: { id: number; nama: string }[];
-  jadwal_dasar: JadwalDasarRow[];
-  kaskade: Record<string, KaskadeStep[]>;
-  tertunda: Record<string, PesertaTertunda[]>;
-  fasilitas_swasta: FasilitasSwastaRow[];
+/** Kartu pengobatan enam bulan. */
+export interface Kawal {
+  pendamping?: boolean;
+  bulan?: number;
 }
 
 export interface IndoGeoFeature {
@@ -740,7 +658,7 @@ export interface IndoGeoCollection {
 }
 
 export type PeranId = "beranda" | "dinkes" | "lapangan" | "audit";
-export type DinkesModul = "petakan" | "cocokkan" | "prioritaskan" | "jadwalkan";
+export type DinkesModul = "petakan" | "cocokkan" | "jadwalkan";
 export type LapanganModul = "baca" | "lacak";
-export type AuditSeksi = "validasi" | "skenario" | "cea" | "kausal" | "milp_ltfu" | "klaim" | "parameter" | "unduh" | "swasta" | "segmen";
+export type AuditSeksi = "validasi" | "skenario" | "cea" | "kausal" | "milp_ltfu" | "klaim" | "parameter" | "unduh" | "swasta" | "segmen" | "prioritas";
 export type PetaLapisan = "wajah" | "match" | "hilang" | "celah" | "tipologi" | "lisa";

@@ -1,5 +1,6 @@
 import analisis from "./analisis-catch.json";
 import demo from "./catatan-demo.json";
+import { ID_RINA } from "./sesi";
 
 export type JenisFaskes = "rs" | "puskesmas" | "klinik" | "dpm" | "lab";
 
@@ -10,7 +11,7 @@ interface Identitas {
   nama: string;
   lahir: string;
   kec: string;
-  /** Sidik NIK satu arah. Kosong bila faskes tidak mencatat NIK. */
+  /** Kode pengganti NIK. Kosong bila faskes tidak mencatat NIK. */
   token: string | null;
 }
 export interface Catatan extends Identitas {
@@ -40,10 +41,15 @@ export interface Pasangan {
   skor: number;
   aturan: Aturan[];
   hasil: Hasil;
+  /** Entri SITB jauh lebih tua dari diagnosis ini, jadi mungkin episode pengobatan sebelumnya. */
+  lama: boolean;
 }
 
 export const BATAS_COCOK = 70;
 export const BATAS_RAGU = 35;
+/** Tanggal acuan data fiktif: `hari` dihitung mundur dari sini. */
+const ACUAN = Date.parse("2026-12-31");
+const HARI_LAMA = 180;
 
 /** Kemiripan Jaro-Winkler, 0 sampai 1. */
 export function mirip(a: string, b: string): number {
@@ -72,6 +78,12 @@ export function mirip(a: string, b: string): number {
   return jaro + awal * 0.1 * (1 - jaro);
 }
 
+/** Urutan kata tidak penting: "Siti Nurjanah" sama dengan "Nurjanah Siti". */
+export function miripNama(a: string, b: string): number {
+  const urut = (n: string) => n.toLowerCase().split(/\s+/).sort().join(" ");
+  return Math.max(mirip(a, b), mirip(urut(a), urut(b)));
+}
+
 function nilaiLahir(a: string, b: string): [number, string] {
   if (a === b) return [20, "Tanggal lahir sama persis"];
   const [ya, ma, da] = a.split("-");
@@ -81,15 +93,15 @@ function nilaiLahir(a: string, b: string): [number, string] {
   return [0, "Tanggal lahir berbeda"];
 }
 
-/** Aturan poin terbuka. Tanpa NIK, skor tertinggi 50, jadi keputusan selalu di tangan petugas. */
+/** Aturan poin terbuka. Tanpa NIK yang sama, skor tertinggi 50, jadi keputusan selalu di tangan petugas. */
 export function nilai(c: Catatan, s: EntriSitb): { skor: number; aturan: Aturan[] } {
   const nik: Aturan =
     c.token && s.token
       ? c.token === s.token
-        ? { nama: "NIK tersamar", poin: 50, maks: 50, alasan: "Sidik NIK sama" }
-        : { nama: "NIK tersamar", poin: -40, maks: 50, alasan: "Sidik NIK berbeda, kemungkinan orang lain" }
+        ? { nama: "NIK tersamar", poin: 50, maks: 50, alasan: "NIK sama" }
+        : { nama: "NIK tersamar", poin: 0, maks: 50, alasan: "NIK berbeda: orang lain, atau salah ketik" }
       : { nama: "NIK tersamar", poin: 0, maks: 50, alasan: `NIK tidak tercatat di ${c.token ? "SITB" : s.token ? "faskes" : "faskes maupun SITB"}` };
-  const m = mirip(c.nama, s.nama);
+  const m = miripNama(c.nama, s.nama);
   const nama: Aturan = {
     nama: "Nama",
     poin: m >= 0.95 ? 25 : m >= 0.88 ? 18 : m >= 0.8 ? 10 : 0,
@@ -99,17 +111,26 @@ export function nilai(c: Catatan, s: EntriSitb): { skor: number; aturan: Aturan[
   const [pl, al] = nilaiLahir(c.lahir, s.lahir);
   const sama = c.kec === s.kec;
   const aturan = [nik, nama, { nama: "Tanggal lahir", poin: pl, maks: 20, alasan: al }, { nama: "Kecamatan", poin: sama ? 5 : 0, maks: 5, alasan: sama ? "Kecamatan sama" : "Kecamatan berbeda" }];
-  return { skor: Math.max(0, aturan.reduce((t, a) => t + a.poin, 0)), aturan };
+  return { skor: aturan.reduce((t, a) => t + a.poin, 0), aturan };
+}
+
+/** Satu orang yang tercatat di beberapa faskes cukup dicek sekali. */
+export function tanpaGanda(catatan: Catatan[]): Catatan[] {
+  const ada = new Set<string>();
+  return catatan.filter((c) => {
+    const k = c.token ?? `${c.nama}|${c.lahir}`;
+    return !ada.has(k) && ada.add(k);
+  });
 }
 
 export function pasangkan(catatan: Catatan[], sitb: EntriSitb[]): Pasangan[] {
   return catatan.map((c) => {
-    let baik: Pasangan = { catatan: c, kandidat: null, skor: 0, aturan: [], hasil: "tak" };
+    let baik: Pasangan = { catatan: c, kandidat: null, skor: 0, aturan: [], hasil: "tak", lama: false };
     for (const s of sitb) {
       const n = nilai(c, s);
-      if (n.skor > baik.skor) baik = { catatan: c, kandidat: s, ...n, hasil: "tak" };
+      if (n.skor > baik.skor) baik = { catatan: c, kandidat: s, ...n, hasil: "tak", lama: ACUAN - c.hari * 864e5 - Date.parse(s.notif) > HARI_LAMA * 864e5 };
     }
-    if (baik.skor >= BATAS_COCOK) return { ...baik, hasil: "cocok" };
+    if (baik.skor >= BATAS_COCOK && !baik.lama) return { ...baik, hasil: "cocok" };
     if (baik.skor >= BATAS_RAGU) return { ...baik, hasil: "ragu" };
     return baik;
   });
@@ -125,11 +146,19 @@ export function statusDari(p: Pasangan, k: Keputusan | undefined): Status {
   return p.hasil === "ragu" && k !== "beda" ? "periksa" : "belum";
 }
 
-/** Diagnosis klinis lebih dulu, lalu rumah sakit, lalu yang paling lama menunggu. */
-export function urutkan(a: Pasangan, b: Pasangan): number {
-  const p = (x: Pasangan) => (x.catatan.dx === "klinis" ? 1000 : 0) + (x.catatan.jenis === "rs" ? 500 : 0) + x.catatan.hari;
-  return p(b) - p(a);
+/**
+ * Perlu dicek: diagnosis klinis dulu, karena lebih sering lolos dari laporan.
+ * Tahap lain: terkonfirmasi lab dulu, karena lebih mungkin menular. Lalu yang paling lama menunggu.
+ */
+export function urutkan(status: Status) {
+  const dulu = status === "periksa" ? "klinis" : "bakteriologis";
+  const p = (x: Pasangan) => (x.catatan.dx === dulu ? 1000 : 0) + x.catatan.hari;
+  return (a: Pasangan, b: Pasangan) => p(b) - p(a);
 }
+
+/* ---- Meja contoh ---- */
+export const PASANGAN = pasangkan(tanpaGanda(CATATAN), SITB);
+export const namaTampil = (c: Catatan, tur: boolean) => (tur && c.id === ID_RINA ? "Bu Rina (contoh tur)" : c.nama);
 
 /* ---- Tangga cakupan nasional ---- */
 const N = analisis.nasional;
@@ -139,14 +168,4 @@ const dasar = analisis.faskes.reduce((t, f) => t + f.catatan * f.ur, 0);
 export function cakupan(u: number, batas: (jenis: string) => number): number {
   const r = (N.r / 100) * (analisis.faskes.reduce((t, f) => t + f.catatan * Math.min(f.ur, batas(f.jenis)), 0) / dasar);
   return 100 * (1 - u / 100) * (1 - r);
-}
-
-/** Perkiraan kebocoran (%) dari porsi diagnosis klinis (%), interpolasi kurva meta-regresi. */
-export function bocorDari(klinis: number): number {
-  const k = analisis.kurva;
-  const x = Math.min(k[k.length - 1][0], Math.max(k[0][0], klinis));
-  const i = Math.max(1, k.findIndex(([a]) => a >= x));
-  const [x0, y0] = k[i - 1];
-  const [x1, y1] = k[i];
-  return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
 }

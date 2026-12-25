@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import analisis from "@/lib/analisis-catch.json";
-import { bocorDari, cakupan, CATATAN, mirip, pasangkan, SITB, statusDari } from "@/lib/cocokkan";
+import jadwal from "@/lib/jadwal.json";
+import { cakupan, CATATAN, mirip, miripNama, namaTampil, pasangkan, SITB, statusDari, tanpaGanda, urutkan, type Catatan, type EntriSitb } from "@/lib/cocokkan";
+import { ID_RINA } from "@/lib/sesi";
 
 const hasil = pasangkan(CATATAN, SITB);
 const benar = (p: (typeof hasil)[number]) => p.kandidat?.orang === p.catatan.orang;
@@ -31,6 +33,35 @@ describe("Aturan pencocokan (data fiktif Pandeglang)", () => {
     expect(statusDari(ragu, "diminta")).toBe("diminta");
     expect(statusDari(ragu, "dilaporkan")).toBe("tercatat");
   });
+  it("identitas sama dengan NIK berbeda diperiksa petugas, bukan langsung dituduh belum lapor", () => {
+    const s: EntriSitb = { ...SITB[0], token: "bbbbbbbb" };
+    const c: Catatan = { ...CATATAN[0], nama: s.nama, lahir: s.lahir, kec: s.kec, token: "aaaaaaaa" };
+    expect(pasangkan([c], [s])[0].hasil).toBe("ragu");
+  });
+  it("entri SITB lama tidak dianggap laporan episode sekarang", () => {
+    const s: EntriSitb = { ...SITB[0], token: "cccccccc", notif: "2019-02-01" };
+    const c: Catatan = { ...CATATAN[0], nama: s.nama, lahir: s.lahir, kec: s.kec, token: s.token };
+    const [p] = pasangkan([c], [s]);
+    expect([p.hasil, p.lama]).toEqual(["ragu", true]);
+    expect(pasangkan([c], [{ ...s, notif: "2026-12-01" }])[0].hasil).toBe("cocok");
+  });
+  it("urutan kata nama tidak penting, dan satu orang di dua faskes dihitung sekali", () => {
+    expect(miripNama("Siti Nurjanah", "Nurjanah Siti")).toBe(1);
+    expect(tanpaGanda([CATATAN[0], { ...CATATAN[0], id: "C999", jenis: "lab" }])).toHaveLength(1);
+    expect(tanpaGanda(CATATAN)).toHaveLength(100);
+  });
+  it("Perlu dicek mendahulukan klinis, Belum dilaporkan mendahulukan bukti lab", () => {
+    const urut = (st: "periksa" | "belum") => hasil.filter((p) => statusDari(p, undefined) === st).sort(urutkan(st)).map((p) => p.catatan.dx);
+    const satuBalik = (a: string[], dulu: string) => a.lastIndexOf(dulu) === a.filter((x) => x === dulu).length - 1;
+    expect(satuBalik(urut("periksa"), "klinis")).toBe(true);
+    expect(satuBalik(urut("belum"), "bakteriologis")).toBe(true);
+  });
+  it("pemeran Bu Rina adalah pasien klinik yang belum tercatat, dan namanya hanya tampil saat tur", () => {
+    const p = hasil.find((x) => x.catatan.id === ID_RINA)!;
+    expect([p.hasil, p.catatan.jenis]).toEqual(["tak", "klinik"]);
+    expect(namaTampil(p.catatan, true)).toMatch(/Bu Rina/);
+    expect(namaTampil(p.catatan, false)).not.toMatch(/Bu Rina/);
+  });
   it("Jaro-Winkler sesuai contoh baku", () => {
     expect(mirip("MARTHA", "MARHTA")).toBeCloseTo(0.9611, 3);
     expect(mirip("DWAYNE", "DUANE")).toBeCloseTo(0.84, 2);
@@ -44,9 +75,23 @@ describe("Angka aplikasi sama dengan analisis poster", () => {
     t.forEach((v, i) => expect(v).toBeCloseTo(analisis.tangga[i], 1));
     expect(analisis.tangga.map(Math.round)).toEqual([73, 77, 79, 90]);
   });
-  it("kurva kebocoran dan klaster", () => {
-    expect(Math.round(bocorDari(35))).toBe(12);
-    expect(Math.round(bocorDari(75))).toBe(32);
+  it("kebocoran RS dan jumlah anggota klaster", () => {
+    expect(analisis.faskes.find((f) => f.jenis === "Rumah sakit")!.ur).toBe(16.9);
     expect(analisis.klaster.map((k) => k.anggota.length)).toEqual([20, 10, 7, 1]);
+  });
+});
+
+describe("Jadwal mobil rontgen", () => {
+  it("tiga skenario memakai 880 hari yang sama, dan yang diatur melayani semua daerah tertinggal", () => {
+    expect(jadwal.tertinggal).toHaveLength(6);
+    expect(jadwal.tertinggal).not.toContain("Kab. Semarang");
+    for (const s of jadwal.skenario) {
+      expect(Math.abs(s.baris.reduce((t, b) => t + b.hari, 0) - 880), s.id).toBeLessThanOrEqual(10); // pembulatan 35 daerah
+      expect(Math.abs(s.baris.reduce((t, b) => t + b.kasus, 0) - s.kasus), s.id).toBeLessThanOrEqual(10);
+    }
+    const [atur, rata, umum] = jadwal.skenario;
+    expect([atur.kasus, rata.kasus]).toEqual([2643, 1447]); // sama dengan poster
+    expect(atur.terjangkau).toBe(6);
+    expect(umum.kasus).toBeLessThan(atur.kasus);
   });
 });

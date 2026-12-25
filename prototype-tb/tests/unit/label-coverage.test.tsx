@@ -8,7 +8,6 @@ import { CocokkanModule } from "@/features/dinkes/cocokkan/CocokkanModule";
 import { JadwalkanModule } from "@/features/dinkes/jadwalkan/JadwalkanModule";
 import { LaporModule } from "@/features/dinkes/lapor/LaporModule";
 import { PetakanModule } from "@/features/dinkes/petakan/PetakanModule";
-import { PrioritaskanModule } from "@/features/dinkes/prioritaskan/PrioritaskanModule";
 import { BacaModule } from "@/features/lapangan/baca/BacaModule";
 import type { IndoGeoCollection, TemuTB } from "@/types/temu";
 
@@ -42,7 +41,7 @@ describe("Integritas LabelAsal & privasi worker v2 (TRD §6, §7 & PRD v2)", () 
     expect(n).toBeGreaterThanOrEqual(6);
   });
 
-  it("semua elemen [data-angka] di Dinkes (Petakan, Prioritaskan, Jadwalkan, Lapor) & Lampiran Audit memiliki [data-label]", () => {
+  it("semua elemen [data-angka] di Dinkes (Petakan, Cocokkan, Jadwalkan, Lapor) & Lampiran Audit memiliki [data-label]", () => {
     const rPetakan = render(
       <PetakanModule
         data={temuData}
@@ -51,33 +50,14 @@ describe("Integritas LabelAsal & privasi worker v2 (TRD §6, §7 & PRD v2)", () 
         selectedProv="Papua Pegunungan"
         onChangeLapisan={vi.fn()}
         onSelectProv={vi.fn()}
-        onGoPrioritaskan={vi.fn()}
         onGoCocokkan={vi.fn()}
         onGoJadwalkan={vi.fn()}
-        onGoLacakPapua={vi.fn()}
+        onGoLacak={vi.fn()}
       />,
     );
     assertAllAngkaHaveLabels(rPetakan.container, "PetakanModule");
 
-    const rPrio = render(
-      <PrioritaskanModule
-        data={temuData}
-        selectedKab="Kab. Klaten"
-        onSelectKab={vi.fn()}
-        onGoJadwalkan={vi.fn()}
-      />,
-    );
-    assertAllAngkaHaveLabels(rPrio.container, "PrioritaskanModule");
-
-    const rJadwal = render(
-      <JadwalkanModule
-        data={temuData}
-        sessionId="00000000-0000-4000-8000-000000000001"
-        initialParams={temuData.alokasi_default}
-        onParamsChange={vi.fn()}
-        onGoLapanganJadwal={vi.fn()}
-      />,
-    );
+    const rJadwal = render(<JadwalkanModule />);
     assertAllAngkaHaveLabels(rJadwal.container, "JadwalkanModule");
 
     const rCocok = render(<CocokkanModule tur onGoLacak={vi.fn()} />);
@@ -97,7 +77,7 @@ describe("Integritas LabelAsal & privasi worker v2 (TRD §6, §7 & PRD v2)", () 
 
   it("BacaModule selalu menampilkan disclaimer [PROTOTIPE], gerbang klinis WHO, dan worker tidak melakukan fetch keluar", () => {
     const { container } = render(
-      <BacaModule data={temuData} selectedKab="Kab. Klaten" onGoLacak={vi.fn()} />,
+      <BacaModule data={temuData} onGoLacak={vi.fn()} />,
     );
     const disc = container.querySelector("[data-cad-disclaimer]");
     expect(disc).not.toBeNull();

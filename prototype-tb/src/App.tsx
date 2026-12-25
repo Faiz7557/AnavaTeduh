@@ -6,14 +6,12 @@ import { TOUR_STEPS, TurDuaMenit } from "@/components/tur-dua-menit";
 import { PemilihTema } from "@/components/pemilih-tema";
 import { Button } from "@/components/ui/button";
 import { BerandaView } from "@/features/beranda/BerandaView";
-import type { ParameterAlokasi } from "@/lib/alokasi";
 import { loadTemuTB } from "@/lib/data";
 import {
   buildSearchFromRoute,
   defaultModulFor,
-  getSessionId,
+  mulaiTur,
   parseRouteFromSearch,
-  resetSessionId,
   saveLayerPref,
   setTourDone,
   type RouteState,
@@ -46,10 +44,8 @@ export default function App() {
   const [reloadTick, setReloadTick] = useState(0);
 
   const [route, setRoute] = useState<RouteState>(() => parseRouteFromSearch(window.location.search));
-  const [sessionId, setSessionId] = useState<string>(() => getSessionId());
   const [tentangOpen, setTentangOpen] = useState(false);
   const [tourStep, setTourStep] = useState<number | null>(null);
-  const [lacakStartTab, setLacakStartTab] = useState<"kaskade" | "kader" | "jadwal">("kaskade");
 
   useEffect(() => {
     let active = true;
@@ -111,23 +107,17 @@ export default function App() {
     (idx: number) => {
       const step = TOUR_STEPS[idx];
       if (!step) return;
+      if (tourStep === null) mulaiTur();
       setTourStep(idx);
       navigate(step.targetRoute);
     },
-    [navigate],
+    [navigate, tourStep],
   );
 
   const handleTourClose = useCallback(() => {
     setTourStep(null);
     setTourDone(true);
   }, []);
-
-  const handleParamsChange = useCallback(
-    (p: ParameterAlokasi) => {
-      navigate({ u: p.unit, h: p.hari, c: p.c, e: p.eps }, true);
-    },
-    [navigate],
-  );
 
   const handleChangeLapisan = useCallback(
     (lapisan: PetaLapisan) => {
@@ -163,17 +153,10 @@ export default function App() {
     );
   }
 
-  const activeAlokasiParams: ParameterAlokasi = {
-    unit: route.u ?? data.alokasi_default.unit,
-    hari: route.h ?? data.alokasi_default.hari,
-    c: route.c ?? data.alokasi_default.c,
-    eps: route.e ?? data.alokasi_default.eps,
-  };
-
   return (
     <div className="min-h-screen flex flex-col text-ink">
       {/* Bilah atas tetap editorial hangat */}
-      <header className="no-print sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
+      <header className="no-print z-40 border-b sm:sticky sm:top-0 border-line bg-canvas/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:gap-3 sm:px-6 sm:py-2.5">
           <button
             type="button"
@@ -225,7 +208,7 @@ export default function App() {
             >
               <FileSearch className="size-3.5" aria-hidden="true" />
               <span className="hidden lg:inline">Lampiran &amp; Audit Data</span>
-              <span className="lg:hidden">Audit</span>
+              <span className="sr-only sm:not-sr-only lg:hidden">Audit</span>
             </Button>
             <Button
               type="button"
@@ -247,7 +230,7 @@ export default function App() {
             >
               <Info className="size-3.5 text-wine-ink" aria-hidden="true" />
               <span className="hidden sm:inline">Tentang data</span>
-              <span className="sm:hidden">Info</span>
+              <span className="sr-only sm:hidden">Tentang data</span>
             </Button>
             <PemilihTema />
           </div>
@@ -275,29 +258,13 @@ export default function App() {
           {route.peran === "dinkes" ? (
             <DinkesView
               data={data}
-              sessionId={sessionId}
               modul={(route.modul as DinkesModul) || "petakan"}
               lapisan={route.lapisan}
               selectedProv={route.prov ?? "Papua Pegunungan"}
-              selectedKab={route.kab ?? "Kab. Klaten"}
-              alokasiParams={activeAlokasiParams}
               onChangeModul={(m) => navigate({ peran: "dinkes", modul: m })}
               onChangeLapisan={handleChangeLapisan}
               onSelectProv={(p) => navigate({ prov: p })}
-              onSelectKab={(k) => navigate({ kab: k })}
-              onParamsChange={handleParamsChange}
-              onGoLapanganJadwal={() => {
-                setLacakStartTab("jadwal");
-                navigate({ peran: "lapangan", modul: "lacak" });
-              }}
-              onGoLacakPapua={() => {
-                setLacakStartTab("kaskade");
-                navigate({ peran: "lapangan", modul: "lacak", kab: "9700" });
-              }}
-              onGoLacak={() => {
-                setLacakStartTab("kader");
-                navigate({ peran: "lapangan", modul: "lacak" });
-              }}
+              onGoLacak={() => navigate({ peran: "lapangan", modul: "lacak" })}
               tur={tourStep !== null}
             />
           ) : null}
@@ -305,13 +272,10 @@ export default function App() {
           {route.peran === "lapangan" ? (
             <LapanganView
               data={data}
-              sessionId={sessionId}
               modul={(route.modul as LapanganModul) || "baca"}
-              selectedKab={route.kab ?? "Kab. Klaten"}
-              initialLacakTab={lacakStartTab}
+              tur={tourStep !== null}
               onChangeModul={(m) => navigate({ peran: "lapangan", modul: m })}
-              onSelectKab={(k) => navigate({ kab: k })}
-              onResetSession={() => setSessionId(resetSessionId())}
+              onGoCocokkan={() => navigate({ peran: "dinkes", modul: "cocokkan" })}
             />
           ) : null}
 

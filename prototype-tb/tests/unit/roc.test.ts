@@ -4,13 +4,11 @@ import { describe, expect, it } from "vitest";
 import {
   CAD_INPUT_SIZE,
   cekOodQualityGate,
-  evaluasiGerbangKlinisWho,
   interpolasiRoc,
   kalibrasiPlatt,
-  klasifikasiTriZona,
-  perkiraanRujukanHarian,
   preprocessRgbaToTensor,
   sigmoid,
+  triase,
 } from "@/lib/roc";
 import type { CadMeta } from "@/types/temu";
 
@@ -64,36 +62,26 @@ describe("ROC interpolasi, paritas pra-proses & logika klinis v2 (TRD §11)", ()
     }
   });
 
-  it("sigmoid, kalibrasi Platt, triase 3-zona, dan rujukan harian lapangan AUC 0,90 berperilaku stabil", () => {
+  it("sigmoid dan kalibrasi Platt berperilaku stabil", () => {
     expect(sigmoid(0)).toBeCloseTo(0.5, 6);
     expect(sigmoid(10)).toBeGreaterThan(0.9999);
-    // Profil lapangan AUC 0.90 (Se 90%, Sp 70.2%, prev 0.86%) -> ~45 tes TCM per 150 orang
-    const rujukanLapangan = perkiraanRujukanHarian(0.9, 0.7022, 150, 0.0086);
-    expect(rujukanLapangan).toBeGreaterThanOrEqual(43);
-    expect(rujukanLapangan).toBeLessThanOrEqual(48);
-
     // Kalibrasi Platt pada ambang TBX11K (0.9809) -> ~0.680
     const pCal = kalibrasiPlatt(0.9809, 0.97378, -3.0829);
     expect(pCal).toBeCloseTo(0.68, 1);
 
-    expect(klasifikasiTriZona(0.2, 0.37, 0.68).zona).toBe("rendah");
-    expect(klasifikasiTriZona(0.5, 0.37, 0.68).zona).toBe("zona_abu_dokter");
-    expect(klasifikasiTriZona(0.8, 0.37, 0.68).zona).toBe("langsung_tcm");
   });
 
-  it("gerbang klinis WHO memblokir CAD untuk usia < 15 tahun dan mewajibkan baca dokter untuk riwayat TB", () => {
-    const anak = evaluasiGerbangKlinisWho({ usia: 9, riwayatTb: false, gejala: "tanpa_gejala" });
-    expect(anak.cadDiizinkan).toBe(false);
-    expect(anak.level).toBe("blokir");
-
-    const riwayat = evaluasiGerbangKlinisWho({ usia: 45, riwayatTb: true, gejala: "bergejala" });
-    expect(riwayat.cadDiizinkan).toBe(true);
-    expect(riwayat.wajibBacaDokter).toBe(true);
-    expect(riwayat.profilDisarankan).toBe("subgrup_riwayat_tb");
-
-    const dewasa = evaluasiGerbangKlinisWho({ usia: 35, riwayatTb: false, gejala: "tanpa_gejala" });
-    expect(dewasa.cadDiizinkan).toBe(true);
-    expect(dewasa.wajibBacaDokter).toBe(false);
+  it("triase: usia dan gejala diputuskan sebelum skor AI", () => {
+    const batas = { rendah: 0.13, tinggi: 0.23 };
+    const zona = (p: Partial<{ usia: number; riwayatTb: boolean; bergejala: boolean }>, skor: number | null) => triase({ usia: 38, riwayatTb: false, bergejala: false, ...p }, skor, batas)?.zona;
+    // Skor AI rendah tidak boleh membatalkan tes bagi orang bergejala
+    for (const skor of [null, 0, 0.18, 0.9]) for (const riwayatTb of [true, false]) expect(zona({ bergejala: true, riwayatTb }, skor)).toBe("tes");
+    expect(zona({ usia: 9, bergejala: true }, 0.9)).toBe("anak");
+    expect(zona({}, 0.9)).toBe("tes");
+    expect(zona({}, 0.18)).toBe("dokter");
+    expect(zona({ riwayatTb: true }, 0.01)).toBe("dokter");
+    expect(zona({}, 0.01)).toBe("rendah");
+    expect(zona({}, null)).toBeUndefined();
   });
 
   it("gerbang kualitas OOD menolak citra berwarna non-CXR dan meloloskan foto grayscale simetris", () => {

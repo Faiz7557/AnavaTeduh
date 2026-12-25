@@ -19,14 +19,14 @@ export function SeratusOrang({ belum, tak }: { belum: number; tak: number }) {
   );
 }
 
-/** Satu ikon mewakili satu kabupaten prioritas, bukan jumlah mobil. */
-export function KabupatenTerlayani({ jumlah, isi, ket }: { jumlah: number; isi?: string; ket?: boolean }) {
+/** Satu ikon mewakili satu kabupaten tertinggal, bukan jumlah mobil. */
+export function KabupatenTerlayani({ jumlah, total }: { jumlah: number; total: number }) {
   return (
-    <svg viewBox={`0 0 900 ${ket ? 322 : 276}`} role="img" aria-label={`${jumlah} dari 7 kabupaten prioritas mendapat mobil rontgen`}>
-      {Array.from({ length: 7 }, (_, i) => {
+    <svg viewBox="0 0 680 322" role="img" aria-label={`${jumlah} dari ${total} kabupaten tertinggal mendapat mobil rontgen`}>
+      {Array.from({ length: total }, (_, i) => {
         const on = i < jumlah;
         return (
-          <g key={i} transform={i < 4 ? `translate(${i * 224 + 8} 3)` : `translate(${(i - 4) * 224 + 118} 150)`}>
+          <g key={i} transform={`translate(${(i % 3) * 224 + 13} ${Math.floor(i / 3) * 147 + 3})`}>
             <path
               d="M10 0H140Q150 0 150 10V26H176Q184 26 188 33L203 62Q206 68 206 74V104H0V10Q0 0 10 0Z"
               fill={on ? "var(--ink-strong)" : "var(--canvas)"}
@@ -38,19 +38,12 @@ export function KabupatenTerlayani({ jumlah, isi, ket }: { jumlah: number; isi?:
             {[48, 162].map((x) => (
               <circle key={x} cx={x} cy="104" r="18" fill="var(--ink)" stroke="var(--canvas)" strokeWidth="6" />
             ))}
-            {isi ? (
-              <text x="75" y="66" textAnchor="middle" fontFamily="Outfit" fontWeight="800" fontSize="44" fill={on ? "var(--on-fill)" : "var(--wine-ink)"}>
-                {on ? isi : "–"}
-              </text>
-            ) : null}
           </g>
         );
       })}
-      {ket ? (
-        <text x="450" y="314" textAnchor="middle" fontFamily="Outfit" fontWeight="600" fontSize="30" fill="var(--ink)" stroke="var(--canvas)" strokeWidth="6" paintOrder="stroke">
-          Tiap ikon = 1 kabupaten prioritas
-        </text>
-      ) : null}
+      <text x="340" y="314" textAnchor="middle" fontFamily="Outfit" fontWeight="600" fontSize="28" fill="var(--ink)" stroke="var(--canvas)" strokeWidth="6" paintOrder="stroke">
+        Tiap ikon = 1 kabupaten tertinggal
+      </text>
     </svg>
   );
 }

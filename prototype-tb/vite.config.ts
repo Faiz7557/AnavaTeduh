@@ -23,7 +23,6 @@ export default defineConfig({
           echarts: ["echarts/core", "echarts/charts", "echarts/components", "echarts/renderers"],
           motion: ["framer-motion"],
           d3: ["d3-geo"],
-          supabase: ["@supabase/supabase-js"],
           three: ["three"],
         },
       },

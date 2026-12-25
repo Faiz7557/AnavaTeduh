@@ -1,6 +1,6 @@
-import { fmtDec, fmtInt, fmtRpJuta } from "@/lib/label";
+import { fmtDec, fmtInt } from "@/lib/label";
 import analisis from "@/lib/analisis-catch.json";
-import { hitungAlokasiV2 } from "@/lib/alokasi";
+import jadwal from "@/lib/jadwal.json";
 import type { TemuTB } from "@/types/temu";
 
 /**
@@ -8,20 +8,8 @@ import type { TemuTB } from "@/types/temu";
  */
 export function RingkasanKebijakanPrint({ data }: { data: TemuTB }) {
   const kpi = data.nasional.kpi;
-  const milp = data.modeling_v2.alokasi_milp;
-  const alok = hitungAlokasiV2(data.jateng, {
-    unit: 4,
-    hari: 220,
-    c: 150,
-    preset: "milp_v2b",
-    koreksiLintasBatas: true,
-    ekuitas7Bayes: true,
-    batasTcm: true,
-  });
-  const totalBiaya = milp.total_anggaran_miliar_rp * 1e9;
-  const perKasusV2b = alok.kasus_terpilih > 0 ? totalBiaya / alok.kasus_terpilih : 0;
-  const perKasusProp = alok.kasus_prop_umum > 0 ? totalBiaya / alok.kasus_prop_umum : 0;
-  const top6Kab = [...alok.per_kab].sort((a, b) => b.hari - a.hari).slice(0, 6);
+  const [atur, rata] = jadwal.skenario;
+  const top6Kab = [...atur.baris].sort((a, b) => b.hari - a.hari).slice(0, 6);
 
   return (
     <div className="print-only hidden p-4 text-[#3B1B22]">
@@ -54,9 +42,9 @@ export function RingkasanKebijakanPrint({ data }: { data: TemuTB }) {
           <div className="font-display text-lg font-bold">{kpi.tc_2025.v}% (2/38 ≥90%)</div>
         </div>
         <div className="rounded-lg border border-[#E3D0CA] p-2">
-          <div className="text-[10px] text-[#6B484E]">Biaya/Kasus MILP v2b vs Prop. [SIMULASI]</div>
+          <div className="text-[10px] text-[#6B484E]">Biaya per temuan, diatur vs dibagi rata [SIMULASI]</div>
           <div className="font-display text-lg font-bold">
-            {fmtRpJuta(perKasusV2b)} vs {fmtRpJuta(perKasusProp)}
+            Rp{fmtDec(atur.juta)} jt vs Rp{fmtDec(rata.juta)} jt
           </div>
         </div>
       </div>
@@ -65,24 +53,22 @@ export function RingkasanKebijakanPrint({ data }: { data: TemuTB }) {
         <div>
           <h2 className="font-display text-sm font-bold">1. Dua lubang dan empat wajah (38 provinsi)</h2>
           <p className="mt-1 text-[#6B484E]">
-            Dari 100 kasus TB, 73 tercatat, 14 belum terdiagnosis, dan 13 tidak dilaporkan [DATA RESMI, 2023]. Bila laporan rumah sakit serapi
-            puskesmas, cakupan naik menjadi <strong>77%</strong>. Bila semua faskes rapi, <strong>79%</strong> [SIMULASI]. Langkah pertama tiap wajah:{" "}
+            Pada 2023, dari 100 kasus TB, 73 tercatat, 14 belum terdiagnosis (rentang 7–20), dan 13 tidak dilaporkan [HASIL HITUNG TIM dari Studi Inventori]. Bila laporan rumah sakit serapi
+            puskesmas, cakupan 2023 naik menjadi <strong>77%</strong>. Bila semua faskes rapi, <strong>79%</strong> [SIMULASI]. Langkah pertama tiap wajah:{" "}
             {analisis.klaster.map((k) => `${k.nama} (${k.n} provinsi) mulai dari ${k.langkah}`).join("; ")}.
           </p>
         </div>
 
         <div>
-          <h2 className="font-display text-sm font-bold">2. MILP Adil v2b Jawa Tengah (NNS + Lintas Batas + TCM)</h2>
+          <h2 className="font-display text-sm font-bold">2. Jadwal mobil rontgen Jawa Tengah</h2>
           <p className="mt-1 text-[#6B484E]">
-            Dengan 4 unit × 220 hari (132.000 disaring), MILP Adil v2b menemukan{" "}
-            <strong>{fmtInt(alok.kasus_terpilih)} kasus</strong> ({fmtDec(alok.rasio_vs_prop_umum, 2)}× proporsional umum),
-            menjangkau <strong>7/7 kab tertinggal Bayes</strong> dengan <em>Price of Fairness</em> hanya{" "}
-            <strong>{fmtDec(milp.price_of_fairness_pct, 2)}%</strong> [SIMULASI]:
+            Dengan 4 mobil × 220 hari, jadwal ini menemukan <strong>{fmtInt(atur.kasus)} orang</strong>, atau {fmtDec(atur.kasus / rata.kasus)} kali
+            hasil pembagian menurut penduduk. Semua {jadwal.tertinggal.length} kabupaten tertinggal terlayani [SIMULASI]:
           </p>
           <ul className="mt-1 list-disc pl-4 font-mono text-[10px]">
             {top6Kab.map((k) => (
-              <li key={k.kode_bps}>
-                {k.kab_kota}: {k.hari} hari-unit → ±{fmtDec(k.kasus, 1)} kasus (TC koreksi {fmtDec(k.tc_aktif, 0)}%)
+              <li key={k.nama}>
+                {k.nama}: {k.hari} hari, ±{fmtInt(k.kasus)} temuan (penemuan sekarang {fmtDec(k.tc, 0)}%)
               </li>
             ))}
           </ul>

@@ -1,0 +1,347 @@
+{
+ "hari": 880,
+ "biaya_miliar": 19.2,
+ "tertinggal": [
+  "Kab. Banjarnegara",
+  "Kab. Purworejo",
+  "Kab. Magelang",
+  "Kab. Boyolali",
+  "Kab. Klaten",
+  "Kab. Wonogiri"
+ ],
+ "skenario": [
+  {
+   "id": "terarah",
+   "kasus": 2643,
+   "juta": 7.3,
+   "kab": 9,
+   "terjangkau": 6,
+   "baris": [
+    {
+     "nama": "Kab. Banjarnegara",
+     "tc": 61.7,
+     "hari": 140,
+     "kasus": 443
+    },
+    {
+     "nama": "Kab. Kebumen",
+     "tc": 80.3,
+     "hari": 89,
+     "kasus": 211
+    },
+    {
+     "nama": "Kab. Purworejo",
+     "tc": 67.3,
+     "hari": 45,
+     "kasus": 141
+    },
+    {
+     "nama": "Kab. Magelang",
+     "tc": 62.0,
+     "hari": 50,
+     "kasus": 133
+    },
+    {
+     "nama": "Kab. Boyolali",
+     "tc": 64.7,
+     "hari": 140,
+     "kasus": 418
+    },
+    {
+     "nama": "Kab. Klaten",
+     "tc": 35.7,
+     "hari": 140,
+     "kasus": 472
+    },
+    {
+     "nama": "Kab. Wonogiri",
+     "tc": 58.2,
+     "hari": 140,
+     "kasus": 462
+    },
+    {
+     "nama": "Kab. Sragen",
+     "tc": 75.3,
+     "hari": 57,
+     "kasus": 145
+    },
+    {
+     "nama": "Kab. Jepara",
+     "tc": 75.0,
+     "hari": 79,
+     "kasus": 217
+    }
+   ]
+  },
+  {
+   "id": "penduduk",
+   "kasus": 1447,
+   "juta": 13.3,
+   "kab": 35,
+   "terjangkau": 6,
+   "baris": [
+    {
+     "nama": "Kab. Cilacap",
+     "tc": 83.7,
+     "hari": 47,
+     "kasus": 106
+    },
+    {
+     "nama": "Kab. Banyumas",
+     "tc": 104.2,
+     "hari": 43,
+     "kasus": 14
+    },
+    {
+     "nama": "Kab. Purbalingga",
+     "tc": 106.7,
+     "hari": 24,
+     "kasus": 8
+    },
+    {
+     "nama": "Kab. Banjarnegara",
+     "tc": 61.7,
+     "hari": 25,
+     "kasus": 93
+    },
+    {
+     "nama": "Kab. Kebumen",
+     "tc": 80.3,
+     "hari": 33,
+     "kasus": 78
+    },
+    {
+     "nama": "Kab. Purworejo",
+     "tc": 67.3,
+     "hari": 18,
+     "kasus": 58
+    },
+    {
+     "nama": "Kab. Wonosobo",
+     "tc": 82.7,
+     "hari": 21,
+     "kasus": 45
+    },
+    {
+     "nama": "Kab. Magelang",
+     "tc": 62.0,
+     "hari": 31,
+     "kasus": 83
+    },
+    {
+     "nama": "Kab. Boyolali",
+     "tc": 64.7,
+     "hari": 26,
+     "kasus": 92
+    },
+    {
+     "nama": "Kab. Klaten",
+     "tc": 35.7,
+     "hari": 30,
+     "kasus": 120
+    },
+    {
+     "nama": "Kab. Sukoharjo",
+     "tc": 87.0,
+     "hari": 22,
+     "kasus": 37
+    },
+    {
+     "nama": "Kab. Wonogiri",
+     "tc": 58.2,
+     "hari": 24,
+     "kasus": 95
+    },
+    {
+     "nama": "Kab. Karanganyar",
+     "tc": 77.1,
+     "hari": 22,
+     "kasus": 43
+    },
+    {
+     "nama": "Kab. Sragen",
+     "tc": 75.3,
+     "hari": 23,
+     "kasus": 59
+    },
+    {
+     "nama": "Kab. Grobogan",
+     "tc": 78.8,
+     "hari": 35,
+     "kasus": 77
+    },
+    {
+     "nama": "Kab. Blora",
+     "tc": 90.9,
+     "hari": 21,
+     "kasus": 22
+    },
+    {
+     "nama": "Kab. Rembang",
+     "tc": 101.2,
+     "hari": 15,
+     "kasus": 5
+    },
+    {
+     "nama": "Kab. Pati",
+     "tc": 83.8,
+     "hari": 32,
+     "kasus": 59
+    },
+    {
+     "nama": "Kab. Kudus",
+     "tc": 122.8,
+     "hari": 21,
+     "kasus": 6
+    },
+    {
+     "nama": "Kab. Jepara",
+     "tc": 75.0,
+     "hari": 29,
+     "kasus": 79
+    },
+    {
+     "nama": "Kab. Demak",
+     "tc": 95.7,
+     "hari": 29,
+     "kasus": 18
+    },
+    {
+     "nama": "Kab. Semarang",
+     "tc": 86.5,
+     "hari": 25,
+     "kasus": 32
+    },
+    {
+     "nama": "Kab. Temanggung",
+     "tc": 76.4,
+     "hari": 19,
+     "kasus": 36
+    },
+    {
+     "nama": "Kab. Kendal",
+     "tc": 93.6,
+     "hari": 25,
+     "kasus": 25
+    },
+    {
+     "nama": "Kab. Batang",
+     "tc": 90.2,
+     "hari": 19,
+     "kasus": 23
+    },
+    {
+     "nama": "Kab. Pekalongan",
+     "tc": 104.2,
+     "hari": 24,
+     "kasus": 7
+    },
+    {
+     "nama": "Kab. Pemalang",
+     "tc": 96.3,
+     "hari": 36,
+     "kasus": 27
+    },
+    {
+     "nama": "Kab. Tegal",
+     "tc": 97.7,
+     "hari": 39,
+     "kasus": 25
+    },
+    {
+     "nama": "Kab. Brebes",
+     "tc": 96.0,
+     "hari": 48,
+     "kasus": 48
+    },
+    {
+     "nama": "Kota Magelang",
+     "tc": 98.7,
+     "hari": 3,
+     "kasus": 2
+    },
+    {
+     "nama": "Kota Surakarta",
+     "tc": 102.7,
+     "hari": 12,
+     "kasus": 4
+    },
+    {
+     "nama": "Kota Salatiga",
+     "tc": 108.8,
+     "hari": 5,
+     "kasus": 1
+    },
+    {
+     "nama": "Kota Semarang",
+     "tc": 101.6,
+     "hari": 40,
+     "kasus": 13
+    },
+    {
+     "nama": "Kota Pekalongan",
+     "tc": 99.4,
+     "hari": 7,
+     "kasus": 5
+    },
+    {
+     "nama": "Kota Tegal",
+     "tc": 162.0,
+     "hari": 7,
+     "kasus": 2
+    }
+   ]
+  },
+  {
+   "id": "umum",
+   "kasus": 1431,
+   "juta": 13.4,
+   "kab": 7,
+   "terjangkau": 6,
+   "baris": [
+    {
+     "nama": "Kab. Banjarnegara",
+     "tc": 61.7,
+     "hari": 140,
+     "kasus": 244
+    },
+    {
+     "nama": "Kab. Purworejo",
+     "tc": 67.3,
+     "hari": 99,
+     "kasus": 142
+    },
+    {
+     "nama": "Kab. Magelang",
+     "tc": 62.0,
+     "hari": 81,
+     "kasus": 98
+    },
+    {
+     "nama": "Kab. Boyolali",
+     "tc": 64.7,
+     "hari": 140,
+     "kasus": 229
+    },
+    {
+     "nama": "Kab. Klaten",
+     "tc": 35.7,
+     "hari": 140,
+     "kasus": 280
+    },
+    {
+     "nama": "Kab. Wonogiri",
+     "tc": 58.2,
+     "hari": 140,
+     "kasus": 261
+    },
+    {
+     "nama": "Kab. Jepara",
+     "tc": 75.0,
+     "hari": 140,
+     "kasus": 176
+    }
+   ]
+  }
+ ]
+}
