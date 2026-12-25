@@ -56,10 +56,10 @@ describe("Aturan pencocokan (data fiktif Pandeglang)", () => {
     expect(satuBalik(urut("periksa"), "klinis")).toBe(true);
     expect(satuBalik(urut("belum"), "bakteriologis")).toBe(true);
   });
-  it("pemeran Bu Rina adalah pasien klinik yang belum tercatat, dan namanya hanya tampil saat tur", () => {
+  it("pemeran anak Bu Rina adalah kasus klinis RS yang terbaca dari resep dan belum tercatat, dan namanya hanya tampil saat tur", () => {
     const p = hasil.find((x) => x.catatan.id === ID_RINA)!;
-    expect([p.hasil, p.catatan.jenis]).toEqual(["tak", "klinik"]);
-    expect(namaTampil(p.catatan, true)).toMatch(/Bu Rina/);
+    expect([p.hasil, p.catatan.jenis, p.catatan.dx, p.catatan.sumber]).toEqual(["tak", "rs", "klinis", "resep_obat"]);
+    expect(namaTampil(p.catatan, true)).toMatch(/Anak Bu Rina/);
     expect(namaTampil(p.catatan, false)).not.toMatch(/Bu Rina/);
   });
   it("Jaro-Winkler sesuai contoh baku", () => {

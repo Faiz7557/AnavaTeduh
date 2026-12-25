@@ -156,7 +156,7 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
               <Identitas
                 judul={`Catatan faskes ${aktif.catatan.id}`}
                 warna="border-ochre"
-                baris={[["Nama", nama(aktif)], ["Tanggal lahir", tgl(tur && iniRina(aktif) ? "1981-03-12" : aktif.catatan.lahir)], ["Kecamatan", aktif.catatan.kec], ["NIK tersamar", aktif.catatan.token ?? "Tidak dicatat"], ["Sumber", `${SUMBER[aktif.catatan.sumber]}, ${aktif.catatan.faskes}`]]}
+                baris={[["Nama", nama(aktif)], ["Tanggal lahir", tgl(tur && iniRina(aktif) ? "2020-03-12" : aktif.catatan.lahir)], ["Kecamatan", aktif.catatan.kec], ["NIK tersamar", aktif.catatan.token ?? "Tidak dicatat"], ["Sumber", `${SUMBER[aktif.catatan.sumber]}, ${aktif.catatan.faskes}`]]}
               />
               {aktif.kandidat && aktif.hasil !== "tak" ? (
                 <Identitas
@@ -197,7 +197,7 @@ export function MejaCocok({ tur, onGoLacak }: { tur: boolean; onGoLacak: () => v
               </p>
             ) : tab === "belum" ? (
               <p className="text-sm leading-relaxed text-ink-soft">
-                {aktif.catatan.dx === "klinis" ? "Diagnosisnya klinis. Minta faskes memastikan diagnosis sebelum melapor." : "Didahulukan karena ada bukti lab, sehingga lebih mungkin menular."}
+                {aktif.catatan.dx === "klinis" ? "Semua kasus TB wajib dilaporkan, termasuk diagnosis klinis seperti ini. Yang berbukti lab dikerjakan lebih dulu." : "Didahulukan karena ada bukti lab, sehingga lebih mungkin menular."}
               </p>
             ) : null}
 

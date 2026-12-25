@@ -154,7 +154,7 @@ judul("D1. Empat wajah: apakah alasan di layar benar untuk tiap provinsi?");
   const a = JSON.parse(readFileSync("src/lib/analisis-catch.json", "utf8")) as { klaster: { nama: string; anggota: string[] }[] };
   const tc: Record<string, number> = Object.fromEntries(data.provinsi.map((p: { provinsi: string; tc_2025: number }) => [p.provinsi, p.tc_2025]));
   const w = (nama: string) => a.klaster.find((k) => k.nama === nama)!.anggota.map((p) => [p, tc[p]] as const).sort((x, y) => x[1] - y[1]);
-  const belum = w("Belum terjaring"), kawal = w("Terjaring, belum sembuh");
+  const belum = w("Belum terjaring"), kawal = w("Terjaring, belum tuntas");
   console.log("'Sudah banyak ditemukan', padahal penemuan < 73%:", kawal.filter((x) => x[1] < 73));
   console.log("'Belum terjaring', padahal penemuan >= 75%:", belum.filter((x) => x[1] >= 75));
   console.log("Provinsi 'belum terjaring' dengan penemuan di atas Papua:", belum.filter((x) => x[1] > tc.Papua).length, "dari", belum.length);

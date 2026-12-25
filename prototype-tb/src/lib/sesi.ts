@@ -64,8 +64,8 @@ export const saveKawal = (v: Record<string, Kawal>) => tulisJson(KEY_KAWAL, v);
 export const loadBaca = () => bacaJson<HasilBaca[]>(KEY_BACA, []);
 export const saveBaca = (v: HasilBaca[]) => tulisJson(KEY_BACA, v);
 
-/** Catatan yang memerankan Bu Rina. Namanya hanya tampil saat tur berjalan. */
-export const ID_RINA = "C034";
+/** Catatan yang memerankan anak Bu Rina: didiagnosis klinis di RS dan terbaca lewat resep, sama dengan poster. Namanya hanya tampil saat tur berjalan. */
+export const ID_RINA = "C058";
 export const ID_DARTO = "tur-darto";
 /** Tur selalu mulai dari keadaan yang sama: kedua tokoh belum tercatat. Catatan lain tidak disentuh. */
 export function mulaiTur(): void {

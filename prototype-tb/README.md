@@ -12,7 +12,7 @@
 - **Lacak**: kartu pengobatan enam bulan untuk pasien dari Cocokkan dan Baca, tersimpan di browser.
 - **Tur 2 menit**: satu-satunya tempat nama Pak Darto dan Bu Rina muncul. Narasinya mengikuti yang sudah dilakukan pengguna.
 - **Lampiran**: peringkat 35 kabupaten/kota, segmentasi lama, dan model v2.
-- Semua catatan orang dan faskes fiktif. Bobot aturan ditetapkan tim dan belum diuji pada data nyata. Alasan tiap perubahan ada di `../TB-Catch/rancangan/KRITIK_PROTOTIPE.md`.
+- Semua catatan orang dan faskes fiktif. Bobot aturan ditetapkan tim dan belum diuji pada data nyata.
 
 ## Perintah Utama
 

@@ -158,7 +158,7 @@ export function urutkan(status: Status) {
 
 /* ---- Meja contoh ---- */
 export const PASANGAN = pasangkan(tanpaGanda(CATATAN), SITB);
-export const namaTampil = (c: Catatan, tur: boolean) => (tur && c.id === ID_RINA ? "Bu Rina (contoh tur)" : c.nama);
+export const namaTampil = (c: Catatan, tur: boolean) => (tur && c.id === ID_RINA ? "Anak Bu Rina (contoh tur)" : c.nama);
 
 /* ---- Tangga cakupan nasional ---- */
 const N = analisis.nasional;

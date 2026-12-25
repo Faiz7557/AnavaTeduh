@@ -173,7 +173,7 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     expect(await latar()).toBe("rgb(255, 255, 255)");
   });
 
-  test("Tur 2 menit: Bu Rina dan Pak Darto diikuti sampai punya pendamping, lalu namanya hilang saat tur ditutup", async ({ page }) => {
+  test("Tur 2 menit: anak Bu Rina dan Pak Darto diikuti sampai punya pendamping, lalu namanya hilang saat tur ditutup", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.getByRole("button", { name: "Mulai Tur 2 Menit" }).click();
@@ -184,10 +184,10 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     const tekan = (nama: string | RegExp) => main.getByRole("button", { name: nama }).first().dispatchEvent("click");
     await expect(tur.getByAltText("Pak Darto")).toBeVisible();
     for (let i = 0; i < 5; i += 1) await lanjut();
-    await expect(tur.getByText(/Bu Rina belum dilaporkan dan Pak Darto belum dikirim/)).toBeVisible();
+    await expect(tur.getByText(/Anak Bu Rina belum dilaporkan dan Pak Darto belum dikirim/)).toBeVisible();
 
     for (let i = 0; i < 3; i += 1) await tur.getByRole("button", { name: "Sebelumnya" }).click();
-    await expect(main.getByText("Bu Rina (contoh tur)").first()).toBeAttached();
+    await expect(main.getByText("Anak Bu Rina (contoh tur)").first()).toBeAttached();
     await tekan("Minta faskes melapor");
     await tekan(/Menunggu faskes 1/);
     await tekan(/Simulasikan: faskes sudah melapor/);
@@ -196,7 +196,7 @@ test.describe("TB Catch v2.0 E2E & Aksesibilitas (PRD v2 §6)", () => {
     await tekan("Kirim ke Lacak");
     await lanjut();
     await expect(main.locator("[data-pasien]")).toHaveCount(2);
-    await expect(main.getByRole("heading", { name: "Bu Rina (contoh tur)" })).toBeAttached();
+    await expect(main.getByRole("heading", { name: "Anak Bu Rina (contoh tur)" })).toBeAttached();
     await tekan("Simulasikan: TB terkonfirmasi");
     await tekan("Tunjuk pendamping");
     await tekan("Tunjuk pendamping");
