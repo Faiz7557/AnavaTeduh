@@ -1,0 +1,206 @@
+{
+  "total_hari_unit": 880,
+  "kapasitas_harian": 150,
+  "total_disaring": 132000,
+  "total_anggaran_miliar_rp": 19.2,
+  "price_of_fairness_pct": 2.26,
+  "nns_targeting_uplift_x": 1.85,
+  "total_uplift_vs_prop_umum_x": 3.9,
+  "komposisi_sasaran_v2b_pct": {
+    "kontak_serumah": 22.4,
+    "dm_prolanis": 57.6,
+    "industri_padat": 0.0,
+    "komunitas_umum": 20.0
+  },
+  "strata_meta": [
+    {
+      "id": "kontak_serumah",
+      "nama": "Kontak Serumah (≥15 th, Terjangkau)",
+      "prev_dasar": 0.031,
+      "nns_dasar": 43.5,
+      "sumber": "Fox dkk., Eur Respir J 2013 (3,1% kontak serumah)",
+      "label": "LITERATUR"
+    },
+    {
+      "id": "dm_prolanis",
+      "nama": "Penyandang DM (Prolanis & CKG)",
+      "prev_dasar": 0.014,
+      "nns_dasar": 96.3,
+      "sumber": "Survei Prevalensi 2013-14 × RR DM WHO/Jeon-Murray (midpoint 1,85)",
+      "label": "LITERATUR"
+    },
+    {
+      "id": "industri_padat",
+      "nama": "Pekerja Industri, Lapas & Pesantren (Permenaker 13/2022)",
+      "prev_dasar": 0.011,
+      "nns_dasar": 122.5,
+      "sumber": "Asumsi konservatif ACF tempat kerja/lapas/pesantren (Permenaker 13/2022)",
+      "label": "ASUMSI"
+    },
+    {
+      "id": "komunitas_umum",
+      "nama": "Komunitas Umum (ACF Wilayah)",
+      "prev_dasar": 0.0086,
+      "nns_dasar": 156.7,
+      "sumber": "Zero TB Yogyakarta (393/45.938 = 0,86%)",
+      "label": "LITERATUR"
+    }
+  ],
+  "realokasi_lintas_batas": [
+    {
+      "kota_asal": "Kota Magelang",
+      "surplus_direalokasi": 69.9,
+      "penerima_utama": [
+        [
+          "Kab. Magelang",
+          43.2
+        ]
+      ]
+    },
+    {
+      "kota_asal": "Kota Surakarta",
+      "surplus_direalokasi": 302.3,
+      "penerima_utama": [
+        [
+          "Kab. Klaten",
+          68.6
+        ],
+        [
+          "Kab. Sukoharjo",
+          56.5
+        ],
+        [
+          "Kab. Boyolali",
+          53.9
+        ],
+        [
+          "Kab. Karanganyar",
+          49.9
+        ]
+      ]
+    },
+    {
+      "kota_asal": "Kota Salatiga",
+      "surplus_direalokasi": 218.0,
+      "penerima_utama": [
+        [
+          "Kab. Boyolali",
+          75.4
+        ],
+        [
+          "Kab. Semarang",
+          54.1
+        ],
+        [
+          "Kab. Klaten",
+          46.8
+        ],
+        [
+          "Kab. Magelang",
+          27.5
+        ]
+      ]
+    },
+    {
+      "kota_asal": "Kota Semarang",
+      "surplus_direalokasi": 723.7,
+      "penerima_utama": [
+        [
+          "Kab. Semarang",
+          459.4
+        ],
+        [
+          "Kab. Kendal",
+          135.2
+        ],
+        [
+          "Kab. Demak",
+          69.2
+        ],
+        [
+          "Kab. Temanggung",
+          59.9
+        ]
+      ]
+    },
+    {
+      "kota_asal": "Kota Pekalongan",
+      "surplus_direalokasi": 103.5,
+      "penerima_utama": [
+        [
+          "Kab. Batang",
+          96.2
+        ]
+      ]
+    },
+    {
+      "kota_asal": "Kota Tegal",
+      "surplus_direalokasi": 896.1,
+      "penerima_utama": [
+        [
+          "Kab. Brebes",
+          581.1
+        ],
+        [
+          "Kab. Tegal",
+          261.9
+        ],
+        [
+          "Kab. Pemalang",
+          53.1
+        ]
+      ]
+    }
+  ],
+  "perbandingan_strategi": [
+    {
+      "strategi": "Proporsional Penduduk (Komunitas Umum)",
+      "kasus_ditemukan": 667.8,
+      "biaya_per_kasus_jt": 28.76,
+      "kab_menerima": 35,
+      "lagging7_terjangkau": 7,
+      "maks_hari_1kab": 48.0
+    },
+    {
+      "strategi": "Proporsional Penduduk (Dengan Target NNS)",
+      "kasus_ditemukan": 1447.2,
+      "biaya_per_kasus_jt": 13.27,
+      "kab_menerima": 35,
+      "lagging7_terjangkau": 7,
+      "maks_hari_1kab": 48.0
+    },
+    {
+      "strategi": "Greedy v1 Mentah (Dievaluasi di Finite-Pool)",
+      "kasus_ditemukan": 2438.7,
+      "biaya_per_kasus_jt": 7.87,
+      "kab_menerima": 4,
+      "lagging7_terjangkau": 4,
+      "maks_hari_1kab": 377.0
+    },
+    {
+      "strategi": "MILP v2a: Optimal Lintas Batas + NNS + Batas TCM",
+      "kasus_ditemukan": 2662.7,
+      "biaya_per_kasus_jt": 7.21,
+      "kab_menerima": 9,
+      "lagging7_terjangkau": 6,
+      "maks_hari_1kab": 160
+    },
+    {
+      "strategi": "MILP v2b: Optimal Adil (Ekuitas 7 Kab Bayes + NNS + TCM)",
+      "kasus_ditemukan": 2602.4,
+      "biaya_per_kasus_jt": 7.38,
+      "kab_menerima": 10,
+      "lagging7_terjangkau": 7,
+      "maks_hari_1kab": 140
+    },
+    {
+      "strategi": "MILP v2c: Optimal Adil Tanpa Target NNS (Komunitas Umum)",
+      "kasus_ditemukan": 1408.0,
+      "biaya_per_kasus_jt": 13.64,
+      "kab_menerima": 8,
+      "lagging7_terjangkau": 7,
+      "maks_hari_1kab": 140
+    }
+  ],
+  "temuan_kunci": "Pada model kolam risiko terbatas (finite NNS pool) & koreksi lintas batas, Greedy v1 mentah (377 hari di Klaten) ternyata menabrak kejenuhan kolam dan hanya menjangkau 4/7 kab prioritas Bayes (2439 kasus). MILP Adil v2b menjangkau 7/7 kab prioritas Bayes + 10 kab total, menemukan 2602 kasus (Rp7.4 jt/kasus, 3.90x dibanding proporsional umum), dengan 'Price of Fairness' hanya 2.3%!"
+}

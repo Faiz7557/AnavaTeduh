@@ -1,0 +1,6 @@
+skenario,insidensi_2030,kematian_2030,notif_per_insidensi_2030,laten_2030_pct,kasus_dicegah_2025_35,kematian_dicegah_2025_35
+"SQ: Status Quo (CDR 78%, TSR 85%)",382.2,44.47,0.777,30.0,0.0,0.0
+S1: CDR 90% pada 2028 (Penemuan saja),250.2,24.49,0.98,27.5,3716693.0,558592.0
+S2: CDR 90% + TSR 90% (Tutup Celah Ganda),198.6,16.82,0.986,26.4,5009274.0,752726.0
+S3: S2 + TPT 3HP Kontak (60%×75%),138.0,11.99,1.002,20.9,6604350.0,867021.0
+S4: Paket 2030 (S3 + Kendali Risiko DM/Rokok -25%),131.8,11.42,1.001,20.8,6806159.0,882629.0

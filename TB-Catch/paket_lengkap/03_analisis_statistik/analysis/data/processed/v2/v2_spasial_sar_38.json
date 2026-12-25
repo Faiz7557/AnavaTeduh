@@ -1,0 +1,99 @@
+{
+  "dsep_valid_dengan_proksi_geografi": true,
+  "n_provinsi": 38,
+  "distribusi_segmen_match": {
+    "A": 7,
+    "B": 7,
+    "C": 16,
+    "D": 5,
+    "E": 1,
+    "F": 2
+  },
+  "korelasi_tc_keterpencilan_spearman": -0.189,
+  "korelasi_tsr_keterpencilan_spearman": -0.559,
+  "sar_rho": 0.1222,
+  "sar_lr_stat": 0.244,
+  "sar_lr_pval": 0.6215,
+  "aic_ols": 110.62,
+  "aic_sar": 112.37,
+  "moran_resid_ols": 0.039,
+  "moran_resid_sar": 0.0019,
+  "koef_glm_v2": [
+    {
+      "kovariat": "p0",
+      "beta_logit_sd": 0.069,
+      "se_hc3": 0.1615,
+      "p_value": 0.6693,
+      "rr_approx": 1.035,
+      "ci_lo": 0.884,
+      "ci_hi": 1.213,
+      "e_value_titik": 1.226,
+      "e_value_ci": 1.0
+    },
+    {
+      "kovariat": "indeks_keterpencilan",
+      "beta_logit_sd": -0.0006,
+      "se_hc3": 0.2092,
+      "p_value": 0.9976,
+      "rr_approx": 1.0,
+      "ci_lo": 0.814,
+      "ci_hi": 1.227,
+      "e_value_titik": 1.018,
+      "e_value_ci": 1.0
+    },
+    {
+      "kovariat": "log_kepadatan",
+      "beta_logit_sd": 0.1101,
+      "se_hc3": 0.2351,
+      "p_value": 0.6395,
+      "rr_approx": 1.057,
+      "ci_lo": 0.839,
+      "ci_hi": 1.33,
+      "e_value_titik": 1.301,
+      "e_value_ci": 1.0
+    },
+    {
+      "kovariat": "dm_dx15_pct",
+      "beta_logit_sd": 0.0575,
+      "se_hc3": 0.1828,
+      "p_value": 0.7531,
+      "rr_approx": 1.029,
+      "ci_lo": 0.86,
+      "ci_hi": 1.231,
+      "e_value_titik": 1.202,
+      "e_value_ci": 1.0
+    },
+    {
+      "kovariat": "rokok_saat_ini_pct",
+      "beta_logit_sd": 0.145,
+      "se_hc3": 0.1117,
+      "p_value": 0.1942,
+      "rr_approx": 1.075,
+      "ci_lo": 0.964,
+      "ci_hi": 1.2,
+      "e_value_titik": 1.36,
+      "e_value_ci": 1.0
+    },
+    {
+      "kovariat": "informal_pct_2025",
+      "beta_logit_sd": -0.0916,
+      "se_hc3": 0.2486,
+      "p_value": 0.7124,
+      "rr_approx": 0.955,
+      "ci_lo": 0.749,
+      "ci_hi": 1.219,
+      "e_value_titik": 1.268,
+      "e_value_ci": 1.0
+    }
+  ],
+  "koef_sar_beta": {
+    "const": 0.9399,
+    "p0": 0.1918,
+    "indeks_keterpencilan": 0.1526,
+    "log_kepadatan": 0.3881,
+    "dm_dx15_pct": -0.1238,
+    "rokok_saat_ini_pct": 0.2927,
+    "informal_pct_2025": -0.3654
+  },
+  "catatan": "Menambahkan Indeks Keterpencilan Geografis (jarak hub rujukan, kepadatan, luas, elevasi) secara teoritis menutup pintu belakang DAG Kemiskinan->TC, tetapi secara empiris tetap menunjukkan sifat ekologis (n=38) dan korelasi signifikan lebih kuat pada TSR (retensi pengobatan) daripada pada TC (penemuan)."
+}

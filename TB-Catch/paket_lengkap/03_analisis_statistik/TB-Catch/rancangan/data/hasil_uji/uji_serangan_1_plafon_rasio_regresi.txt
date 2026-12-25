@@ -1,0 +1,39 @@
+== TANGGA & PLAFON
+plafon skrining versi poster 84.39999999999999 | bila temuan baru langsung tercatat (0 bocor) 86.55279999999999 | plafon lapor 86.2
+R sisa setelah semua faskes = puskesmas 0.0844919953596287
+U yang dibutuhkan agar 90% dgn R itu 0.016939234350510257 penurunan 0.8772519249963024 | U=0 => 0.9155080046403713
+versi temuan baru tanpa bocor: porsi U yg harus ditemukan 0.8031311594202897
+kasus tambahan 79->90 (tercatat) 119920 biaya @7,4jt Rp miliar 887.4104582800001 hari-unit @2602/880 40557.22226594926 van @250 hari 162.22888906379706
+== OR vs RR
+swasta OR 3.17 RR 2.57 beda poin 16.8
+klinis OR 3.11 RR 2.68 beda poin 12.9
+anak OR 1.89 RR 1.68 beda poin 9.5
+ekstra_paru OR 1.48 RR 1.38 beda poin 5.6
+jawa_bali OR 1.48 RR 1.4 beda poin 5.0
+perempuan OR 1.1 RR 1.09 beda poin 1.3
+== META-REGRESI
+klinis saja R2 0.18 LOO 0.12 OR [1.25] p [0.0164]
+volume saja R2 0.05 LOO -0.07 OR [0.88] p [0.2224]
+klinis+volume R2 0.51 LOO 0.36 OR [1.5  0.69] p [0.     0.0003]
+JabarBanten R2 0.18 LOO 0.11 OR [1.61] p [0.0182]
+klinis+volume+JB R2 0.58 LOO 0.36 OR [1.33 0.67 1.46] p [0.0095 0.0001 0.0773]
+spearman klinis-ur SignificanceResult(statistic=np.float64(0.40834846565284566), pvalue=np.float64(0.02257199447030263)) pearson PearsonRResult(statistic=np.float64(0.38765168325915056), pvalue=np.float64(0.031184271942696778))
+di luar JB SignificanceResult(statistic=np.float64(0.16658430112337766), pvalue=np.float64(0.44744004251302794))
+== 3 dari 6
+n JB 8 P(>=3 dari 6) 0.1605392506393619 harapan 1.5483870967741935
+kabkota
+Bekasi                  20.6
+Tulang Bawang           21.7
+Seluma                  27.1
+Cianjur                 29.0
+Tanjung Jabung Timur    32.1
+Pandeglang              33.9
+Kota Banjar             35.6
+Barito Selatan          38.0
+Name: ur, dtype: float64
+median ur JB vs lain 20.25 14.4 berbobot kasus 19.2227351104945 13.81645699009278
+== MODEL CAPTURE-RECAPTURE (hal. 109) DAN OBAT LEPASAN (hal. 98-100)
+Model 6, AIC 166,4 belum dx 7.2 tak lapor 14.5 tercatat 78.3 plafon laporan 92.8
+rata-rata laporan belum dx 13.8 tak lapor 13.4 tercatat 72.8 plafon laporan 86.2
+Model 1, AIC 83,5 belum dx 20.3 tak lapor 12.4 tercatat 67.3 plafon laporan 79.7
+klinik terhubung 0.17719680464778503 tidak 0.8185812931575643 | dokter mandiri terhubung 0.40555555555555556 tidak 0.8767416934619507

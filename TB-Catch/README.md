@@ -1,5 +1,7 @@
 # TB Catch • Angka Sama, Jalan Berbeda
 
+**Versi terbaru (Desember 2026)** ada di [paket_lengkap](paket_lengkap/): karya, aset SVG untuk Figma, analisis statistik, dan dokumen Word. Bagian di bawah ini menjelaskan edisi sebelumnya.
+
 **Edisi lengkap** — [poster A3](lengkap/TB_Catch.pdf), [PNG 300 ppi](lengkap/TB_Catch.png), [pembahasan 12 bagian](lengkap/Pembahasan.pdf) dan [paket edisi lengkap](lengkap/TB_Catch_Lengkap.zip). Lima versi ringkas masih dapat dibandingkan di galeri. QR pada edisi lengkap merujuk ke studi inventori WHO.
 
 Tim Niche, Universitas Airlangga. KIS ANAVA #21, subtema ketimpangan sosial. Identitas publik baru untuk proyek TEMU-TB.

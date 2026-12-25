@@ -1,0 +1,2511 @@
+{
+ "meta": {
+  "judul": "TB Kasus Hilang",
+  "dibuat": "2026-12-19",
+  "label": "lihat CLAIMS_REGISTER_TB.md"
+ },
+ "nasional": {
+  "who": [
+   {
+    "year": 2000,
+    "e_inc_num": 799000,
+    "e_inc_num_lo": 716000,
+    "e_inc_num_hi": 887000,
+    "c_newinc": 84591,
+    "e_mort_num": 123000,
+    "celah": 714409
+   },
+   {
+    "year": 2001,
+    "e_inc_num": 808000,
+    "e_inc_num_lo": 724000,
+    "e_inc_num_hi": 897000,
+    "c_newinc": 92792,
+    "e_mort_num": 124000,
+    "celah": 715208
+   },
+   {
+    "year": 2002,
+    "e_inc_num": 816000,
+    "e_inc_num_lo": 732000,
+    "e_inc_num_hi": 905000,
+    "c_newinc": 155188,
+    "e_mort_num": 123000,
+    "celah": 660812
+   },
+   {
+    "year": 2003,
+    "e_inc_num": 823000,
+    "e_inc_num_lo": 738000,
+    "e_inc_num_hi": 912000,
+    "c_newinc": 174174,
+    "e_mort_num": 123000,
+    "celah": 648826
+   },
+   {
+    "year": 2004,
+    "e_inc_num": 828000,
+    "e_inc_num_lo": 743000,
+    "e_inc_num_hi": 917000,
+    "c_newinc": 210229,
+    "e_mort_num": 122000,
+    "celah": 617771
+   },
+   {
+    "year": 2005,
+    "e_inc_num": 832000,
+    "e_inc_num_lo": 747000,
+    "e_inc_num_hi": 921000,
+    "c_newinc": 254601,
+    "e_mort_num": 122000,
+    "celah": 577399
+   },
+   {
+    "year": 2006,
+    "e_inc_num": 835000,
+    "e_inc_num_lo": 751000,
+    "e_inc_num_hi": 924000,
+    "c_newinc": 277589,
+    "e_mort_num": 125000,
+    "celah": 557411
+   },
+   {
+    "year": 2007,
+    "e_inc_num": 837000,
+    "e_inc_num_lo": 754000,
+    "e_inc_num_hi": 925000,
+    "c_newinc": 275193,
+    "e_mort_num": 126000,
+    "celah": 561807
+   },
+   {
+    "year": 2008,
+    "e_inc_num": 839000,
+    "e_inc_num_lo": 756000,
+    "e_inc_num_hi": 926000,
+    "c_newinc": 296514,
+    "e_mort_num": 127000,
+    "celah": 542486
+   },
+   {
+    "year": 2009,
+    "e_inc_num": 840000,
+    "e_inc_num_lo": 758000,
+    "e_inc_num_hi": 926000,
+    "c_newinc": 292754,
+    "e_mort_num": 128000,
+    "celah": 547246
+   },
+   {
+    "year": 2010,
+    "e_inc_num": 842000,
+    "e_inc_num_lo": 760000,
+    "e_inc_num_hi": 927000,
+    "c_newinc": 300659,
+    "e_mort_num": 127000,
+    "celah": 541341
+   },
+   {
+    "year": 2011,
+    "e_inc_num": 844000,
+    "e_inc_num_lo": 763000,
+    "e_inc_num_hi": 929000,
+    "c_newinc": 318949,
+    "e_mort_num": 126000,
+    "celah": 525051
+   },
+   {
+    "year": 2012,
+    "e_inc_num": 847000,
+    "e_inc_num_lo": 767000,
+    "e_inc_num_hi": 931000,
+    "c_newinc": 328824,
+    "e_mort_num": 123000,
+    "celah": 518176
+   },
+   {
+    "year": 2013,
+    "e_inc_num": 850000,
+    "e_inc_num_lo": 770000,
+    "e_inc_num_hi": 933000,
+    "c_newinc": 325582,
+    "e_mort_num": 119000,
+    "celah": 524418
+   },
+   {
+    "year": 2014,
+    "e_inc_num": 851000,
+    "e_inc_num_lo": 772000,
+    "e_inc_num_hi": 934000,
+    "c_newinc": 322806,
+    "e_mort_num": 116000,
+    "celah": 528194
+   },
+   {
+    "year": 2015,
+    "e_inc_num": 852000,
+    "e_inc_num_lo": 774000,
+    "e_inc_num_hi": 934000,
+    "c_newinc": 331703,
+    "e_mort_num": 110000,
+    "celah": 520297
+   },
+   {
+    "year": 2016,
+    "e_inc_num": 852000,
+    "e_inc_num_lo": 775000,
+    "e_inc_num_hi": 934000,
+    "c_newinc": 364671,
+    "e_mort_num": 108000,
+    "celah": 487329
+   },
+   {
+    "year": 2017,
+    "e_inc_num": 852000,
+    "e_inc_num_lo": 775000,
+    "e_inc_num_hi": 933000,
+    "c_newinc": 442172,
+    "e_mort_num": 104000,
+    "celah": 409828
+   },
+   {
+    "year": 2018,
+    "e_inc_num": 852000,
+    "e_inc_num_lo": 776000,
+    "e_inc_num_hi": 931000,
+    "c_newinc": 568865,
+    "e_mort_num": 101000,
+    "celah": 283135
+   },
+   {
+    "year": 2019,
+    "e_inc_num": 851000,
+    "e_inc_num_lo": 776000,
+    "e_inc_num_hi": 929000,
+    "c_newinc": 559847,
+    "e_mort_num": 99000,
+    "celah": 291153
+   },
+   {
+    "year": 2020,
+    "e_inc_num": 840000,
+    "e_inc_num_lo": 759000,
+    "e_inc_num_hi": 924000,
+    "c_newinc": 384025,
+    "e_mort_num": 110000,
+    "celah": 455975
+   },
+   {
+    "year": 2021,
+    "e_inc_num": 915000,
+    "e_inc_num_lo": 804000,
+    "e_inc_num_hi": 1030000,
+    "c_newinc": 432577,
+    "e_mort_num": 137000,
+    "celah": 482423
+   },
+   {
+    "year": 2022,
+    "e_inc_num": 1050000,
+    "e_inc_num_lo": 884000,
+    "e_inc_num_hi": 1210000,
+    "c_newinc": 708658,
+    "e_mort_num": 146000,
+    "celah": 341342
+   },
+   {
+    "year": 2023,
+    "e_inc_num": 1090000,
+    "e_inc_num_lo": 914000,
+    "e_inc_num_hi": 1250000,
+    "c_newinc": 804836,
+    "e_mort_num": 132000,
+    "celah": 285164
+   },
+   {
+    "year": 2024,
+    "e_inc_num": 1080000,
+    "e_inc_num_lo": 905000,
+    "e_inc_num_hi": 1230000,
+    "c_newinc": 839018,
+    "e_mort_num": 126000,
+    "celah": 240982
+   }
+  ],
+  "tc_2025": 79.0,
+  "tsr_2025": 85.0
+ },
+ "provinsi": [
+  {
+   "provinsi": "Aceh",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 68,
+   "tc_2025": 68,
+   "tsr_2025": 81,
+   "hilang_pct_2025": 32,
+   "berhasil_per100": 55.08,
+   "p0": 12.33,
+   "ipm": 76.23,
+   "kepadatan": 99.141,
+   "dm_dx15_pct": 2.2,
+   "rokok_saat_ini_pct": 25.2,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sumatera Utara",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 68,
+   "tc_2025": 74,
+   "tsr_2025": 79,
+   "hilang_pct_2025": 26,
+   "berhasil_per100": 58.46,
+   "p0": 7.36,
+   "ipm": 76.47,
+   "kepadatan": 218.354,
+   "dm_dx15_pct": 1.9,
+   "rokok_saat_ini_pct": 23.2,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sumatera Barat",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 63,
+   "tc_2025": 62,
+   "tsr_2025": 86,
+   "hilang_pct_2025": 38,
+   "berhasil_per100": 53.32,
+   "p0": 5.35,
+   "ipm": 77.27,
+   "kepadatan": 140.628,
+   "dm_dx15_pct": 1.6,
+   "rokok_saat_ini_pct": 28.5,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Riau",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 72,
+   "tc_2025": 72,
+   "tsr_2025": 86,
+   "hilang_pct_2025": 28,
+   "berhasil_per100": 61.92,
+   "p0": 6.16,
+   "ipm": 76.31,
+   "kepadatan": 75.826,
+   "dm_dx15_pct": 2.1,
+   "rokok_saat_ini_pct": 24.8,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "LH"
+  },
+  {
+   "provinsi": "Jambi",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 62,
+   "tc_2025": 65,
+   "tsr_2025": 86,
+   "hilang_pct_2025": 35,
+   "berhasil_per100": 55.9,
+   "p0": 7.19,
+   "ipm": 75.13,
+   "kepadatan": 76.886,
+   "dm_dx15_pct": 1.3,
+   "rokok_saat_ini_pct": 21.0,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "HH (hilang tinggi dikelilingi tinggi)"
+  },
+  {
+   "provinsi": "Sumatera Selatan",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 62,
+   "tc_2025": 63,
+   "tsr_2025": 89,
+   "hilang_pct_2025": 37,
+   "berhasil_per100": 56.07,
+   "p0": 10.15,
+   "ipm": 74.76,
+   "kepadatan": 102.92,
+   "dm_dx15_pct": 1.6,
+   "rokok_saat_ini_pct": 26.3,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Bengkulu",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 43,
+   "tc_2025": 48,
+   "tsr_2025": 76,
+   "hilang_pct_2025": 52,
+   "berhasil_per100": 36.48,
+   "p0": 12.08,
+   "ipm": 75.68,
+   "kepadatan": 106.278,
+   "dm_dx15_pct": 1.4,
+   "rokok_saat_ini_pct": 27.9,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Lampung",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 58,
+   "tc_2025": 65,
+   "tsr_2025": 92,
+   "hilang_pct_2025": 35,
+   "berhasil_per100": 59.8,
+   "p0": 10.0,
+   "ipm": 73.98,
+   "kepadatan": 283.837,
+   "dm_dx15_pct": 1.6,
+   "rokok_saat_ini_pct": 29.2,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kepulauan Bangka Belitung",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 62,
+   "tc_2025": 63,
+   "tsr_2025": 85,
+   "hilang_pct_2025": 37,
+   "berhasil_per100": 53.55,
+   "p0": 5.0,
+   "ipm": 75.26,
+   "kepadatan": 93.5,
+   "dm_dx15_pct": 2.8,
+   "rokok_saat_ini_pct": 23.9,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kepulauan Riau",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 52,
+   "tc_2025": 50,
+   "tsr_2025": 82,
+   "hilang_pct_2025": 50,
+   "berhasil_per100": 41.0,
+   "p0": 4.44,
+   "ipm": 80.53,
+   "kepadatan": 300.799,
+   "dm_dx15_pct": 2.1,
+   "rokok_saat_ini_pct": 23.6,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "DKI Jakarta",
+   "wilayah": "Jawa",
+   "tc_2024": 90,
+   "tc_2025": 86,
+   "tsr_2025": 78,
+   "hilang_pct_2025": 14,
+   "berhasil_per100": 67.08,
+   "p0": 4.28,
+   "ipm": 85.05,
+   "kepadatan": 16437.849,
+   "dm_dx15_pct": 3.9,
+   "rokok_saat_ini_pct": 24.1,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "LL (hilang rendah dikelilingi rendah)"
+  },
+  {
+   "provinsi": "Jawa Barat",
+   "wilayah": "Jawa",
+   "tc_2024": 96,
+   "tc_2025": 97,
+   "tsr_2025": 86,
+   "hilang_pct_2025": 3,
+   "berhasil_per100": 83.42,
+   "p0": 7.02,
+   "ipm": 75.9,
+   "kepadatan": 1369.62,
+   "dm_dx15_pct": 2.2,
+   "rokok_saat_ini_pct": 32.0,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "LL (hilang rendah dikelilingi rendah)"
+  },
+  {
+   "provinsi": "Jawa Tengah",
+   "wilayah": "Jawa",
+   "tc_2024": 83,
+   "tc_2025": 84,
+   "tsr_2025": 86,
+   "hilang_pct_2025": 16,
+   "berhasil_per100": 72.24,
+   "p0": 9.48,
+   "ipm": 74.77,
+   "kepadatan": 1114.904,
+   "dm_dx15_pct": 2.3,
+   "rokok_saat_ini_pct": 28.4,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "LL (hilang rendah dikelilingi rendah)"
+  },
+  {
+   "provinsi": "DI Yogyakarta",
+   "wilayah": "Jawa",
+   "tc_2024": 82,
+   "tc_2025": 75,
+   "tsr_2025": 85,
+   "hilang_pct_2025": 25,
+   "berhasil_per100": 63.75,
+   "p0": 10.23,
+   "ipm": 82.48,
+   "kepadatan": 1187.971,
+   "dm_dx15_pct": 3.6,
+   "rokok_saat_ini_pct": 24.3,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "LL (hilang rendah dikelilingi rendah)"
+  },
+  {
+   "provinsi": "Jawa Timur",
+   "wilayah": "Jawa",
+   "tc_2024": 76,
+   "tc_2025": 77,
+   "tsr_2025": 88,
+   "hilang_pct_2025": 23,
+   "berhasil_per100": 67.76,
+   "p0": 9.5,
+   "ipm": 76.13,
+   "kepadatan": 878.173,
+   "dm_dx15_pct": 2.7,
+   "rokok_saat_ini_pct": 27.0,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Banten",
+   "wilayah": "Jawa",
+   "tc_2024": 111,
+   "tc_2025": 112,
+   "tsr_2025": 91,
+   "hilang_pct_2025": 0,
+   "berhasil_per100": 91.0,
+   "p0": 5.63,
+   "ipm": 77.25,
+   "kepadatan": 1348.226,
+   "dm_dx15_pct": 2.5,
+   "rokok_saat_ini_pct": 29.4,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Bali",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 82,
+   "tc_2025": 83,
+   "tsr_2025": 81,
+   "hilang_pct_2025": 17,
+   "berhasil_per100": 67.23,
+   "p0": 3.72,
+   "ipm": 79.37,
+   "kepadatan": 800.759,
+   "dm_dx15_pct": 2.1,
+   "rokok_saat_ini_pct": 19.7,
+   "tipologi": "Penemuan tinggi",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Nusa Tenggara Barat",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 58,
+   "tc_2025": 60,
+   "tsr_2025": 87,
+   "hilang_pct_2025": 40,
+   "berhasil_per100": 52.2,
+   "p0": 11.78,
+   "ipm": 73.97,
+   "kepadatan": 292.34,
+   "dm_dx15_pct": 1.8,
+   "rokok_saat_ini_pct": 31.3,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Nusa Tenggara Timur",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 55,
+   "tc_2025": 62,
+   "tsr_2025": 85,
+   "hilang_pct_2025": 38,
+   "berhasil_per100": 52.7,
+   "p0": 18.6,
+   "ipm": 69.89,
+   "kepadatan": 124.113,
+   "dm_dx15_pct": 1.0,
+   "rokok_saat_ini_pct": 25.0,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kalimantan Barat",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 74,
+   "tc_2025": 75,
+   "tsr_2025": 86,
+   "hilang_pct_2025": 25,
+   "berhasil_per100": 64.5,
+   "p0": 6.16,
+   "ipm": 72.09,
+   "kepadatan": 39.254,
+   "dm_dx15_pct": 1.7,
+   "rokok_saat_ini_pct": 23.9,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kalimantan Tengah",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 73,
+   "tc_2025": 77,
+   "tsr_2025": 77,
+   "hilang_pct_2025": 23,
+   "berhasil_per100": 59.29,
+   "p0": 5.19,
+   "ipm": 74.86,
+   "kepadatan": 18.54,
+   "dm_dx15_pct": 1.8,
+   "rokok_saat_ini_pct": 23.4,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kalimantan Selatan",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 81,
+   "tc_2025": 77,
+   "tsr_2025": 78,
+   "hilang_pct_2025": 23,
+   "berhasil_per100": 60.06,
+   "p0": 3.84,
+   "ipm": 76.1,
+   "kepadatan": 116.608,
+   "dm_dx15_pct": 1.9,
+   "rokok_saat_ini_pct": 20.4,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kalimantan Timur",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 52,
+   "tc_2025": 52,
+   "tsr_2025": 83,
+   "hilang_pct_2025": 48,
+   "berhasil_per100": 43.16,
+   "p0": 5.17,
+   "ipm": 79.39,
+   "kepadatan": 33.686,
+   "dm_dx15_pct": 3.1,
+   "rokok_saat_ini_pct": 22.1,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Kalimantan Utara",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 58,
+   "tc_2025": 64,
+   "tsr_2025": 69,
+   "hilang_pct_2025": 36,
+   "berhasil_per100": 44.16,
+   "p0": 5.54,
+   "ipm": 74.04,
+   "kepadatan": 10.7,
+   "dm_dx15_pct": 2.0,
+   "rokok_saat_ini_pct": 20.5,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sulawesi Utara",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 70,
+   "tc_2025": 67,
+   "tsr_2025": 82,
+   "hilang_pct_2025": 33,
+   "berhasil_per100": 54.94,
+   "p0": 6.71,
+   "ipm": 76.32,
+   "kepadatan": 189.349,
+   "dm_dx15_pct": 2.7,
+   "rokok_saat_ini_pct": 24.5,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sulawesi Tengah",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 84,
+   "tc_2025": 84,
+   "tsr_2025": 80,
+   "hilang_pct_2025": 16,
+   "berhasil_per100": 67.2,
+   "p0": 10.92,
+   "ipm": 72.82,
+   "kepadatan": 51.456,
+   "dm_dx15_pct": 2.2,
+   "rokok_saat_ini_pct": 27.9,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sulawesi Selatan",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 64,
+   "tc_2025": 65,
+   "tsr_2025": 84,
+   "hilang_pct_2025": 35,
+   "berhasil_per100": 54.6,
+   "p0": 7.6,
+   "ipm": 75.92,
+   "kepadatan": 211.616,
+   "dm_dx15_pct": 2.0,
+   "rokok_saat_ini_pct": 23.6,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": true,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sulawesi Tenggara",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 67,
+   "tc_2025": 72,
+   "tsr_2025": 81,
+   "hilang_pct_2025": 28,
+   "berhasil_per100": 58.32,
+   "p0": 10.54,
+   "ipm": 74.25,
+   "kepadatan": 78.906,
+   "dm_dx15_pct": 1.6,
+   "rokok_saat_ini_pct": 21.4,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Gorontalo",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 71,
+   "tc_2025": 77,
+   "tsr_2025": 88,
+   "hilang_pct_2025": 23,
+   "berhasil_per100": 67.76,
+   "p0": 13.24,
+   "ipm": 72.62,
+   "kepadatan": 103.557,
+   "dm_dx15_pct": 2.3,
+   "rokok_saat_ini_pct": 28.0,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Sulawesi Barat",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 79,
+   "tc_2025": 80,
+   "tsr_2025": 87,
+   "hilang_pct_2025": 20,
+   "berhasil_per100": 69.6,
+   "p0": 10.41,
+   "ipm": 71.16,
+   "kepadatan": 92.075,
+   "dm_dx15_pct": 1.4,
+   "rokok_saat_ini_pct": 23.4,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Maluku",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 59,
+   "tc_2025": 63,
+   "tsr_2025": 85,
+   "hilang_pct_2025": 37,
+   "berhasil_per100": 53.55,
+   "p0": 15.38,
+   "ipm": 74.09,
+   "kepadatan": 43.385,
+   "dm_dx15_pct": 0.9,
+   "rokok_saat_ini_pct": 24.5,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Maluku Utara",
+   "wilayah": "Luar Jawa lain",
+   "tc_2024": 79,
+   "tc_2025": 80,
+   "tsr_2025": 75,
+   "hilang_pct_2025": 20,
+   "berhasil_per100": 60.0,
+   "p0": 5.81,
+   "ipm": 72.52,
+   "kepadatan": 44.221,
+   "dm_dx15_pct": 1.2,
+   "rokok_saat_ini_pct": 25.0,
+   "tipologi": "Penemuan rendah, pengobatan baik",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Papua Barat",
+   "wilayah": "Tanah Papua",
+   "tc_2024": 89,
+   "tc_2025": 88,
+   "tsr_2025": 73,
+   "hilang_pct_2025": 12,
+   "berhasil_per100": 64.24,
+   "p0": 20.66,
+   "ipm": 68.48,
+   "kepadatan": 9.911,
+   "dm_dx15_pct": 1.4,
+   "rokok_saat_ini_pct": 22.3,
+   "tipologi": "Terpencil-miskin",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Papua Barat Daya",
+   "wilayah": "Tanah Papua",
+   "tc_2024": 71,
+   "tc_2025": 82,
+   "tsr_2025": 67,
+   "hilang_pct_2025": 18,
+   "berhasil_per100": 54.94,
+   "p0": 17.95,
+   "ipm": 70.55,
+   "kepadatan": 16.471,
+   "dm_dx15_pct": 1.3,
+   "rokok_saat_ini_pct": 24.3,
+   "tipologi": "Terpencil-miskin",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Papua",
+   "wilayah": "Tanah Papua",
+   "tc_2024": 58,
+   "tc_2025": 58,
+   "tsr_2025": 75,
+   "hilang_pct_2025": 42,
+   "berhasil_per100": 43.5,
+   "p0": 19.16,
+   "ipm": 74.69,
+   "kepadatan": 13.274,
+   "dm_dx15_pct": 1.8,
+   "rokok_saat_ini_pct": 22.7,
+   "tipologi": "Terpencil-miskin",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Papua Selatan",
+   "wilayah": "Tanah Papua",
+   "tc_2024": 77,
+   "tc_2025": 81,
+   "tsr_2025": 80,
+   "hilang_pct_2025": 19,
+   "berhasil_per100": 64.8,
+   "p0": 19.71,
+   "ipm": 69.54,
+   "kepadatan": 4.698,
+   "dm_dx15_pct": 1.8,
+   "rokok_saat_ini_pct": 29.9,
+   "tipologi": "Terpencil-miskin",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Papua Tengah",
+   "wilayah": "Tanah Papua",
+   "tc_2024": 65,
+   "tc_2025": 72,
+   "tsr_2025": 77,
+   "hilang_pct_2025": 28,
+   "berhasil_per100": 55.44,
+   "p0": 28.9,
+   "ipm": 60.64,
+   "kepadatan": 24.416,
+   "dm_dx15_pct": 0.9,
+   "rokok_saat_ini_pct": 17.2,
+   "tipologi": "Terpencil-miskin",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  },
+  {
+   "provinsi": "Papua Pegunungan",
+   "wilayah": "Tanah Papua",
+   "tc_2024": 27,
+   "tc_2025": 41,
+   "tsr_2025": 56,
+   "hilang_pct_2025": 59,
+   "berhasil_per100": 22.96,
+   "p0": 30.03,
+   "ipm": 54.91,
+   "kepadatan": 27.35,
+   "dm_dx15_pct": 0.2,
+   "rokok_saat_ini_pct": 15.5,
+   "tipologi": "Dua celah ekstrem",
+   "kaya_tapi_hilang": false,
+   "lisa": "Tidak signifikan"
+  }
+ ],
+ "montecarlo_2022": [
+  {
+   "provinsi": "Jawa Timur",
+   "hilang_kemenkes_2022": 29213.0,
+   "hilang_med": 64086.965,
+   "hilang_p5": 34947.39,
+   "hilang_p95": 103220.294,
+   "rank_med": 1.0,
+   "rank_p5": 1.0,
+   "rank_p95": 2.0,
+   "p_top5": 1.0,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Jawa Tengah",
+   "hilang_kemenkes_2022": 15444.0,
+   "hilang_med": 49573.775,
+   "hilang_p5": 21289.481,
+   "hilang_p95": 85288.847,
+   "rank_med": 2.0,
+   "rank_p5": 2.0,
+   "rank_p95": 3.0,
+   "p_top5": 0.99,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Sumatera Utara",
+   "hilang_kemenkes_2022": 31681.0,
+   "hilang_med": 21113.164,
+   "hilang_p5": 985.318,
+   "hilang_p95": 39264.286,
+   "rank_med": 3.0,
+   "rank_p5": 2.0,
+   "rank_p95": 19.0,
+   "p_top5": 0.713,
+   "p_tc_gt100": 0.041
+  },
+  {
+   "provinsi": "Lampung",
+   "hilang_kemenkes_2022": 15588.0,
+   "hilang_med": 16749.392,
+   "hilang_p5": 10273.029,
+   "hilang_p95": 22832.716,
+   "rank_med": 5.0,
+   "rank_p5": 3.0,
+   "rank_p95": 7.0,
+   "p_top5": 0.71,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Riau",
+   "hilang_kemenkes_2022": 18245.0,
+   "hilang_med": 13310.928,
+   "hilang_p5": 4366.162,
+   "hilang_p95": 21520.872,
+   "rank_med": 7.0,
+   "rank_p5": 4.0,
+   "rank_p95": 12.05,
+   "p_top5": 0.357,
+   "p_tc_gt100": 0.003
+  },
+  {
+   "provinsi": "Sumatera Selatan",
+   "hilang_kemenkes_2022": 17330.0,
+   "hilang_med": 13247.578,
+   "hilang_p5": 3274.187,
+   "hilang_p95": 21894.245,
+   "rank_med": 7.0,
+   "rank_p5": 4.0,
+   "rank_p95": 15.0,
+   "p_top5": 0.271,
+   "p_tc_gt100": 0.012
+  },
+  {
+   "provinsi": "Nusa Tenggara Barat",
+   "hilang_kemenkes_2022": 11186.0,
+   "hilang_med": 13076.746,
+   "hilang_p5": 8896.266,
+   "hilang_p95": 18199.336,
+   "rank_med": 8.0,
+   "rank_p5": 4.0,
+   "rank_p95": 11.0,
+   "p_top5": 0.224,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Nusa Tenggara Timur",
+   "hilang_kemenkes_2022": 13125.0,
+   "hilang_med": 12780.062,
+   "hilang_p5": 5764.014,
+   "hilang_p95": 18853.943,
+   "rank_med": 7.0,
+   "rank_p5": 4.0,
+   "rank_p95": 13.0,
+   "p_top5": 0.138,
+   "p_tc_gt100": 0.001
+  },
+  {
+   "provinsi": "Aceh",
+   "hilang_kemenkes_2022": 11088.0,
+   "hilang_med": 9902.276,
+   "hilang_p5": 4370.462,
+   "hilang_p95": 14489.741,
+   "rank_med": 11.0,
+   "rank_p5": 8.0,
+   "rank_p95": 14.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.001
+  },
+  {
+   "provinsi": "Bali",
+   "hilang_kemenkes_2022": 9984.0,
+   "hilang_med": 9522.535,
+   "hilang_p5": 5103.073,
+   "hilang_p95": 13004.971,
+   "rank_med": 12.0,
+   "rank_p5": 6.0,
+   "rank_p95": 14.0,
+   "p_top5": 0.027,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Sulawesi Selatan",
+   "hilang_kemenkes_2022": 11001.0,
+   "hilang_med": 9068.617,
+   "hilang_p5": 830.119,
+   "hilang_p95": 15971.439,
+   "rank_med": 12.0,
+   "rank_p5": 8.0,
+   "rank_p95": 22.0,
+   "p_top5": 0.002,
+   "p_tc_gt100": 0.034
+  },
+  {
+   "provinsi": "Sumatera Barat",
+   "hilang_kemenkes_2022": 11985.0,
+   "hilang_med": 8684.249,
+   "hilang_p5": 1687.291,
+   "hilang_p95": 14976.994,
+   "rank_med": 12.0,
+   "rank_p5": 8.0,
+   "rank_p95": 21.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.016
+  },
+  {
+   "provinsi": "DI Yogyakarta",
+   "hilang_kemenkes_2022": 4324.0,
+   "hilang_med": 7380.349,
+   "hilang_p5": 4433.537,
+   "hilang_p95": 13903.23,
+   "rank_med": 14.0,
+   "rank_p5": 5.0,
+   "rank_p95": 22.0,
+   "p_top5": 0.07,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Jambi",
+   "hilang_kemenkes_2022": 9393.0,
+   "hilang_med": 6911.538,
+   "hilang_p5": 1607.966,
+   "hilang_p95": 11048.408,
+   "rank_med": 15.0,
+   "rank_p5": 13.0,
+   "rank_p95": 20.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.01
+  },
+  {
+   "provinsi": "Kalimantan Selatan",
+   "hilang_kemenkes_2022": 9012.0,
+   "hilang_med": 6325.963,
+   "hilang_p5": 410.976,
+   "hilang_p95": 10939.204,
+   "rank_med": 16.0,
+   "rank_p5": 14.0,
+   "rank_p95": 25.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.037
+  },
+  {
+   "provinsi": "Kalimantan Timur",
+   "hilang_kemenkes_2022": 7383.0,
+   "hilang_med": 6123.731,
+   "hilang_p5": 686.719,
+   "hilang_p95": 10076.17,
+   "rank_med": 16.0,
+   "rank_p5": 12.0,
+   "rank_p95": 26.0,
+   "p_top5": 0.002,
+   "p_tc_gt100": 0.03
+  },
+  {
+   "provinsi": "Kalimantan Barat",
+   "hilang_kemenkes_2022": 6687.0,
+   "hilang_med": 5171.495,
+   "hilang_p5": 0.0,
+   "hilang_p95": 9529.046,
+   "rank_med": 19.0,
+   "rank_p5": 15.0,
+   "rank_p95": 28.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.07
+  },
+  {
+   "provinsi": "Sulawesi Tengah",
+   "hilang_kemenkes_2022": 5225.0,
+   "hilang_med": 5054.902,
+   "hilang_p5": 2261.562,
+   "hilang_p95": 7373.188,
+   "rank_med": 20.0,
+   "rank_p5": 13.0,
+   "rank_p95": 23.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.001
+  },
+  {
+   "provinsi": "Kepulauan Riau",
+   "hilang_kemenkes_2022": 8071.0,
+   "hilang_med": 4821.599,
+   "hilang_p5": 475.379,
+   "hilang_p95": 9219.679,
+   "rank_med": 19.0,
+   "rank_p5": 15.0,
+   "rank_p95": 27.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.026
+  },
+  {
+   "provinsi": "Bengkulu",
+   "hilang_kemenkes_2022": 5143.0,
+   "hilang_med": 4717.746,
+   "hilang_p5": 2523.028,
+   "hilang_p95": 6471.559,
+   "rank_med": 21.0,
+   "rank_p5": 13.0,
+   "rank_p95": 24.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.0
+  },
+  {
+   "provinsi": "Kalimantan Tengah",
+   "hilang_kemenkes_2022": 6172.0,
+   "hilang_med": 4637.661,
+   "hilang_p5": 958.525,
+   "hilang_p95": 7458.187,
+   "rank_med": 20.0,
+   "rank_p5": 18.0,
+   "rank_p95": 24.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.015
+  },
+  {
+   "provinsi": "Sulawesi Tenggara",
+   "hilang_kemenkes_2022": 4419.0,
+   "hilang_med": 3424.933,
+   "hilang_p5": 131.845,
+   "hilang_p95": 5908.358,
+   "rank_med": 24.0,
+   "rank_p5": 21.0,
+   "rank_p95": 28.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.043
+  },
+  {
+   "provinsi": "Kepulauan Bangka Belitung",
+   "hilang_kemenkes_2022": 3989.0,
+   "hilang_med": 3259.807,
+   "hilang_p5": 1339.772,
+   "hilang_p95": 4816.755,
+   "rank_med": 25.0,
+   "rank_p5": 17.0,
+   "rank_p95": 27.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.001
+  },
+  {
+   "provinsi": "Banten",
+   "hilang_kemenkes_2022": 0.0,
+   "hilang_med": 3214.152,
+   "hilang_p5": 0.0,
+   "hilang_p95": 14072.61,
+   "rank_med": 25.0,
+   "rank_p5": 6.0,
+   "rank_p95": 34.0,
+   "p_top5": 0.03,
+   "p_tc_gt100": 0.261
+  },
+  {
+   "provinsi": "Papua",
+   "hilang_kemenkes_2022": 5274.0,
+   "hilang_med": 3015.016,
+   "hilang_p5": 0.0,
+   "hilang_p95": 10521.441,
+   "rank_med": 25.0,
+   "rank_p5": 11.0,
+   "rank_p95": 34.0,
+   "p_top5": 0.012,
+   "p_tc_gt100": 0.297
+  },
+  {
+   "provinsi": "Papua Barat",
+   "hilang_kemenkes_2022": 4458.0,
+   "hilang_med": 2788.264,
+   "hilang_p5": 0.0,
+   "hilang_p95": 5219.645,
+   "rank_med": 26.0,
+   "rank_p5": 22.0,
+   "rank_p95": 33.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.07
+  },
+  {
+   "provinsi": "Maluku",
+   "hilang_kemenkes_2022": 2797.0,
+   "hilang_med": 2214.946,
+   "hilang_p5": 0.0,
+   "hilang_p95": 4109.408,
+   "rank_med": 27.0,
+   "rank_p5": 22.0,
+   "rank_p95": 31.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.077
+  },
+  {
+   "provinsi": "Jawa Barat",
+   "hilang_kemenkes_2022": 0.0,
+   "hilang_med": 1938.008,
+   "hilang_p5": 0.0,
+   "hilang_p95": 67177.394,
+   "rank_med": 28.0,
+   "rank_p5": 3.0,
+   "rank_p95": 34.0,
+   "p_top5": 0.342,
+   "p_tc_gt100": 0.474
+  },
+  {
+   "provinsi": "Sulawesi Barat",
+   "hilang_kemenkes_2022": 2084.0,
+   "hilang_med": 1908.816,
+   "hilang_p5": 522.81,
+   "hilang_p95": 2970.033,
+   "rank_med": 28.0,
+   "rank_p5": 22.0,
+   "rank_p95": 31.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.012
+  },
+  {
+   "provinsi": "DKI Jakarta",
+   "hilang_kemenkes_2022": 0.0,
+   "hilang_med": 1751.911,
+   "hilang_p5": 0.0,
+   "hilang_p95": 22927.48,
+   "rank_med": 28.0,
+   "rank_p5": 4.0,
+   "rank_p95": 34.0,
+   "p_top5": 0.111,
+   "p_tc_gt100": 0.423
+  },
+  {
+   "provinsi": "Sulawesi Utara",
+   "hilang_kemenkes_2022": 2051.0,
+   "hilang_med": 1561.823,
+   "hilang_p5": 0.0,
+   "hilang_p95": 3631.678,
+   "rank_med": 29.0,
+   "rank_p5": 26.0,
+   "rank_p95": 32.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.144
+  },
+  {
+   "provinsi": "Maluku Utara",
+   "hilang_kemenkes_2022": 1688.0,
+   "hilang_med": 1178.265,
+   "hilang_p5": 0.0,
+   "hilang_p95": 2332.646,
+   "rank_med": 30.0,
+   "rank_p5": 28.0,
+   "rank_p95": 33.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.106
+  },
+  {
+   "provinsi": "Kalimantan Utara",
+   "hilang_kemenkes_2022": 1537.0,
+   "hilang_med": 911.502,
+   "hilang_p5": 0.0,
+   "hilang_p95": 1873.09,
+   "rank_med": 31.0,
+   "rank_p5": 27.0,
+   "rank_p95": 33.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.125
+  },
+  {
+   "provinsi": "Gorontalo",
+   "hilang_kemenkes_2022": 0.0,
+   "hilang_med": 114.779,
+   "hilang_p5": 0.0,
+   "hilang_p95": 1032.253,
+   "rank_med": 33.0,
+   "rank_p5": 29.0,
+   "rank_p95": 34.0,
+   "p_top5": 0.0,
+   "p_tc_gt100": 0.417
+  }
+ ],
+ "jateng": [
+  {
+   "kabupaten_kota": "Kab. Cilacap",
+   "estimasi_kasus": 5603,
+   "penemuan_kasus": 4692,
+   "tc": 83.74,
+   "hilang": 911,
+   "success_rate": 84.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Banyumas",
+   "estimasi_kasus": 6708,
+   "penemuan_kasus": 6992,
+   "tc": 104.23,
+   "hilang": 0,
+   "success_rate": 91.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Purbalingga",
+   "estimasi_kasus": 2613,
+   "penemuan_kasus": 2788,
+   "tc": 106.7,
+   "hilang": 0,
+   "success_rate": 90.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Banjarnegara",
+   "estimasi_kasus": 2513,
+   "penemuan_kasus": 1550,
+   "tc": 61.68,
+   "hilang": 963,
+   "success_rate": 88.0,
+   "hari_optimal": 122.0,
+   "kasus_ditemukan_opt": 153.01
+  },
+  {
+   "kabupaten_kota": "Kab. Kebumen",
+   "estimasi_kasus": 3445,
+   "penemuan_kasus": 2765,
+   "tc": 80.26,
+   "hilang": 680,
+   "success_rate": 85.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Purworejo",
+   "estimasi_kasus": 1697,
+   "penemuan_kasus": 1138,
+   "tc": 67.06,
+   "hilang": 559,
+   "success_rate": 81.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Wonosobo",
+   "estimasi_kasus": 2174,
+   "penemuan_kasus": 1796,
+   "tc": 82.61,
+   "hilang": 378,
+   "success_rate": 90.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Magelang",
+   "estimasi_kasus": 1980,
+   "penemuan_kasus": 1157,
+   "tc": 58.43,
+   "hilang": 823,
+   "success_rate": 83.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Boyolali",
+   "estimasi_kasus": 2602,
+   "penemuan_kasus": 1548,
+   "tc": 59.49,
+   "hilang": 1054,
+   "success_rate": 88.0,
+   "hari_optimal": 165.0,
+   "kasus_ditemukan_opt": 212.38
+  },
+  {
+   "kabupaten_kota": "Kab. Klaten",
+   "estimasi_kasus": 2194,
+   "penemuan_kasus": 662,
+   "tc": 30.17,
+   "hilang": 1532,
+   "success_rate": 85.0,
+   "hari_optimal": 377.0,
+   "kasus_ditemukan_opt": 542.79
+  },
+  {
+   "kabupaten_kota": "Kab. Sukoharjo",
+   "estimasi_kasus": 2211,
+   "penemuan_kasus": 1866,
+   "tc": 84.4,
+   "hilang": 345,
+   "success_rate": 83.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Wonogiri",
+   "estimasi_kasus": 2512,
+   "penemuan_kasus": 1415,
+   "tc": 56.33,
+   "hilang": 1097,
+   "success_rate": 88.0,
+   "hari_optimal": 216.0,
+   "kasus_ditemukan_opt": 290.27
+  },
+  {
+   "kabupaten_kota": "Kab. Karanganyar",
+   "estimasi_kasus": 1520,
+   "penemuan_kasus": 1122,
+   "tc": 73.82,
+   "hilang": 398,
+   "success_rate": 86.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Sragen",
+   "estimasi_kasus": 2149,
+   "penemuan_kasus": 1593,
+   "tc": 74.13,
+   "hilang": 556,
+   "success_rate": 88.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Grobogan",
+   "estimasi_kasus": 3109,
+   "penemuan_kasus": 2450,
+   "tc": 78.8,
+   "hilang": 659,
+   "success_rate": 91.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Blora",
+   "estimasi_kasus": 1599,
+   "penemuan_kasus": 1454,
+   "tc": 90.93,
+   "hilang": 145,
+   "success_rate": 82.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Rembang",
+   "estimasi_kasus": 1448,
+   "penemuan_kasus": 1466,
+   "tc": 101.24,
+   "hilang": 0,
+   "success_rate": 87.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Pati",
+   "estimasi_kasus": 2958,
+   "penemuan_kasus": 2479,
+   "tc": 83.81,
+   "hilang": 479,
+   "success_rate": 86.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Kudus",
+   "estimasi_kasus": 2383,
+   "penemuan_kasus": 2927,
+   "tc": 122.83,
+   "hilang": 0,
+   "success_rate": 90.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Jepara",
+   "estimasi_kasus": 2895,
+   "penemuan_kasus": 2171,
+   "tc": 74.99,
+   "hilang": 724,
+   "success_rate": 88.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Demak",
+   "estimasi_kasus": 2390,
+   "penemuan_kasus": 2218,
+   "tc": 92.8,
+   "hilang": 172,
+   "success_rate": 90.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Semarang",
+   "estimasi_kasus": 1658,
+   "penemuan_kasus": 918,
+   "tc": 55.37,
+   "hilang": 740,
+   "success_rate": 89.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Temanggung",
+   "estimasi_kasus": 1221,
+   "penemuan_kasus": 852,
+   "tc": 69.78,
+   "hilang": 369,
+   "success_rate": 82.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Kendal",
+   "estimasi_kasus": 2590,
+   "penemuan_kasus": 2288,
+   "tc": 88.34,
+   "hilang": 302,
+   "success_rate": 82.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Batang",
+   "estimasi_kasus": 1645,
+   "penemuan_kasus": 1387,
+   "tc": 84.32,
+   "hilang": 258,
+   "success_rate": 80.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Pekalongan",
+   "estimasi_kasus": 2211,
+   "penemuan_kasus": 2305,
+   "tc": 104.25,
+   "hilang": 0,
+   "success_rate": 90.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Pemalang",
+   "estimasi_kasus": 4308,
+   "penemuan_kasus": 4087,
+   "tc": 94.87,
+   "hilang": 221,
+   "success_rate": 92.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Tegal",
+   "estimasi_kasus": 6222,
+   "penemuan_kasus": 5819,
+   "tc": 93.52,
+   "hilang": 403,
+   "success_rate": 89.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kab. Brebes",
+   "estimasi_kasus": 7806,
+   "penemuan_kasus": 6912,
+   "tc": 88.55,
+   "hilang": 894,
+   "success_rate": 79.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kota Magelang",
+   "estimasi_kasus": 1032,
+   "penemuan_kasus": 1088,
+   "tc": 105.43,
+   "hilang": 0,
+   "success_rate": 76.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kota Surakarta",
+   "estimasi_kasus": 2120,
+   "penemuan_kasus": 2479,
+   "tc": 116.93,
+   "hilang": 0,
+   "success_rate": 85.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kota Salatiga",
+   "estimasi_kasus": 849,
+   "penemuan_kasus": 1142,
+   "tc": 134.51,
+   "hilang": 0,
+   "success_rate": 87.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kota Semarang",
+   "estimasi_kasus": 5908,
+   "penemuan_kasus": 6726,
+   "tc": 113.85,
+   "hilang": 0,
+   "success_rate": 81.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kota Pekalongan",
+   "estimasi_kasus": 1266,
+   "penemuan_kasus": 1362,
+   "tc": 107.58,
+   "hilang": 0,
+   "success_rate": 89.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  },
+  {
+   "kabupaten_kota": "Kota Tegal",
+   "estimasi_kasus": 1378,
+   "penemuan_kasus": 3129,
+   "tc": 227.07,
+   "hilang": 0,
+   "success_rate": 84.0,
+   "hari_optimal": 0.0,
+   "kasus_ditemukan_opt": 0.0
+  }
+ ],
+ "asumsi_optimasi": {
+  "unit": 4,
+  "hari": 220,
+  "c": 150,
+  "eps": 10.0
+ },
+ "asumsi_cad": {
+  "gejala": [
+   0.71,
+   0.64
+  ],
+  "cxr_manusia": [
+   0.87,
+   0.8
+  ],
+  "tcm": [
+   0.85,
+   0.98
+  ],
+  "auc_cad": 0.9
+ },
+ "lanjutan": {
+  "proyeksi": {
+   "Insidensi": {
+    "proyeksi_2030": 364.8270701342176,
+    "p5": 276.10313545977516,
+    "p95": 502.30425324935095,
+    "laju_dibutuhkan": -0.25559662704482977,
+    "laju_historis": 0.018117208308927824,
+    "target": 65.0
+   },
+   "Kematian": {
+    "proyeksi_2030": 43.233637066569216,
+    "p5": 35.61499184781607,
+    "p95": 57.402903284707,
+    "laju_dibutuhkan": -0.2837699399919261,
+    "laju_historis": 0.006265101761997238,
+    "target": 6.0
+   }
+  },
+  "tc90_provinsi": [
+   {
+    "provinsi": "Aceh",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 68,
+    "tc_2025": 68,
+    "A_laju_nasional": 2033.6,
+    "B_laju_campuran": 2042.2
+   },
+   {
+    "provinsi": "Sumatera Utara",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 68,
+    "tc_2025": 74,
+    "A_laju_nasional": 2031.9,
+    "B_laju_campuran": 2030.0
+   },
+   {
+    "provinsi": "Sumatera Barat",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 63,
+    "tc_2025": 62,
+    "A_laju_nasional": 2035.2,
+    "B_laju_campuran": 2052.3
+   },
+   {
+    "provinsi": "Riau",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 72,
+    "tc_2025": 72,
+    "A_laju_nasional": 2032.5,
+    "B_laju_campuran": 2040.0
+   },
+   {
+    "provinsi": "Jambi",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 62,
+    "tc_2025": 65,
+    "A_laju_nasional": 2034.4,
+    "B_laju_campuran": 2035.6
+   },
+   {
+    "provinsi": "Sumatera Selatan",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 62,
+    "tc_2025": 63,
+    "A_laju_nasional": 2034.9,
+    "B_laju_campuran": 2040.8
+   },
+   {
+    "provinsi": "Bengkulu",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 43,
+    "tc_2025": 48,
+    "A_laju_nasional": 2038.6,
+    "B_laju_campuran": 2037.3
+   },
+   {
+    "provinsi": "Lampung",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 58,
+    "tc_2025": 65,
+    "A_laju_nasional": 2034.4,
+    "B_laju_campuran": 2031.8
+   },
+   {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 62,
+    "tc_2025": 63,
+    "A_laju_nasional": 2034.9,
+    "B_laju_campuran": 2040.8
+   },
+   {
+    "provinsi": "Kepulauan Riau",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 52,
+    "tc_2025": 50,
+    "A_laju_nasional": 2038.1,
+    "B_laju_campuran": 2075.2
+   },
+   {
+    "provinsi": "DKI Jakarta",
+    "wilayah": "Jawa",
+    "tc_2024": 90,
+    "tc_2025": 86,
+    "A_laju_nasional": 2027.3,
+    "B_laju_campuran": 9999.0
+   },
+   {
+    "provinsi": "Jawa Barat",
+    "wilayah": "Jawa",
+    "tc_2024": 96,
+    "tc_2025": 97,
+    "A_laju_nasional": 2025.0,
+    "B_laju_campuran": 2025.0
+   },
+   {
+    "provinsi": "Jawa Tengah",
+    "wilayah": "Jawa",
+    "tc_2024": 83,
+    "tc_2025": 84,
+    "A_laju_nasional": 2028.2,
+    "B_laju_campuran": 2029.5
+   },
+   {
+    "provinsi": "DI Yogyakarta",
+    "wilayah": "Jawa",
+    "tc_2024": 82,
+    "tc_2025": 75,
+    "A_laju_nasional": 2031.6,
+    "B_laju_campuran": 9999.0
+   },
+   {
+    "provinsi": "Jawa Timur",
+    "wilayah": "Jawa",
+    "tc_2024": 76,
+    "tc_2025": 77,
+    "A_laju_nasional": 2030.9,
+    "B_laju_campuran": 2033.9
+   },
+   {
+    "provinsi": "Banten",
+    "wilayah": "Jawa",
+    "tc_2024": 111,
+    "tc_2025": 112,
+    "A_laju_nasional": 2025.0,
+    "B_laju_campuran": 2025.0
+   },
+   {
+    "provinsi": "Bali",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 82,
+    "tc_2025": 83,
+    "A_laju_nasional": 2028.7,
+    "B_laju_campuran": 2030.2
+   },
+   {
+    "provinsi": "Nusa Tenggara Barat",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 58,
+    "tc_2025": 60,
+    "A_laju_nasional": 2035.7,
+    "B_laju_campuran": 2039.3
+   },
+   {
+    "provinsi": "Nusa Tenggara Timur",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 55,
+    "tc_2025": 62,
+    "A_laju_nasional": 2035.2,
+    "B_laju_campuran": 2032.5
+   },
+   {
+    "provinsi": "Kalimantan Barat",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 74,
+    "tc_2025": 75,
+    "A_laju_nasional": 2031.6,
+    "B_laju_campuran": 2035.0
+   },
+   {
+    "provinsi": "Kalimantan Tengah",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 73,
+    "tc_2025": 77,
+    "A_laju_nasional": 2030.9,
+    "B_laju_campuran": 2030.2
+   },
+   {
+    "provinsi": "Kalimantan Selatan",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 81,
+    "tc_2025": 77,
+    "A_laju_nasional": 2030.9,
+    "B_laju_campuran": 9999.0
+   },
+   {
+    "provinsi": "Kalimantan Timur",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 52,
+    "tc_2025": 52,
+    "A_laju_nasional": 2037.6,
+    "B_laju_campuran": 2050.3
+   },
+   {
+    "provinsi": "Kalimantan Utara",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 58,
+    "tc_2025": 64,
+    "A_laju_nasional": 2034.7,
+    "B_laju_campuran": 2032.7
+   },
+   {
+    "provinsi": "Sulawesi Utara",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 70,
+    "tc_2025": 67,
+    "A_laju_nasional": 2033.9,
+    "B_laju_campuran": 2129.7
+   },
+   {
+    "provinsi": "Sulawesi Tengah",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 84,
+    "tc_2025": 84,
+    "A_laju_nasional": 2028.2,
+    "B_laju_campuran": 2031.4
+   },
+   {
+    "provinsi": "Sulawesi Selatan",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 64,
+    "tc_2025": 65,
+    "A_laju_nasional": 2034.4,
+    "B_laju_campuran": 2039.9
+   },
+   {
+    "provinsi": "Sulawesi Tenggara",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 67,
+    "tc_2025": 72,
+    "A_laju_nasional": 2032.5,
+    "B_laju_campuran": 2031.2
+   },
+   {
+    "provinsi": "Gorontalo",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 71,
+    "tc_2025": 77,
+    "A_laju_nasional": 2030.9,
+    "B_laju_campuran": 2029.1
+   },
+   {
+    "provinsi": "Sulawesi Barat",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 79,
+    "tc_2025": 80,
+    "A_laju_nasional": 2029.8,
+    "B_laju_campuran": 2032.1
+   },
+   {
+    "provinsi": "Maluku",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 59,
+    "tc_2025": 63,
+    "A_laju_nasional": 2034.9,
+    "B_laju_campuran": 2034.9
+   },
+   {
+    "provinsi": "Maluku Utara",
+    "wilayah": "Luar Jawa lain",
+    "tc_2024": 79,
+    "tc_2025": 80,
+    "A_laju_nasional": 2029.8,
+    "B_laju_campuran": 2032.1
+   },
+   {
+    "provinsi": "Papua Barat",
+    "wilayah": "Tanah Papua",
+    "tc_2024": 89,
+    "tc_2025": 88,
+    "A_laju_nasional": 2026.2,
+    "B_laju_campuran": 2030.9
+   },
+   {
+    "provinsi": "Papua Barat Daya",
+    "wilayah": "Tanah Papua",
+    "tc_2024": 71,
+    "tc_2025": 82,
+    "A_laju_nasional": 2029.1,
+    "B_laju_campuran": 2026.7
+   },
+   {
+    "provinsi": "Papua",
+    "wilayah": "Tanah Papua",
+    "tc_2024": 58,
+    "tc_2025": 58,
+    "A_laju_nasional": 2036.2,
+    "B_laju_campuran": 2047.4
+   },
+   {
+    "provinsi": "Papua Selatan",
+    "wilayah": "Tanah Papua",
+    "tc_2024": 77,
+    "tc_2025": 81,
+    "A_laju_nasional": 2029.5,
+    "B_laju_campuran": 2028.7
+   },
+   {
+    "provinsi": "Papua Tengah",
+    "wilayah": "Tanah Papua",
+    "tc_2024": 65,
+    "tc_2025": 72,
+    "A_laju_nasional": 2032.5,
+    "B_laju_campuran": 2030.1
+   },
+   {
+    "provinsi": "Papua Pegunungan",
+    "wilayah": "Tanah Papua",
+    "tc_2024": 27,
+    "tc_2025": 41,
+    "A_laju_nasional": 2040.3,
+    "B_laju_campuran": 2031.4
+   }
+  ],
+  "triangulasi": [
+   {
+    "provinsi": "Aceh",
+    "tc_2022": 52.6,
+    "rasio_dx_notif": 1.257,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Sumatera Utara",
+    "tc_2022": 56.4,
+    "rasio_dx_notif": 0.612,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Sumatera Barat",
+    "tc_2022": 55.3,
+    "rasio_dx_notif": 0.965,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Riau",
+    "tc_2022": 42.8,
+    "rasio_dx_notif": 0.864,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Jambi",
+    "tc_2022": 39.2,
+    "rasio_dx_notif": 0.818,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Sumatera Selatan",
+    "tc_2022": 55.5,
+    "rasio_dx_notif": 0.822,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Bengkulu",
+    "tc_2022": 40.7,
+    "rasio_dx_notif": 1.299,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Lampung",
+    "tc_2022": 54.3,
+    "rasio_dx_notif": 0.997,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "tc_2022": 41.5,
+    "rasio_dx_notif": 0.868,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Kepulauan Riau",
+    "tc_2022": 41.9,
+    "rasio_dx_notif": 0.468,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "DKI Jakarta",
+    "tc_2022": 100.5,
+    "rasio_dx_notif": 0.63,
+    "tipe_celah": "Penemuan memadai"
+   },
+   {
+    "provinsi": "Jawa Barat",
+    "tc_2022": 124.5,
+    "rasio_dx_notif": 1.102,
+    "tipe_celah": "Penemuan memadai"
+   },
+   {
+    "provinsi": "Jawa Tengah",
+    "tc_2022": 83.4,
+    "rasio_dx_notif": 1.1,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "DI Yogyakarta",
+    "tc_2022": 58.9,
+    "rasio_dx_notif": 1.458,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Jawa Timur",
+    "tc_2022": 72.8,
+    "rasio_dx_notif": 1.162,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Banten",
+    "tc_2022": 111.1,
+    "rasio_dx_notif": 0.961,
+    "tipe_celah": "Penemuan memadai"
+   },
+   {
+    "provinsi": "Bali",
+    "tc_2022": 31.2,
+    "rasio_dx_notif": 1.11,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Nusa Tenggara Barat",
+    "tc_2022": 46.3,
+    "rasio_dx_notif": 1.34,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Nusa Tenggara Timur",
+    "tc_2022": 40.1,
+    "rasio_dx_notif": 1.724,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Kalimantan Barat",
+    "tc_2022": 65.9,
+    "rasio_dx_notif": 0.944,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Kalimantan Tengah",
+    "tc_2022": 43.9,
+    "rasio_dx_notif": 1.185,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Kalimantan Selatan",
+    "tc_2022": 48.7,
+    "rasio_dx_notif": 1.598,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Kalimantan Timur",
+    "tc_2022": 55.5,
+    "rasio_dx_notif": 0.879,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Kalimantan Utara",
+    "tc_2022": 53.1,
+    "rasio_dx_notif": 0.698,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Sulawesi Utara",
+    "tc_2022": 81.1,
+    "rasio_dx_notif": 0.838,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Sulawesi Tengah",
+    "tc_2022": 57.2,
+    "rasio_dx_notif": 1.001,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Sulawesi Selatan",
+    "tc_2022": 68.8,
+    "rasio_dx_notif": 0.95,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Sulawesi Tenggara",
+    "tc_2022": 58.4,
+    "rasio_dx_notif": 1.017,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Gorontalo",
+    "tc_2022": 101.5,
+    "rasio_dx_notif": 0.782,
+    "tipe_celah": "Penemuan memadai"
+   },
+   {
+    "provinsi": "Sulawesi Barat",
+    "tc_2022": 58.5,
+    "rasio_dx_notif": 1.366,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   },
+   {
+    "provinsi": "Maluku",
+    "tc_2022": 63.1,
+    "rasio_dx_notif": 0.814,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Maluku Utara",
+    "tc_2022": 65.5,
+    "rasio_dx_notif": 0.955,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Papua Barat",
+    "tc_2022": 43.2,
+    "rasio_dx_notif": 0.964,
+    "tipe_celah": "Celah penemuan (belum terdiagnosis)"
+   },
+   {
+    "provinsi": "Papua",
+    "tc_2022": 75.0,
+    "rasio_dx_notif": 1.978,
+    "tipe_celah": "Celah pelaporan (terdiagnosis, tak tercatat)"
+   }
+  ],
+  "paf": [
+   {
+    "provinsi": "Aceh",
+    "paf_rokok": 13.16,
+    "paf_dm": 5.57,
+    "paf_gabungan": 18.0
+   },
+   {
+    "provinsi": "Sumatera Utara",
+    "paf_rokok": 12.25,
+    "paf_dm": 4.85,
+    "paf_gabungan": 16.51
+   },
+   {
+    "provinsi": "Sumatera Barat",
+    "paf_rokok": 14.61,
+    "paf_dm": 4.12,
+    "paf_gabungan": 18.13
+   },
+   {
+    "provinsi": "Riau",
+    "paf_rokok": 12.98,
+    "paf_dm": 5.33,
+    "paf_gabungan": 17.62
+   },
+   {
+    "provinsi": "Jambi",
+    "paf_rokok": 11.23,
+    "paf_dm": 3.37,
+    "paf_gabungan": 14.22
+   },
+   {
+    "provinsi": "Sumatera Selatan",
+    "paf_rokok": 13.65,
+    "paf_dm": 4.12,
+    "paf_gabungan": 17.2
+   },
+   {
+    "provinsi": "Bengkulu",
+    "paf_rokok": 14.35,
+    "paf_dm": 3.62,
+    "paf_gabungan": 17.46
+   },
+   {
+    "provinsi": "Lampung",
+    "paf_rokok": 14.92,
+    "paf_dm": 4.12,
+    "paf_gabungan": 18.42
+   },
+   {
+    "provinsi": "Kepulauan Bangka Belitung",
+    "paf_rokok": 12.57,
+    "paf_dm": 6.98,
+    "paf_gabungan": 18.67
+   },
+   {
+    "provinsi": "Kepulauan Riau",
+    "paf_rokok": 12.43,
+    "paf_dm": 5.33,
+    "paf_gabungan": 17.1
+   },
+   {
+    "provinsi": "DKI Jakarta",
+    "paf_rokok": 12.66,
+    "paf_dm": 9.45,
+    "paf_gabungan": 20.91
+   },
+   {
+    "provinsi": "Jawa Barat",
+    "paf_rokok": 16.1,
+    "paf_dm": 5.57,
+    "paf_gabungan": 20.77
+   },
+   {
+    "provinsi": "Jawa Tengah",
+    "paf_rokok": 14.57,
+    "paf_dm": 5.81,
+    "paf_gabungan": 19.53
+   },
+   {
+    "provinsi": "DI Yogyakarta",
+    "paf_rokok": 12.75,
+    "paf_dm": 8.79,
+    "paf_gabungan": 20.42
+   },
+   {
+    "provinsi": "Jawa Timur",
+    "paf_rokok": 13.96,
+    "paf_dm": 6.74,
+    "paf_gabungan": 19.76
+   },
+   {
+    "provinsi": "Banten",
+    "paf_rokok": 15.0,
+    "paf_dm": 6.28,
+    "paf_gabungan": 20.34
+   },
+   {
+    "provinsi": "Bali",
+    "paf_rokok": 10.61,
+    "paf_dm": 5.33,
+    "paf_gabungan": 15.38
+   },
+   {
+    "provinsi": "Nusa Tenggara Barat",
+    "paf_rokok": 15.81,
+    "paf_dm": 4.61,
+    "paf_gabungan": 19.69
+   },
+   {
+    "provinsi": "Nusa Tenggara Timur",
+    "paf_rokok": 13.07,
+    "paf_dm": 2.62,
+    "paf_gabungan": 15.34
+   },
+   {
+    "provinsi": "Kalimantan Barat",
+    "paf_rokok": 12.57,
+    "paf_dm": 4.36,
+    "paf_gabungan": 16.38
+   },
+   {
+    "provinsi": "Kalimantan Tengah",
+    "paf_rokok": 12.34,
+    "paf_dm": 4.61,
+    "paf_gabungan": 16.38
+   },
+   {
+    "provinsi": "Kalimantan Selatan",
+    "paf_rokok": 10.95,
+    "paf_dm": 4.85,
+    "paf_gabungan": 15.26
+   },
+   {
+    "provinsi": "Kalimantan Timur",
+    "paf_rokok": 11.74,
+    "paf_dm": 7.66,
+    "paf_gabungan": 18.51
+   },
+   {
+    "provinsi": "Kalimantan Utara",
+    "paf_rokok": 10.99,
+    "paf_dm": 5.09,
+    "paf_gabungan": 15.52
+   },
+   {
+    "provinsi": "Sulawesi Utara",
+    "paf_rokok": 12.84,
+    "paf_dm": 6.74,
+    "paf_gabungan": 18.72
+   },
+   {
+    "provinsi": "Sulawesi Tengah",
+    "paf_rokok": 14.35,
+    "paf_dm": 5.57,
+    "paf_gabungan": 19.12
+   },
+   {
+    "provinsi": "Sulawesi Selatan",
+    "paf_rokok": 12.43,
+    "paf_dm": 5.09,
+    "paf_gabungan": 16.89
+   },
+   {
+    "provinsi": "Sulawesi Tenggara",
+    "paf_rokok": 11.42,
+    "paf_dm": 4.12,
+    "paf_gabungan": 15.06
+   },
+   {
+    "provinsi": "Gorontalo",
+    "paf_rokok": 14.4,
+    "paf_dm": 5.81,
+    "paf_gabungan": 19.37
+   },
+   {
+    "provinsi": "Sulawesi Barat",
+    "paf_rokok": 12.34,
+    "paf_dm": 3.62,
+    "paf_gabungan": 15.52
+   },
+   {
+    "provinsi": "Maluku",
+    "paf_rokok": 12.84,
+    "paf_dm": 2.36,
+    "paf_gabungan": 14.9
+   },
+   {
+    "provinsi": "Maluku Utara",
+    "paf_rokok": 13.07,
+    "paf_dm": 3.12,
+    "paf_gabungan": 15.78
+   },
+   {
+    "provinsi": "Papua Barat",
+    "paf_rokok": 11.84,
+    "paf_dm": 3.62,
+    "paf_gabungan": 15.03
+   },
+   {
+    "provinsi": "Papua Barat Daya",
+    "paf_rokok": 12.75,
+    "paf_dm": 3.37,
+    "paf_gabungan": 15.7
+   },
+   {
+    "provinsi": "Papua",
+    "paf_rokok": 12.02,
+    "paf_dm": 4.61,
+    "paf_gabungan": 16.07
+   },
+   {
+    "provinsi": "Papua Selatan",
+    "paf_rokok": 15.22,
+    "paf_dm": 4.61,
+    "paf_gabungan": 19.12
+   },
+   {
+    "provinsi": "Papua Tengah",
+    "paf_rokok": 9.4,
+    "paf_dm": 2.36,
+    "paf_gabungan": 11.54
+   },
+   {
+    "provinsi": "Papua Pegunungan",
+    "paf_rokok": 8.56,
+    "paf_dm": 0.53,
+    "paf_gabungan": 9.05
+   }
+  ],
+  "skenario_transmisi": [
+   {
+    "skenario": "SQ",
+    "insidensi_2030": 382.0,
+    "kematian_2030": 44.45,
+    "notif_per_insidensi_2030": 0.77,
+    "kasus_dicegah_2025_35": 0.0,
+    "kematian_dicegah_2025_35": 0.0
+   },
+   {
+    "skenario": "S1: CDR 90% pada 2030",
+    "insidensi_2030": 244.48,
+    "kematian_2030": 22.93,
+    "notif_per_insidensi_2030": 1.17,
+    "kasus_dicegah_2025_35": 3814380.54,
+    "kematian_dicegah_2025_35": 574303.11
+   },
+   {
+    "skenario": "S2: CDR 90% pada 2027",
+    "insidensi_2030": 194.84,
+    "kematian_2030": 16.47,
+    "notif_per_insidensi_2030": 1.08,
+    "kasus_dicegah_2025_35": 4571804.89,
+    "kematian_dicegah_2025_35": 681640.33
+   },
+   {
+    "skenario": "S3: S2 + TSR 90%",
+    "insidensi_2030": 186.7,
+    "kematian_2030": 14.95,
+    "notif_per_insidensi_2030": 1.02,
+    "kasus_dicegah_2025_35": 4743631.12,
+    "kematian_dicegah_2025_35": 716695.12
+   },
+   {
+    "skenario": "S4: S2 + TPT kontak",
+    "insidensi_2030": 147.56,
+    "kematian_2030": 12.77,
+    "notif_per_insidensi_2030": 1.1,
+    "kasus_dicegah_2025_35": 5748467.08,
+    "kematian_dicegah_2025_35": 761262.11
+   }
+  ],
+  "cea": [
+   {
+    "strategi": "B. Gejala -> TCM",
+    "kasus": 51.9,
+    "tes": 3630.1,
+    "biaya": 1303411475.0,
+    "daly": 221.53,
+    "dth": 8.59,
+    "sec": 24.65,
+    "biaya_per_kasus": 25113417.37,
+    "icer_vs_pasif": 5883681.69,
+    "icer_inkremental": 5883681.69
+   },
+   {
+    "strategi": "C. Rontgen + radiolog -> TCM",
+    "kasus": 55.92,
+    "tes": 3031.42,
+    "biaya": 1844103192.4,
+    "daly": 238.69,
+    "dth": 9.25,
+    "sec": 26.56,
+    "biaya_per_kasus": 32976640.33,
+    "icer_vs_pasif": 7725912.09,
+    "icer_inkremental": NaN
+   },
+   {
+    "strategi": "D. Rontgen + CAD -> TCM",
+    "kasus": 63.82,
+    "tes": 2938.57,
+    "biaya": 1727196859.28,
+    "daly": 272.39,
+    "dth": 10.56,
+    "sec": 30.31,
+    "biaya_per_kasus": 27065136.33,
+    "icer_vs_pasif": 6340938.97,
+    "icer_inkremental": 8332673.16
+   }
+  ]
+ }
+}

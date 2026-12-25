@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="494.169231pt" height="180.72pt" viewBox="0 0 494.169231 180.72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-25T01:33:16.038169</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 180.72 
+L 494.169231 180.72 
+L 494.169231 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.774174 130.596038 
+C 35.7426 141.262007 45.363792 149.936973 56.691709 155.767941 
+C 68.019623 161.598908 80.67039 164.388281 93.400063 163.861773 
+C 106.129737 163.335269 118.506952 159.51073 129.314657 152.764226 
+C 140.122364 146.017722 148.994317 136.577864 155.058152 125.372879 
+C 161.121987 114.167892 164.172216 101.577475 163.908905 88.839638 
+C 163.645593 76.101801 160.07767 63.648189 153.555966 52.703365 
+C 147.034262 41.75854 137.77978 32.693385 126.702509 26.399273 
+C 115.625235 20.105162 103.100555 16.795385 90.359997 16.795385 
+L 90.359998 43.662462 
+C 98.447483 43.662462 106.397932 45.763451 113.429592 49.758843 
+C 120.461252 53.754236 126.335836 59.508639 130.4757 66.456223 
+C 134.615564 73.403807 136.88042 81.309143 137.047566 89.3949 
+C 137.214711 97.480658 135.278479 105.472836 131.429262 112.585567 
+C 127.580045 119.698296 121.948283 125.690554 115.087739 129.973117 
+C 108.227195 134.25568 100.370355 136.683431 92.289779 137.017647 
+C 84.209204 137.351865 76.178717 135.58122 68.987954 131.879823 
+C 61.797189 128.178426 55.689825 122.671709 51.266389 115.901137 
+z
+" style="fill: #c83e4d; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 28.774169 50.123971 
+C 20.958706 62.086431 16.795385 76.070786 16.795385 90.360011 
+C 16.795385 104.649236 20.958706 118.633578 28.774174 130.596038 
+L 51.266389 115.901137 
+C 46.305265 108.307576 43.662462 99.430559 43.662462 90.360007 
+C 43.662462 81.289455 46.305265 72.41243 51.266386 64.818868 
+z
+" style="fill: #0e7c86; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 78.251655 17.798713 
+C 68.218042 19.473028 58.639927 23.21042 50.123975 28.774169 
+C 41.608024 34.337919 34.337919 41.608019 28.774169 50.123971 
+L 51.266386 64.818868 
+C 54.798157 59.41309 59.413093 54.798157 64.818871 51.266386 
+C 70.224649 47.734614 76.30467 45.362183 82.673833 44.299357 
+z
+" style="fill: #d9822b; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 90.360001 16.795385 
+C 88.332429 16.795385 86.305725 16.879209 84.285079 17.046646 
+C 82.264433 17.214084 80.251573 17.464986 78.251655 17.798713 
+L 82.673833 44.299357 
+C 83.943346 44.087513 85.221075 43.928245 86.503746 43.821958 
+C 87.786417 43.715672 89.072933 43.662462 90.360001 43.662462 
+z
+" style="fill: #0d2b3e; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(82.221797 86.521547)">38</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Montserrat', 'DejaVu Sans'; fill: #0d2b3e" transform="translate(63.075234 101.322047)">provinsi</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #c83e4d" x="192.710769" y="34.246965" transform="rotate(-0 192.710769 34.246965)">25</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="202.306154" y="24.691673" transform="rotate(-0 202.306154 24.691673)">Penemuan rendah, pengobatan baik</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="202.306154" y="40.212848" transform="rotate(-0 202.306154 40.212848)">Median penemuan 65%, pengobatan berhasil 84%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0e7c86" x="192.710769" y="73.907888" transform="rotate(-0 192.710769 73.907888)">7</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="202.306154" y="64.352596" transform="rotate(-0 202.306154 64.352596)">Penemuan tinggi (Jawa–Bali)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="202.306154" y="79.873771" transform="rotate(-0 202.306154 79.873771)">Median penemuan 84%, pengobatan berhasil 86%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #d9822b" x="192.710769" y="113.568811" transform="rotate(-0 192.710769 113.568811)">5</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="202.306154" y="103.799769" transform="rotate(-0 202.306154 103.799769)">Penemuan cukup, pengobatan rendah (Tanah Papua)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="202.306154" y="119.534694" transform="rotate(-0 202.306154 119.534694)">Median penemuan 81%, pengobatan berhasil 75%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: end; fill: #0d2b3e" x="192.710769" y="153.229734" transform="rotate(-0 192.710769 153.229734)">1</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #0d2b3e" x="202.306154" y="143.460692" transform="rotate(-0 202.306154 143.460692)">Keduanya rendah (Papua Pegunungan)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.5px; font-family: 'Montserrat', 'DejaVu Sans'; text-anchor: start; fill: #64748b" x="202.306154" y="159.195617" transform="rotate(-0 202.306154 159.195617)">Median penemuan 41%, pengobatan berhasil 56%</text>
+   </g>
+  </g>
+ </g>
+</svg>
